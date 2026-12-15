@@ -1,0 +1,38 @@
+/**
+ * The only door between pages and content. Today it reads local files;
+ * to move to a CMS, reimplement these functions (they are already async).
+ */
+import { business, footerNav, mainNav } from "@/content/site";
+import { routes, stations } from "@/content/routes";
+import {
+  activation,
+  connectingServices,
+  howWeWork,
+  intake,
+  proGro,
+  promises,
+} from "@/content/services";
+import { faqs } from "@/content/faqs";
+import { testimonials } from "@/content/testimonials";
+import type { SetupRoute, Station } from "@/content/types";
+
+export const getBusiness = async () => business;
+export const getNav = async () => ({ main: mainNav, footer: footerNav });
+export const getRoutes = async () => routes;
+export const getRoute = async (slug: string) => routes.find((r) => r.slug === slug);
+export const getStations = async () => stations;
+export const getActivation = async () => activation;
+export const getProGro = async () => proGro;
+export const getConnectingServices = async () => connectingServices;
+export const getPromises = async () => promises;
+export const getHowWeWork = async () => howWeWork;
+export const getIntake = async () => intake;
+export const getFaqs = async () => faqs;
+export const getTestimonials = async () => testimonials;
+
+export function stopsFor(route: SetupRoute, all: Record<string, Station>): Station[] {
+  return route.stations.map((id) => all[id]);
+}
+
+/** Last time content was reviewed. Feeds the sitemap. */
+export const CONTENT_UPDATED = "2026-12-15";

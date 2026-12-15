@@ -1,0 +1,14 @@
+# Old darelwasl.com URLs -> new pages. Read by Cloudflare Pages and Netlify.
+/uk                                    /saudi            301
+/uk/*                                  /saudi            301
+/resources                             /resources/faqs   301
+/resources/blog                        /resources/faqs   301
+/resources/saudi-business-setup-guide  /saudi            301
+/resources/uk-company-formation-guide  /saudi            301
+/terms                                 /privacy          301
+/cookies                               /privacy          301
+# Arabic and Urdu pages come later; send visitors to the English page for now.
+/ar                                    /                 302
+/ar/*                                  /:splat           302
+/ur                                    /                 302
+/ur/*                                  /:splat           302

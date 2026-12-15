@@ -1,0 +1,69 @@
+# darelwasl.com
+
+The Dar El Wasl website: business setup in Saudi Arabia, drawn as a transit network map.
+
+- **Stack:** Next.js (App Router, TypeScript), exported as a static site to `out/`. No server is needed to host it.
+- **Content:** typed files in `content/`, read only through `lib/content.ts`.
+- **Design rules:** `DESIGN.md` (tokens and components), `PRODUCT.md` (product facts), `.impeccable/surfaces/home.md` (the direction contract).
+
+## Run it
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm run build          # writes the static site to out/
+node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
+```
+
+## Edit content
+
+| What | File |
+|---|---|
+| Phone, WhatsApp, email, city, disclaimer, navigation | `content/site.ts` |
+| The three routes and every station on the map | `content/routes.ts` |
+| Activation, PRO/GRO, extra services, promises | `content/services.ts` |
+| FAQ | `content/faqs.ts` |
+| Client testimonials (hidden until the list has real quotes) | `content/testimonials.ts` |
+
+Station names use `\n` to break onto two lines on the map. If you add a station, also give it a position in `lib/geometry.ts`.
+
+After editing content, change `CONTENT_UPDATED` in `lib/content.ts` so the sitemap shows the new date.
+
+## Deploy
+
+Any static host works. On **Cloudflare Pages** or **Netlify**: build command `npm run build`, output directory `out`. Both read `public/_redirects`, which sends the old `/uk`, `/ar`, `/ur`, `/terms` and guide URLs to the right new pages.
+
+After the first deploy:
+
+1. Add the site to Google Search Console and Bing Webmaster Tools, and submit `https://darelwasl.com/sitemap.xml`.
+2. Check the structured data with Google's Rich Results Test.
+3. Set up or claim the Google Business Profile with the same name, phone and city as `content/site.ts`.
+
+## SEO built in
+
+- A unique title, description and self-referencing canonical on every page, plus Open Graph and Twitter cards (`public/og.png`).
+- `sitemap.xml` and `robots.txt` are generated at build time. robots.txt allows all crawlers, including AI assistants.
+- JSON-LD structured data: Organization + ProfessionalService (name, phone, email, city, languages), WebSite, a Service for each route and service page, BreadcrumbList, and FAQPage. FAQPage is only on pages that show those questions.
+- `public/llms.txt`: a plain summary for AI assistants.
+- Answer-first copy and a route comparison table, so search engines and AI assistants can quote them as written.
+- Old URLs are kept (`/saudi/...`, `/resources/faqs`, `/about`, `/contact`).
+
+## Moving to a CMS later
+
+Every page reads content through the async functions in `lib/content.ts`. To use Sanity, Payload, Strapi or similar, reimplement those functions to fetch from the CMS and keep the types in `content/types.ts`. Pages and components do not change.
+
+## Adding Arabic and Urdu
+
+The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), and the Arabic Readex Pro font is already in `public/fonts/`. To add a language:
+
+1. Add locale-specific content files.
+2. Add an `app/[locale]` segment that sets `<html lang dir>`.
+3. Add `hreflang` alternates in `lib/seo.ts`.
+4. Remove the temporary `/ar` and `/ur` redirects from `public/_redirects`.
+
+## Regenerate the social image
+
+```bash
+node scripts/serve.mjs out 4321 &
+node scripts/og.mjs     # writes public/og.png from the live map
+```

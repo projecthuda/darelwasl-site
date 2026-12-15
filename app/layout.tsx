@@ -1,0 +1,45 @@
+import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
+import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { getBusiness, getNav } from "@/lib/content";
+import { organizationGraph } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://darelwasl.com"),
+  title: {
+    default: "Business Setup in Saudi Arabia | Dar El Wasl",
+    template: "%s | Dar El Wasl",
+  },
+  description:
+    "Business setup in Saudi Arabia for foreign investors, entrepreneurs and GCC nationals, with activation and PRO/GRO services.",
+  applicationName: "Dar El Wasl",
+  formatDetection: { telephone: false },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1f2147",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  preload("/fonts/readex-pro-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  const [business, nav] = await Promise.all([getBusiness(), getNav()]);
+  return (
+    <html lang="en" dir="ltr">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <JsonLd graph={organizationGraph()} />
+        <Header nav={nav.main} name={business.name} />
+        <main id="main">{children}</main>
+        <Footer business={business} groups={nav.footer} />
+      </body>
+    </html>
+  );
+}

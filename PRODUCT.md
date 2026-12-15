@@ -1,0 +1,67 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Next.js (App Router, TypeScript), exported as a static site. Content lives in typed files under `content/` and is read through `lib/content.ts`, so a headless CMS can replace the files later without touching the design. Chosen because the owner wants room to grow into a CMS ("we build with idea of expansion into cms and stuff").
+
+## Users
+
+- Overseas founders and foreign companies expanding into Saudi Arabia (MISA / general investment route).
+- Founder-led startups using the entrepreneur route.
+- GCC nationals formalizing a Saudi entity.
+- Companies already set up that need ongoing PRO/GRO (government relations) support.
+
+They arrive with a question ("can I own 100% of a Saudi company?", "what do I need?") and want a clear, written path before they spend money. Many read English as a second language; Arabic and Urdu versions come later.
+
+## Product Purpose
+
+Dar El Wasl sets up companies in Saudi Arabia and keeps them compliant afterwards. Every engagement starts with a consultation that produces a written requirements checklist and a clear sequence, then Dar El Wasl executes: documents, submissions, formation and licensing, activation (registrations, portals, address), and optional ongoing PRO/GRO.
+
+Success for the site: a visitor understands which route fits them and sends a WhatsApp message describing their activities and ownership.
+
+## Positioning
+
+Structure and predictability, not speed claims: "A written requirements list before you spend time or money", "Clear next steps, not vague promises". Activation (the step after licensing where most delays happen) is treated as part of the job, not an afterthought.
+
+## Operating Context
+
+Visitors compare setup providers on phones and laptops, often forwarded a link on WhatsApp. Contact happens on WhatsApp. Government touchpoints named in the old copy: MISA, Ministry of Commerce (CR), National Address (SPL), ZATCA, GOSI, Chamber of Commerce, government portals.
+
+## Capabilities and Constraints
+
+- Services in scope: Saudi company setup (foreign investor, entrepreneur, GCC national), activation, PRO/GRO, document attestation and translation, trademark registration guidance, premium/investor residency pathways (where applicable).
+- Out of scope for this site: UK company formation (dropped by the owner), feasibility studies (coordinated with a specialist on request).
+- Pricing and timelines are scoped case by case after the consultation. Never publish prices or durations.
+- Required disclaimer: 100% foreign ownership is possible in many activities, but some are restricted or conditional. General information, not legal advice.
+- Languages: English at launch; Arabic (RTL) and Urdu planned. Layout must use logical (inline/block) properties.
+- Old URLs (`/saudi/...`, `/resources/faqs`, `/about`, `/contact`) must keep working for search engines.
+
+## Brand Commitments
+
+- Name on the site: **Dar El Wasl** (matches darelwasl.com and the SVG logo, which reads "DAR EL WASL — Business Setup & Residency Solutions in Saudi Arabia"). An older raster logo reads "Dar Alwasl — House of Connection", Arabic دار الوصل. Treat all spellings as one organization.
+- Logo: rounded-diamond interlocking mark, navy #1F2147. Keep the artwork; do not redraw.
+- Voice: calm, specific, documented. No hype, no guarantees.
+
+## Evidence on Hand
+
+- Contact (confirmed by owner): WhatsApp/phone +966 57 937 3003, admin@darelwasl.com, based in Riyadh, serving all of Saudi Arabia.
+- Old site copy (service descriptions, process, FAQ) in `damjanbab/darelwasl` `src/darelwasl/site/templates.clj`.
+- No testimonials, client counts, years in business, or reviews are available. Do not invent any. A testimonials slot exists in `content/testimonials.ts` and renders only when filled with real quotes.
+- Old raster images were generic AI renders (skylines, glowing icons); not reused.
+
+## Product Principles
+
+1. Show the path, don't claim it is easy.
+2. Written before paid: requirements and scope come first.
+3. Activation counts: the job ends when the company can operate.
+4. Honest limits: case by case, general information, no invented numbers.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA. Plain English for second-language readers. Works on low-end phones. RTL-ready.
