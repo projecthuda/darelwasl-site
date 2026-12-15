@@ -80,3 +80,26 @@ export const branchStations: Record<string, { x: number; y: number; line: "blue"
 };
 
 export const sharedStations = ["first-call", "checklist", "cr", "activation", "bank", "open"] as const;
+
+/**
+ * The PRO/GRO circle line: a balloon loop that leaves "Open for business",
+ * runs above the trunk and rejoins its own stem.
+ */
+const LOOP_TOP = 52;
+const LOOP_BOTTOM = 128;
+const LOOP_LEFT = 968;
+export const LOOP = {
+  points: [
+    [X.open, MAP.trunk - MAP.gap - 14],
+    [X.open, LOOP_TOP],
+    [LOOP_LEFT, LOOP_TOP],
+    [LOOP_LEFT, LOOP_BOTTOM],
+    [X.open, LOOP_BOTTOM],
+  ] as Pt[],
+  stations: [
+    { name: "Renewals", x: 1040, y: LOOP_TOP, lx: 1040, ly: LOOP_TOP - 16, anchor: "middle" as const },
+    { name: "Visas", x: 1146, y: LOOP_TOP, lx: 1146, ly: LOOP_TOP - 16, anchor: "middle" as const },
+    { name: "Portals", x: LOOP_LEFT, y: 90, lx: LOOP_LEFT - 16, ly: 96, anchor: "end" as const },
+  ],
+  label: { x: 1090, y: 86 },
+};

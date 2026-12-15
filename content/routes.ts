@@ -136,7 +136,7 @@ export const routes: SetupRoute[] = [
     forWho: [
       "Founders and startups using an entrepreneur option",
       "Teams that want structured activation without surprises",
-      "Companies that need to move fast and stay compliant",
+      "Founders who want every step documented and confirmed",
     ],
     needFromYou: [
       "A short description of your activities",
@@ -168,11 +168,11 @@ export const routes: SetupRoute[] = [
     color: "green",
     title: "Company setup in Saudi Arabia for GCC nationals",
     summary:
-      "For GCC nationals who want to formalise a Saudi entity quickly. The route skips the foreign investment stops and goes straight to formation.",
+      "For GCC nationals formalising a Saudi entity. The route skips the foreign investment stops and goes straight to formation.",
     stations: ["first-call", "checklist", "cr", "activation", "bank", "open"],
     forWho: [
       "GCC nationals formalising a Saudi entity",
-      "Founders who want a fast path with structured activation",
+      "Founders who want a shorter route with structured activation",
       "Setups that need PRO/GRO continuity after formation",
     ],
     needFromYou: [

@@ -49,7 +49,7 @@ export default async function ContactPage() {
           <div className="stack">
             <h2>What to include</h2>
             <p className="muted">The message we open for you already has these as prompts.</p>
-            <ul className="ticks" style={{ marginBlockStart: 16 }}>
+            <ul className="ticks mt-16">
               {intake.map((x) => (
                 <li key={x}>{x}</li>
               ))}

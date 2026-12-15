@@ -11,7 +11,7 @@ export function Footer({ business, groups }: { business: Business; groups: { tit
               <img src="/mark.svg" alt="" width={30} height={27} />
               {business.name}
             </Link>
-            <p className="muted" style={{ marginBlockStart: 12 }}>
+            <p className="muted mt-16">
               Business setup, activation and PRO/GRO services in Saudi Arabia.
             </p>
             <address>

@@ -29,12 +29,6 @@ export default async function ProPage() {
         trail={trail}
         title="PRO/GRO services: renewals, portals and government tasks"
         lede={p.intro}
-        tag={
-          <span className="line-tag">
-            <span className="roundel" data-line="purple" aria-hidden="true" />
-            The circle line
-          </span>
-        }
       />
 
       <section className="section section--navy">
@@ -76,7 +70,11 @@ export default async function ProPage() {
         </div>
       </section>
 
-      <CtaBand business={business} heading="Hand us the renewals and portals. Keep running your business." />
+      <CtaBand
+        business={business}
+        heading="Hand us the renewals and portals. Keep running your business."
+        body="Tell us your entity and what you want handled. We reply with a scope and what we need from you."
+      />
     </>
   );
 }

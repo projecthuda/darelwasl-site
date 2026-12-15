@@ -44,7 +44,7 @@ export default async function SaudiHub() {
         lede="Every setup starts with a first call and a written requirements checklist. The route after that depends on who owns the company. All three routes meet at commercial registration and run on through activation to open for business."
       />
 
-      <section className="section" style={{ paddingBlockStart: 40 }}>
+      <section className="section section--map">
         <div className="wrap">
           <RouteMap routes={routes} stations={stations} />
         </div>
@@ -64,8 +64,8 @@ export default async function SaudiHub() {
           <div className="stack">
             <h2>Before the first call</h2>
             <p className="lede">
-              The fastest setups start with clean inputs. Have these ready and the first call turns straight into your
-              written checklist.
+              Clean inputs keep a setup moving. Have these ready and the first call turns straight into your written
+              checklist.
             </p>
           </div>
           <ul className="ticks">
@@ -95,7 +95,7 @@ export default async function SaudiHub() {
 
       <section className="section section--tint">
         <div className="wrap">
-          <div className="note-box" style={{ background: "var(--paper)" }}>
+          <div className="note-box note-box--paper">
             {business.disclaimer}
           </div>
         </div>

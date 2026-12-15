@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { RouteMap } from "@/components/RouteMap";
 import { CtaBand, FaqList, RouteStrip } from "@/components/Sections";
 import { getBusiness, getFaqs, getRoute, getRoutes, getStations } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, routeServiceGraph } from "@/lib/seo";
@@ -52,12 +53,6 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         trail={trail}
         title={route.title}
         lede={route.summary}
-        tag={
-          <span className="line-tag" data-line={route.color}>
-            <span className="roundel" data-line={route.color} aria-hidden="true" />
-            {route.line} route, {route.stations.length} stops
-          </span>
-        }
       >
         <a className="btn btn--primary btn--lg" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
           <ChatIcon />
@@ -68,6 +63,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </Link>
       </PageHero>
 
+      <section className="section section--map" aria-label={`${route.line} route map`}>
+        <div className="wrap">
+          <RouteMap routes={routes} stations={stations} initial={route.slug} mode="route" />
+        </div>
+      </section>
+
       <section className="section">
         <div className="wrap route-layout" data-line={route.color}>
           <div className="stack-lg">
@@ -77,7 +78,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </div>
             <div>
               <h2>Who this route is for</h2>
-              <ul className="bullets" style={{ marginBlockStart: 16 }}>
+              <ul className="bullets mt-16">
                 {route.forWho.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
@@ -112,7 +113,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </div>
             <a className="btn btn--primary" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
               <ChatIcon />
-              Start on WhatsApp
+              Send this route on WhatsApp
             </a>
           </aside>
         </div>
@@ -125,7 +126,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <p className="muted">
               More in the <Link href="/resources/faqs">full FAQ</Link>.
             </p>
-            <div style={{ marginBlockStart: 32 }}>
+            <div className="mt-32">
               <h3 className="subhead">Other routes</h3>
               <div className="other-lines">
                 {others.map((o) => (

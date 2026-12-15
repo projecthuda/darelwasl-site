@@ -37,8 +37,8 @@ export default async function MoreServicesPage() {
       />
       <section className="section">
         <div className="wrap">
-          <ConnectList items={services} detailed />
-          <p className="muted small" style={{ marginBlockStart: 24 }}>
+          <ConnectList items={services} detailed level={2} />
+          <p className="muted small mt-24">
             Availability depends on your case. General information, not legal advice.
           </p>
         </div>

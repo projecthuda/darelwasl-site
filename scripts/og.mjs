@@ -27,7 +27,7 @@ svg{width:100%;height:auto;display:block}.top svg.mk{width:60px;height:auto;flex
 .stn circle{fill:#fff;stroke-width:4;stroke:var(--c)}.stn{stroke:none}
 .ix rect{fill:#fff;stroke:#1f2147;stroke-width:3}
 .lbl{font-family:R;font-size:15px;font-weight:500;fill:#1f2147;stroke:none}
-.terminal-ring{fill:none;stroke:#7b3fa0;stroke-width:6}.circle-lbl{font-family:R;font-size:14px;font-weight:500;fill:#7b3fa0}
+.loop{fill:none;stroke:#7b3fa0;stroke-width:6;stroke-linejoin:round}.loop-stn circle{fill:#fff;stroke:#7b3fa0;stroke-width:4}.loop-lbl{font-family:R;font-size:14px;font-weight:600;fill:#7b3fa0}
 </style></head><body><div><div class="top">${mark}Dar El Wasl</div><h1>Business setup in Saudi Arabia, from first call to open for business.</h1></div>${svg}</body></html>`);
 await p.waitForTimeout(400);
 await p.screenshot({ path: new URL("../public/og.png", import.meta.url).pathname });

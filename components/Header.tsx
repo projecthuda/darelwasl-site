@@ -2,19 +2,36 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/content/types";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon, MenuIcon } from "./Icons";
 
+const ROUTE_PAGES = ["/saudi/foreign-investors", "/saudi/entrepreneur", "/saudi/gcc"];
+
 export function Header({ nav, name }: { nav: NavItem[]; name: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuBtn.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const isCurrent = (href: string) =>
-    href === "/saudi" ? pathname === "/saudi" : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/saudi"
+      ? pathname === "/saudi" || ROUTE_PAGES.includes(pathname)
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="site-header">
@@ -23,23 +40,13 @@ export function Header({ nav, name }: { nav: NavItem[]; name: string }) {
           <img src="/mark.svg" alt="" width={34} height={30} />
           {name}
         </Link>
-        <button
-          type="button"
-          className="menu-btn"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <MenuIcon open={open} />
-          Menu
-        </button>
         <nav id="site-nav" className="nav" aria-label="Main" data-open={open}>
           {nav.map((item) => (
             <Link key={item.href} href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
-          <a className="btn btn--primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+          <a className="btn btn--primary nav__cta" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
             <ChatIcon />
             Message us on WhatsApp
           </a>
@@ -51,8 +58,19 @@ export function Header({ nav, name }: { nav: NavItem[]; name: string }) {
           rel="noopener"
         >
           <ChatIcon />
-          WhatsApp
+          Message us on WhatsApp
         </a>
+        <button
+          ref={menuBtn}
+          type="button"
+          className="menu-btn"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <MenuIcon open={open} />
+          Menu
+        </button>
       </div>
     </header>
   );

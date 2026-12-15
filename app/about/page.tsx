@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
-import { getBusiness, getHowWeWork, getPromises } from "@/lib/content";
+import { getBusiness, getHowWeWork } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -21,12 +21,12 @@ const whatWeDo = [
 const principles = [
   { title: "Clarity and sequencing", detail: "The correct order reduces delays and rework." },
   { title: "Written and reviewable", detail: "Requirements you can check, and clear next steps." },
-  { title: "No overpromising", detail: "Timelines and deliverables are confirmed once we review your inputs and scope." },
+  { title: "Honest timelines", detail: "Timelines and deliverables are confirmed once we review your inputs and scope." },
   { title: "Specialists when needed", detail: "We coordinate specialist opinions through licensed partners when your case needs them." },
 ];
 
 export default async function AboutPage() {
-  const [business, steps] = await Promise.all([getBusiness(), getHowWeWork(), getPromises()]);
+  const [business, steps] = await Promise.all([getBusiness(), getHowWeWork()]);
   const trail = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
@@ -56,7 +56,7 @@ export default async function AboutPage() {
           <div className="section-head">
             <h2>How an engagement runs</h2>
           </div>
-          <ol className="strip" style={{ maxInlineSize: 640 }}>
+          <ol className="strip strip--narrow">
             {steps.map((s, i) => (
               <li key={s.title} data-line="blue" data-shared={i === 0 || i === steps.length - 1}>
                 <h3>{s.title}</h3>

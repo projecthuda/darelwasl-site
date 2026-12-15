@@ -37,7 +37,7 @@ Visitors compare setup providers on phones and laptops, often forwarded a link o
 
 - Services in scope: Saudi company setup (foreign investor, entrepreneur, GCC national), activation, PRO/GRO, document attestation and translation, trademark registration guidance, premium/investor residency pathways (where applicable).
 - Out of scope for this site: UK company formation (dropped by the owner), feasibility studies (coordinated with a specialist on request).
-- Pricing and timelines are scoped case by case after the consultation. Never publish prices or durations.
+- Pricing and timelines are scoped case by case after the consultation. Never publish prices or durations. The one stated length is the first call itself ("15 to 30 minute consultation", from the owner's earlier copy); that is a meeting length, not a processing time, and stays unless the owner changes it.
 - Required disclaimer: 100% foreign ownership is possible in many activities, but some are restricted or conditional. General information, not legal advice.
 - Languages: English at launch; Arabic (RTL) and Urdu planned. Layout must use logical (inline/block) properties.
 - Old URLs (`/saudi/...`, `/resources/faqs`, `/about`, `/contact`) must keep working for search engines.

@@ -22,7 +22,7 @@ export default async function FaqPage() {
       <JsonLd graph={[faqGraph(faqs, "/resources/faqs"), breadcrumbGraph(trail)]} />
       <PageHero trail={trail} title="Questions about setting up in Saudi Arabia" lede="Short, direct answers. For your own case, send us your activities and ownership." />
       <section className="section">
-        <div className="wrap" style={{ maxInlineSize: 920 }}>
+        <div className="wrap wrap--narrow">
           <FaqList items={faqs} />
         </div>
       </section>

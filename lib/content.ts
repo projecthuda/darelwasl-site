@@ -10,7 +10,6 @@ import {
   howWeWork,
   intake,
   proGro,
-  promises,
 } from "@/content/services";
 import { faqs } from "@/content/faqs";
 import { testimonials } from "@/content/testimonials";
@@ -24,7 +23,6 @@ export const getStations = async () => stations;
 export const getActivation = async () => activation;
 export const getProGro = async () => proGro;
 export const getConnectingServices = async () => connectingServices;
-export const getPromises = async () => promises;
 export const getHowWeWork = async () => howWeWork;
 export const getIntake = async () => intake;
 export const getFaqs = async () => faqs;

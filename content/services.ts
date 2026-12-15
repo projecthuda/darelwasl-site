@@ -1,7 +1,7 @@
 import type { ConnectingService, ServiceArea, Step } from "./types";
 
 export const activation = {
-  lead: "A licence is only the start. Activation makes you operational.",
+  lead: "Activation turns a licence into a working company.",
   intro:
     "Most delays happen after the licence: registrations, address steps, portals and ongoing compliance. We set the sequence and track every step.",
   checklist: [
@@ -106,29 +106,6 @@ export const connectingServices: ConnectingService[] = [
       "Preparing the documents each pathway asks for",
       "Coordinating the application alongside your company setup",
     ],
-  },
-];
-
-export const promises: ServiceArea[] = [
-  {
-    title: "Written before paid",
-    detail:
-      "You get a written requirements list before you spend time or money.",
-  },
-  {
-    title: "Next steps, not promises",
-    detail:
-      "Every stage ends with a clear next step. We do not overpromise on timing.",
-  },
-  {
-    title: "Activation included in the plan",
-    detail:
-      "The job ends when your company can operate, not when the licence is issued.",
-  },
-  {
-    title: "English, Arabic and Urdu",
-    detail:
-      "We communicate, and prepare documents, in the language you are comfortable with.",
   },
 ];
 
