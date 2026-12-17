@@ -68,7 +68,7 @@ export function ConnectList({
           </div>
           {detailed ? (
             <a
-              className="btn btn--ghost btn--sm"
+              className="btn btn--wa btn--sm"
               href={whatsappLink(`Hello Dar El Wasl, I’d like help with ${s.title.toLowerCase()}.`)}
               target="_blank"
               rel="noopener"
@@ -91,7 +91,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
   const samples = items.some((t) => t.sample);
   return (
-    <section className="section" aria-labelledby="quotes-h">
+    <section className="section section--tint" aria-labelledby="quotes-h">
       <div className="wrap">
         <div className="section-head">
           <h2 id="quotes-h">What clients say</h2>

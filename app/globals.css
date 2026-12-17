@@ -1,6 +1,7 @@
-/* Dar El Wasl: an established corporate-services firm on white paper.
-   Navy ink from the logo; official authority logos as the proof; tables, numbered steps and ruled lists
-   for process, never drawn diagrams. Night as flat fields, never washes. One type family.
+/* Dar El Wasl: an established corporate-services firm. The logo's navy owns every page top, the PRO/GRO
+   band and the close; white paper and a cool tint carry the reading in between. Blue marks progress and
+   confirmation (step numbers, ticks, links), WhatsApp green marks sending, and nothing else is coloured.
+   Official authority logos are the proof; tables, numbered steps and ruled lists carry process. One type family.
    Logical properties throughout so Arabic and Urdu (RTL) can follow. */
 
 /* Readex Pro @font-face rules live in app/fonts.ts so their URLs follow the base path. */
@@ -12,21 +13,31 @@
   --rule: #e3e4ee;
   --rule-2: #cfd2e0;
   --paper: #ffffff;
-  --paper-2: #f2f3f8;
+  --paper-2: #eef0f6;
 
   --blue: #0b6bcb;
   --orange: #d45f0c;
   --green: #00875a;
 
+  /* The logo's navy, as a field: page tops, the PRO/GRO band, the close. */
+  --navy: #1f2147;
+  --navy-2: #2c2f5c;
+  --on-navy: #ffffff;
+  --on-navy-2: #c3c6e2;
+  /* Quiet marks on navy: the dashed empty blank, breadcrumb separators. */
+  --on-navy-3: #8f94c0;
+  /* Sky is blue's stand-in on navy: blanks, numbers, ticks and focus. */
+  --sky: #9cc7ff;
+  /* Night: the footer, one step darker than the close above it. */
   --night: #10122b;
   --on-night: #ffffff;
   --on-night-2: #c3c6e2;
-  --navy-field: var(--night);
-  --on-navy: var(--on-night);
-  --on-navy-2: var(--on-night-2);
-  /* WhatsApp teal, darkened so white text passes AA; only on send actions. */
-  --wa: #0e7a6e;
-  --wa-2: #0a6157;
+  /* WhatsApp green with night type; only on send actions. */
+  --wa: #25d366;
+  --wa-2: #1fbe5b;
+  --wa-ink: #10122b;
+  /* Links take the field's accent: blue on paper, white on navy. */
+  --link: var(--blue);
 
   /* The one elevation: menus that open over the page. */
   --lift: 0 24px 48px -28px rgb(16 18 43 / 0.45);
@@ -36,7 +47,7 @@
   --step--1: 0.9375rem;
   --step-0: 1.125rem;
   --step-1: 1.375rem;
-  --step-2: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --step-2: clamp(1.875rem, 1.25rem + 2.5vw, 3rem);
   --step-3: clamp(2.375rem, 1.3rem + 4vw, 4.25rem);
 
   --s-1: 4px;
@@ -103,8 +114,9 @@ h1 {
 
 h2 {
   font-size: var(--step-2);
-  line-height: 1.12;
-  letter-spacing: -0.022em;
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
 }
 
 h3 {
@@ -134,6 +146,11 @@ a {
 
 a:hover {
   text-decoration-thickness: 2px;
+}
+
+/* In the page body, links take the field's accent. Kept at element weight so any component can set its own. */
+:where(main) a:where(:not(.btn)) {
+  color: var(--link);
 }
 
 :focus-visible {
@@ -289,7 +306,7 @@ a:hover {
   inset-inline: var(--gutter);
   inset-block-start: calc(100% + 1px);
   display: none;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1fr) 292px;
   gap: var(--s-7);
   padding: var(--s-6);
   background: var(--paper);
@@ -368,6 +385,8 @@ a:hover {
 .svc__aside .btn {
   justify-self: start;
   margin-block-start: var(--s-2);
+  padding-inline: 16px;
+  white-space: nowrap;
 }
 
 .nav .nav__cta {
@@ -472,6 +491,9 @@ a:hover {
   .site-header__row {
     min-block-size: 64px;
   }
+  .nav {
+    max-block-size: calc(100dvh - 64px);
+  }
   /* On phones the menu button is its icon alone, so the WhatsApp pill fits beside it. */
   .site-header__row {
     gap: 8px;
@@ -541,11 +563,11 @@ a:hover {
   border-color: #33366e;
 }
 
-/* WhatsApp sends, and only those, are teal. */
+/* WhatsApp sends, and only those, are WhatsApp green. */
 .btn--wa {
   background: var(--wa);
   border-color: var(--wa);
-  color: #fff;
+  color: var(--wa-ink);
 }
 
 .btn--wa:hover {
@@ -575,6 +597,22 @@ a:hover {
 .btn--lg {
   padding: 15px 28px;
   font-size: 1.0625rem;
+}
+
+/* Large buttons keep one line on phones down to 320px. */
+@media (max-width: 600px) {
+  .btn--lg {
+    gap: 8px;
+    padding-inline: 20px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .btn--lg {
+    padding-inline: 16px;
+    font-size: 0.9375rem;
+  }
 }
 
 .btn:focus-visible {
@@ -629,14 +667,34 @@ a:hover {
   color: var(--ink-3);
 }
 
-.poster-break {
-  padding-block-start: clamp(56px, 7vw, 96px);
+/* A page-top photo hangs from the navy field into the band below it: about a third of it sits on the navy. */
+.hero-photo {
+  --straddle: clamp(96px, 13vw, 232px);
+  position: relative;
+  background: var(--below, var(--paper));
+}
+
+.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: var(--straddle);
+  background: var(--navy);
+}
+
+.hero-photo > .wrap {
+  position: relative;
+}
+
+.hero-photo--tint {
+  --below: var(--paper-2);
 }
 
 /* ---------- First message (home hero and contact) ---------- */
 
 .first {
-  padding-block-start: clamp(40px, 6vw, 84px);
+  padding-block: clamp(40px, 6vw, 84px) clamp(48px, 6vw, 88px);
 }
 
 .first h1 {
@@ -645,16 +703,11 @@ a:hover {
   line-height: 1.2;
   letter-spacing: -0.018em;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--on-navy-2);
 }
 
 .msg {
   margin-block-start: clamp(16px, 2.2vw, 28px);
-}
-
-/* The blanks are the one place the accent blue appears in type. */
-.msg {
-  --c: var(--blue);
 }
 
 /* The sentence is the form: what it says is what WhatsApp opens with. */
@@ -664,8 +717,12 @@ a:hover {
   line-height: 1.32;
   font-weight: 500;
   letter-spacing: -0.024em;
-  color: var(--ink);
   text-wrap: pretty;
+}
+
+/* The sentence is white on the navy field (above the field's softer paragraph colour); its blanks are underlined in sky. */
+.first p.msg__text {
+  color: var(--on-navy);
 }
 
 .msg--compact .msg__text {
@@ -676,7 +733,7 @@ a:hover {
   position: relative;
   display: inline-block;
   max-inline-size: 100%;
-  color: var(--ink);
+  color: inherit;
   cursor: pointer;
 }
 
@@ -709,6 +766,9 @@ a:hover {
   block-size: 100%;
   margin: 0;
   opacity: 0;
+  /* The native picker takes its colours from the control, so give it paper and ink. */
+  background: var(--paper);
+  color: var(--ink);
   font-size: 1rem;
   cursor: pointer;
   appearance: none;
@@ -738,13 +798,13 @@ a:hover {
 }
 
 .blank--type input::placeholder {
-  color: var(--ink-3);
+  color: var(--on-navy-2);
   opacity: 1;
 }
 
 .blank--type[data-empty] input {
   border-block-end-style: dashed;
-  border-block-end-color: var(--ink-3);
+  border-block-end-color: var(--on-navy-3);
 }
 
 .blank--type input:focus {
@@ -762,7 +822,6 @@ a:hover {
 .msg__send p {
   max-inline-size: 48ch;
   font-size: 0.9375rem;
-  color: var(--ink-2);
 }
 
 @media (max-width: 560px) {
@@ -792,27 +851,44 @@ a:hover {
   background: var(--paper-2);
 }
 
-/* Two white sections in a row share one gap, not two. */
-.section--tight-end {
-  padding-block-end: 0;
-}
-
-.section--navy {
-  background: var(--navy-field);
+/* Navy fields: every page top, the PRO/GRO band and the close. Type and accents switch to their on-navy pair. */
+.first,
+.phero,
+.section--navy,
+.close {
+  --c: var(--sky);
+  --link: var(--on-navy);
+  background: var(--navy);
   color: var(--on-navy);
+  caret-color: var(--sky);
 }
 
-.section--navy .lede,
-.section--navy p {
+:is(.first, .phero, .section--navy, .close) :is(.lede, p) {
   color: var(--on-navy-2);
 }
 
-.section--navy a:not(.btn) {
-  color: var(--on-navy);
+:is(.first, .phero, .section--navy, .close) :focus-visible {
+  outline-color: var(--sky);
 }
 
-.section--navy :focus-visible {
-  outline-color: #9cc7ff;
+:is(.first, .phero, .section--navy, .close) ::selection {
+  background: var(--sky);
+  color: var(--navy);
+}
+
+:is(.first, .phero, .section--navy, .close) .btn--ghost {
+  color: var(--on-navy);
+  border-color: var(--on-navy);
+}
+
+:is(.first, .phero, .section--navy, .close) .btn--ghost:hover {
+  background: var(--navy-2);
+}
+
+:is(.first, .phero, .section--navy, .close) .btn--primary {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--navy);
 }
 
 .section-head {
@@ -820,10 +896,6 @@ a:hover {
   gap: var(--s-4);
   max-inline-size: 760px;
   margin-block-end: clamp(32px, 4vw, 56px);
-}
-
-.rule-top {
-  border-block-start: 1px solid var(--rule);
 }
 
 /* Activation */
@@ -886,7 +958,11 @@ a:hover {
 
 .areas li {
   padding-block-start: var(--s-4);
-  border-block-start: 1px solid rgb(255 255 255 / 0.2);
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.section--navy .areas li {
+  border-color: rgb(255 255 255 / 0.2);
 }
 
 .areas h3 {
@@ -896,6 +972,7 @@ a:hover {
 .areas p {
   margin-block-start: 6px;
   font-size: var(--step--1);
+  color: var(--ink-2);
 }
 
 /* ---------- Official logos ---------- */
@@ -919,9 +996,8 @@ a:hover {
 .logo-band {
   --logo-h: 64px;
   --logo-w: 196px;
-  margin-block-start: clamp(40px, 5vw, 72px);
-  padding-block: clamp(32px, 4vw, 48px) 0;
-  border-block-start: 1px solid var(--rule);
+  padding-block: clamp(32px, 4vw, 56px) clamp(56px, 7vw, 96px);
+  background: var(--paper-2);
 }
 
 .logo-band__head {
@@ -947,8 +1023,8 @@ a:hover {
 .logo-band__grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-block-start: 1px solid var(--rule);
-  border-inline-start: 1px solid var(--rule);
+  border-block-start: 1px solid var(--rule-2);
+  border-inline-start: 1px solid var(--rule-2);
 }
 
 .logo-band__grid li {
@@ -956,8 +1032,9 @@ a:hover {
   place-items: center;
   block-size: 120px;
   padding: var(--s-4) var(--s-5);
-  border-inline-end: 1px solid var(--rule);
-  border-block-end: 1px solid var(--rule);
+  background: var(--paper);
+  border-inline-end: 1px solid var(--rule-2);
+  border-block-end: 1px solid var(--rule-2);
 }
 
 @media (max-width: 1100px) {
@@ -1045,10 +1122,6 @@ a:hover {
   color: var(--ink-3);
 }
 
-.section--navy .small-note {
-  color: var(--on-navy-2);
-}
-
 /* ---------- Process: the route comparison, numbered steps, checklists ---------- */
 
 .cmp-wrap {
@@ -1062,12 +1135,15 @@ a:hover {
   table-layout: fixed;
 }
 
+/* The head row is a navy field; each route keeps its colour as the rule along the top of its column. */
 .cmp__corner {
   inline-size: 38%;
   padding: var(--s-5);
   vertical-align: bottom;
   font-size: 0.875rem;
-  color: var(--ink-3);
+  background: var(--navy);
+  color: var(--on-navy-2);
+  border-block-start: 3px solid var(--navy);
 }
 
 .cmp thead th {
@@ -1075,8 +1151,10 @@ a:hover {
   vertical-align: top;
   text-align: center;
   font-weight: 400;
+  background: var(--navy);
+  color: var(--on-navy);
   border-block-start: 3px solid var(--c);
-  border-inline-start: 1px solid var(--rule);
+  border-inline-start: 1px solid rgb(255 255 255 / 0.16);
 }
 
 .cmp__route {
@@ -1093,7 +1171,7 @@ a:hover {
   margin: 6px auto 0;
   font-size: 0.875rem;
   line-height: 1.45;
-  color: var(--ink-3);
+  color: var(--on-navy-2);
 }
 
 .cmp tbody th {
@@ -1127,15 +1205,19 @@ a:hover {
 }
 
 .cmp tbody tr:nth-child(even) {
-  background: #fafbfd;
+  background: #f7f8fb;
 }
 
+/* A tick is a white check in a blue disc, the same mark the checklists use. */
 .cmp__yes svg {
   display: inline-block;
-  inline-size: 24px;
-  block-size: 24px;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 5px;
+  border-radius: 50%;
   vertical-align: middle;
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 .cmp__no {
@@ -1185,8 +1267,9 @@ a:hover {
     display: none;
   }
   .cmp__yes svg {
-    inline-size: 20px;
-    block-size: 20px;
+    inline-size: 24px;
+    block-size: 24px;
+    padding: 4px;
   }
   .cmp tfoot td {
     padding: var(--s-3) 4px;
@@ -1194,7 +1277,7 @@ a:hover {
   }
 }
 
-/* Numbered steps: a ruled list with the number in the margin, the way a firm's process page sets it. */
+/* Numbered steps: a ruled list with the number in a blue square in the margin, the way a firm's process page sets it. */
 .steps {
   --logo-h: 40px;
   counter-reset: step;
@@ -1203,9 +1286,10 @@ a:hover {
 }
 
 .steps > li {
+  --num: 2.5rem;
   counter-increment: step;
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-columns: var(--num) minmax(0, 1fr);
   gap: var(--s-2) var(--s-5);
   align-items: start;
   padding-block: var(--s-5);
@@ -1214,11 +1298,15 @@ a:hover {
 
 .steps > li::before {
   content: counter(step);
-  padding-block-start: 0.15em;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink-3);
+  display: grid;
+  place-items: center;
+  inline-size: var(--num);
+  block-size: var(--num);
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1234,7 +1322,8 @@ a:hover {
 
 @media (max-width: 700px) {
   .steps > li {
-    grid-template-columns: 2rem minmax(0, 1fr);
+    --num: 2.125rem;
+    gap: var(--s-2) var(--s-4);
   }
 }
 
@@ -1243,6 +1332,7 @@ a:hover {
 }
 
 .steps--compact > li {
+  --num: 2.125rem;
   padding-block: var(--s-4);
 }
 
@@ -1252,16 +1342,6 @@ a:hover {
 
 .steps--compact p {
   font-size: var(--step--1);
-}
-
-.steps--night,
-.steps--night > li {
-  border-color: rgb(255 255 255 / 0.2);
-}
-
-.steps--night > li::before,
-.steps--night p {
-  color: var(--on-navy-2);
 }
 
 /* About: the same steps set side by side, each under its own rule. */
@@ -1274,6 +1354,7 @@ a:hover {
 
 .steps--cols > li {
   grid-template-columns: 1fr;
+  align-content: start;
   gap: var(--s-3);
   padding-block: var(--s-4) 0;
   border-block-start: 1px solid var(--rule-2);
@@ -1289,7 +1370,7 @@ a:hover {
 
 .checklist > li {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
   gap: var(--s-2) var(--s-4);
   align-items: center;
   padding-block: var(--s-4);
@@ -1298,10 +1379,13 @@ a:hover {
 
 .checklist .icon-check {
   align-self: start;
-  margin-block-start: 0.2em;
-  inline-size: 22px;
-  block-size: 22px;
-  color: var(--ink);
+  margin-block-start: 0.1em;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
 }
 
 .checklist__logo {
@@ -1441,6 +1525,9 @@ a:hover {
   .connect {
     grid-template-columns: 1fr;
   }
+  .connect__more {
+    white-space: normal;
+  }
   .connect > li {
     gap: var(--s-3);
   }
@@ -1528,24 +1615,29 @@ a:hover {
   margin: 0;
 }
 
+/* The example reply: a navy header with the firm's mark, the message on the tint below. */
 .letter {
-  padding: clamp(24px, 3vw, 40px);
-  background: var(--paper-2);
   font-size: 1.0625rem;
   line-height: 1.6;
-}
-
-.letter > * + * {
-  margin-block-start: var(--s-3);
 }
 
 .letter__from {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-block-end: var(--s-4);
-  border-block-end: 1px solid var(--rule-2);
+  gap: 12px;
+  padding: var(--s-4) clamp(24px, 3vw, 40px);
+  background: var(--navy);
+  color: var(--on-navy);
   font-weight: 600;
+}
+
+.letter__body {
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--paper-2);
+}
+
+.letter__body > * + * {
+  margin-block-start: var(--s-3);
 }
 
 .letter__from img {
@@ -1651,11 +1743,9 @@ a:hover {
   }
 }
 
-/* The close: a night field with the ask on one side and the firm's contact details on the other. */
+/* The close: a navy field with the ask on one side and the firm's contact details on the other. */
 
 .close {
-  background: var(--night);
-  color: var(--on-night);
   padding-block: clamp(72px, 9vw, 128px);
 }
 
@@ -1718,7 +1808,8 @@ a:hover {
 
 .close h2 {
   max-inline-size: 18ch;
-  font-size: var(--step-3);
+  /* The same size as an inner page's title, so the close never outranks it. */
+  font-size: clamp(2.125rem, 1.3rem + 3vw, 3.75rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
@@ -1729,14 +1820,15 @@ a:hover {
   color: var(--on-night-2);
 }
 
-.close :focus-visible {
-  outline-color: #9cc7ff;
-}
-
 /* Inner pages */
 
 .phero {
-  padding-block: clamp(28px, 4vw, 56px) clamp(16px, 2vw, 24px);
+  padding-block: clamp(28px, 4vw, 56px) clamp(56px, 7vw, 96px);
+}
+
+/* On the contact page the form continues the same field straight after the title. */
+.phero:has(+ .first) {
+  padding-block-end: var(--s-2);
 }
 
 .phero h1 {
@@ -1757,11 +1849,8 @@ a:hover {
   margin-block-start: var(--s-6);
 }
 
-.phero .poster {
-  margin-block-start: clamp(32px, 4vw, 56px);
-}
-
-.phero + .section {
+.phero + .section,
+.hero-photo + .section {
   padding-block-start: clamp(48px, 6vw, 80px);
 }
 
@@ -1774,16 +1863,17 @@ a:hover {
   flex-wrap: wrap;
   gap: 6px;
   font-size: 0.9375rem;
-  color: var(--ink-3);
+  color: var(--on-navy);
 }
 
 .crumbs li:not(:last-child)::after {
   content: "/";
   margin-inline-start: 6px;
-  color: var(--rule-2);
+  color: var(--on-navy-3);
 }
 
 .crumbs a {
+  color: var(--on-navy-2);
   text-decoration: none;
 }
 
@@ -1809,7 +1899,7 @@ a:hover {
 
 @media (max-width: 1100px) {
   .route-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .route-layout aside {
     position: static;
@@ -1833,6 +1923,12 @@ a:hover {
 @media (max-width: 400px) {
   .route-layout aside {
     padding-inline: var(--s-4);
+  }
+}
+
+@media (max-width: 374px) {
+  .route-layout aside .btn {
+    white-space: normal;
   }
 }
 
@@ -2063,5 +2159,12 @@ a:hover {
 @media (max-width: 700px) {
   .promises li {
     grid-template-columns: 1fr;
+  }
+}
+
+/* On the narrowest phones the mark alone is the home link (its label stays), so the header fits 320px. */
+@media (max-width: 374px) {
+  .brand span {
+    display: none;
   }
 }

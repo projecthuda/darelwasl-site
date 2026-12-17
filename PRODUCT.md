@@ -48,6 +48,7 @@ Visitors compare setup providers on phones and laptops, often forwarded a link o
 - Logo: rounded-diamond interlocking mark, navy #1F2147. Keep the artwork; do not redraw.
 - Voice: calm, specific, documented. No hype, no guarantees.
 - Professional (owner, December 2026): the drawn transit-map diagrams read as "baby style" and the site "doesnt look professional yet". Standing preference: the familiar look of an established corporate-services firm, played straight at full craft, at the level of the competitors the owner named (Analytix, Corprights): real logos, tables, numbered steps, photographs, clean rules. No playful or toy-like drawings.
+- Stand out (owner, December 2026): "Nothing stands out. Everything is too white dont you think?" Standing preference: colour carries the hierarchy. The logo's navy owns every page top, the PRO/GRO band and the close; blue marks progress and confirmation (step numbers, ticks, links); WhatsApp green marks the send action; white and a cool tint alternate between the navy fields. Never return to an all-white page held together by hairlines.
 - Personal (owner, December 2026): after the first screen a visitor should believe the service is "simple and personal": one adviser on WhatsApp, no corporate runaround. The owner's own words for what must never happen: the site must not look AI-generated or templated.
 
 ## Evidence on Hand

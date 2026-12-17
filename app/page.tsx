@@ -55,6 +55,12 @@ export default async function Home() {
         <FirstMessage />
       </section>
 
+      <div className="hero-photo hero-photo--tint">
+        <div className="wrap">
+          <Poster name="kafd-metro" focus="50% 42%" priority />
+        </div>
+      </div>
+
       <LogoBand />
 
       <section className="section" aria-labelledby="reply-h">
@@ -79,22 +85,24 @@ export default async function Home() {
           <figure className="reply__example">
             <div className="letter">
               <p className="letter__from">
-                <img src={asset("/mark.svg")} alt="" width={28} height={25} />
+                <img src={asset("/mark-light.svg")} alt="" width={28} height={25} />
                 {business.name}
               </p>
-              <p>Hello, and thank you for your message.</p>
-              <p>
-                A foreign-owned business takes the foreign investor route: investment registration with MISA first,
-                then your commercial registration. Some activities have extra conditions, so we check yours on the
-                first call.
-              </p>
-              <p>To prepare your checklist, please send:</p>
-              <ul>
-                {intake.slice(0, 4).map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <p>When suits you for a 15 to 30 minute call?</p>
+              <div className="letter__body">
+                <p>Hello, and thank you for your message.</p>
+                <p>
+                  A foreign-owned business takes the foreign investor route: investment registration with MISA first,
+                  then your commercial registration. Some activities have extra conditions, so we check yours on the
+                  first call.
+                </p>
+                <p>To prepare your checklist, please send:</p>
+                <ul>
+                  {intake.slice(0, 4).map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <p>When suits you for a 15 to 30 minute call?</p>
+              </div>
             </div>
             <figcaption>An example of a first reply. Yours depends on your activity and ownership.</figcaption>
           </figure>
@@ -113,12 +121,6 @@ export default async function Home() {
           <RouteCompare routes={routes} stations={stations} />
         </div>
       </section>
-
-      <div className="poster-break">
-        <div className="wrap">
-          <Poster name="kafd-metro" focus="50% 42%" />
-        </div>
-      </div>
 
       <section className="section" aria-labelledby="activation-h">
         <div className="wrap twocol">
@@ -173,7 +175,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section--tight-end" aria-labelledby="more-h">
+      <section className="section" aria-labelledby="more-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="more-h">Other services along the way.</h2>
@@ -185,7 +187,8 @@ export default async function Home() {
 
       <Testimonials items={testimonials} />
 
-      <section className="section section--tint" aria-labelledby="faq-h">
+      {/* With reviews on the tint between them, the questions sit on white; without them, on the tint. */}
+      <section className={testimonials.length ? "section" : "section section--tint"} aria-labelledby="faq-h">
         <div className="wrap faq-grid">
           <div className="stack">
             <h2 id="faq-h">Questions people ask first</h2>

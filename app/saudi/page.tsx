@@ -47,7 +47,7 @@ export default async function SaudiHub() {
         lede="Every setup starts with a first call and a written requirements checklist. The route after that depends on who owns the company. All three lead to commercial registration, then activation and opening for business."
       />
 
-      <section className="section">
+      <section className="section section--tint">
         <div className="wrap">
           <div className="section-head">
             <h2>Every step, route by route</h2>
@@ -57,7 +57,7 @@ export default async function SaudiHub() {
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section">
         <div className="wrap">
           <div className="section-head">
             <h2>The authorities you will deal with</h2>
@@ -82,7 +82,7 @@ export default async function SaudiHub() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--tint">
         <div className="wrap twocol">
           <div className="stack">
             <h2>Before the first call</h2>
@@ -95,7 +95,7 @@ export default async function SaudiHub() {
         </div>
       </section>
 
-      <section className="section rule-top">
+      <section className="section">
         <div className="wrap twocol">
           <div className="stack">
             <h2>After the licence</h2>

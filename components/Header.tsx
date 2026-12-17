@@ -117,7 +117,7 @@ export function Header({
                 <div className="svc__aside">
                   <p className="svc__aside-h">Not sure which one you need?</p>
                   <p>Tell us what the business will do and who owns it. We write back with the route that fits.</p>
-                  <a className="btn btn--primary btn--sm" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+                  <a className="btn btn--wa btn--sm" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
                     <ChatIcon />
                     Message us on WhatsApp
                   </a>
@@ -129,13 +129,13 @@ export function Header({
                 {item.label}
               </Link>
             ))}
-            <a className="btn btn--primary nav__cta" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+            <a className="btn btn--wa nav__cta" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
               <ChatIcon />
               Message us on WhatsApp
             </a>
           </nav>
           <a
-            className="btn btn--primary btn--sm site-header__cta"
+            className="btn btn--wa btn--sm site-header__cta"
             href={whatsappLink(generalMessage)}
             target="_blank"
             rel="noopener"

@@ -3,8 +3,9 @@ import { Poster } from "./Poster";
 import { Breadcrumbs } from "./Sections";
 
 /**
- * The top of an inner page: breadcrumbs, title and answer on white paper.
- * A photo, when the page has one, hangs below as a captioned poster, never under the text.
+ * The top of an inner page: breadcrumbs, title and answer on the navy field.
+ * A photo, when the page has one, hangs half on the field and half below it,
+ * as a captioned poster, never under the text.
  */
 export function PageHero({
   trail,
@@ -22,14 +23,22 @@ export function PageHero({
   focus?: string;
 }) {
   return (
-    <section className="phero">
-      <div className="wrap">
-        <Breadcrumbs trail={trail} />
-        <h1>{title}</h1>
-        {lede && <p className="lede">{lede}</p>}
-        {children && <div className="phero__actions">{children}</div>}
-        {photo && <Poster name={photo} focus={focus} priority />}
-      </div>
-    </section>
+    <>
+      <section className="phero">
+        <div className="wrap">
+          <Breadcrumbs trail={trail} />
+          <h1>{title}</h1>
+          {lede && <p className="lede">{lede}</p>}
+          {children && <div className="phero__actions">{children}</div>}
+        </div>
+      </section>
+      {photo && (
+        <div className="hero-photo">
+          <div className="wrap">
+            <Poster name={photo} focus={focus} priority />
+          </div>
+        </div>
+      )}
+    </>
   );
 }

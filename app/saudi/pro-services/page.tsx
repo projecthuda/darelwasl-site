@@ -32,7 +32,7 @@ export default async function ProPage() {
         lede={p.intro}
       />
 
-      <section className="section section--navy">
+      <section className="section section--tint">
         <div className="wrap twocol">
           <div>
             <h2>What we handle</h2>
@@ -48,7 +48,7 @@ export default async function ProPage() {
           <div className="stack-lg">
             <div>
               <h2 className="subhead">How it runs</h2>
-              <ol className="steps steps--compact steps--night">
+              <ol className="steps steps--compact">
                 {p.steps.map((s) => (
                   <li key={s.title}>
                     <div>
