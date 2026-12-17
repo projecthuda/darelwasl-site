@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-17T16:10:54+00:00",
+ "generatedAt": "2026-12-17T18:05:26+00:00",
  "title": "Design System: Dar El Wasl",
  "extensions": {
   "colorMeta": {
@@ -8,282 +8,471 @@
     "role": "primary",
     "displayName": "Logo Navy",
     "canonical": "#1f2147",
+    "oklch": "oklch(26.8% 0.070 278)",
     "tonalRamp": [
-     "#1e1f2f",
-     "#292c5e",
-     "#3b3e86",
-     "#4c51af",
-     "#7477c2",
-     "#9c9fd4",
-     "#c5c6e6",
-     "#f0f0f5"
+     "#08081c",
+     "#1b1d41",
+     "#36395e",
+     "#53587b",
+     "#767b9c",
+     "#9b9fbd",
+     "#c1c5e0",
+     "#eaedff"
     ]
    },
    "ink-2": {
     "role": "neutral",
     "displayName": "Ink Slate",
     "canonical": "#44476d",
+    "oklch": "oklch(41.2% 0.063 280)",
     "tonalRamp": [
-     "#21222b",
-     "#343653",
-     "#4a4d77",
-     "#61659b",
-     "#8487b2",
-     "#a8aac8",
-     "#cbcddf",
-     "#f1f1f4"
+     "#08091b",
+     "#1d1e3b",
+     "#37395c",
+     "#54577c",
+     "#767a9d",
+     "#9b9fc0",
+     "#c1c5e3",
+     "#ebedfe"
     ]
    },
    "ink-3": {
     "role": "neutral",
     "displayName": "Ink Mist",
     "canonical": "#62658a",
+    "oklch": "oklch(51.9% 0.058 281)",
     "tonalRamp": [
-     "#23232a",
-     "#383a4f",
-     "#505371",
-     "#686c93",
-     "#8a8cac",
-     "#acaec4",
-     "#cecfdc",
-     "#f1f1f3"
+     "#090919",
+     "#1e1f37",
+     "#383a57",
+     "#55577a",
+     "#777a9e",
+     "#9b9fc0",
+     "#c1c5e4",
+     "#ebedfc"
     ]
    },
-   "rule": {
-    "role": "neutral",
-    "displayName": "Hairline",
-    "canonical": "#e3e4ee",
+   "ink-hover": {
+    "role": "primary",
+    "displayName": "Navy Lifted",
+    "canonical": "#33366e",
+    "oklch": "oklch(36.1% 0.095 278)",
     "tonalRamp": [
-     "#21222b",
-     "#333654",
-     "#494d78",
-     "#5f659c",
-     "#8287b3",
-     "#a7aac9",
-     "#cbcddf",
-     "#f1f1f4"
-    ]
-   },
-   "rule-2": {
-    "role": "neutral",
-    "displayName": "Hairline Strong",
-    "canonical": "#cfd2e0",
-    "tonalRamp": [
-     "#22232b",
-     "#353a52",
-     "#4c5375",
-     "#636c99",
-     "#858db0",
-     "#a9aec7",
-     "#cccfde",
-     "#f1f1f4"
+     "#070722",
+     "#1a1a49",
+     "#33366e",
+     "#50558b",
+     "#7279ab",
+     "#979ecc",
+     "#bec4ed",
+     "#eaedff"
     ]
    },
    "paper": {
     "role": "neutral",
     "displayName": "Paper",
     "canonical": "#ffffff",
+    "oklch": "oklch(100.0% 0.000 90)",
     "tonalRamp": [
-     "#262626",
-     "#434343",
-     "#616161",
-     "#7e7e7e",
-     "#9b9b9b",
-     "#b8b8b8",
-     "#d5d5d5",
-     "#f2f2f2"
+     "#0b0b0b",
+     "#222222",
+     "#3d3d3d",
+     "#5b5b5b",
+     "#7d7d7d",
+     "#a1a1a1",
+     "#c7c7c7",
+     "#eeeeee"
     ]
    },
    "paper-2": {
     "role": "neutral",
-    "displayName": "Paper Tint",
+    "displayName": "Pale Tint",
     "canonical": "#f2f3f8",
+    "oklch": "oklch(96.5% 0.007 277)",
     "tonalRamp": [
-     "#20222d",
-     "#2f3658",
-     "#444d7d",
-     "#5865a3",
-     "#7d87b9",
-     "#a3aacd",
-     "#c9cde2",
-     "#f0f1f4"
+     "#0b0b0c",
+     "#212123",
+     "#3d3d3f",
+     "#5a5b5d",
+     "#7c7d80",
+     "#a0a1a5",
+     "#c6c7cb",
+     "#eeeef0"
     ]
    },
-   "muted-line": {
+   "rule": {
+    "role": "neutral",
+    "displayName": "Hairline",
+    "canonical": "#e3e4ee",
+    "oklch": "oklch(92.1% 0.014 282)",
+    "tonalRamp": [
+     "#0b0b0d",
+     "#212124",
+     "#3c3d41",
+     "#5a5a60",
+     "#7c7d83",
+     "#a0a1a8",
+     "#c6c6cf",
+     "#eeeef2"
+    ]
+   },
+   "rule-2": {
+    "role": "neutral",
+    "displayName": "Hairline Strong",
+    "canonical": "#cfd2e0",
+    "oklch": "oklch(86.6% 0.020 276)",
+    "tonalRamp": [
+     "#0a0b0f",
+     "#202126",
+     "#3b3d43",
+     "#595a62",
+     "#7b7d86",
+     "#9ea1ac",
+     "#c4c7d4",
+     "#edeef3"
+    ]
+   },
+   "unlit": {
     "role": "neutral",
     "displayName": "Unlit Track",
     "canonical": "#d8dae6",
+    "oklch": "oklch(89.0% 0.017 278)",
     "tonalRamp": [
-     "#22232b",
-     "#353952",
-     "#4b5176",
-     "#626a99",
-     "#858bb1",
-     "#a8adc8",
-     "#cccfde",
-     "#f1f1f4"
-    ]
-   },
-   "line-blue": {
-    "role": "secondary",
-    "displayName": "Investor Blue",
-    "canonical": "#0b6bcb",
-    "tonalRamp": [
-     "#132639",
-     "#074380",
-     "#0a61b7",
-     "#0d7eee",
-     "#419bf5",
-     "#78b8f8",
-     "#b0d5fb",
-     "#ecf2f9"
-    ]
-   },
-   "line-orange": {
-    "role": "secondary",
-    "displayName": "Entrepreneur Orange",
-    "canonical": "#d45f0c",
-    "tonalRamp": [
-     "#392313",
-     "#803907",
-     "#b7520a",
-     "#ee6b0d",
-     "#f48c41",
-     "#f7ad79",
-     "#fbcfb0",
-     "#f9f1ec"
-    ]
-   },
-   "line-green": {
-    "role": "secondary",
-    "displayName": "GCC Green",
-    "canonical": "#00875a",
-    "tonalRamp": [
-     "#113b2d",
-     "#00875a",
-     "#00c181",
-     "#00fba8",
-     "#37ffbc",
-     "#71ffd0",
-     "#abffe3",
-     "#ebf9f5"
-    ]
-   },
-   "line-purple": {
-    "role": "tertiary",
-    "displayName": "Circle Line Purple",
-    "canonical": "#7b3fa0",
-    "tonalRamp": [
-     "#281d2f",
-     "#4a2661",
-     "#6a378b",
-     "#8b47b4",
-     "#a56fc6",
-     "#bf99d7",
-     "#d9c3e7",
-     "#f3eff5"
+     "#0a0b0e",
+     "#212125",
+     "#3c3d42",
+     "#595a61",
+     "#7b7d85",
+     "#9fa1aa",
+     "#c5c6d2",
+     "#edeef2"
     ]
    },
    "night": {
-    "role": "primary",
+    "role": "neutral",
     "displayName": "Night",
-    "canonical": "#10122b"
+    "canonical": "#10122b",
+    "oklch": "oklch(19.6% 0.050 277)",
+    "tonalRamp": [
+     "#080a18",
+     "#1c1f38",
+     "#373b54",
+     "#555971",
+     "#787c92",
+     "#9da0b4",
+     "#c3c6d7",
+     "#ebeefa"
+    ]
+   },
+   "on-night": {
+    "role": "neutral",
+    "displayName": "On Night",
+    "canonical": "#ffffff",
+    "oklch": "oklch(100.0% 0.000 90)",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#222222",
+     "#3d3d3d",
+     "#5b5b5b",
+     "#7d7d7d",
+     "#a1a1a1",
+     "#c7c7c7",
+     "#eeeeee"
+    ]
    },
    "on-night-2": {
     "role": "neutral",
     "displayName": "Night Mist",
-    "canonical": "#c3c6e2"
+    "canonical": "#c3c6e2",
+    "oklch": "oklch(83.3% 0.039 281)",
+    "tonalRamp": [
+     "#0a0a12",
+     "#20212b",
+     "#3b3c4a",
+     "#58596a",
+     "#797c90",
+     "#9d9fb8",
+     "#c2c5e1",
+     "#eceef8"
+    ]
    },
-   "whatsapp": {
+   "focus-night": {
+    "role": "neutral",
+    "displayName": "Night Focus",
+    "canonical": "#9cc7ff",
+    "oklch": "oklch(81.9% 0.092 255)",
+    "tonalRamp": [
+     "#020b1c",
+     "#112238",
+     "#283e5a",
+     "#425c7f",
+     "#5f7fa9",
+     "#7ea4d5",
+     "#a2caff",
+     "#e4f0ff"
+    ]
+   },
+   "blue": {
+    "role": "secondary",
+    "displayName": "Foreign Investor Blue",
+    "canonical": "#0b6bcb",
+    "oklch": "oklch(53.3% 0.169 255)",
+    "tonalRamp": [
+     "#000b20",
+     "#002147",
+     "#013c78",
+     "#0559ac",
+     "#2d7dda",
+     "#5fa4f9",
+     "#a2cbff",
+     "#e4f0ff"
+    ]
+   },
+   "orange": {
+    "role": "secondary",
+    "displayName": "Entrepreneur Orange",
+    "canonical": "#d45f0c",
+    "oklch": "oklch(62.2% 0.167 47)",
+    "tonalRamp": [
+     "#190500",
+     "#3b1400",
+     "#642903",
+     "#923e00",
+     "#c5580c",
+     "#ee7f42",
+     "#ffb38e",
+     "#ffeae0"
+    ]
+   },
+   "green": {
+    "role": "secondary",
+    "displayName": "GCC Green",
+    "canonical": "#00875a",
+    "oklch": "oklch(55.1% 0.122 161)",
+    "tonalRamp": [
+     "#000f07",
+     "#012919",
+     "#03492f",
+     "#016c47",
+     "#269266",
+     "#5eb68c",
+     "#8fdbb4",
+     "#d6f8e5"
+    ]
+   },
+   "purple": {
+    "role": "secondary",
+    "displayName": "Circle Line Purple",
+    "canonical": "#7b3fa0",
+    "oklch": "oklch(48.7% 0.157 310)",
+    "tonalRamp": [
+     "#150022",
+     "#34004d",
+     "#541e72",
+     "#753b9a",
+     "#9862bc",
+     "#ba8adc",
+     "#deb3fe",
+     "#f5e9ff"
+    ]
+   },
+   "purple-night": {
+    "role": "secondary",
+    "displayName": "Circle Line Purple on Night",
+    "canonical": "#a46bc7",
+    "oklch": "oklch(62.5% 0.146 311)",
+    "tonalRamp": [
+     "#150021",
+     "#310d44",
+     "#502768",
+     "#72428e",
+     "#9862ba",
+     "#bd88df",
+     "#dfb2fe",
+     "#f6e9ff"
+    ]
+   },
+   "wa": {
     "role": "tertiary",
-    "displayName": "WhatsApp Teal",
-    "canonical": "#128c7e"
+    "displayName": "Send Teal",
+    "canonical": "#0e7a6e",
+    "oklch": "oklch(52.2% 0.090 183)",
+    "tonalRamp": [
+     "#000f0c",
+     "#012823",
+     "#034840",
+     "#016a5f",
+     "#378e82",
+     "#68b1a6",
+     "#96d6cb",
+     "#d9f6f0"
+    ]
+   },
+   "wa-2": {
+    "role": "tertiary",
+    "displayName": "Send Teal Pressed",
+    "canonical": "#0a6157",
+    "oklch": "oklch(44.4% 0.076 182)",
+    "tonalRamp": [
+     "#000f0c",
+     "#002823",
+     "#034840",
+     "#1b685e",
+     "#4c8b81",
+     "#77aea4",
+     "#a3d3ca",
+     "#dcf5f0"
+    ]
    }
   },
   "typographyMeta": {
    "display": {
     "displayName": "Display",
-    "purpose": "One H1 per page."
+    "purpose": "The closing band heading and the default H1."
+   },
+   "page-title": {
+    "displayName": "Page title",
+    "purpose": "Inner page hero H1, max 22ch."
+   },
+   "message": {
+    "displayName": "Message",
+    "purpose": "The first-message sentence form on the home page, set larger than the H1 above it."
+   },
+   "message-compact": {
+    "displayName": "Message compact",
+    "purpose": "The same sentence form on the contact page."
    },
    "headline": {
     "displayName": "Headline",
     "purpose": "Section H2s."
    },
+   "quote-lead": {
+    "displayName": "Quote lead",
+    "purpose": "The first review in the reviews section, max 34ch."
+   },
+   "offer": {
+    "displayName": "Offer",
+    "purpose": "The home H1 that states the offer, in Ink Slate, quieter than the sentence beneath it."
+   },
    "title": {
     "displayName": "Title",
-    "purpose": "H3s, stop names, service names."
+    "purpose": "H3s, connecting-service titles, the network map route head."
    },
    "lede": {
     "displayName": "Lede",
-    "purpose": "Paragraph under an H1 or H2."
+    "purpose": "The paragraph under a section heading, Ink Slate, max 60ch."
    },
    "body": {
     "displayName": "Body",
-    "purpose": "Running text."
+    "purpose": "Running text, max 68ch."
+   },
+   "item-title": {
+    "displayName": "Item title",
+    "purpose": "Headings of items inside lists and grids: stops, steps, subheads, menu asides."
    },
    "label": {
     "displayName": "Label",
-    "purpose": "Buttons, pickers, active nav, map station names."
+    "purpose": "Buttons; nav links use the size at weight 450 (550 when current)."
    },
    "small": {
     "displayName": "Small",
-    "purpose": "Stop details, notes, footer."
+    "purpose": "Stop details, notes, the reassurance line under the send button."
+   },
+   "caption": {
+    "displayName": "Caption",
+    "purpose": "Poster captions, timetable who-it-is-for lines, the legal line; route band stop names at 450."
+   },
+   "stop-number": {
+    "displayName": "Stop number",
+    "purpose": "The ordinal inside a 28px stop ring."
    }
   },
   "shadows": [
    {
-    "name": "shadow-1",
-    "value": "0 1px 2px rgb(16 18 43 / 0.05), 0 12px 32px -16px rgb(16 18 43 / 0.22)",
-    "use": "Resting cards, map card, activation panel"
+    "name": "lift",
+    "value": "0 24px 48px -28px rgb(16 18 43 / 0.45)",
+    "purpose": "The one elevation: the services menu panel and the phone navigation, menus that open over the page."
    },
    {
-    "name": "shadow-2",
-    "value": "0 2px 6px rgb(16 18 43 / 0.08), 0 28px 64px -24px rgb(16 18 43 / 0.5)",
-    "use": "Hero planner, open Services menu, hovered route card"
+    "name": "terminal-ring",
+    "value": "0 0 0 3px #ffffff, 0 0 0 5.5px #7b3fa0",
+    "purpose": "Not elevation: draws the purple outer ring on a route’s final stop in stop strips, where the circle line begins."
+   }
+  ],
+  "focus": [
+   {
+    "name": "focus-paper",
+    "value": "3px solid #0b6bcb, offset 3px, 4px corners (capsule on buttons)",
+    "purpose": "Every focusable element on paper."
+   },
+   {
+    "name": "focus-night",
+    "value": "3px solid #9cc7ff, offset 3px",
+    "purpose": "Focus on night fields: PRO/GRO section, close, footer."
+   },
+   {
+    "name": "focus-blank",
+    "value": "3px solid var(--c), offset 6px, 6px corners",
+    "purpose": "A sentence blank, ringed in its route colour."
    }
   ],
   "motion": [
    {
     "name": "ease-out",
     "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "purpose": "All transitions and the map draw."
+    "purpose": "The only easing curve."
    },
    {
-    "name": "line-draw",
-    "value": "1100ms",
-    "purpose": "Selected route redraw."
-   },
-   {
-    "name": "station-light",
-    "value": "380ms, staggered 120ms",
-    "purpose": "Stations light in order after the draw."
-   },
-   {
-    "name": "control",
+    "name": "state",
     "value": "160ms",
-    "purpose": "Buttons and pickers."
+    "purpose": "Button, picker and chevron state changes."
+   },
+   {
+    "name": "menu-drop",
+    "value": "180ms, from 6px above and transparent",
+    "purpose": "Services panel opening."
+   },
+   {
+    "name": "faq-turn",
+    "value": "220ms",
+    "purpose": "FAQ chevron turning over."
+   },
+   {
+    "name": "route-draw",
+    "value": "1000ms scaleX from the start edge (scaleY on phones); stops light 420ms, staggered 85ms from 140ms",
+    "purpose": "Signature: the line under the sentence redraws when the visitor changes who they are."
+   },
+   {
+    "name": "map-draw",
+    "value": "1100ms stroke-dashoffset; stops light 380ms, staggered 120ms from 150ms",
+    "purpose": "The selected line drawing on the network map."
+   },
+   {
+    "name": "reduced-motion",
+    "value": "durations 0.01ms; final state shown",
+    "purpose": "Lines appear drawn and stops lit."
    }
   ],
   "breakpoints": [
    {
-    "name": "map",
-    "value": "1101px",
-    "purpose": "Map shown at and above; strip below."
+    "name": "phone-header",
+    "value": "600px"
    },
    {
-    "name": "menu",
-    "value": "1180px",
-    "purpose": "Header collapses to Menu at and below."
+    "name": "route-band-vertical",
+    "value": "899px"
    },
    {
-    "name": "cards",
-    "value": "760px",
-    "purpose": "Comparison table becomes cards."
+    "name": "columns-stack",
+    "value": "900px"
    },
    {
-    "name": "phone",
-    "value": "600px",
-    "purpose": "Header WhatsApp button moves into the menu."
+    "name": "nav-collapse",
+    "value": "1060px"
+   },
+   {
+    "name": "network-map",
+    "value": "1100px"
    }
   ]
  },
@@ -292,123 +481,142 @@
    "name": "Primary Button",
    "kind": "button",
    "refersTo": "button-primary",
-   "description": "WhatsApp actions; one per view.",
-   "html": "<button class=\"ds-btn ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\"/><path d=\"M9.2 8.4c.3-.4.8-.4 1 0l.8 1.6c.1.3 0 .6-.2.8l-.5.5a5.6 5.6 0 0 0 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.4.2.4.7 0 1-.6.7-1.5 1-2.4.7a8.4 8.4 0 0 1-4.9-4.9c-.3-.9 0-1.8.7-2.4Z\"/></svg>Send this route on WhatsApp</button>",
-   "css": ".ds-btn{font-family:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;border:1.5px solid #1f2147;font-size:1rem;font-weight:500;line-height:1.2;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1),transform 160ms cubic-bezier(.16,1,.3,1)} .ds-btn:focus-visible{outline:3px solid #0b6bcb;outline-offset:3px} .ds-btn:active{transform:translateY(1px)} .ds-btn-primary{background:#1f2147;color:#fff} .ds-btn-primary:hover{background:#2c2f62;box-shadow:0 6px 18px -8px rgb(31 33 71 / .55)}"
+   "description": "Navy capsule for chrome actions, including the header WhatsApp pill.",
+   "html": "<a class=\"ds-btn ds-btn--primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>WhatsApp us</a>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn--primary{background:var(--ink, #1f2147);color:var(--paper, #ffffff)} .ds-btn--primary:hover{background:#33366e;border-color:#33366e} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-btn:active{transform:translateY(1px)}"
+  },
+  {
+   "name": "Send Button",
+   "kind": "button",
+   "refersTo": "button-send",
+   "description": "Teal capsule, only on the action that sends a written message to WhatsApp.",
+   "html": "<button class=\"ds-btn ds-btn--send\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Send this on WhatsApp</button>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn--send{padding:15px 28px;font-size:1.0625rem;background:var(--wa, #0e7a6e);border-color:var(--wa, #0e7a6e);color:#ffffff} .ds-btn--send:hover{background:var(--wa-2, #0a6157);border-color:var(--wa-2, #0a6157)} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-btn:active{transform:translateY(1px)}"
   },
   {
    "name": "Ghost Button",
    "kind": "button",
    "refersTo": "button-ghost",
-   "description": "Secondary actions such as Compare all routes.",
-   "html": "<button class=\"ds-btn ds-btn-ghost\">Compare all routes</button>",
-   "css": ".ds-btn{font-family:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;border:1.5px solid #1f2147;font-size:1rem;font-weight:500;line-height:1.2;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1),transform 160ms cubic-bezier(.16,1,.3,1)} .ds-btn:focus-visible{outline:3px solid #0b6bcb;outline-offset:3px} .ds-btn:active{transform:translateY(1px)} .ds-btn-ghost{background:transparent;color:#1f2147} .ds-btn-ghost:hover{background:#f2f3f8}"
-  },
-  {
-   "name": "Light Button",
-   "kind": "button",
-   "refersTo": "button-light",
-   "description": "White fill, navy label: the primary action on night-navy photo bands.",
-   "html": "<div class=\"ds-navy\"><button class=\"ds-btn ds-btn-onnavy\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\"/><path d=\"M9.2 8.4c.3-.4.8-.4 1 0l.8 1.6c.1.3 0 .6-.2.8l-.5.5a5.6 5.6 0 0 0 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.4.2.4.7 0 1-.6.7-1.5 1-2.4.7a8.4 8.4 0 0 1-4.9-4.9c-.3-.9 0-1.8.7-2.4Z\"/></svg>Message us on WhatsApp</button></div>",
-   "css": ".ds-btn{font-family:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:10px;border:1.5px solid #1f2147;font-size:1rem;font-weight:500;line-height:1.2;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1),transform 160ms cubic-bezier(.16,1,.3,1)} .ds-btn:focus-visible{outline:3px solid #0b6bcb;outline-offset:3px} .ds-btn:active{transform:translateY(1px)} .ds-navy{background:#1f2147;padding:24px} .ds-btn-onnavy{background:#fff;color:#1f2147;border-color:#fff} .ds-btn-onnavy:hover{background:#e9eaf5} .ds-btn-onnavy:focus-visible{outline-color:#9cc7ff}"
+   "description": "Navy-outlined capsule for secondary actions; hover takes the pale tint.",
+   "html": "<a class=\"ds-btn ds-btn--ghost\" href=\"#\">Compare the three routes</a>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn--ghost{background:transparent;color:var(--ink, #1f2147)} .ds-btn--ghost:hover{background:var(--paper-2, #f2f3f8)} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-btn:active{transform:translateY(1px)}"
   },
   {
    "name": "Line Picker",
    "kind": "chip",
    "refersTo": "line-picker",
-   "description": "Choose a route; one pressed at a time.",
-   "html": "<div class=\"ds-picker\"><button class=\"ds-pick\" aria-pressed=\"true\" style=\"--c:#0b6bcb\"><span class=\"ds-roundel\"></span>Foreign investor</button><button class=\"ds-pick\" aria-pressed=\"false\" style=\"--c:#d45f0c\"><span class=\"ds-roundel\"></span>Entrepreneur</button><button class=\"ds-pick\" aria-pressed=\"false\" style=\"--c:#00875a\"><span class=\"ds-roundel\"></span>GCC national</button></div>",
-   "css": ".ds-picker{display:flex;gap:8px;flex-wrap:wrap} .ds-pick{font-family:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border:1.5px solid #cfd2e0;border-radius:999px;background:#fff;color:#44476d;font-size:1rem;cursor:pointer;transition:border-color 160ms,background-color 160ms} .ds-pick:hover{border-color:var(--c);color:#1f2147} .ds-pick[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);color:#1f2147;font-weight:500} .ds-pick:focus-visible{outline:3px solid #0b6bcb;outline-offset:3px} .ds-roundel{inline-size:18px;block-size:18px;border-radius:50%;border:5px solid var(--c);background:#fff}"
+   "description": "Capsule toggles with a roundel in the line colour; pressed takes the line border and a 9% tint.",
+   "html": "<div class=\"ds-picker\"><button class=\"ds-pick\" type=\"button\" aria-pressed=\"true\" style=\"--c:#0b6bcb\"><span class=\"ds-roundel\"></span>Foreign investor</button><button class=\"ds-pick\" type=\"button\" aria-pressed=\"false\" style=\"--c:#d45f0c\"><span class=\"ds-roundel\"></span>Entrepreneur</button><button class=\"ds-pick\" type=\"button\" aria-pressed=\"false\" style=\"--c:#00875a\"><span class=\"ds-roundel\"></span>GCC national</button></div>",
+   "css": ".ds-picker{display:flex;flex-wrap:wrap;gap:8px} .ds-pick{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border:1.5px solid var(--rule-2, #cfd2e0);border-radius:999px;background:var(--paper, #ffffff);color:var(--ink-2, #44476d);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:400;cursor:pointer;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1),background-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-pick:hover{border-color:var(--c);color:var(--ink, #1f2147)} .ds-pick[aria-pressed=\"true\"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#ffffff);color:var(--ink, #1f2147);font-weight:500} .ds-pick:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-pick:active{transform:translateY(1px)} .ds-roundel{flex:none;width:16px;height:16px;border-radius:50%;border:4px solid var(--c);background:#ffffff;box-sizing:border-box}"
+  },
+  {
+   "name": "Sentence Form",
+   "kind": "input",
+   "refersTo": "sentence-form",
+   "description": "Signature: the first WhatsApp message as a sentence with blanks underlined in the route colour.",
+   "html": "<p class=\"ds-msg\" style=\"--c:#0b6bcb\">Hello, <label class=\"ds-blank\"><span class=\"ds-blank__val\">I’m a foreign investor</span><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></label> and want to set up a <label class=\"ds-blank ds-blank--type\"><input type=\"text\" placeholder=\"what kind of\" size=\"12\"></label> business in Saudi Arabia.</p>",
+   "css": ".ds-msg{margin:0;max-width:21.5em;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:clamp(1.75rem,0.95rem + 3.4vw,3.5rem);line-height:1.32;font-weight:500;letter-spacing:-0.024em;color:var(--ink, #1f2147)} .ds-blank{position:relative;display:inline-block;cursor:pointer} .ds-blank__val{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:0.075em;text-underline-offset:0.17em;text-decoration-skip-ink:none} .ds-blank:hover .ds-blank__val{text-decoration-thickness:0.11em} .ds-blank svg{display:inline-block;width:0.4em;height:0.4em;margin-inline-start:0.14em;vertical-align:0.14em;color:var(--c)} .ds-blank--type input{margin:0;padding:0 0.04em;border:0;border-bottom:0.075em dashed var(--ink-3, #62658a);border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.12} .ds-blank--type input::placeholder{color:var(--ink-3, #62658a);opacity:1} .ds-blank--type input:not(:placeholder-shown){border-bottom-style:solid;border-bottom-color:var(--c)} .ds-blank--type input:focus{outline:none} .ds-blank:focus-within{outline:3px solid var(--c);outline-offset:6px;border-radius:6px} .ds-blank:active .ds-blank__val{text-decoration-thickness:0.11em}"
+  },
+  {
+   "name": "Route Line",
+   "kind": "custom",
+   "refersTo": "route-band",
+   "description": "Signature: one 6px stroke from first stop to terminal; ticks for a route’s own stops, ink rings where routes meet, a dashed ring for unknown stops.",
+   "html": "<div class=\"ds-band\" style=\"--c:#0b6bcb\"><ol class=\"ds-rline\" style=\"--n:5\"><li data-kind=\"ix\"><span class=\"ds-mark\"></span><span class=\"ds-name\">First call</span></li><li data-kind=\"ix\"><span class=\"ds-mark\"></span><span class=\"ds-name\">Requirements checklist</span></li><li><span class=\"ds-mark\"></span><span class=\"ds-name\">Investment registration</span></li><li data-kind=\"gap\"><span class=\"ds-mark\"></span><span class=\"ds-name\">Your route’s own stops</span></li><li data-kind=\"ix\"><span class=\"ds-mark\"></span><span class=\"ds-name\">Open for business</span></li></ol></div>",
+   "css": ".ds-band{padding:32px 24px;background:var(--paper-2, #f2f3f8);border-top:1px solid var(--rule, #e3e4ee);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-rline{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none} .ds-rline::before{content:\"\";position:absolute;inset-inline:calc(100% / var(--n) / 2);top:9px;height:6px;background:var(--c)} .ds-rline li{position:relative;display:grid;grid-template-rows:24px auto;justify-items:center;gap:10px;padding-inline:4px;text-align:center} .ds-mark{position:relative;z-index:1;width:6px;height:17px;margin-top:9px;background:var(--c)} .ds-rline [data-kind=\"ix\"] .ds-mark,.ds-rline [data-kind=\"gap\"] .ds-mark{width:22px;height:22px;margin-top:1px;border:3.5px solid var(--ink, #1f2147);border-radius:50%;background:var(--paper, #ffffff);box-sizing:border-box} .ds-rline [data-kind=\"gap\"] .ds-mark{border:2.5px dashed var(--ink-3, #62658a);background:var(--paper-2, #f2f3f8)} .ds-name{font-size:0.875rem;font-weight:450;line-height:1.3;color:var(--ink, #1f2147)} .ds-rline [data-kind=\"ix\"] .ds-name{font-weight:600} .ds-rline [data-kind=\"gap\"] .ds-name{color:var(--ink-2, #44476d)} .ds-rline li:hover .ds-name{text-decoration:underline;text-underline-offset:0.22em} .ds-rline li:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-rline li:active .ds-mark{transform:scale(0.92)}"
+  },
+  {
+   "name": "Poster",
+   "kind": "card",
+   "refersTo": "poster-caption",
+   "description": "A photo hung flat and square, captioned beneath with place and credit; nothing set on the image.",
+   "html": "<figure class=\"ds-poster\"><div class=\"ds-poster__img\"></div><figcaption><span>KAFD metro station, Riyadh</span><a href=\"#\">Photo: Kolaiel, CC0 1.0</a></figcaption></figure>",
+   "css": ".ds-poster{margin:0;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-poster__img{aspect-ratio:21/9;background:var(--paper-2, #f2f3f8)} .ds-poster figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--rule-2, #cfd2e0);font-size:0.875rem;color:var(--ink-2, #44476d)} .ds-poster a{color:var(--ink-3, #62658a);text-decoration-thickness:1px;text-underline-offset:0.22em} .ds-poster a:hover{text-decoration-thickness:2px} .ds-poster a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-poster a:active{color:var(--ink, #1f2147)}"
   },
   {
    "name": "Navigation",
    "kind": "nav",
    "refersTo": "nav-link",
-   "description": "Header links; current page tinted.",
-   "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Setup routes</a><a href=\"#\">Activation</a><a href=\"#\">PRO/GRO</a><a href=\"#\">FAQ</a></nav>",
-   "css": ".ds-nav{font-family:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;display:flex;gap:4px} .ds-nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:#44476d;font-size:1rem;white-space:nowrap} .ds-nav a:hover,.ds-nav a[aria-current=page]{background:#f2f3f8;color:#1f2147} .ds-nav a[aria-current=page]{font-weight:500} .ds-nav a:focus-visible{outline:3px solid #0b6bcb;outline-offset:3px}"
+   "description": "Ink Slate links on white; the current page carries a 3px navy segment under its name.",
+   "html": "<nav class=\"ds-nav\"><a href=\"#\">Services</a><a href=\"#\" aria-current=\"page\">Setup routes</a><a href=\"#\">About</a><a href=\"#\">FAQ</a><a href=\"#\">Contact</a></nav>",
+   "css": ".ds-nav{display:flex;gap:2px;padding:16px 0;background:var(--paper, #ffffff);border-bottom:1px solid var(--rule, #e3e4ee);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-nav a{position:relative;padding:10px 12px;font-size:1rem;font-weight:450;line-height:1.2;color:var(--ink-2, #44476d);text-decoration:none} .ds-nav a:hover{color:var(--ink, #1f2147)} .ds-nav a[aria-current=\"page\"]{color:var(--ink, #1f2147);font-weight:550} .ds-nav a[aria-current=\"page\"]::after{content:\"\";position:absolute;inset-inline:12px;bottom:0;height:3px;background:var(--ink, #1f2147)} .ds-nav a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-nav a:active{color:var(--ink, #1f2147)}"
   },
   {
-   "name": "Network Map",
+   "name": "Close Band",
    "kind": "custom",
-   "description": "Signature: octilinear route map, one line lit, capsule interchanges.",
-   "html": "<svg class=\"ds-map\" viewBox=\"0 0 640 200\"><path class=\"ds-ln\" d=\"M40 120 H160 L200 160 H440 L480 120 H600\"/><path class=\"ds-ln ds-on\" d=\"M40 120 H160 L200 80 H440 L480 120 H600\"/><circle class=\"ds-stn\" cx=\"260\" cy=\"80\" r=\"9\"/><circle class=\"ds-stn\" cx=\"380\" cy=\"80\" r=\"9\"/><rect class=\"ds-ix\" x=\"28\" y=\"106\" width=\"24\" height=\"28\" rx=\"12\"/><rect class=\"ds-ix\" x=\"588\" y=\"106\" width=\"24\" height=\"28\" rx=\"12\"/><text class=\"ds-lbl\" x=\"40\" y=\"160\" text-anchor=\"middle\">First call</text><text class=\"ds-lbl\" x=\"600\" y=\"160\" text-anchor=\"middle\">Open</text></svg>",
-   "css": ".ds-map{inline-size:100%;block-size:auto;display:block} .ds-ln{fill:none;stroke:#d8dae6;stroke-width:8;stroke-linecap:round;stroke-linejoin:round} .ds-on{stroke:#0b6bcb} .ds-stn{fill:#fff;stroke:#0b6bcb;stroke-width:4} .ds-ix{fill:#fff;stroke:#1f2147;stroke-width:3} .ds-lbl{font-family:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;font-size:16px;font-weight:500;fill:#1f2147}"
-  },
-  {
-   "name": "Aside Panel",
-   "kind": "card",
-   "refersTo": "aside-panel",
-   "description": "Route page: what we need, what you get, send.",
-   "html": "<aside class=\"ds-aside\"><h3>What we need from you</h3><ul><li>A short description of your activities</li><li>Ownership and partners</li></ul></aside>",
-   "css": ".ds-aside{font-family:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;background:#f2f3f8;border-radius:14px;padding:32px;color:#1f2147} .ds-aside h3{margin:0 0 8px;font-size:1.0625rem;font-weight:600} .ds-aside ul{margin:0;padding-inline-start:1.1em;color:#44476d}"
-  },
-  {
-   "name": "Setup Planner",
-   "kind": "form",
-   "refersTo": "planner",
-   "description": "Four route roundels, an activity field and a stage select. Composes a WhatsApp message; stores nothing."
-  },
-  {
-   "name": "Route Card",
-   "kind": "card",
-   "refersTo": "card",
-   "description": "White card with a 6px top edge in the route colour, mini line, summary, key registration, two audience points; the whole card links to the route."
-  },
-  {
-   "name": "Authorities Strip",
-   "kind": "list",
-   "description": "Hairline grid of Saudi authorities by Arabic and English name with what we file there. No logos, no partnership claim."
-  },
-  {
-   "name": "Floating Chat",
-   "kind": "button",
-   "refersTo": "floating-chat",
-   "description": "60px WhatsApp Teal circle fixed bottom inline-end on every page."
+   "refersTo": "night-field",
+   "description": "The flat night close: heading, send button, and the route lines ending at a white capsule terminal.",
+   "html": "<section class=\"ds-close\"><h2>Tell us what you want to open.</h2><p>One adviser reads your message and writes back with your route.</p><a class=\"ds-close__btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Message us on WhatsApp</a><div class=\"ds-close__lines\"><span class=\"ds-close__label\">Open for business</span><div class=\"ds-close__tracks\"><i style=\"--c:#0b6bcb\"></i><i style=\"--c:#d45f0c\"></i><i style=\"--c:#00875a\"></i><b></b></div></div></section>",
+   "css": ".ds-close{display:grid;gap:24px;justify-items:start;padding:72px 32px 48px;background:var(--night, #10122b);color:#ffffff;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);overflow:clip} .ds-close h2{margin:0;max-width:18ch;font-size:clamp(2.375rem,1.3rem + 4vw,4.25rem);line-height:1.05;letter-spacing:-0.03em;font-weight:650} .ds-close p{margin:0;color:var(--on-night-2, #c3c6e2)} .ds-close__btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;border:1.5px solid var(--wa, #0e7a6e);background:var(--wa, #0e7a6e);color:#ffffff;font-size:1.0625rem;font-weight:550;text-decoration:none} .ds-close__btn svg{width:20px;height:20px} .ds-close__btn:hover{background:var(--wa-2, #0a6157);border-color:var(--wa-2, #0a6157)} .ds-close__btn:focus-visible{outline:3px solid #9cc7ff;outline-offset:3px} .ds-close__btn:active{transform:translateY(1px)} .ds-close__lines{justify-self:stretch;margin-top:40px} .ds-close__label{display:block;margin-bottom:16px;text-align:end;font-weight:600} .ds-close__tracks{position:relative;display:grid;gap:7px;padding-inline-end:11px} .ds-close__tracks i{display:block;height:5px;margin-inline-start:-50vw;background:var(--c)} .ds-close__tracks b{position:absolute;inset-inline-end:0;inset-block:-9px;width:22px;border:3.5px solid #ffffff;border-radius:999px;background:var(--night, #10122b);box-sizing:border-box}"
   }
  ],
  "narrative": {
-  "northStar": "The Network Map, at Night",
-  "overview": "The site is a metro map of company setup, set in Riyadh after dark: three coloured lines leave the same first station, meet at commercial registration and run on to \"Open for business\", where the purple PRO/GRO circle line carries on.\n\nThe December 2026 upgrade framed the map for a corporate audience: real, credited photographs of Riyadh behind night-navy washes, a contact top bar, a grouped Services menu, a WhatsApp setup planner and a strip of the authorities we file with, by name only. Inside the frame, pages stay white and typographic.\n\nStill refused: invented proof (numbers, logos, reviews), government logos or partnership claims, people stock photos, kicker labels and anything implying speed.",
+  "northStar": "The Message on the Line",
+  "overview": "The visitor's first WhatsApp message is the page. The home page opens on a sentence the visitor completes in place, set larger than the headline above it, and the route that sentence implies is drawn beneath it as one continuous stroke from first call to open for business. Everything else on the site is the same drawing at other scales: a timetable of the three routes, a network map, a circle line for ongoing PRO/GRO work, a spur of activation stops. The material is a printed transit diagram on white paper: navy ink from the logo, route colours that only ever draw, and night used as a flat field that owns a whole band.\n\nThe system is deliberately quiet so the line can carry the colour. Structure comes from 1px hairlines, a pale flat tint and generous section rhythm, never from cards, shadows or gradients. Photographs of Riyadh hang like platform posters: flat, square-cornered, with the place and the photographer on a caption line beneath. One typeface, Readex Pro, speaks in sentence case everywhere; there are no eyebrows, no all-caps labels and no second family. Motion exists once, on purpose: when the visitor changes who they are, the line redraws and its stops light in order.\n\nConfirmed rejections, from the owner-approved direction: the category default this site had drifted into (a washed skyline hero with a two-tone slogan, a badge row, a logo-style strip, a grid of identical icon cards), and anything that reads as AI-generated or templated.",
   "keyCharacteristics": [
-   "White pages with navy ink, bookended by night-navy photo bands and a night footer.",
-   "Four line colours used only for routes, plus a three-line band along the foot of dark heroes.",
-   "Readex Pro for Latin and Arabic, set at 650 for headings and 380 for body.",
-   "Cards with 16px radius and soft deep shadows; flat elsewhere.",
-   "Logical CSS properties throughout, ready for RTL."
+   "White paper ground, navy ink (#1f2147), flat night bands (#10122b), one pale tint (#f2f3f8).",
+   "Four route colours used only as lines, ticks, rings and underlines.",
+   "WhatsApp teal (#0e7a6e) only on the send action.",
+   "Readex Pro alone, sentence case, hierarchy by size and weight.",
+   "Capsule buttons; rings and ticks for stops; square photos and rows.",
+   "Flat throughout; one shadow, under menus that open over the page."
   ],
   "rules": [
    {
-    "name": "The Colour Is a Line Rule",
-    "body": "Blue, orange, green and purple appear only as a route: a line, a station ring, a roundel in a picker or a mini line. They never fill a card, a button or a section background.",
+    "name": "The Lines Only Rule",
+    "body": "Route colours draw: lines, ticks, stop rings, the 6px rule heading a timetable column, and the underline of a sentence blank. They never set text and never fill a surface. The single tint is a pressed line picker, which takes 9 percent of its line into paper as a state, not a surface.",
     "section": "colors"
    },
    {
-    "name": "The One Route Lit Rule",
-    "body": "On a map only the selected line is in colour; the other lines drop to Unlit Track. Two lit lines at once means the visitor can no longer read their route.",
+    "name": "The Teal Means Send Rule",
+    "body": "Teal appears only on the button that sends a written message to WhatsApp: the hero form, a route's \"Send this route\", the close. Header and menu WhatsApp links are navy primary buttons, per-service links on the services page are ghost buttons, and footer and inline WhatsApp links are plain text.",
     "section": "colors"
    },
    {
-    "name": "The No Kicker Rule",
-    "body": "No small uppercase or coloured label above a heading. The heading says it; if it cannot, rewrite it.",
+    "name": "The Flat Night Rule",
+    "body": "Night is a flat field that owns a whole band from edge to edge. It is never a gradient, never a wash over a photo, never a card on paper.",
+    "section": "colors"
+   },
+   {
+    "name": "The One Voice Rule",
+    "body": "One family, sentence case everywhere. Hierarchy comes from size and weight alone: no all-caps, no positive tracking, no eyebrow or kicker above a heading, no second typeface.",
     "section": "typography"
+   },
+   {
+    "name": "The One Lift Rule",
+    "body": "If it does not float over the page, it has no shadow. No glass, no backdrop blur, no gradients anywhere.",
+    "section": "elevation"
+   },
+   {
+    "name": "The Stop Grammar Rule",
+    "body": "On a drawn line, a stop on one route only is a short tick off the line pointing at its label; a stop the routes share is a small white ring with a thick ink border; a stop not yet known is a dashed Ink Mist ring on the tint. Capsules belong to drawings, never to stops in lists or tables. Generic processes that are not routes (the first-reply steps, the activation spur, checklists) are drawn in ink.",
+    "section": "shapes"
+   },
+   {
+    "name": "The Poster Rule",
+    "body": "A photo hangs flat and square-cornered at 21:9 (4:3 on phones), with a caption line beneath naming the place and the photographer, closed by a hairline. Nothing is ever set on a photo.",
+    "section": "shapes"
    }
   ],
   "dos": [
-   "**Do** use a line colour only for its route (blue investor, orange entrepreneur, green GCC, purple PRO/GRO).",
-   "**Do** keep one route lit at a time, with every other line in Unlit Track (#d8dae6).",
-   "**Do** draw new diagrams on the 0° and 45° grid, with capsules for shared steps and circles for single steps.",
-   "**Do** use logical properties (`margin-inline-start`, `inset-inline`) so the RTL version needs no new CSS.",
-   "**Do** keep body text at weight 350 on white, and ink at #1f2147 or #44476d for anything that must be read.",
-   "**Do** use the fixed WhatsApp labels: \"Send this route on WhatsApp\" or \"Message us on WhatsApp\"."
+   "**Do** draw routes as lines: 6px on the route band and network map, 5px in the timetable, 4px in stop strips, with the 0.075em underline on a sentence blank.",
+   "**Do** mark a stop on one route with a tick toward its label and a shared stop with a white ring bordered in ink (#1f2147); mark an unknown stop with a dashed Ink Mist (#62658a) ring.",
+   "**Do** draw generic processes (reply steps, activation, checklists) in navy ink (#1f2147), not in a route colour.",
+   "**Do** separate with 1px hairlines (#e3e4ee, #cfd2e0) and the pale tint (#f2f3f8) instead of cards.",
+   "**Do** use night (#10122b) as a flat band edge to edge, with #c3c6e2 body text, white headings and #9cc7ff focus rings.",
+   "**Do** make every button a capsule (999px) with a 1.5px border; navy for everything except the send, which is teal (#0e7a6e).",
+   "**Do** hang photos as captioned posters: 21:9, square corners, place and credit beneath.",
+   "**Do** use logical properties (inline and block) so the RTL version mirrors without new rules.",
+   "**Do** give motion a final state: under reduced motion, lines and stops appear drawn and lit."
   ],
   "donts": [
-   "**Don't** fill cards, buttons or backgrounds with a line colour.",
-   "**Don't** add kicker or eyebrow labels above headings.",
-   "**Don't** use photography, gradients, glass effects or decorative shadows.",
-   "**Don't** animate the map more than once per selection, or loop any motion.",
-   "**Don't** imply speed or guaranteed timelines in copy or visuals.",
-   "**Don't** introduce a second typeface; Readex Pro covers Latin and Arabic."
+   "**Don't** set text in a route colour or fill a surface with one; the pressed line picker's 9% tint is the only tint.",
+   "**Don't** use teal for anything but sending a message; header WhatsApp links stay navy.",
+   "**Don't** use gradients, glass or backdrop blur, or a shadow on anything that does not float over the page.",
+   "**Don't** add eyebrows, kickers, all-caps labels, positive tracking or a second typeface.",
+   "**Don't** set text on a photo, round its corners or wash it with night.",
+   "**Don't** put capsules on stops in lists and tables; rings mark shared stops off the map.",
+   "**Don't** rebuild the category default: a washed skyline hero with a two-tone slogan, a badge row, a logo strip, a grid of identical icon cards."
   ]
  }
 }
