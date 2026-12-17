@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { getBusiness, getNav } from "@/lib/content";
 import { organizationGraph } from "@/lib/seo";
+import { asset, IS_PREVIEW } from "@/lib/deploy";
+import { fontFaceCss, LATIN_FONT } from "./fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://darelwasl.com"),
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
     "Business setup in Saudi Arabia for foreign investors, entrepreneurs and GCC nationals, with activation and PRO/GRO services.",
   applicationName: "Dar El Wasl",
   formatDetection: { telephone: false },
-  robots: { index: true, follow: true, "max-image-preview": "large" },
+  robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true, "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = {
@@ -27,10 +29,13 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  preload("/fonts/readex-pro-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload(asset(LATIN_FONT), { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const [business, nav] = await Promise.all([getBusiness(), getNav()]);
   return (
     <html lang="en" dir="ltr">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: fontFaceCss }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

@@ -6,11 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/content/types";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon, MenuIcon } from "./Icons";
+import { asset } from "@/lib/deploy";
 
 const ROUTE_PAGES = ["/saudi/foreign-investors", "/saudi/entrepreneur", "/saudi/gcc"];
 
 export function Header({ nav, name }: { nav: NavItem[]; name: string }) {
-  const pathname = usePathname();
+  // Preview builds use folder URLs (/saudi/); compare without the trailing slash.
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
@@ -37,7 +39,7 @@ export function Header({ nav, name }: { nav: NavItem[]; name: string }) {
     <header className="site-header">
       <div className="wrap site-header__row">
         <Link href="/" className="brand" aria-label={`${name}, home`}>
-          <img src="/mark.svg" alt="" width={34} height={30} />
+          <img src={asset("/mark.svg")} alt="" width={34} height={30} />
           {name}
         </Link>
         <nav id="site-nav" className="nav" aria-label="Main" data-open={open}>

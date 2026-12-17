@@ -39,6 +39,16 @@ After the first deploy:
 2. Check the structured data with Google's Rich Results Test.
 3. Set up or claim the Google Business Profile with the same name, phone and city as `content/site.ts`.
 
+## Preview on GitHub Pages
+
+`scripts/deploy-pages.sh <repo-name>` builds a preview under `/<repo-name>/` and force-pushes it to the
+`gh-pages` branch. In the repository settings, Pages serves `gh-pages` from `/ (root)`.
+
+The preview build (`BASE_PATH=/<repo-name> PREVIEW=1`) differs from production in three ways only:
+every link and asset is prefixed with the base path, URLs end in a slash (GitHub Pages needs folder
+URLs), and it is `noindex` with a `Disallow: /` robots.txt so it never competes with darelwasl.com.
+A plain `npm run build` is the production build for the domain root.
+
 ## SEO built in
 
 - A unique title, description and self-referencing canonical on every page, plus Open Graph and Twitter cards (`public/og.png`).

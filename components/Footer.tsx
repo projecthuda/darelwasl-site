@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Business, NavItem } from "@/content/types";
+import { asset } from "@/lib/deploy";
 
 export function Footer({ business, groups }: { business: Business; groups: { title: string; items: NavItem[] }[] }) {
   return (
@@ -8,7 +9,7 @@ export function Footer({ business, groups }: { business: Business; groups: { tit
         <div className="site-footer__grid">
           <div>
             <Link href="/" className="brand">
-              <img src="/mark.svg" alt="" width={30} height={27} />
+              <img src={asset("/mark.svg")} alt="" width={30} height={27} />
               {business.name}
             </Link>
             <p className="muted mt-16">

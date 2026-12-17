@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { SetupRoute, Station } from "@/content/types";
 import {
@@ -190,7 +191,7 @@ export function RouteMap({
             <h2>
               {route.line} route: {route.stations.length} stops
             </h2>
-            <a href={`/saudi/${route.slug}`}>Full {sentenceCase(route.line)} route</a>
+            <Link href={`/saudi/${route.slug}`}>Full {sentenceCase(route.line)} route</Link>
             <span className="route-head__cta">{sendRoute}</span>
           </div>
           <ol className="stops" id="route-stops" aria-live="polite">
