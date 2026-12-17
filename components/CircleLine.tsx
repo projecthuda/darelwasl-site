@@ -2,9 +2,10 @@ import type { ServiceArea } from "@/content/types";
 
 /** The PRO/GRO circle line: a loop that starts at "Open for business". */
 export function CircleLine({ areas }: { areas: ServiceArea[] }) {
-  const cx = 240;
-  const cy = 230;
-  const r = 140;
+  // Sized so the labels stay readable when the diagram shrinks to a phone's width.
+  const cx = 205;
+  const cy = 212;
+  const r = 122;
   const start = 180;
   const step = 360 / (areas.length + 1);
   const pts = areas.map((a, i) => {
@@ -16,32 +17,32 @@ export function CircleLine({ areas }: { areas: ServiceArea[] }) {
 
   return (
     <div className="circle-diagram">
-      <svg viewBox="0 0 560 460" role="img" aria-label="The PRO/GRO circle line loops from Open for business through renewals, government portals, employees and visas, and company changes.">
-        <g strokeWidth="7" strokeLinecap="round">
-          <line x1="0" y1={cy - 11} x2={ox} y2={cy - 11} stroke="var(--blue)" />
+      <svg viewBox="0 0 570 430" role="img" aria-label="The PRO/GRO circle line loops from Open for business through renewals, government portals, employees and visas, and company changes.">
+        <g strokeWidth="5">
+          <line x1="0" y1={cy - 9} x2={ox} y2={cy - 9} stroke="var(--blue)" />
           <line x1="0" y1={cy} x2={ox} y2={cy} stroke="var(--orange)" />
-          <line x1="0" y1={cy + 11} x2={ox} y2={cy + 11} stroke="var(--green)" />
+          <line x1="0" y1={cy + 9} x2={ox} y2={cy + 9} stroke="var(--green)" />
         </g>
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#a46bc7" strokeWidth="9" />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#a46bc7" strokeWidth="6" />
         {pts.map((p) => {
           const lx = cx + (r + 24) * p.cos;
           const ly = cy + (r + 24) * p.sin;
-          const anchor = Math.abs(p.cos) < 0.3 ? "middle" : p.cos > 0 ? "start" : "end";
-          const dy = p.sin > 0.3 ? 14 : p.sin < -0.3 ? -4 : 6;
+          const anchor = Math.abs(p.cos) < 0.35 ? "middle" : p.cos > 0 ? "start" : "end";
+          const dy = p.sin > 0.3 ? 17 : p.sin < -0.3 ? -5 : 7;
           return (
             <g key={p.a.title}>
-              <circle cx={p.x} cy={p.y} r="10" fill="var(--navy-field)" stroke="#ffffff" strokeWidth="4" />
-              <text x={lx} y={ly + dy} textAnchor={anchor} fill="#ffffff" fontSize="17" fontWeight="500" fontFamily="var(--font)">
+              <line x1={p.x} y1={p.y} x2={cx + (r + 13) * p.cos} y2={cy + (r + 13) * p.sin} stroke="#a46bc7" strokeWidth="6" />
+              <text x={lx} y={ly + dy} textAnchor={anchor} fill="#ffffff" fontSize="21" fontWeight="500" fontFamily="var(--font)">
                 {p.a.title}
               </text>
             </g>
           );
         })}
-        <rect x={ox - 13} y={cy - 27} width="26" height="54" rx="13" fill="var(--navy-field)" stroke="#ffffff" strokeWidth="4" />
-        <text x={ox + 28} y={cy - 4} fill="#ffffff" fontSize="18" fontWeight="600" fontFamily="var(--font)">
+        <rect x={ox - 10} y={cy - 21} width="20" height="42" rx="10" fill="var(--navy-field)" stroke="#ffffff" strokeWidth="3.5" />
+        <text x={ox + 26} y={cy - 5} fill="#ffffff" fontSize="21" fontWeight="600" fontFamily="var(--font)">
           Open for
         </text>
-        <text x={ox + 28} y={cy + 18} fill="#ffffff" fontSize="18" fontWeight="600" fontFamily="var(--font)">
+        <text x={ox + 26} y={cy + 20} fill="#ffffff" fontSize="21" fontWeight="600" fontFamily="var(--font)">
           business
         </text>
       </svg>

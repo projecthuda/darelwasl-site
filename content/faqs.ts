@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
     a: "Activation is everything between the licence and actually trading: National Address, ZATCA, GOSI, Chamber of Commerce, government portals, banking and invoicing. Most delays happen here, so we plan it from the start.",
   },
   {
-    q: "Can you help if I'm outside Saudi Arabia?",
+    q: "Can you help if I’m outside Saudi Arabia?",
     a: "Yes. Most of the process can be prepared remotely. Some steps may need you in person, depending on your case.",
   },
   {

@@ -3,28 +3,21 @@ import type { Business, NavItem } from "@/content/types";
 import { asset } from "@/lib/deploy";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon, MailIcon, PinIcon } from "./Icons";
-import { FloatingChat } from "./FloatingChat";
 
 export function Footer({ business, groups }: { business: Business; groups: { title: string; items: NavItem[] }[] }) {
   return (
     <footer className="site-footer">
-      <div className="lines-rule" aria-hidden="true">
-        <i data-line="blue" />
-        <i data-line="orange" />
-        <i data-line="green" />
-        <i data-line="purple" />
-      </div>
       <div className="wrap">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link href="/" className="brand brand--light">
               <img src={asset("/mark-light.svg")} alt="" width={38} height={34} />
-              <span>
-                {business.name}
-                <small>Business setup · Saudi Arabia</small>
-              </span>
+              <span>{business.name}</span>
             </Link>
-            <p>Business setup, activation and PRO/GRO services in Saudi Arabia, for foreign investors, entrepreneurs and GCC nationals.</p>
+            <p>
+              Company setup, activation and PRO/GRO services in Saudi Arabia, for foreign investors, entrepreneurs and GCC
+              nationals. One adviser on WhatsApp, in English, Arabic or Urdu.
+            </p>
             <address>
               <span>
                 <PinIcon />
@@ -60,7 +53,6 @@ export function Footer({ business, groups }: { business: Business; groups: { tit
           </p>
         </div>
       </div>
-      <FloatingChat />
     </footer>
   );
 }

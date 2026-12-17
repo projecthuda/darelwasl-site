@@ -4,6 +4,7 @@
  */
 import { authorities, business, footerNav, mainNav, serviceMenu } from "@/content/site";
 import { routes, stations } from "@/content/routes";
+import { IS_PREVIEW } from "./deploy";
 import {
   activation,
   connectingServices,
@@ -27,7 +28,8 @@ export const getConnectingServices = async () => connectingServices;
 export const getHowWeWork = async () => howWeWork;
 export const getIntake = async () => intake;
 export const getFaqs = async () => faqs;
-export const getTestimonials = async () => testimonials;
+/** Sample quotes are placeholders: preview builds only, never the live site. */
+export const getTestimonials = async () => testimonials.filter((t) => !t.sample || IS_PREVIEW);
 
 export function stopsFor(route: SetupRoute, all: Record<string, Station>): Station[] {
   return route.stations.map((id) => all[id]);

@@ -36,7 +36,8 @@ export default async function AboutPage() {
     <>
       <JsonLd graph={[breadcrumbGraph(trail)]} />
       <PageHero
-        photo="kafd-metro"
+        photo="kingdom-sunset"
+        focus="60% 55%"
         trail={trail}
         title="We turn Saudi setup into a clear plan"
         lede="Dar El Wasl is based in Riyadh and works across Saudi Arabia. We take the inputs, set the sequence, and hand you something you can act on, in English, Arabic or Urdu."
@@ -60,7 +61,7 @@ export default async function AboutPage() {
           </div>
           <ol className="strip strip--narrow">
             {steps.map((s, i) => (
-              <li key={s.title} data-line="blue" data-shared={i === 0 || i === steps.length - 1}>
+              <li key={s.title} data-line="none">
                 <h3>{s.title}</h3>
                 <p>{s.detail}</p>
               </li>

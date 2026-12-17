@@ -50,13 +50,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
     <>
       <JsonLd graph={[routeServiceGraph(route), breadcrumbGraph(trail)]} />
       <PageHero
-        photo={route.slug === "entrepreneur" ? "kafd-metro" : "kafd-night"}
-        focus={route.slug === "gcc" ? "30% 40%" : undefined}
         trail={trail}
         title={route.title}
         lede={route.summary}
       >
-        <a className="btn btn--primary btn--lg" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
+        <a className="btn btn--wa btn--lg" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
           <ChatIcon />
           Send this route on WhatsApp
         </a>
@@ -113,7 +111,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
             </div>
-            <a className="btn btn--primary" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
+            <a className="btn btn--wa" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
               <ChatIcon />
               Send this route on WhatsApp
             </a>

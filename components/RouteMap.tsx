@@ -92,7 +92,7 @@ export function RouteMap({
   const order = (id: string) => route.stations.indexOf(id);
   const pick = (s: SetupRoute["slug"]) => explore && setActive(s);
   const sendRoute = (
-    <a className="btn btn--primary" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
+    <a className="btn btn--wa" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
       <ChatIcon />
       Send this route on WhatsApp
     </a>
@@ -137,7 +137,7 @@ export function RouteMap({
           <path className="loop" d={roundedPath(LOOP.points, 20)} />
           {LOOP.stations.map((s) => (
             <g key={s.name} className="loop-stn">
-              <circle cx={s.x} cy={s.y} r={8} />
+              <circle cx={s.x} cy={s.y} r={6} />
               <Label text={s.name} x={s.lx} y={s.ly} above={false} anchor={s.anchor} />
             </g>
           ))}
@@ -166,7 +166,8 @@ export function RouteMap({
                 data-line={s.line}
                 style={{ ["--i" as string]: i }}
               >
-                <circle cx={s.x} cy={s.y} r={9} />
+                {/* A stop is a tick off the line, pointing at its name. */}
+                <line x1={s.x} y1={s.y} x2={s.x} y2={s.labelAbove ? s.y - 12 : s.y + 12} />
                 <Label text={stations[id].name} x={s.x} y={s.labelAbove ? BLUE_Y - 26 : T + 40} above={s.labelAbove} />
               </g>
             );
@@ -174,7 +175,7 @@ export function RouteMap({
 
           {sharedStations.map((id) => (
             <g key={id} className="ix">
-              <rect x={X[id] - 12} y={T - G - 14} width={24} height={2 * G + 28} rx={12} />
+              <rect x={X[id] - 9} y={T - G - 11} width={18} height={2 * G + 22} rx={9} />
               <Label text={stations[id].name} x={X[id]} y={T + G + 52} above={false} />
             </g>
           ))}

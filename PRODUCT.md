@@ -47,15 +47,16 @@ Visitors compare setup providers on phones and laptops, often forwarded a link o
 - Name on the site: **Dar El Wasl** (matches darelwasl.com and the SVG logo, which reads "DAR EL WASL — Business Setup & Residency Solutions in Saudi Arabia"). An older raster logo reads "Dar Alwasl — House of Connection", Arabic دار الوصل. Treat all spellings as one organization.
 - Logo: rounded-diamond interlocking mark, navy #1F2147. Keep the artwork; do not redraw.
 - Voice: calm, specific, documented. No hype, no guarantees.
+- Personal (owner, December 2026): after the first screen a visitor should believe the service is "simple and personal": one adviser on WhatsApp, no corporate runaround. The owner's own words for what must never happen: the site must not look AI-generated or templated.
 
 ## Evidence on Hand
 
 - Contact (confirmed by owner): WhatsApp/phone +966 57 937 3003, admin@darelwasl.com, based in Riyadh, serving all of Saudi Arabia.
 - Old site copy (service descriptions, process, FAQ) in `damjanbab/darelwasl` `src/darelwasl/site/templates.clj`.
-- No testimonials, client counts, years in business, or reviews are available. Do not invent any. A testimonials slot exists in `content/testimonials.ts` and renders only when filled with real quotes.
+- No real testimonials, client counts, years in business, or reviews are available yet. Do not invent any. The owner will supply client reviews later and asked for placeholders meanwhile: `content/testimonials.ts` holds three entries marked `sample: true`, shown only in preview builds under a visible "Sample reviews" note and dropped from production builds by `getTestimonials()`. Replace them with real, consented reviews.
 - Old raster images were generic AI renders (skylines, glowing icons); not reused.
-- Photography (December 2026 upgrade): real photographs of Riyadh from Wikimedia Commons under CC0 and CC BY-SA 4.0, credited on the About page (`lib/photos.ts`). Bank signs are retouched out. Replace or add with the owner's own office and team photos when available.
-- The "Plan your setup" form only composes a WhatsApp message in the visitor's browser. The site still collects nothing; contact stays WhatsApp-first.
+- Photography (December 2026): real photographs of Riyadh from Wikimedia Commons under CC0 and CC BY-SA 4.0, credited on the About page (`lib/photos.ts`). Bank signs are retouched out. Photos hang as captioned posters; no text is set on them. Replace or add with the owner's own office and team photos when available.
+- The first-message form (home and contact) is a sentence with blanks that becomes the visitor's WhatsApp message, word for word. It runs only in the visitor's browser; the site collects nothing and contact stays WhatsApp-first.
 - Authorities are named, never shown by logo, and never described as partners.
 
 ## Product Principles

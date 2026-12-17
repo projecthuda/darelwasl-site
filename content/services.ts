@@ -28,7 +28,7 @@ export const activation = {
 };
 
 export const proGro = {
-  lead: "After opening, the circle line keeps running.",
+  lead: "After opening, we keep the company compliant.",
   intro:
     "Setup ends, but the government work does not. We manage renewals, portal transactions and recurring compliance, and send you a confirmation when each task is done.",
   areas: [

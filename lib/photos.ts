@@ -18,6 +18,8 @@ export type PhotoInfo = {
   width: number;
   height: number;
   alt: string;
+  /** The caption line under a poster: where the photo was taken. */
+  place: string;
   credit: PhotoCredit;
 };
 
@@ -26,6 +28,7 @@ export const photos = {
     width: 2560,
     height: 1920,
     alt: "Towers of the King Abdullah Financial District lit up at night in Riyadh",
+    place: "King Abdullah Financial District, Riyadh, at night",
     credit: {
       title: "KAFD 6",
       author: "Kolaiel",
@@ -39,6 +42,7 @@ export const photos = {
     width: 2560,
     height: 1707,
     alt: "Riyadh at sunset, with Kingdom Centre in front of the financial district",
+    place: "Riyadh at sunset, with Kingdom Centre and the financial district behind it",
     credit: {
       title: "Riyadh Skyline showing the King Abdullah Financial District (KAFD) and the famous Kingdom Tower",
       author: "B.alotaby",
@@ -53,6 +57,7 @@ export const photos = {
     width: 2560,
     height: 1920,
     alt: "The white ribbed canopy of the KAFD metro station in Riyadh",
+    place: "KAFD metro station, Riyadh",
     credit: {
       title: "KAFD 51",
       author: "Kolaiel",

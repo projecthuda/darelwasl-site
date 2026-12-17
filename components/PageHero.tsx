@@ -1,14 +1,18 @@
 import type { PhotoName } from "@/lib/photos";
-import { Photo } from "./Photo";
+import { Poster } from "./Poster";
 import { Breadcrumbs } from "./Sections";
 
+/**
+ * The top of an inner page: breadcrumbs, title and answer on white paper.
+ * A photo, when the page has one, hangs below as a captioned poster, never under the text.
+ */
 export function PageHero({
   trail,
   title,
   lede,
   children,
-  photo = "kafd-night",
-  focus = "50% 35%",
+  photo,
+  focus,
 }: {
   trail: { name: string; path: string }[];
   title: string;
@@ -19,25 +23,13 @@ export function PageHero({
 }) {
   return (
     <section className="phero">
-      <Photo name={photo} sizes="100vw" priority decorative className="phero__bg" focus={focus} />
-      <div className="wrap phero__inner">
+      <div className="wrap">
         <Breadcrumbs trail={trail} />
         <h1>{title}</h1>
         {lede && <p className="lede">{lede}</p>}
         {children && <div className="phero__actions">{children}</div>}
+        {photo && <Poster name={photo} focus={focus} priority />}
       </div>
-      <LineBand />
     </section>
-  );
-}
-
-/** Three route lines and the circle line running along the foot of a dark band. */
-export function LineBand() {
-  return (
-    <div className="line-band" aria-hidden="true">
-      <i data-line="blue" />
-      <i data-line="orange" />
-      <i data-line="green" />
-    </div>
   );
 }

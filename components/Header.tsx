@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Business, MenuGroup, NavItem } from "@/content/types";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
-import { ChatIcon, ChevronIcon, MailIcon, MenuIcon, PinIcon } from "./Icons";
+import { ChatIcon, ChevronIcon, MenuIcon } from "./Icons";
 import { asset } from "@/lib/deploy";
 
 const ROUTE_PAGES = ["/saudi/foreign-investors", "/saudi/entrepreneur", "/saudi/gcc"];
@@ -71,34 +71,11 @@ export function Header({
   };
 
   return (
-    <>
-      <aside className="topbar" aria-label="Contact details">
-        <div className="wrap topbar__row">
-          <p className="topbar__place">
-            <PinIcon />
-            {business.city}, {business.countryName}
-          </p>
-          <p className="topbar__langs">
-            Service in English · <span lang="ar">العربية</span> · <span lang="ur">اردو</span>
-          </p>
-          <a className="topbar__link" href={`mailto:${business.email}`}>
-            <MailIcon />
-            {business.email}
-          </a>
-          <a className="topbar__link" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
-            <ChatIcon />
-            WhatsApp {business.phoneDisplay}
-          </a>
-        </div>
-      </aside>
-      <header className="site-header">
+    <header className="site-header">
         <div className="wrap site-header__row">
           <Link href="/" className="brand" aria-label={`${business.name}, home`}>
             <img src={asset("/mark.svg")} alt="" width={38} height={34} />
-            <span>
-              {business.name}
-              <small>Business setup · Saudi Arabia</small>
-            </span>
+            <span>{business.name}</span>
           </Link>
           <nav id="site-nav" className="nav" aria-label="Main" data-open={open}>
             <div
@@ -138,11 +115,11 @@ export function Header({
                   ))}
                 </div>
                 <div className="svc__aside">
-                  <p className="svc__aside-h">Not sure where to start?</p>
-                  <p>Send us your activity and who owns the company. We reply with the route that fits.</p>
+                  <p className="svc__aside-h">Not sure which one you need?</p>
+                  <p>Tell us what the business will do and who owns it. We write back with the route that fits.</p>
                   <a className="btn btn--primary btn--sm" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
                     <ChatIcon />
-                    Start on WhatsApp
+                    Message us on WhatsApp
                   </a>
                 </div>
               </div>
@@ -154,17 +131,19 @@ export function Header({
             ))}
             <a className="btn btn--primary nav__cta" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
               <ChatIcon />
-              Start on WhatsApp
+              Message us on WhatsApp
             </a>
           </nav>
           <a
-            className="btn btn--primary site-header__cta"
+            className="btn btn--primary btn--sm site-header__cta"
             href={whatsappLink(generalMessage)}
             target="_blank"
             rel="noopener"
           >
             <ChatIcon />
-            Start on WhatsApp
+            <span>
+              WhatsApp<span className="site-header__cta-us"> us</span>
+            </span>
           </a>
           <button
             ref={menuBtn}
@@ -175,10 +154,9 @@ export function Header({
             onClick={() => setOpen((o) => !o)}
           >
             <MenuIcon open={open} />
-            Menu
+            <span className="menu-btn__label">Menu</span>
           </button>
         </div>
       </header>
-    </>
   );
 }

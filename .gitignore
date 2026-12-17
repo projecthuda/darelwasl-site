@@ -9,3 +9,6 @@ next-env.d.ts
 # Hand-off files sent to the owner (backups and a one-file preview); not part of the site
 /darelwasl-*.zip
 /darelwasl-home-preview.html
+
+# Design skill copy used while building (vendored locally, not part of the site)
+/.claude/skills/

@@ -3,8 +3,6 @@ import type { Business, ConnectingService, Faq, SetupRoute, Station, Testimonial
 import { sharedStations } from "@/lib/geometry";
 import { generalMessage, routeMessage, whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon } from "./Icons";
-import { Photo } from "./Photo";
-import type { PhotoName } from "@/lib/photos";
 
 /** Timetable-style comparison of the three routes. */
 export function RouteTimetable({ routes }: { routes: SetupRoute[] }) {
@@ -142,10 +140,7 @@ export function ConnectList({
     <ul className="connect">
       {items.map((s) => (
         <li key={s.id} id={s.id}>
-          <H className="connect__title">
-            <span className="ix-badge" aria-hidden="true" />
-            {s.title}
-          </H>
+          <H className="connect__title">{s.title}</H>
           <div>
             <p>{s.summary}</p>
             {detailed && (
@@ -179,19 +174,32 @@ export function ConnectList({
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
+  const samples = items.some((t) => t.sample);
   return (
-    <section className="section rule-top" aria-labelledby="quotes-h">
+    <section className="section" aria-labelledby="quotes-h">
       <div className="wrap">
         <div className="section-head">
           <h2 id="quotes-h">What clients say</h2>
+          {samples && (
+            <p className="sample-note">
+              Sample reviews, shown in this preview only. Real client reviews replace them before the site goes live.
+            </p>
+          )}
         </div>
         <div className="quotes">
           {items.map((t) => (
-            <figure key={t.quote} className="quote">
-              <blockquote>“{t.quote}”</blockquote>
+            <figure key={t.quote} className="quote" data-line={t.line}>
+              <blockquote>
+                <p>{t.quote}</p>
+              </blockquote>
               <figcaption>
-                {t.name}
-                {t.role ? `, ${t.role}` : ""}
+                {t.line && <span className="roundel" data-line={t.line} aria-hidden="true" />}
+                <span>
+                  <strong>{t.name}</strong>
+                  {t.role ? `, ${t.role}` : ""}
+                  <br />
+                  {t.source}
+                </span>
               </figcaption>
             </figure>
           ))}
@@ -201,34 +209,44 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   );
 }
 
+/**
+ * The close of every page: a night field where the three lines run in and stop
+ * at the terminal, "Open for business", with the one action that gets you there.
+ */
 export function CtaBand({
   business,
   route,
-  heading = "Tell us your activities and ownership. We'll map your route.",
-  body = "Send a WhatsApp message with a few lines about your business. We reply with the route that fits and what we need from you.",
-  photo = "kingdom-sunset",
+  heading = "Tell us what you want to open.",
+  body = "One adviser reads your message and writes back with your route and a checklist of what we need from you, in English, Arabic or Urdu.",
 }: {
   business: Business;
   route?: SetupRoute;
   heading?: string;
   body?: string;
-  photo?: PhotoName;
 }) {
   const href = whatsappLink(route ? routeMessage(route) : generalMessage);
   return (
-    <section className="cta-band" aria-labelledby="cta-h">
-      <Photo name={photo} sizes="100vw" decorative className="cta-band__bg" focus="60% 45%" />
-      <div className="wrap cta">
+    <section className="close" aria-labelledby="cta-h">
+      <div className="wrap close__body">
         <h2 id="cta-h">{heading}</h2>
-        <div className="cta__side">
-          <p>{body}</p>
-          <a className="btn btn--light btn--lg" href={href} target="_blank" rel="noopener">
+        <p>{body}</p>
+        <div className="close__actions">
+          <a className="btn btn--wa btn--lg" href={href} target="_blank" rel="noopener">
             <ChatIcon />
             {route ? "Send this route on WhatsApp" : "Message us on WhatsApp"}
           </a>
-          <div className="cta__contact">
-            <a href={`tel:${business.phoneE164}`}>Call {business.phoneDisplay}</a>
-            <a href={`mailto:${business.email}`}>{business.email}</a>
+          <a href={`tel:${business.phoneE164}`}>Call {business.phoneDisplay}</a>
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+        </div>
+      </div>
+      <div className="close__lines" aria-hidden="true">
+        <div className="wrap">
+          <span className="close__label">Open for business</span>
+          <div className="close__tracks">
+            {(route ? [route.color] : (["blue", "orange", "green"] as const)).map((c) => (
+              <i key={c} data-line={c} />
+            ))}
+            <b className="close__cap" />
           </div>
         </div>
       </div>

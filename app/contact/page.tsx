@@ -1,8 +1,8 @@
-import { ChatIcon } from "@/components/Icons";
+import { FirstMessage } from "@/components/FirstMessage";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { SetupPlanner } from "@/components/SetupPlanner";
-import { getBusiness, getIntake } from "@/lib/content";
+import { Poster } from "@/components/Poster";
+import { getBusiness, getIntake, getRoutes, getStations } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 
@@ -15,7 +15,12 @@ export const metadata = pageMetadata({
 });
 
 export default async function ContactPage() {
-  const [business, intake] = await Promise.all([getBusiness(), getIntake()]);
+  const [business, intake, routes, stations] = await Promise.all([
+    getBusiness(),
+    getIntake(),
+    getRoutes(),
+    getStations(),
+  ]);
   const trail = [
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" },
@@ -37,28 +42,28 @@ export default async function ContactPage() {
       <PageHero
         trail={trail}
         title="Start with a message"
-        lede="WhatsApp is the fastest way to reach us. Send a few lines about your business and we reply with the route that fits and what we need from you."
-      >
-        <a className="btn btn--primary btn--lg" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
-          <ChatIcon />
-          Message us on WhatsApp
-        </a>
-      </PageHero>
+        lede="WhatsApp is the easiest way to reach us. Fill in the blanks below, or write in your own words, and the adviser who reads it replies with the route that fits and what we need from you."
+      />
+      <section className="first first--compact" aria-label="Write your first message">
+        <FirstMessage routes={routes} stations={stations} size="compact" />
+      </section>
 
       <section className="section" id="consultation">
         <div className="wrap twocol">
           <div className="stack-lg">
             <div className="stack">
-              <h2>What to include</h2>
-              <p className="muted">The message we open for you already has these as prompts.</p>
+              <h2>Writing in your own words?</h2>
+              <p className="muted">
+                <a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+                  Open WhatsApp with these prompts
+                </a>{" "}
+                and fill in what you can.
+              </p>
               <ul className="ticks mt-16">
                 {intake.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-            </div>
-            <div className="planner-wrap">
-              <SetupPlanner />
             </div>
           </div>
           <div className="stack">
@@ -88,6 +93,9 @@ export default async function ContactPage() {
               </div>
             </dl>
           </div>
+        </div>
+        <div className="wrap mt-64">
+          <Poster name="kafd-night" focus="60% 45%" />
         </div>
       </section>
     </>

@@ -81,8 +81,12 @@ export interface Testimonial {
   quote: string;
   name: string;
   role?: string;
-  /** Only real, consented quotes. Leave the list empty otherwise. */
+  /** Where the quote comes from, e.g. "Google review". */
   source: string;
+  /** The route the client took, drawn as a roundel beside the name. */
+  line?: Exclude<LineColor, "purple">;
+  /** A placeholder written for the preview. Never shown on the live site. */
+  sample?: boolean;
 }
 
 export interface NavItem {
