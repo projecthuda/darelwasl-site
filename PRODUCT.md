@@ -54,6 +54,9 @@ Visitors compare setup providers on phones and laptops, often forwarded a link o
 - Old site copy (service descriptions, process, FAQ) in `damjanbab/darelwasl` `src/darelwasl/site/templates.clj`.
 - No testimonials, client counts, years in business, or reviews are available. Do not invent any. A testimonials slot exists in `content/testimonials.ts` and renders only when filled with real quotes.
 - Old raster images were generic AI renders (skylines, glowing icons); not reused.
+- Photography (December 2026 upgrade): real photographs of Riyadh from Wikimedia Commons under CC0 and CC BY-SA 4.0, credited on the About page (`lib/photos.ts`). Bank signs are retouched out. Replace or add with the owner's own office and team photos when available.
+- The "Plan your setup" form only composes a WhatsApp message in the visitor's browser. The site still collects nothing; contact stays WhatsApp-first.
+- Authorities are named, never shown by logo, and never described as partners.
 
 ## Product Principles
 

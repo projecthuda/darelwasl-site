@@ -1,4 +1,4 @@
-import type { Business, NavItem } from "./types";
+import type { Authority, Business, MenuGroup, NavItem } from "./types";
 
 export const business: Business = {
   name: "Dar El Wasl",
@@ -24,13 +24,54 @@ export const business: Business = {
     "100% foreign ownership is possible in many activities, but some activities are restricted or have conditions. We confirm yours before you start. General information, not legal advice.",
 };
 
+/** Top-level links. "Services" opens the grouped menu below. */
 export const mainNav: NavItem[] = [
   { href: "/saudi", label: "Setup routes" },
-  { href: "/saudi/activation", label: "Activation" },
-  { href: "/saudi/pro-services", label: "PRO/GRO" },
-  { href: "/saudi/more-services", label: "More services" },
-  { href: "/resources/faqs", label: "FAQ" },
   { href: "/about", label: "About" },
+  { href: "/resources/faqs", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
+
+export const serviceMenu: MenuGroup[] = [
+  {
+    title: "Company setup",
+    items: [
+      { href: "/saudi/foreign-investors", label: "Foreign investor setup", detail: "MISA registration, then your CR" },
+      { href: "/saudi/entrepreneur", label: "Entrepreneur setup", detail: "For founder-led startups" },
+      { href: "/saudi/gcc", label: "GCC national setup", detail: "Straight to commercial registration" },
+      { href: "/saudi", label: "Compare the routes", detail: "Every stop, side by side" },
+    ],
+  },
+  {
+    title: "After setup",
+    items: [
+      { href: "/saudi/activation", label: "Activation", detail: "Address, ZATCA, GOSI, Chamber, portals" },
+      { href: "/saudi/pro-services", label: "PRO/GRO services", detail: "Renewals, portals, visas, company changes" },
+    ],
+  },
+  {
+    title: "Connecting services",
+    items: [
+      {
+        href: "/saudi/more-services#attestation-translation",
+        label: "Attestation and translation",
+        detail: "Legalised documents, Arabic translation",
+      },
+      { href: "/saudi/more-services#trademarks", label: "Trademark registration", detail: "Filing and renewals" },
+      { href: "/saudi/more-services#residency", label: "Investor and premium residency", detail: "Where a pathway fits" },
+    ],
+  },
+];
+
+export const authorities: Authority[] = [
+  { name: "Ministry of Investment", nameAr: "وزارة الاستثمار", short: "MISA", what: "Investment registration" },
+  { name: "Ministry of Commerce", nameAr: "وزارة التجارة", what: "Commercial registration" },
+  { name: "Zakat, Tax and Customs Authority", nameAr: "هيئة الزكاة والضريبة والجمارك", short: "ZATCA", what: "Zakat and tax" },
+  { name: "Social Insurance", nameAr: "التأمينات الاجتماعية", short: "GOSI", what: "Employee registration" },
+  { name: "Chamber of Commerce", nameAr: "الغرفة التجارية", what: "Membership" },
+  { name: "Qiwa", nameAr: "قوى", what: "Labour services" },
+  { name: "National Address", nameAr: "العنوان الوطني", short: "SPL", what: "Company address" },
+  { name: "Saudi Authority for Intellectual Property", nameAr: "الهيئة السعودية للملكية الفكرية", short: "SAIP", what: "Trademarks" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
@@ -58,6 +99,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/contact", label: "Contact" },
       { href: "/resources/faqs", label: "FAQ" },
       { href: "/privacy", label: "Privacy" },
+      { href: "/about#photo-credits", label: "Photo credits" },
     ],
   },
 ];

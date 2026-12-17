@@ -30,13 +30,13 @@ export function pageMetadata({
       description,
       siteName: business.name,
       locale: "en_US",
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: `${business.name}: business setup in Saudi Arabia` }],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${business.name}: business setup in Saudi Arabia` }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/og.png"],
+      images: ["/og.jpg"],
     },
   };
 }
@@ -51,7 +51,7 @@ export function organizationGraph() {
       alternateName: business.alternateNames,
       url: business.url,
       logo: `${business.url}/logo-full.svg`,
-      image: `${business.url}/og.png`,
+      image: `${business.url}/og.jpg`,
       description: business.description,
       telephone: business.phoneE164,
       email: business.email,

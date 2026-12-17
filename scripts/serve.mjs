@@ -5,7 +5,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 const root = path.resolve(process.argv[2] || "out");
 const port = Number(process.argv[3] || 4321);
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".json": "application/json", ".ico": "image/x-icon" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".json": "application/json", ".ico": "image/x-icon", ".avif": "image/avif", ".webp": "image/webp", ".jpg": "image/jpeg" };
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split("?")[0]);
   const candidates = [url, `${url}.html`, path.join(url, "index.html")];

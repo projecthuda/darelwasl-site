@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1f2147",
+  themeColor: "#10122b",
   width: "device-width",
   initialScale: 1,
 };
@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <JsonLd graph={organizationGraph()} />
-        <Header nav={nav.main} name={business.name} />
+        <Header nav={nav.main} services={nav.services} business={business} />
         <main id="main">{children}</main>
         <Footer business={business} groups={nav.footer} />
       </body>

@@ -3,6 +3,8 @@ import type { Business, ConnectingService, Faq, SetupRoute, Station, Testimonial
 import { sharedStations } from "@/lib/geometry";
 import { generalMessage, routeMessage, whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon } from "./Icons";
+import { Photo } from "./Photo";
+import type { PhotoName } from "@/lib/photos";
 
 /** Timetable-style comparison of the three routes. */
 export function RouteTimetable({ routes }: { routes: SetupRoute[] }) {
@@ -80,7 +82,7 @@ export function RouteTimetable({ routes }: { routes: SetupRoute[] }) {
 }
 
 /** A route's stop count drawn as a short line with its stations. */
-function MiniLine({ route }: { route: SetupRoute }) {
+export function MiniLine({ route }: { route: SetupRoute }) {
   return (
     <span className="mini-line" data-line={route.color}>
       <span className="mini-line__track" aria-hidden="true">
@@ -204,20 +206,23 @@ export function CtaBand({
   route,
   heading = "Tell us your activities and ownership. We'll map your route.",
   body = "Send a WhatsApp message with a few lines about your business. We reply with the route that fits and what we need from you.",
+  photo = "kingdom-sunset",
 }: {
   business: Business;
   route?: SetupRoute;
   heading?: string;
   body?: string;
+  photo?: PhotoName;
 }) {
   const href = whatsappLink(route ? routeMessage(route) : generalMessage);
   return (
-    <section className="section section--navy" aria-labelledby="cta-h">
+    <section className="cta-band" aria-labelledby="cta-h">
+      <Photo name={photo} sizes="100vw" decorative className="cta-band__bg" focus="60% 45%" />
       <div className="wrap cta">
         <h2 id="cta-h">{heading}</h2>
         <div className="cta__side">
           <p>{body}</p>
-          <a className="btn btn--on-navy btn--lg" href={href} target="_blank" rel="noopener">
+          <a className="btn btn--light btn--lg" href={href} target="_blank" rel="noopener">
             <ChatIcon />
             {route ? "Send this route on WhatsApp" : "Message us on WhatsApp"}
           </a>

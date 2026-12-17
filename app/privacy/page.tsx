@@ -24,7 +24,9 @@ export default async function PrivacyPage() {
         <div className="wrap prose">
           <h2>This website</h2>
           <p>
-            This website does not use cookies, analytics or advertising trackers, and it has no forms. Our hosting
+            This website does not use cookies, analytics or advertising trackers. The &ldquo;Plan your setup&rdquo; form sends
+            nothing to us and stores nothing: it only opens WhatsApp with your answers filled in, and you choose whether
+            to send them. Our hosting
             provider may keep standard server logs, such as IP addresses and the pages requested, for security and
             reliability.
           </p>

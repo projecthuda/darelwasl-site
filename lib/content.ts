@@ -2,7 +2,7 @@
  * The only door between pages and content. Today it reads local files;
  * to move to a CMS, reimplement these functions (they are already async).
  */
-import { business, footerNav, mainNav } from "@/content/site";
+import { authorities, business, footerNav, mainNav, serviceMenu } from "@/content/site";
 import { routes, stations } from "@/content/routes";
 import {
   activation,
@@ -16,7 +16,8 @@ import { testimonials } from "@/content/testimonials";
 import type { SetupRoute, Station } from "@/content/types";
 
 export const getBusiness = async () => business;
-export const getNav = async () => ({ main: mainNav, footer: footerNav });
+export const getNav = async () => ({ main: mainNav, services: serviceMenu, footer: footerNav });
+export const getAuthorities = async () => authorities;
 export const getRoutes = async () => routes;
 export const getRoute = async (slug: string) => routes.find((r) => r.slug === slug);
 export const getStations = async () => stations;
@@ -33,4 +34,4 @@ export function stopsFor(route: SetupRoute, all: Record<string, Station>): Stati
 }
 
 /** Last time content was reviewed. Feeds the sitemap. */
-export const CONTENT_UPDATED = "2026-12-15";
+export const CONTENT_UPDATED = "2026-12-17";

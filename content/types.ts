@@ -89,3 +89,20 @@ export interface NavItem {
   href: string;
   label: string;
 }
+
+export interface MenuItem extends NavItem {
+  detail: string;
+}
+
+export interface MenuGroup {
+  title: string;
+  items: MenuItem[];
+}
+
+/** A government body we file with. Listed by name only: no logos, no claim of partnership. */
+export interface Authority {
+  name: string;
+  nameAr: string;
+  short?: string;
+  what: string;
+}

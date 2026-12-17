@@ -50,6 +50,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
     <>
       <JsonLd graph={[routeServiceGraph(route), breadcrumbGraph(trail)]} />
       <PageHero
+        photo={route.slug === "entrepreneur" ? "kafd-metro" : "kafd-night"}
+        focus={route.slug === "gcc" ? "30% 40%" : undefined}
         trail={trail}
         title={route.title}
         lede={route.summary}

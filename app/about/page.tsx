@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
 import { getBusiness, getHowWeWork } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
+import { photos } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "About Dar El Wasl | Business Setup in Riyadh",
@@ -35,6 +36,7 @@ export default async function AboutPage() {
     <>
       <JsonLd graph={[breadcrumbGraph(trail)]} />
       <PageHero
+        photo="kafd-metro"
         trail={trail}
         title="We turn Saudi setup into a clear plan"
         lede="Dar El Wasl is based in Riyadh and works across Saudi Arabia. We take the inputs, set the sequence, and hand you something you can act on, in English, Arabic or Urdu."
@@ -77,6 +79,31 @@ export default async function AboutPage() {
               <li key={p.title}>
                 <h3>{p.title}</h3>
                 <p>{p.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tint" id="photo-credits" aria-labelledby="credits-h">
+        <div className="wrap wrap--narrow">
+          <h2 id="credits-h">Photo credits</h2>
+          <p className="muted mt-16">
+            Photographs of Riyadh used on this site, from Wikimedia Commons. Our thanks to the photographers.
+          </p>
+          <ul className="credits mt-24">
+            {Object.values(photos).map(({ credit }) => (
+              <li key={credit.source}>
+                <strong>
+                  <a href={credit.source} rel="noopener">
+                    {credit.title}
+                  </a>
+                </strong>{" "}
+                by {credit.author}, licensed{" "}
+                <a href={credit.licenceUrl} rel="license noopener">
+                  {credit.licence}
+                </a>
+                . {credit.changes}
               </li>
             ))}
           </ul>

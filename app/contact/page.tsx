@@ -1,6 +1,7 @@
 import { ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { SetupPlanner } from "@/components/SetupPlanner";
 import { getBusiness, getIntake } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
@@ -46,14 +47,19 @@ export default async function ContactPage() {
 
       <section className="section" id="consultation">
         <div className="wrap twocol">
-          <div className="stack">
-            <h2>What to include</h2>
-            <p className="muted">The message we open for you already has these as prompts.</p>
-            <ul className="ticks mt-16">
-              {intake.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
+          <div className="stack-lg">
+            <div className="stack">
+              <h2>What to include</h2>
+              <p className="muted">The message we open for you already has these as prompts.</p>
+              <ul className="ticks mt-16">
+                {intake.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="planner-wrap">
+              <SetupPlanner />
+            </div>
           </div>
           <div className="stack">
             <h2>Other ways to reach us</h2>

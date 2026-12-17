@@ -51,7 +51,7 @@ A plain `npm run build` is the production build for the domain root.
 
 ## SEO built in
 
-- A unique title, description and self-referencing canonical on every page, plus Open Graph and Twitter cards (`public/og.png`).
+- A unique title, description and self-referencing canonical on every page, plus Open Graph and Twitter cards (`public/og.jpg`).
 - `sitemap.xml` and `robots.txt` are generated at build time. robots.txt allows all crawlers, including AI assistants.
 - JSON-LD structured data: Organization + ProfessionalService (name, phone, email, city, languages), WebSite, a Service for each route and service page, BreadcrumbList, and FAQPage. FAQPage is only on pages that show those questions.
 - `public/llms.txt`: a plain summary for AI assistants.
@@ -75,5 +75,6 @@ The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), 
 
 ```bash
 node scripts/serve.mjs out 4321 &
-node scripts/og.mjs     # writes public/og.png from the live map
+node scripts/images.mjs # builds the responsive photo set in public/img
+node scripts/og.mjs     # writes public/og.jpg, the share card
 ```

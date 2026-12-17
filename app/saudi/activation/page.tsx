@@ -28,7 +28,7 @@ export default async function ActivationPage() {
           breadcrumbGraph(trail),
         ]}
       />
-      <PageHero trail={trail} title={a.lead} lede={a.intro} />
+      <PageHero trail={trail} title={a.lead} lede={a.intro} photo="kafd-metro" />
 
       <section className="section">
         <div className="wrap twocol">

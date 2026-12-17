@@ -31,6 +31,7 @@ export default async function MoreServicesPage() {
         ]}
       />
       <PageHero
+        photo="kafd-metro"
         trail={trail}
         title="Connecting services for your Saudi company"
         lede="Services you can add during setup or at any point after you open: document attestation and translation, trademark registration, and investor or premium residency."
