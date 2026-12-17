@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
 import { getBusiness, getHowWeWork } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
+import { independenceLine, logos } from "@/lib/logos";
 import { photos } from "@/lib/photos";
 
 export const metadata = pageMetadata({
@@ -23,7 +24,7 @@ const principles = [
   { title: "Clarity and sequencing", detail: "The correct order reduces delays and rework." },
   { title: "Written and reviewable", detail: "Requirements you can check, and clear next steps." },
   { title: "Honest timelines", detail: "Timelines and deliverables are confirmed once we review your inputs and scope." },
-  { title: "Specialists when needed", detail: "We coordinate specialist opinions through licensed partners when your case needs them." },
+  { title: "Specialists when needed", detail: "We bring in a licensed specialist when your case needs a specialist opinion." },
 ];
 
 export default async function AboutPage() {
@@ -59,11 +60,13 @@ export default async function AboutPage() {
           <div className="section-head">
             <h2>How an engagement runs</h2>
           </div>
-          <ol className="strip strip--narrow">
-            {steps.map((s, i) => (
-              <li key={s.title} data-line="none">
-                <h3>{s.title}</h3>
-                <p>{s.detail}</p>
+          <ol className="steps steps--cols">
+            {steps.map((s) => (
+              <li key={s.title}>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.detail}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -105,6 +108,24 @@ export default async function AboutPage() {
                   {credit.licence}
                 </a>
                 . {credit.changes}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" id="logo-credits" aria-labelledby="logo-credits-h">
+        <div className="wrap wrap--narrow">
+          <h2 id="logo-credits-h">Logos on this site</h2>
+          <p className="muted mt-16">{independenceLine} Each is shown as its owner publishes it, trimmed only of empty margin.</p>
+          <ul className="credits mt-24">
+            {Object.values(logos).map((l) => (
+              <li key={l.id}>
+                <strong>{l.name}</strong>, from{" "}
+                <a href={l.source} rel="noopener">
+                  {l.publisher}
+                </a>
+                .
               </li>
             ))}
           </ul>

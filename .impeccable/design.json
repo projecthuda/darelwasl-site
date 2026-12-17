@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-17T18:05:26+00:00",
+ "generatedAt": "2026-12-17T19:18:58+00:00",
  "title": "Design System: Dar El Wasl",
  "extensions": {
   "colorMeta": {
@@ -10,14 +10,14 @@
     "canonical": "#1f2147",
     "oklch": "oklch(26.8% 0.070 278)",
     "tonalRamp": [
-     "#08081c",
-     "#1b1d41",
-     "#36395e",
-     "#53587b",
-     "#767b9c",
-     "#9b9fbd",
-     "#c1c5e0",
-     "#eaedff"
+     "#080918",
+     "#1c1e3a",
+     "#33365c",
+     "#4f547f",
+     "#7176a3",
+     "#969bc3",
+     "#bec2dd",
+     "#eceef8"
     ]
    },
    "ink-2": {
@@ -26,14 +26,14 @@
     "canonical": "#44476d",
     "oklch": "oklch(41.2% 0.063 280)",
     "tonalRamp": [
-     "#08091b",
-     "#1d1e3b",
-     "#37395c",
-     "#54577c",
-     "#767a9d",
-     "#9b9fc0",
-     "#c1c5e3",
-     "#ebedfe"
+     "#090a17",
+     "#1d1f38",
+     "#343759",
+     "#51547b",
+     "#7277a0",
+     "#979bc0",
+     "#bfc2db",
+     "#eceef7"
     ]
    },
    "ink-3": {
@@ -42,14 +42,14 @@
     "canonical": "#62658a",
     "oklch": "oklch(51.9% 0.058 281)",
     "tonalRamp": [
-     "#090919",
-     "#1e1f37",
-     "#383a57",
-     "#55577a",
-     "#777a9e",
-     "#9b9fc0",
-     "#c1c5e4",
-     "#ebedfc"
+     "#090a16",
+     "#1e1f36",
+     "#353757",
+     "#525478",
+     "#73779d",
+     "#989bbd",
+     "#c0c2d9",
+     "#edeef6"
     ]
    },
    "ink-hover": {
@@ -58,14 +58,14 @@
     "canonical": "#33366e",
     "oklch": "oklch(36.1% 0.095 278)",
     "tonalRamp": [
-     "#070722",
-     "#1a1a49",
-     "#33366e",
-     "#50558b",
-     "#7279ab",
-     "#979ecc",
-     "#bec4ed",
-     "#eaedff"
+     "#08081d",
+     "#1b1c43",
+     "#313468",
+     "#4c518c",
+     "#6d74b2",
+     "#929ad1",
+     "#bcc1e6",
+     "#ebeefc"
     ]
    },
    "paper": {
@@ -76,11 +76,11 @@
     "tonalRamp": [
      "#0b0b0b",
      "#222222",
-     "#3d3d3d",
-     "#5b5b5b",
-     "#7d7d7d",
-     "#a1a1a1",
-     "#c7c7c7",
+     "#3a3a3a",
+     "#585858",
+     "#7a7a7a",
+     "#9e9e9e",
+     "#c4c4c4",
      "#eeeeee"
     ]
    },
@@ -91,13 +91,29 @@
     "oklch": "oklch(96.5% 0.007 277)",
     "tonalRamp": [
      "#0b0b0c",
-     "#212123",
-     "#3d3d3f",
-     "#5a5b5d",
-     "#7c7d80",
-     "#a0a1a5",
-     "#c6c7cb",
-     "#eeeef0"
+     "#212124",
+     "#3a3a3e",
+     "#57585c",
+     "#797a7e",
+     "#9d9ea2",
+     "#c3c4c6",
+     "#eeeeef"
+    ]
+   },
+   "row-tint": {
+    "role": "neutral",
+    "displayName": "Row Tint",
+    "canonical": "#fafbfd",
+    "oklch": "oklch(98.8% 0.003 265)",
+    "tonalRamp": [
+     "#0b0b0c",
+     "#212223",
+     "#3a3a3c",
+     "#57585a",
+     "#797a7c",
+     "#9d9ea0",
+     "#c3c4c5",
+     "#eeeeef"
     ]
    },
    "rule": {
@@ -106,14 +122,14 @@
     "canonical": "#e3e4ee",
     "oklch": "oklch(92.1% 0.014 282)",
     "tonalRamp": [
-     "#0b0b0d",
-     "#212124",
-     "#3c3d41",
-     "#5a5a60",
-     "#7c7d83",
-     "#a0a1a8",
-     "#c6c6cf",
-     "#eeeef2"
+     "#0b0b0e",
+     "#212127",
+     "#393a41",
+     "#565760",
+     "#797982",
+     "#9d9ea6",
+     "#c3c4c9",
+     "#eeeef0"
     ]
    },
    "rule-2": {
@@ -123,29 +139,13 @@
     "oklch": "oklch(86.6% 0.020 276)",
     "tonalRamp": [
      "#0a0b0f",
-     "#202126",
-     "#3b3d43",
-     "#595a62",
-     "#7b7d86",
-     "#9ea1ac",
-     "#c4c7d4",
-     "#edeef3"
-    ]
-   },
-   "unlit": {
-    "role": "neutral",
-    "displayName": "Unlit Track",
-    "canonical": "#d8dae6",
-    "oklch": "oklch(89.0% 0.017 278)",
-    "tonalRamp": [
-     "#0a0b0e",
-     "#212125",
-     "#3c3d42",
-     "#595a61",
-     "#7b7d85",
-     "#9fa1aa",
-     "#c5c6d2",
-     "#edeef2"
+     "#202129",
+     "#383a44",
+     "#555763",
+     "#777a86",
+     "#9b9ea9",
+     "#c2c4cb",
+     "#eeeef1"
     ]
    },
    "night": {
@@ -154,14 +154,30 @@
     "canonical": "#10122b",
     "oklch": "oklch(19.6% 0.050 277)",
     "tonalRamp": [
+     "#090a15",
+     "#1d2033",
+     "#343853",
+     "#515674",
+     "#737898",
+     "#979db9",
+     "#bfc3d6",
+     "#edeef5"
+    ]
+   },
+   "night-edge": {
+    "role": "neutral",
+    "displayName": "Night Edge",
+    "canonical": "#2c2f55",
+    "oklch": "oklch(32.2% 0.067 278)",
+    "tonalRamp": [
      "#080a18",
-     "#1c1f38",
-     "#373b54",
-     "#555971",
-     "#787c92",
-     "#9da0b4",
-     "#c3c6d7",
-     "#ebeefa"
+     "#1c1f39",
+     "#33375b",
+     "#4f547d",
+     "#7177a2",
+     "#969bc2",
+     "#bec2dc",
+     "#eceef8"
     ]
    },
    "on-night": {
@@ -172,11 +188,11 @@
     "tonalRamp": [
      "#0b0b0b",
      "#222222",
-     "#3d3d3d",
-     "#5b5b5b",
-     "#7d7d7d",
-     "#a1a1a1",
-     "#c7c7c7",
+     "#3a3a3a",
+     "#585858",
+     "#7a7a7a",
+     "#9e9e9e",
+     "#c4c4c4",
      "#eeeeee"
     ]
    },
@@ -187,13 +203,29 @@
     "oklch": "oklch(83.3% 0.039 281)",
     "tonalRamp": [
      "#0a0a12",
-     "#20212b",
-     "#3b3c4a",
-     "#58596a",
-     "#797c90",
-     "#9d9fb8",
-     "#c2c5e1",
-     "#eceef8"
+     "#1f2030",
+     "#37384e",
+     "#54566e",
+     "#767892",
+     "#9a9db3",
+     "#c1c3d2",
+     "#edeef4"
+    ]
+   },
+   "on-night-3": {
+    "role": "neutral",
+    "displayName": "Night Dim",
+    "canonical": "#a9acce",
+    "oklch": "oklch(75.3% 0.049 281)",
+    "tonalRamp": [
+     "#090a14",
+     "#1e1f33",
+     "#363852",
+     "#535573",
+     "#757797",
+     "#999cb8",
+     "#c1c2d6",
+     "#edeef5"
     ]
    },
    "focus-night": {
@@ -202,94 +234,62 @@
     "canonical": "#9cc7ff",
     "oklch": "oklch(81.9% 0.092 255)",
     "tonalRamp": [
-     "#020b1c",
-     "#112238",
-     "#283e5a",
-     "#425c7f",
-     "#5f7fa9",
-     "#7ea4d5",
-     "#a2caff",
-     "#e4f0ff"
+     "#010b1c",
+     "#072142",
+     "#173b67",
+     "#33598a",
+     "#547cb0",
+     "#7ea1cf",
+     "#afc6e5",
+     "#e7effb"
     ]
    },
    "blue": {
     "role": "secondary",
-    "displayName": "Foreign Investor Blue",
+    "displayName": "Write-in Blue",
     "canonical": "#0b6bcb",
     "oklch": "oklch(53.3% 0.169 255)",
     "tonalRamp": [
-     "#000b20",
+     "#000b1f",
      "#002147",
-     "#013c78",
-     "#0559ac",
-     "#2d7dda",
-     "#5fa4f9",
-     "#a2cbff",
+     "#003974",
+     "#0256a8",
+     "#227adb",
+     "#5ca1f5",
+     "#9cc7ff",
      "#e4f0ff"
     ]
    },
    "orange": {
-    "role": "secondary",
+    "role": "tertiary",
     "displayName": "Entrepreneur Orange",
     "canonical": "#d45f0c",
     "oklch": "oklch(62.2% 0.167 47)",
     "tonalRamp": [
-     "#190500",
-     "#3b1400",
-     "#642903",
-     "#923e00",
-     "#c5580c",
-     "#ee7f42",
-     "#ffb38e",
-     "#ffeae0"
+     "#180500",
+     "#3a1501",
+     "#612701",
+     "#8e3c02",
+     "#c35501",
+     "#e5804a",
+     "#f6b291",
+     "#feeae0"
     ]
    },
    "green": {
-    "role": "secondary",
+    "role": "tertiary",
     "displayName": "GCC Green",
     "canonical": "#00875a",
     "oklch": "oklch(55.1% 0.122 161)",
     "tonalRamp": [
      "#000f07",
-     "#012919",
-     "#03492f",
-     "#016c47",
-     "#269266",
-     "#5eb68c",
-     "#8fdbb4",
-     "#d6f8e5"
-    ]
-   },
-   "purple": {
-    "role": "secondary",
-    "displayName": "Circle Line Purple",
-    "canonical": "#7b3fa0",
-    "oklch": "oklch(48.7% 0.157 310)",
-    "tonalRamp": [
-     "#150022",
-     "#34004d",
-     "#541e72",
-     "#753b9a",
-     "#9862bc",
-     "#ba8adc",
-     "#deb3fe",
-     "#f5e9ff"
-    ]
-   },
-   "purple-night": {
-    "role": "secondary",
-    "displayName": "Circle Line Purple on Night",
-    "canonical": "#a46bc7",
-    "oklch": "oklch(62.5% 0.146 311)",
-    "tonalRamp": [
-     "#150021",
-     "#310d44",
-     "#502768",
-     "#72428e",
-     "#9862ba",
-     "#bd88df",
-     "#dfb2fe",
-     "#f6e9ff"
+     "#002a19",
+     "#03462d",
+     "#066945",
+     "#189062",
+     "#5db38a",
+     "#9ed2b6",
+     "#e1f4e9"
     ]
    },
    "wa": {
@@ -300,43 +300,43 @@
     "tonalRamp": [
      "#000f0c",
      "#012823",
-     "#034840",
-     "#016a5f",
-     "#378e82",
-     "#68b1a6",
-     "#96d6cb",
-     "#d9f6f0"
+     "#02453d",
+     "#00675c",
+     "#2b8c7f",
+     "#64aea3",
+     "#a1cfc7",
+     "#e2f3ef"
     ]
    },
    "wa-2": {
     "role": "tertiary",
-    "displayName": "Send Teal Pressed",
+    "displayName": "Send Teal Deep",
     "canonical": "#0a6157",
     "oklch": "oklch(44.4% 0.076 182)",
     "tonalRamp": [
      "#000f0c",
-     "#002823",
-     "#034840",
-     "#1b685e",
-     "#4c8b81",
-     "#77aea4",
-     "#a3d3ca",
-     "#dcf5f0"
+     "#022823",
+     "#00453d",
+     "#13665c",
+     "#3f897e",
+     "#6faca2",
+     "#a7cdc6",
+     "#e4f2ef"
     ]
    }
   },
   "typographyMeta": {
    "display": {
     "displayName": "Display",
-    "purpose": "The closing band heading and the default H1."
+    "purpose": "The default H1 and the close's heading."
    },
    "page-title": {
     "displayName": "Page title",
-    "purpose": "Inner page hero H1, max 22ch."
+    "purpose": "Inner page H1s, max 22ch."
    },
    "message": {
     "displayName": "Message",
-    "purpose": "The first-message sentence form on the home page, set larger than the H1 above it."
+    "purpose": "The first-message sentence form on the home page, the largest type there."
    },
    "message-compact": {
     "displayName": "Message compact",
@@ -348,7 +348,7 @@
    },
    "quote-lead": {
     "displayName": "Quote lead",
-    "purpose": "The first review in the reviews section, max 34ch."
+    "purpose": "The first review, max 34ch."
    },
    "offer": {
     "displayName": "Offer",
@@ -356,47 +356,78 @@
    },
    "title": {
     "displayName": "Title",
-    "purpose": "H3s, connecting-service titles, the network map route head."
+    "purpose": "H3s, connecting-service titles, the privacy page's H2s."
    },
    "lede": {
     "displayName": "Lede",
-    "purpose": "The paragraph under a section heading, Ink Slate, max 60ch."
+    "purpose": "The paragraph under a section or page heading, Ink Slate, max 60ch."
+   },
+   "close-lede": {
+    "displayName": "Close lede",
+    "purpose": "The paragraph in the night close, Night Mist, max 52ch."
+   },
+   "wordmark": {
+    "displayName": "Wordmark",
+    "purpose": "The firm's name beside the mark in the header and footer."
+   },
+   "quote": {
+    "displayName": "Quote",
+    "purpose": "Reviews after the first."
+   },
+   "row-title": {
+    "displayName": "Row title",
+    "purpose": "Headings of ruled rows: numbered steps, promises; FAQ questions and contact values at 500."
    },
    "body": {
     "displayName": "Body",
-    "purpose": "Running text, max 68ch."
+    "purpose": "Running text, max 68ch; table route names at 600, close contact values at 500."
    },
    "item-title": {
     "displayName": "Item title",
-    "purpose": "Headings of items inside lists and grids: stops, steps, subheads, menu asides."
+    "purpose": "Subheads, the logo band heading, menu aside heading; compact steps at 650, table step names at 550."
+   },
+   "label-lg": {
+    "displayName": "Label large",
+    "purpose": "Large buttons."
    },
    "label": {
     "displayName": "Label",
-    "purpose": "Buttons; nav links use the size at weight 450 (550 when current)."
+    "purpose": "Buttons; nav links at 450 (550 current); step numbers and footer headings at 600."
+   },
+   "label-sm": {
+    "displayName": "Label small",
+    "purpose": "Small buttons."
    },
    "small": {
     "displayName": "Small",
-    "purpose": "Stop details, notes, the reassurance line under the send button."
+    "purpose": "Footer, notes, reassurance line, compact step descriptions, breadcrumbs, attributions."
    },
    "caption": {
     "displayName": "Caption",
-    "purpose": "Poster captions, timetable who-it-is-for lines, the legal line; route band stop names at 450."
+    "purpose": "Poster captions, table who-lines and summaries, menu details, close contact labels, footer legal line."
    },
-   "stop-number": {
-    "displayName": "Stop number",
-    "purpose": "The ordinal inside a 28px stop ring."
+   "fine-print": {
+    "displayName": "Fine print",
+    "purpose": "The independence line under logos, disclaimers, the phone table foot; the floor for all text."
+   },
+   "table-head-compact": {
+    "displayName": "Table head compact",
+    "purpose": "Comparison table route names under 700px only; the one size below the floor."
+   },
+   "share-title": {
+    "displayName": "Share title",
+    "purpose": "The 1200x630 Open Graph image's name line and offer line, fixed pixels."
+   },
+   "share-message": {
+    "displayName": "Share message",
+    "purpose": "The 1200x630 Open Graph image's sentence, fixed pixels."
    }
   },
   "shadows": [
    {
     "name": "lift",
     "value": "0 24px 48px -28px rgb(16 18 43 / 0.45)",
-    "purpose": "The one elevation: the services menu panel and the phone navigation, menus that open over the page."
-   },
-   {
-    "name": "terminal-ring",
-    "value": "0 0 0 3px #ffffff, 0 0 0 5.5px #7b3fa0",
-    "purpose": "Not elevation: draws the purple outer ring on a route’s final stop in stop strips, where the circle line begins."
+    "purpose": "The one elevation: the services menu panel and the phone navigation sheet, menus that open over the page."
    }
   ],
   "focus": [
@@ -408,12 +439,12 @@
    {
     "name": "focus-night",
     "value": "3px solid #9cc7ff, offset 3px",
-    "purpose": "Focus on night fields: PRO/GRO section, close, footer."
+    "purpose": "Focus on night bands: PRO/GRO section, close, footer."
    },
    {
     "name": "focus-blank",
-    "value": "3px solid var(--c), offset 6px, 6px corners",
-    "purpose": "A sentence blank, ringed in its route colour."
+    "value": "3px solid #0b6bcb, offset 6px, 6px corners",
+    "purpose": "A sentence blank in the first-message form, ringed whole."
    }
   ],
   "motion": [
@@ -425,45 +456,64 @@
    {
     "name": "state",
     "value": "160ms",
-    "purpose": "Button, picker and chevron state changes."
+    "purpose": "Button colour changes and the services chevron turning."
+   },
+   {
+    "name": "press",
+    "value": "translateY(1px)",
+    "purpose": "A button on active."
    },
    {
     "name": "menu-drop",
     "value": "180ms, from 6px above and transparent",
-    "purpose": "Services panel opening."
+    "purpose": "The services panel opening."
    },
    {
     "name": "faq-turn",
     "value": "220ms",
-    "purpose": "FAQ chevron turning over."
-   },
-   {
-    "name": "route-draw",
-    "value": "1000ms scaleX from the start edge (scaleY on phones); stops light 420ms, staggered 85ms from 140ms",
-    "purpose": "Signature: the line under the sentence redraws when the visitor changes who they are."
-   },
-   {
-    "name": "map-draw",
-    "value": "1100ms stroke-dashoffset; stops light 380ms, staggered 120ms from 150ms",
-    "purpose": "The selected line drawing on the network map."
+    "purpose": "The FAQ chevron turning over."
    },
    {
     "name": "reduced-motion",
-    "value": "durations 0.01ms; final state shown",
-    "purpose": "Lines appear drawn and stops lit."
+    "value": "durations 0.01ms; smooth scrolling off",
+    "purpose": "Every motion lands on its final state at once."
    }
   ],
   "breakpoints": [
+   {
+    "name": "route-aside-tight",
+    "value": "400px"
+   },
+   {
+    "name": "logo-tiles-two-up",
+    "value": "480px"
+   },
+   {
+    "name": "send-full-width",
+    "value": "560px"
+   },
    {
     "name": "phone-header",
     "value": "600px"
    },
    {
-    "name": "route-band-vertical",
-    "value": "899px"
+    "name": "logo-cells-two-up",
+    "value": "640px"
    },
    {
-    "name": "columns-stack",
+    "name": "table-phone",
+    "value": "700px"
+   },
+   {
+    "name": "logo-band-two-up",
+    "value": "760px"
+   },
+   {
+    "name": "twocol-stack",
+    "value": "860px"
+   },
+   {
+    "name": "layouts-stack",
     "value": "900px"
    },
    {
@@ -471,8 +521,12 @@
     "value": "1060px"
    },
    {
-    "name": "network-map",
+    "name": "logo-band-shrink",
     "value": "1100px"
+   },
+   {
+    "name": "services-hover",
+    "value": "1181px"
    }
   ]
  },
@@ -481,95 +535,104 @@
    "name": "Primary Button",
    "kind": "button",
    "refersTo": "button-primary",
-   "description": "Navy capsule for chrome actions, including the header WhatsApp pill.",
-   "html": "<a class=\"ds-btn ds-btn--primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>WhatsApp us</a>",
-   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn--primary{background:var(--ink, #1f2147);color:var(--paper, #ffffff)} .ds-btn--primary:hover{background:#33366e;border-color:#33366e} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-btn:active{transform:translateY(1px)}"
+   "description": "Navy capsule for chrome actions, including the header WhatsApp pill and menu actions.",
+   "html": "<a class=\"ds-btn ds-btn--primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Message us on WhatsApp</a>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--primary{background:var(--ink, #1f2147);color:var(--paper, #ffffff)} .ds-btn--primary:hover{background:#33366e;border-color:#33366e}"
   },
   {
    "name": "Send Button",
    "kind": "button",
    "refersTo": "button-send",
-   "description": "Teal capsule, only on the action that sends a written message to WhatsApp.",
-   "html": "<button class=\"ds-btn ds-btn--send\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Send this on WhatsApp</button>",
-   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn--send{padding:15px 28px;font-size:1.0625rem;background:var(--wa, #0e7a6e);border-color:var(--wa, #0e7a6e);color:#ffffff} .ds-btn--send:hover{background:var(--wa-2, #0a6157);border-color:var(--wa-2, #0a6157)} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-btn:active{transform:translateY(1px)}"
+   "description": "Teal capsule, large size; only on a button that opens WhatsApp with a written message.",
+   "html": "<button class=\"ds-btn ds-btn--wa ds-btn--lg\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Send this on WhatsApp</button>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--wa{background:var(--wa, #0e7a6e);border-color:var(--wa, #0e7a6e);color:#ffffff} .ds-btn--wa:hover{background:var(--wa-2, #0a6157);border-color:var(--wa-2, #0a6157)} .ds-btn--lg{padding:15px 28px;font-size:1.0625rem}"
   },
   {
    "name": "Ghost Button",
    "kind": "button",
    "refersTo": "button-ghost",
-   "description": "Navy-outlined capsule for secondary actions; hover takes the pale tint.",
-   "html": "<a class=\"ds-btn ds-btn--ghost\" href=\"#\">Compare the three routes</a>",
-   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-btn--ghost{background:transparent;color:var(--ink, #1f2147)} .ds-btn--ghost:hover{background:var(--paper-2, #f2f3f8)} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-btn:active{transform:translateY(1px)}"
-  },
-  {
-   "name": "Line Picker",
-   "kind": "chip",
-   "refersTo": "line-picker",
-   "description": "Capsule toggles with a roundel in the line colour; pressed takes the line border and a 9% tint.",
-   "html": "<div class=\"ds-picker\"><button class=\"ds-pick\" type=\"button\" aria-pressed=\"true\" style=\"--c:#0b6bcb\"><span class=\"ds-roundel\"></span>Foreign investor</button><button class=\"ds-pick\" type=\"button\" aria-pressed=\"false\" style=\"--c:#d45f0c\"><span class=\"ds-roundel\"></span>Entrepreneur</button><button class=\"ds-pick\" type=\"button\" aria-pressed=\"false\" style=\"--c:#00875a\"><span class=\"ds-roundel\"></span>GCC national</button></div>",
-   "css": ".ds-picker{display:flex;flex-wrap:wrap;gap:8px} .ds-pick{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border:1.5px solid var(--rule-2, #cfd2e0);border-radius:999px;background:var(--paper, #ffffff);color:var(--ink-2, #44476d);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:400;cursor:pointer;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1),background-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-pick:hover{border-color:var(--c);color:var(--ink, #1f2147)} .ds-pick[aria-pressed=\"true\"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#ffffff);color:var(--ink, #1f2147);font-weight:500} .ds-pick:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-pick:active{transform:translateY(1px)} .ds-roundel{flex:none;width:16px;height:16px;border-radius:50%;border:4px solid var(--c);background:#ffffff;box-sizing:border-box}"
-  },
-  {
-   "name": "Sentence Form",
-   "kind": "input",
-   "refersTo": "sentence-form",
-   "description": "Signature: the first WhatsApp message as a sentence with blanks underlined in the route colour.",
-   "html": "<p class=\"ds-msg\" style=\"--c:#0b6bcb\">Hello, <label class=\"ds-blank\"><span class=\"ds-blank__val\">I’m a foreign investor</span><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></label> and want to set up a <label class=\"ds-blank ds-blank--type\"><input type=\"text\" placeholder=\"what kind of\" size=\"12\"></label> business in Saudi Arabia.</p>",
-   "css": ".ds-msg{margin:0;max-width:21.5em;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:clamp(1.75rem,0.95rem + 3.4vw,3.5rem);line-height:1.32;font-weight:500;letter-spacing:-0.024em;color:var(--ink, #1f2147)} .ds-blank{position:relative;display:inline-block;cursor:pointer} .ds-blank__val{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:0.075em;text-underline-offset:0.17em;text-decoration-skip-ink:none} .ds-blank:hover .ds-blank__val{text-decoration-thickness:0.11em} .ds-blank svg{display:inline-block;width:0.4em;height:0.4em;margin-inline-start:0.14em;vertical-align:0.14em;color:var(--c)} .ds-blank--type input{margin:0;padding:0 0.04em;border:0;border-bottom:0.075em dashed var(--ink-3, #62658a);border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.12} .ds-blank--type input::placeholder{color:var(--ink-3, #62658a);opacity:1} .ds-blank--type input:not(:placeholder-shown){border-bottom-style:solid;border-bottom-color:var(--c)} .ds-blank--type input:focus{outline:none} .ds-blank:focus-within{outline:3px solid var(--c);outline-offset:6px;border-radius:6px} .ds-blank:active .ds-blank__val{text-decoration-thickness:0.11em}"
-  },
-  {
-   "name": "Route Line",
-   "kind": "custom",
-   "refersTo": "route-band",
-   "description": "Signature: one 6px stroke from first stop to terminal; ticks for a route’s own stops, ink rings where routes meet, a dashed ring for unknown stops.",
-   "html": "<div class=\"ds-band\" style=\"--c:#0b6bcb\"><ol class=\"ds-rline\" style=\"--n:5\"><li data-kind=\"ix\"><span class=\"ds-mark\"></span><span class=\"ds-name\">First call</span></li><li data-kind=\"ix\"><span class=\"ds-mark\"></span><span class=\"ds-name\">Requirements checklist</span></li><li><span class=\"ds-mark\"></span><span class=\"ds-name\">Investment registration</span></li><li data-kind=\"gap\"><span class=\"ds-mark\"></span><span class=\"ds-name\">Your route’s own stops</span></li><li data-kind=\"ix\"><span class=\"ds-mark\"></span><span class=\"ds-name\">Open for business</span></li></ol></div>",
-   "css": ".ds-band{padding:32px 24px;background:var(--paper-2, #f2f3f8);border-top:1px solid var(--rule, #e3e4ee);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-rline{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none} .ds-rline::before{content:\"\";position:absolute;inset-inline:calc(100% / var(--n) / 2);top:9px;height:6px;background:var(--c)} .ds-rline li{position:relative;display:grid;grid-template-rows:24px auto;justify-items:center;gap:10px;padding-inline:4px;text-align:center} .ds-mark{position:relative;z-index:1;width:6px;height:17px;margin-top:9px;background:var(--c)} .ds-rline [data-kind=\"ix\"] .ds-mark,.ds-rline [data-kind=\"gap\"] .ds-mark{width:22px;height:22px;margin-top:1px;border:3.5px solid var(--ink, #1f2147);border-radius:50%;background:var(--paper, #ffffff);box-sizing:border-box} .ds-rline [data-kind=\"gap\"] .ds-mark{border:2.5px dashed var(--ink-3, #62658a);background:var(--paper-2, #f2f3f8)} .ds-name{font-size:0.875rem;font-weight:450;line-height:1.3;color:var(--ink, #1f2147)} .ds-rline [data-kind=\"ix\"] .ds-name{font-weight:600} .ds-rline [data-kind=\"gap\"] .ds-name{color:var(--ink-2, #44476d)} .ds-rline li:hover .ds-name{text-decoration:underline;text-underline-offset:0.22em} .ds-rline li:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;} .ds-rline li:active .ds-mark{transform:scale(0.92)}"
-  },
-  {
-   "name": "Poster",
-   "kind": "card",
-   "refersTo": "poster-caption",
-   "description": "A photo hung flat and square, captioned beneath with place and credit; nothing set on the image.",
-   "html": "<figure class=\"ds-poster\"><div class=\"ds-poster__img\"></div><figcaption><span>KAFD metro station, Riyadh</span><a href=\"#\">Photo: Kolaiel, CC0 1.0</a></figcaption></figure>",
-   "css": ".ds-poster{margin:0;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-poster__img{aspect-ratio:21/9;background:var(--paper-2, #f2f3f8)} .ds-poster figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--rule-2, #cfd2e0);font-size:0.875rem;color:var(--ink-2, #44476d)} .ds-poster a{color:var(--ink-3, #62658a);text-decoration-thickness:1px;text-underline-offset:0.22em} .ds-poster a:hover{text-decoration-thickness:2px} .ds-poster a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-poster a:active{color:var(--ink, #1f2147)}"
+   "description": "Transparent capsule with a navy border for secondary actions; hover takes the pale tint.",
+   "html": "<a class=\"ds-btn ds-btn--ghost\" href=\"#\">Compare all routes</a>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--ghost{background:transparent;color:var(--ink, #1f2147)} .ds-btn--ghost:hover{background:var(--paper-2, #f2f3f8)}"
   },
   {
    "name": "Navigation",
    "kind": "nav",
    "refersTo": "nav-link",
-   "description": "Ink Slate links on white; the current page carries a 3px navy segment under its name.",
-   "html": "<nav class=\"ds-nav\"><a href=\"#\">Services</a><a href=\"#\" aria-current=\"page\">Setup routes</a><a href=\"#\">About</a><a href=\"#\">FAQ</a><a href=\"#\">Contact</a></nav>",
-   "css": ".ds-nav{display:flex;gap:2px;padding:16px 0;background:var(--paper, #ffffff);border-bottom:1px solid var(--rule, #e3e4ee);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-nav a{position:relative;padding:10px 12px;font-size:1rem;font-weight:450;line-height:1.2;color:var(--ink-2, #44476d);text-decoration:none} .ds-nav a:hover{color:var(--ink, #1f2147)} .ds-nav a[aria-current=\"page\"]{color:var(--ink, #1f2147);font-weight:550} .ds-nav a[aria-current=\"page\"]::after{content:\"\";position:absolute;inset-inline:12px;bottom:0;height:3px;background:var(--ink, #1f2147)} .ds-nav a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-nav a:active{color:var(--ink, #1f2147)}"
+   "description": "Header links in Ink Slate; the current page in navy at 550 with a 3px navy segment along its foot.",
+   "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><button class=\"ds-nav__link\" type=\"button\" aria-expanded=\"false\">Services<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><a class=\"ds-nav__link\" href=\"#\" aria-current=\"page\">Setup routes</a><a class=\"ds-nav__link\" href=\"#\">About</a><a class=\"ds-nav__link\" href=\"#\">FAQ</a><a class=\"ds-nav__link\" href=\"#\">Contact</a></nav>",
+   "css": ".ds-nav{display:flex;align-items:center;gap:2px;padding:0 8px;min-height:72px;background:var(--paper, #ffffff);border-bottom:1px solid var(--rule, #e3e4ee);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-nav__link{position:relative;display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:0;background:none;font:inherit;font-size:1rem;font-weight:450;line-height:1.2;color:var(--ink-2, #44476d);text-decoration:none;white-space:nowrap;cursor:pointer} .ds-nav__link svg{width:16px;height:16px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)} .ds-nav__link[aria-expanded=\"true\"] svg{transform:rotate(180deg)} .ds-nav__link:hover{color:var(--ink, #1f2147)} .ds-nav__link[aria-current=\"page\"]{color:var(--ink, #1f2147);font-weight:550} .ds-nav__link[aria-current=\"page\"]::after{content:\"\";position:absolute;inset-inline:12px;bottom:0;height:3px;background:var(--ink, #1f2147)} .ds-nav__link:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-nav__link:active{color:var(--ink, #1f2147)}"
+  },
+  {
+   "name": "Sentence Form",
+   "kind": "input",
+   "refersTo": "sentence-form",
+   "description": "Signature: the visitor's first WhatsApp message as a sentence; blanks underlined in Write-in Blue, the typed blank dashed in Ink Mist while empty.",
+   "html": "<p class=\"ds-msg\">Hello, <label class=\"ds-blank\"><span class=\"ds-blank__val\">I’m a foreign investor</span><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><select aria-label=\"Who you are\"><option>I’m a foreign investor</option><option>I’m an entrepreneur</option><option>I’m a GCC national</option></select></label> and want to set up a <label class=\"ds-blank ds-blank--type\"><input type=\"text\" placeholder=\"what kind of\" size=\"12\" aria-label=\"What kind of business\"></label> business in Saudi Arabia.</p>",
+   "css": ".ds-msg{--c:var(--blue, #0b6bcb);margin:0;max-width:21.5em;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:clamp(1.75rem,0.95rem + 3.4vw,3.5rem);line-height:1.32;font-weight:500;letter-spacing:-0.024em;color:var(--ink, #1f2147)} .ds-blank{position:relative;display:inline-block;max-width:100%;cursor:pointer} .ds-blank__val{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:0.075em;text-underline-offset:0.17em;text-decoration-skip-ink:none} .ds-blank:hover .ds-blank__val{text-decoration-thickness:0.11em} .ds-blank:active .ds-blank__val{text-decoration-thickness:0.11em} .ds-blank > svg{display:inline-block;width:0.56em;height:0.56em;margin-inline-start:0.06em;vertical-align:0.02em;color:var(--c)} .ds-blank select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:1rem;cursor:pointer;appearance:none} .ds-blank:has(select:focus-visible),.ds-blank:has(input:focus-visible){outline:3px solid var(--c);outline-offset:6px;border-radius:6px} .ds-blank--type input{margin:0;padding:0 0.04em;border:0;border-bottom:0.075em solid var(--c);border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.12;field-sizing:content;min-width:4ch;max-width:100%} .ds-blank--type input::placeholder{color:var(--ink-3, #62658a);opacity:1} .ds-blank--type input:placeholder-shown{border-bottom-style:dashed;border-bottom-color:var(--ink-3, #62658a)} .ds-blank--type input:focus{outline:none}"
+  },
+  {
+   "name": "Logo Band",
+   "kind": "custom",
+   "refersTo": "logo-band-cell",
+   "description": "Signature: the authorities' official logos, unaltered, at an even optical height in a ruled 5x2 grid, with the independence line.",
+   "html": "<section class=\"ds-band\"><div class=\"ds-band__head\"><h2>The authorities and portals your company will deal with</h2><p>Logos identify the authorities and platforms involved. Dar El Wasl is an independent consultancy, not affiliated with or endorsed by any of them.</p></div><ul class=\"ds-band__grid\"><li><img class=\"ds-logo\" src=\"/logos/misa.svg\" alt=\"Ministry of Investment (MISA)\" width=\"768\" height=\"230\" data-wide=\"\" style=\"--s:0.714\"></li><li><img class=\"ds-logo\" src=\"/logos/zatca.svg\" alt=\"Zakat, Tax and Customs Authority (ZATCA)\" width=\"210\" height=\"50\" data-wide=\"\" style=\"--s:0.670\"></li><li><img class=\"ds-logo\" src=\"/logos/qiwa.png\" alt=\"Qiwa\" width=\"181\" height=\"160\" style=\"--s:0.966\"></li><li><img class=\"ds-logo\" src=\"/logos/muqeem.svg\" alt=\"Muqeem\" width=\"237\" height=\"130\" style=\"--s:0.846\"></li><li><img class=\"ds-logo\" src=\"/logos/spl.svg\" alt=\"SPL, National Address\" width=\"75\" height=\"44\" style=\"--s:0.859\"></li><li><img class=\"ds-logo\" src=\"/logos/balady.svg\" alt=\"Balady\" width=\"389\" height=\"180\" style=\"--s:0.805\"></li><li><img class=\"ds-logo\" src=\"/logos/hrsd.svg\" alt=\"Ministry of Human Resources and Social Development (HRSD)\" width=\"222\" height=\"71\" data-wide=\"\" style=\"--s:0.727\"></li><li><img class=\"ds-logo\" src=\"/logos/absher-business.png\" alt=\"Absher Business\" width=\"222\" height=\"160\" style=\"--s:1.049\"></li><li><img class=\"ds-logo\" src=\"/logos/jawazat.png\" alt=\"General Directorate of Passports (Jawazat)\" width=\"143\" height=\"160\" style=\"--s:1.150\"></li><li><img class=\"ds-logo\" src=\"/logos/saip.svg\" alt=\"Saudi Authority for Intellectual Property (SAIP)\" width=\"157\" height=\"40\" data-wide=\"\" style=\"--s:0.680\"></li></ul></section>",
+   "css": ".ds-band{--logo-h:64px;--logo-w:196px;padding-top:40px;border-top:1px solid var(--rule, #e3e4ee);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147)} .ds-band__head{display:grid;gap:4px;margin-bottom:24px} .ds-band__head h2{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.4} .ds-band__head p{margin:0;max-width:72ch;font-size:0.9375rem;line-height:1.5;color:var(--ink-2, #44476d)} .ds-band__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--rule, #e3e4ee);border-left:1px solid var(--rule, #e3e4ee)} .ds-band__grid li{display:grid;place-items:center;height:120px;padding:16px 24px;background:var(--paper, #ffffff);border-right:1px solid var(--rule, #e3e4ee);border-bottom:1px solid var(--rule, #e3e4ee)} .ds-logo{display:block;width:auto;height:calc(var(--logo-h, 40px) * var(--s, 1));max-width:100%;object-fit:contain} .ds-logo[data-wide]{width:min(100%, var(--logo-w, 180px));height:auto} @media (max-width:1100px){.ds-band{--logo-h:52px} .ds-band__grid li{height:100px;padding:12px}} @media (max-width:760px){.ds-band{--logo-h:46px} .ds-band__grid{grid-template-columns:repeat(2,minmax(0,1fr))} .ds-band__grid li{height:88px}}"
+  },
+  {
+   "name": "Route Comparison Table",
+   "kind": "custom",
+   "refersTo": "compare-table",
+   "description": "The three routes compared row by row; each column head topped by a 3px rule in its route colour, navy ticks, Ink Mist dashes, zebra rows.",
+   "html": "<div class=\"ds-cmp-wrap\"><table class=\"ds-cmp\"><thead><tr><td class=\"ds-cmp__corner\">Step</td><th scope=\"col\" style=\"--c:#0b6bcb\"><span class=\"ds-cmp__route\">Foreign investor</span><span class=\"ds-cmp__who\">Overseas founders setting up their first Saudi company</span></th><th scope=\"col\" style=\"--c:#d45f0c\"><span class=\"ds-cmp__route\">Entrepreneur</span><span class=\"ds-cmp__who\">Founders and startups using an entrepreneur option</span></th><th scope=\"col\" style=\"--c:#00875a\"><span class=\"ds-cmp__route\">GCC national</span><span class=\"ds-cmp__who\">GCC nationals formalising a Saudi entity</span></th></tr></thead><tbody><tr><th scope=\"row\"><span class=\"ds-cmp__step\">First call</span><span class=\"ds-cmp__sum\">A 15 to 30 minute consultation</span></th><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td></tr><tr><th scope=\"row\"><span class=\"ds-cmp__step\">Investment registration</span><span class=\"ds-cmp__sum\">With the Ministry of Investment (MISA)</span></th><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td class=\"ds-cmp__no\">–</td><td class=\"ds-cmp__no\">–</td></tr><tr><th scope=\"row\"><span class=\"ds-cmp__step\">Commercial registration</span><span class=\"ds-cmp__sum\">Formation, licensing and your CR</span></th><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td></tr></tbody><tfoot><tr><td></td><td><a href=\"#\">Full route</a></td><td><a href=\"#\">Full route</a></td><td><a href=\"#\">Full route</a></td></tr></tfoot></table></div>",
+   "css": ".ds-cmp-wrap{background:var(--paper, #ffffff);border:1px solid var(--rule-2, #cfd2e0);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147)} .ds-cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums} .ds-cmp__corner{width:38%;padding:24px;vertical-align:bottom;font-size:0.875rem;color:var(--ink-3, #62658a)} .ds-cmp thead th{padding:24px 16px;vertical-align:top;text-align:center;font-weight:400;border-top:3px solid var(--c);border-left:1px solid var(--rule, #e3e4ee)} .ds-cmp__route{display:block;font-size:1.125rem;font-weight:600;line-height:1.3;letter-spacing:-0.01em} .ds-cmp__who{display:block;max-width:24ch;margin:6px auto 0;font-size:0.875rem;line-height:1.45;color:var(--ink-3, #62658a)} .ds-cmp tbody th{padding:16px 24px;text-align:start;font-weight:400;border-top:1px solid var(--rule, #e3e4ee)} .ds-cmp__step{display:block;font-size:1.0625rem;font-weight:550;line-height:1.35} .ds-cmp__sum{display:block;margin-top:2px;font-size:0.875rem;line-height:1.45;color:var(--ink-3, #62658a)} .ds-cmp tbody td{padding:12px;text-align:center;vertical-align:middle;border-top:1px solid var(--rule, #e3e4ee);border-left:1px solid var(--rule, #e3e4ee)} .ds-cmp tbody tr:nth-child(even){background:#fafbfd} .ds-tick{display:inline-block;width:24px;height:24px;vertical-align:middle;color:var(--ink, #1f2147)} .ds-cmp__no{color:var(--ink-3, #62658a)} .ds-cmp tfoot td{padding:16px;text-align:center;font-size:0.9375rem;font-weight:500;border-top:1px solid var(--rule-2, #cfd2e0)} .ds-cmp tfoot td + td{border-left:1px solid var(--rule, #e3e4ee)} .ds-cmp a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.22em} .ds-cmp a:hover{text-decoration-thickness:2px} .ds-cmp a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-cmp a:active{color:var(--ink-2, #44476d)}"
+  },
+  {
+   "name": "Numbered Steps",
+   "kind": "custom",
+   "refersTo": "step-row",
+   "description": "A ruled ordered list with the number in the margin; a step that goes to an authority carries equal ruled logo cells under its text.",
+   "html": "<ol class=\"ds-steps\"><li><div><h3>First call</h3><p>A 15 to 30 minute consultation. We confirm your activities, your ownership and the route that fits.</p></div></li><li><div><h3>Investment registration</h3><p>Your investment registration with the Ministry of Investment.</p><ul class=\"ds-cells\"><li><img class=\"ds-logo\" src=\"/logos/misa.svg\" alt=\"Ministry of Investment (MISA)\" width=\"768\" height=\"230\" data-wide=\"\" style=\"--s:0.714\"></li></ul></div></li><li><div><h3>Activation</h3><p>National Address, ZATCA and the government portals set up in order.</p><ul class=\"ds-cells\"><li><img class=\"ds-logo\" src=\"/logos/spl.svg\" alt=\"SPL, National Address\" width=\"75\" height=\"44\" style=\"--s:0.859\"></li><li><img class=\"ds-logo\" src=\"/logos/zatca.svg\" alt=\"Zakat, Tax and Customs Authority (ZATCA)\" width=\"210\" height=\"50\" data-wide=\"\" style=\"--s:0.670\"></li><li><img class=\"ds-logo\" src=\"/logos/qiwa.png\" alt=\"Qiwa\" width=\"181\" height=\"160\" style=\"--s:0.966\"></li><li><img class=\"ds-logo\" src=\"/logos/muqeem.svg\" alt=\"Muqeem\" width=\"237\" height=\"130\" style=\"--s:0.846\"></li></ul></div></li></ol><p class=\"ds-note\">Logos identify the authorities and platforms involved. Dar El Wasl is an independent consultancy, not affiliated with or endorsed by any of them.</p>",
+   "css": ".ds-steps{--logo-h:40px;counter-reset:step;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule-2, #cfd2e0);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147);font-size:1.125rem;line-height:1.6;font-weight:380} .ds-steps > li{counter-increment:step;display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:8px 24px;align-items:start;padding-block:24px;border-bottom:1px solid var(--rule-2, #cfd2e0)} .ds-steps > li::before{content:counter(step);padding-top:0.15em;font-size:1rem;font-weight:600;line-height:1.4;color:var(--ink-3, #62658a);font-variant-numeric:tabular-nums} .ds-steps h3{margin:0;font-size:1.1875rem;font-weight:650;line-height:1.35;letter-spacing:-0.01em} .ds-steps p{margin:4px 0 0;color:var(--ink-2, #44476d)} .ds-cells{--logo-h:36px;--logo-w:140px;display:grid;grid-template-columns:repeat(4,minmax(0,160px));margin:16px 0 0;padding:1px 0 0 1px;list-style:none} .ds-cells li{display:grid;place-items:center;height:64px;margin:-1px 0 0 -1px;padding:8px 12px;border:1px solid var(--rule, #e3e4ee);background:var(--paper, #ffffff)} .ds-logo{display:block;width:auto;height:calc(var(--logo-h, 40px) * var(--s, 1));max-width:100%;object-fit:contain} .ds-logo[data-wide]{width:min(100%, var(--logo-w, 180px));height:auto} .ds-note{margin:16px 0 0;max-width:72ch;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:0.8125rem;line-height:1.5;color:var(--ink-3, #62658a)} @media (max-width:700px){.ds-steps > li{grid-template-columns:2rem minmax(0,1fr)}} @media (max-width:640px){.ds-cells{--logo-h:32px;grid-template-columns:repeat(2,minmax(0,1fr))}}"
+  },
+  {
+   "name": "Checklist",
+   "kind": "custom",
+   "refersTo": "checklist-row",
+   "description": "Ruled rows with a navy tick; a row that names one authority carries its logo at the row's end.",
+   "html": "<ul class=\"ds-check\"><li><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>National Address (SPL) and contact details</span><span class=\"ds-check__logo\"><img class=\"ds-logo\" src=\"/logos/spl.svg\" alt=\"SPL, National Address\" width=\"75\" height=\"44\" style=\"--s:0.859\"></span></li><li><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>ZATCA registration for zakat and tax, if applicable</span><span class=\"ds-check__logo\"><img class=\"ds-logo\" src=\"/logos/zatca.svg\" alt=\"Zakat, Tax and Customs Authority (ZATCA)\" width=\"210\" height=\"50\" data-wide=\"\" style=\"--s:0.670\"></span></li><li><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Chamber of Commerce membership, as required</span></li></ul><p class=\"ds-note\">Logos identify the authorities and platforms involved. Dar El Wasl is an independent consultancy, not affiliated with or endorsed by any of them.</p>",
+   "css": ".ds-check{--logo-h:36px;--logo-w:140px;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule-2, #cfd2e0);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1.125rem;font-weight:380;color:var(--ink, #1f2147)} .ds-check > li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding-block:16px;border-bottom:1px solid var(--rule-2, #cfd2e0);line-height:1.45} .ds-check .ds-tick{align-self:start;margin-top:0.2em;width:22px;height:22px;color:var(--ink, #1f2147)} .ds-check__logo{display:flex;justify-content:flex-end} .ds-logo{display:block;width:auto;height:calc(var(--logo-h, 40px) * var(--s, 1));max-width:100%;object-fit:contain} .ds-logo[data-wide]{width:min(100%, var(--logo-w, 180px));height:auto} .ds-check__logo .ds-logo[data-wide]{width:var(--logo-w, 140px)} .ds-note{margin:16px 0 0;max-width:72ch;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:0.8125rem;line-height:1.5;color:var(--ink-3, #62658a)} @media (max-width:640px){.ds-check__logo{grid-column:2 / -1;justify-content:flex-start}}"
   },
   {
    "name": "Close Band",
    "kind": "custom",
-   "refersTo": "night-field",
-   "description": "The flat night close: heading, send button, and the route lines ending at a white capsule terminal.",
-   "html": "<section class=\"ds-close\"><h2>Tell us what you want to open.</h2><p>One adviser reads your message and writes back with your route.</p><a class=\"ds-close__btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Message us on WhatsApp</a><div class=\"ds-close__lines\"><span class=\"ds-close__label\">Open for business</span><div class=\"ds-close__tracks\"><i style=\"--c:#0b6bcb\"></i><i style=\"--c:#d45f0c\"></i><i style=\"--c:#00875a\"></i><b></b></div></div></section>",
-   "css": ".ds-close{display:grid;gap:24px;justify-items:start;padding:72px 32px 48px;background:var(--night, #10122b);color:#ffffff;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);overflow:clip} .ds-close h2{margin:0;max-width:18ch;font-size:clamp(2.375rem,1.3rem + 4vw,4.25rem);line-height:1.05;letter-spacing:-0.03em;font-weight:650} .ds-close p{margin:0;color:var(--on-night-2, #c3c6e2)} .ds-close__btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;border:1.5px solid var(--wa, #0e7a6e);background:var(--wa, #0e7a6e);color:#ffffff;font-size:1.0625rem;font-weight:550;text-decoration:none} .ds-close__btn svg{width:20px;height:20px} .ds-close__btn:hover{background:var(--wa-2, #0a6157);border-color:var(--wa-2, #0a6157)} .ds-close__btn:focus-visible{outline:3px solid #9cc7ff;outline-offset:3px} .ds-close__btn:active{transform:translateY(1px)} .ds-close__lines{justify-self:stretch;margin-top:40px} .ds-close__label{display:block;margin-bottom:16px;text-align:end;font-weight:600} .ds-close__tracks{position:relative;display:grid;gap:7px;padding-inline-end:11px} .ds-close__tracks i{display:block;height:5px;margin-inline-start:-50vw;background:var(--c)} .ds-close__tracks b{position:absolute;inset-inline-end:0;inset-block:-9px;width:22px;border:3.5px solid #ffffff;border-radius:999px;background:var(--night, #10122b);box-sizing:border-box}"
+   "refersTo": "close",
+   "description": "The flat night close on every page: the ask and the send button beside the firm's contact details as a ruled list.",
+   "html": "<section class=\"ds-close\"><div class=\"ds-close__body\"><h2>Tell us what you want to open.</h2><p>One adviser reads your message and writes back with your route and a checklist of what we need from you, in English, Arabic or Urdu.</p><a class=\"ds-close__btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Message us on WhatsApp</a></div><dl class=\"ds-close__contact\"><div><dt><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/></svg>WhatsApp and phone</dt><dd><a href=\"#\">+966 57 937 3003</a></dd></div><div><dt><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"m3.5 6.5 8.5 6.5 8.5-6.5\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Email</dt><dd><a href=\"#\">admin@darelwasl.com</a></dd></div><div><dt><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/></svg>Office</dt><dd>Riyadh, Saudi Arabia</dd></div></dl></section>",
+   "css": ".ds-close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px clamp(40px,6vw,96px);align-items:end;padding:clamp(72px,9vw,128px) 32px;background:var(--night, #10122b);color:#ffffff;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-close__body{display:grid;gap:24px;justify-items:start} .ds-close h2{margin:0;max-width:18ch;font-size:clamp(2.375rem,1.3rem + 4vw,4.25rem);line-height:1.05;letter-spacing:-0.03em;font-weight:650} .ds-close__body > p{margin:0;max-width:52ch;font-size:clamp(1.0625rem,1rem + 0.3vw,1.25rem);line-height:1.6;font-weight:380;color:var(--on-night-2, #c3c6e2)} .ds-close__btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;border:1.5px solid var(--wa, #0e7a6e);background:var(--wa, #0e7a6e);color:#ffffff;font-size:1.0625rem;font-weight:550;line-height:1.2;text-decoration:none;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-close__btn svg{width:20px;height:20px;flex:none} .ds-close__btn:hover{background:var(--wa-2, #0a6157);border-color:var(--wa-2, #0a6157)} .ds-close__btn:focus-visible{outline:3px solid #9cc7ff;outline-offset:3px;border-radius:999px} .ds-close__btn:active{transform:translateY(1px)} .ds-close__contact{margin:0;border-top:1px solid rgb(255 255 255 / 0.18)} .ds-close__contact > div{padding-block:16px;border-bottom:1px solid rgb(255 255 255 / 0.18)} .ds-close__contact dt{display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--on-night-2, #c3c6e2)} .ds-close__contact dt svg{width:16px;height:16px} .ds-close__contact dd{margin:4px 0 0;font-size:1.125rem;font-weight:500} .ds-close__contact a{color:#ffffff;text-decoration:none} .ds-close__contact a:hover{text-decoration:underline} .ds-close__contact a:focus-visible{outline:3px solid #9cc7ff;outline-offset:3px;border-radius:4px} @media (max-width:860px){.ds-close{grid-template-columns:1fr}}"
   }
  ],
  "narrative": {
-  "northStar": "The Message on the Line",
-  "overview": "The visitor's first WhatsApp message is the page. The home page opens on a sentence the visitor completes in place, set larger than the headline above it, and the route that sentence implies is drawn beneath it as one continuous stroke from first call to open for business. Everything else on the site is the same drawing at other scales: a timetable of the three routes, a network map, a circle line for ongoing PRO/GRO work, a spur of activation stops. The material is a printed transit diagram on white paper: navy ink from the logo, route colours that only ever draw, and night used as a flat field that owns a whole band.\n\nThe system is deliberately quiet so the line can carry the colour. Structure comes from 1px hairlines, a pale flat tint and generous section rhythm, never from cards, shadows or gradients. Photographs of Riyadh hang like platform posters: flat, square-cornered, with the place and the photographer on a caption line beneath. One typeface, Readex Pro, speaks in sentence case everywhere; there are no eyebrows, no all-caps labels and no second family. Motion exists once, on purpose: when the visitor changes who they are, the line redraws and its stops light in order.\n\nConfirmed rejections, from the owner-approved direction: the category default this site had drifted into (a washed skyline hero with a two-tone slogan, a badge row, a logo-style strip, a grid of identical icon cards), and anything that reads as AI-generated or templated.",
+  "northStar": "The Written Brief",
+  "overview": "The site presents itself the way a well-run corporate-services firm presents its work to a client: on white paper, in writing, with nothing drawn for effect. The home page opens on the visitor's own first WhatsApp message, a sentence they complete in place. Below it comes the evidence a careful reader looks for: the official logos of the ministries and platforms their company will meet, the three setup routes compared in a plain table, the process as numbered ruled steps, and activation as a ruled checklist. Every inner page is the same brief at another depth: breadcrumbs and a title, ruled rows, a tinted aside, a night band, and a close that gives the firm's contact details.\n\nThe system is quiet on purpose, so the content and the authorities' own marks carry the weight. Structure comes from 1px hairlines, one pale tint, flat night bands and generous section rhythm, never from cards, shadows or gradients. Photographs of Riyadh hang flat and square-cornered, with a caption line naming the place and the photographer. One typeface, Readex Pro, speaks in sentence case everywhere. Colour is rationed: navy ink for nearly everything, one blue for the words the visitor writes in, three route colours that only ever head a table column, and WhatsApp teal only where a message is sent.\n\nConfirmed rejections: drawn transit diagrams of any kind (route lines, stops, rings, circle lines, spurs), which the owner called \"baby style\"; anything that reads as AI-generated or templated; and the cheap version of the category: stock icon-card grids, stat counters and hero metrics.",
   "keyCharacteristics": [
-   "White paper ground, navy ink (#1f2147), flat night bands (#10122b), one pale tint (#f2f3f8).",
-   "Four route colours used only as lines, ticks, rings and underlines.",
-   "WhatsApp teal (#0e7a6e) only on the send action.",
+   "White paper (#ffffff), navy ink (#1f2147), one pale tint (#f2f3f8), flat night bands (#10122b), 1px hairlines.",
+   "Official authority logos, unaltered, at an even optical size, always with the independence line.",
+   "Process shown as a comparison table, numbered ruled steps and ruled checklists; nothing drawn.",
+   "Blue (#0b6bcb) only on the sentence blanks and focus rings; route colours only as the 3px rule over each route's column; teal (#0e7a6e) only on send.",
    "Readex Pro alone, sentence case, hierarchy by size and weight.",
-   "Capsule buttons; rings and ticks for stops; square photos and rows.",
+   "Capsule buttons; everything else square: photos, panels, tables, rows, logo cells and logo tiles.",
    "Flat throughout; one shadow, under menus that open over the page."
   ],
   "rules": [
    {
-    "name": "The Lines Only Rule",
-    "body": "Route colours draw: lines, ticks, stop rings, the 6px rule heading a timetable column, and the underline of a sentence blank. They never set text and never fill a surface. The single tint is a pressed line picker, which takes 9 percent of its line into paper as a state, not a surface.",
+    "name": "The Rationed Colour Rule",
+    "body": "Navy does the work. Write-in Blue marks only what the visitor writes in, and focus. A route colour appears only as the 3px rule over its column in the comparison table. Teal appears only on a button that sends a written WhatsApp message. Route colours never set text, never fill a surface, and never draw a line or a diagram.",
     "section": "colors"
    },
    {
     "name": "The Teal Means Send Rule",
-    "body": "Teal appears only on the button that sends a written message to WhatsApp: the hero form, a route's \"Send this route\", the close. Header and menu WhatsApp links are navy primary buttons, per-service links on the services page are ghost buttons, and footer and inline WhatsApp links are plain text.",
+    "body": "Header and menu WhatsApp links are navy primary buttons, per-service WhatsApp links are ghost buttons, and footer and contact-page WhatsApp links are plain text. Only a send is teal.",
     "section": "colors"
    },
    {
@@ -583,40 +646,49 @@
     "section": "typography"
    },
    {
+    "name": "The Fine Print Floor Rule",
+    "body": "Nothing reads below 0.8125rem, except the comparison table's route names on phones at 0.75rem and weight 600.",
+    "section": "typography"
+   },
+   {
     "name": "The One Lift Rule",
     "body": "If it does not float over the page, it has no shadow. No glass, no backdrop blur, no gradients anywhere.",
     "section": "elevation"
    },
    {
-    "name": "The Stop Grammar Rule",
-    "body": "On a drawn line, a stop on one route only is a short tick off the line pointing at its label; a stop the routes share is a small white ring with a thick ink border; a stop not yet known is a dashed Ink Mist ring on the tint. Capsules belong to drawings, never to stops in lists or tables. Generic processes that are not routes (the first-reply steps, the activation spur, checklists) are drawn in ink.",
+    "name": "The Square Paper Rule",
+    "body": "Corners are square, on paper and on night, logos included. The only rounding is the capsule on buttons, the 6px bullet dot, the corners of a focus ring and the skip link's 10px corner.",
     "section": "shapes"
    },
    {
     "name": "The Poster Rule",
-    "body": "A photo hangs flat and square-cornered at 21:9 (4:3 on phones), with a caption line beneath naming the place and the photographer, closed by a hairline. Nothing is ever set on a photo.",
+    "body": "A photo hangs flat and square-cornered at 21:9 (4:3 under 700px), with a caption line beneath naming the place and the photographer, closed by a Hairline Strong rule. Nothing is ever set on a photo.",
     "section": "shapes"
    }
   ],
   "dos": [
-   "**Do** draw routes as lines: 6px on the route band and network map, 5px in the timetable, 4px in stop strips, with the 0.075em underline on a sentence blank.",
-   "**Do** mark a stop on one route with a tick toward its label and a shared stop with a white ring bordered in ink (#1f2147); mark an unknown stop with a dashed Ink Mist (#62658a) ring.",
-   "**Do** draw generic processes (reply steps, activation, checklists) in navy ink (#1f2147), not in a route colour.",
-   "**Do** separate with 1px hairlines (#e3e4ee, #cfd2e0) and the pale tint (#f2f3f8) instead of cards.",
-   "**Do** use night (#10122b) as a flat band edge to edge, with #c3c6e2 body text, white headings and #9cc7ff focus rings.",
-   "**Do** make every button a capsule (999px) with a 1.5px border; navy for everything except the send, which is teal (#0e7a6e).",
-   "**Do** hang photos as captioned posters: 21:9, square corners, place and credit beneath.",
+   "**Do** show each authority by its official logo, unaltered, sized by optical height (`--logo-h` × the logo's `--s`, 0.66 to 1.15) or, for lockups wider than 2.8:1, by width (`--logo-w`).",
+   "**Do** carry the independence line wherever a logo appears (Fine print, 0.8125rem, beneath lists and tiles), and credit every logo file with its source on the About page.",
+   "**Do** set logos on white: in equal ruled cells on paper (Hairline #e3e4ee), or on square white tiles on the night band.",
+   "**Do** show process as a comparison table, numbered ruled steps or a ruled checklist, separated by 1px hairlines (#e3e4ee, #cfd2e0).",
+   "**Do** give each route its colour (#0b6bcb, #d45f0c, #00875a) only as the 3px rule over its column in the comparison table.",
+   "**Do** keep Write-in Blue (#0b6bcb) for the sentence blanks and focus rings.",
+   "**Do** make every button a capsule (999px) with a 1.5px border: navy for chrome, teal (#0e7a6e) only to send.",
+   "**Do** use night (#10122b) as a flat band edge to edge, with white headings, #c3c6e2 body text and #9cc7ff focus rings.",
+   "**Do** hang photos as captioned posters: 21:9 (4:3 on phones), square corners, place and credit beneath.",
    "**Do** use logical properties (inline and block) so the RTL version mirrors without new rules.",
-   "**Do** give motion a final state: under reduced motion, lines and stops appear drawn and lit."
+   "**Do** give every motion a final state: under reduced motion, durations drop to 0.01ms."
   ],
   "donts": [
-   "**Don't** set text in a route colour or fill a surface with one; the pressed line picker's 9% tint is the only tint.",
-   "**Don't** use teal for anything but sending a message; header WhatsApp links stay navy.",
-   "**Don't** use gradients, glass or backdrop blur, or a shadow on anything that does not float over the page.",
+   "**Don't** draw transit diagrams: no route lines, stops, rings, circle lines, spurs or interchanges, in any colour.",
+   "**Don't** recolour, crop, outline, animate or set a logo on a coloured ground, show one without the independence line, or call an authority a partner.",
    "**Don't** add eyebrows, kickers, all-caps labels, positive tracking or a second typeface.",
+   "**Don't** build icon-card grids, stat counters or hero metrics. Icons are only the small inline line icons beside a label (chat, phone, mail, pin, tick, chevron, menu), never emoji or font glyphs.",
+   "**Don't** set a route colour as text, a fill or a line, or use teal for anything but sending a message.",
+   "**Don't** use gradients, glass or backdrop blur, or put a shadow on anything that does not float over the page.",
+   "**Don't** run a coloured stripe down the side of a box, card, quote or callout; rules run across, as hairlines or the 3px route rule.",
    "**Don't** set text on a photo, round its corners or wash it with night.",
-   "**Don't** put capsules on stops in lists and tables; rings mark shared stops off the map.",
-   "**Don't** rebuild the category default: a washed skyline hero with a two-tone slogan, a badge row, a logo strip, a grid of identical icon cards."
+   "**Don't** put a price, a duration or a speed claim in any component; the \"15 to 30 minute consultation\" is the only stated length."
   ]
  }
 }

@@ -1,4 +1,5 @@
-import { CircleLine } from "@/components/CircleLine";
+import { LogoTiles } from "@/components/Logo";
+import { independenceLine } from "@/lib/logos";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
@@ -32,8 +33,7 @@ export default async function ProPage() {
       />
 
       <section className="section section--navy">
-        <div className="wrap circle-wrap">
-          <CircleLine areas={p.areas} />
+        <div className="wrap twocol">
           <div>
             <h2>What we handle</h2>
             <ul className="areas">
@@ -44,14 +44,29 @@ export default async function ProPage() {
                 </li>
               ))}
             </ul>
-            <ol className="steps-inline">
-              {p.steps.map((s) => (
-                <li key={s.title}>
-                  <h3>{s.title}</h3>
-                  <p>{s.detail}</p>
-                </li>
-              ))}
-            </ol>
+          </div>
+          <div className="stack-lg">
+            <div>
+              <h2 className="subhead">How it runs</h2>
+              <ol className="steps steps--compact steps--night">
+                {p.steps.map((s) => (
+                  <li key={s.title}>
+                    <div>
+                      <h3>{s.title}</h3>
+                      <p>{s.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h2 className="subhead">Portals and authorities we deal with for you</h2>
+              <LogoTiles
+                ids={["qiwa", "muqeem", "absher-business", "jawazat", "balady", "hrsd"]}
+                label="Government platforms"
+              />
+              <p className="small-note">{independenceLine}</p>
+            </div>
           </div>
         </div>
       </section>

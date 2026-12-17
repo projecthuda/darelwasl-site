@@ -1,66 +1,76 @@
 import type { SetupRoute, Station } from "./types";
 
 /**
- * Stations on the setup network. Shared stations (first call, checklist,
- * commercial registration, activation, bank, open) are interchanges.
+ * The steps of company setup. Each route lists the steps it takes; the first call,
+ * checklist, commercial registration, activation, bank and open steps are on every route.
  * Wording comes from Dar El Wasl's own service copy.
  */
 export const stations: Record<string, Station> = {
   "first-call": {
     id: "first-call",
     name: "First call",
+    summary: "A 15 to 30 minute consultation",
     detail:
       "A 15 to 30 minute consultation. We confirm your activities, your ownership and the route that fits.",
   },
   checklist: {
     id: "checklist",
     name: "Requirements\nchecklist",
+    summary: "In writing, before you spend anything",
     detail:
       "A written list of the documents and steps for your case, before you spend time or money.",
   },
   documents: {
     id: "documents",
     name: "Documents\nattested",
+    summary: "Attested, legalised and translated",
     detail:
       "Corporate and personal documents attested, legalised and translated into Arabic where required.",
   },
   investment: {
     id: "investment",
     name: "Investment\nregistration",
+    summary: "With the Ministry of Investment (MISA)",
     detail:
       "Registration of the foreign investment with the Ministry of Investment (MISA), with submissions prepared step by step.",
   },
   "startup-docs": {
     id: "startup-docs",
     name: "Supporting\ndocuments",
+    summary: "Business model and supporting documents",
     detail:
       "Your business model and the supporting documentation the entrepreneur option asks for.",
   },
   "entrepreneur-reg": {
     id: "entrepreneur-reg",
     name: "Entrepreneur\nregistration",
+    summary: "Under the entrepreneur option",
     detail: "Submission under the entrepreneur option, with the supporting documents in place.",
   },
   cr: {
     id: "cr",
     name: "Commercial\nregistration",
+    summary: "Formation, licensing and your CR",
     detail:
       "Company formation and licensing, ending with your commercial registration (CR).",
   },
   activation: {
     id: "activation",
     name: "Activation",
+    summary: "National Address, ZATCA, GOSI, Chamber, portals",
     detail:
       "National Address, ZATCA, GOSI, Chamber of Commerce and government portals, set up in the right order.",
   },
   bank: {
     id: "bank",
     name: "Bank and\ninvoicing",
+    summary: "Banking and invoicing readiness",
     detail: "Banking and invoicing readiness, so you can trade and get paid.",
   },
   open: {
     id: "open",
     name: "Open for\nbusiness",
+    summary: "Ongoing PRO/GRO support if you want it",
     detail:
       "Your company is operational. Ongoing PRO/GRO support picks up from here if you want it.",
   },

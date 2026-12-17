@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { RouteMap } from "@/components/RouteMap";
-import { CtaBand, FaqList, RouteStrip } from "@/components/Sections";
+import { CtaBand, FaqList, RouteSteps } from "@/components/Sections";
 import { getBusiness, getFaqs, getRoute, getRoutes, getStations } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, routeServiceGraph } from "@/lib/seo";
 import { routeMessage, whatsappLink } from "@/lib/whatsapp";
@@ -63,18 +62,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </Link>
       </PageHero>
 
-      <section className="section section--map" aria-label={`${route.line} route map`}>
-        <div className="wrap">
-          <RouteMap routes={routes} stations={stations} initial={route.slug} mode="route" />
-        </div>
-      </section>
-
       <section className="section">
-        <div className="wrap route-layout" data-line={route.color}>
+        <div className="wrap route-layout">
           <div className="stack-lg">
             <div>
-              <h2>Your route, stop by stop</h2>
-              <RouteStrip route={route} stations={stations} />
+              <h2>Your route, step by step</h2>
+              <RouteSteps route={route} stations={stations} />
             </div>
             <div>
               <h2>Who this route is for</h2>
@@ -128,14 +121,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </p>
             <div className="mt-32">
               <h3 className="subhead">Other routes</h3>
-              <div className="other-lines">
+              <ul className="link-list">
                 {others.map((o) => (
-                  <Link key={o.slug} href={`/saudi/${o.slug}`} data-line={o.color}>
-                    <span className="roundel" data-line={o.color} aria-hidden="true" />
-                    {o.line}
-                  </Link>
+                  <li key={o.slug}>
+                    <Link href={`/saudi/${o.slug}`}>{o.title}</Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
           <FaqList items={routeFaqs} />

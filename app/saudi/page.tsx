@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { RouteMap } from "@/components/RouteMap";
-import { CtaBand, RouteTimetable } from "@/components/Sections";
-import { getActivation, getBusiness, getIntake, getRoutes, getStations } from "@/lib/content";
+import { Logo } from "@/components/Logo";
+import { RouteCompare } from "@/components/RouteCompare";
+import { Checklist, CtaBand } from "@/components/Sections";
+import { getActivation, getAuthorities, getBusiness, getIntake, getRoutes, getStations } from "@/lib/content";
+import { independenceLine } from "@/lib/logos";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 
 const title = "Business Setup Routes in Saudi Arabia";
@@ -13,12 +15,13 @@ const description =
 export const metadata = pageMetadata({ title, description, path: "/saudi" });
 
 export default async function SaudiHub() {
-  const [routes, stations, business, intake, activation] = await Promise.all([
+  const [routes, stations, business, intake, activation, authorities] = await Promise.all([
     getRoutes(),
     getStations(),
     getBusiness(),
     getIntake(),
     getActivation(),
+    getAuthorities(),
   ]);
   const trail = [
     { name: "Home", path: "/" },
@@ -40,22 +43,42 @@ export default async function SaudiHub() {
       />
       <PageHero
         trail={trail}
-        title="Business setup in Saudi Arabia: three routes, one network"
-        lede="Every setup starts with a first call and a written requirements checklist. The route after that depends on who owns the company. All three routes meet at commercial registration and run on through activation to open for business."
+        title="Business setup in Saudi Arabia: three routes"
+        lede="Every setup starts with a first call and a written requirements checklist. The route after that depends on who owns the company. All three lead to commercial registration, then activation and opening for business."
       />
 
-      <section className="section section--map">
+      <section className="section">
         <div className="wrap">
-          <RouteMap routes={routes} stations={stations} />
+          <div className="section-head">
+            <h2>Every step, route by route</h2>
+          </div>
+          <RouteCompare routes={routes} stations={stations} />
+          <p className="small-note">{business.disclaimer}</p>
         </div>
       </section>
 
       <section className="section section--tint">
         <div className="wrap">
           <div className="section-head">
-            <h2>Compare the routes</h2>
+            <h2>The authorities you will deal with</h2>
+            <p className="lede">We prepare and submit on your behalf, and tell you what each one needs before it asks.</p>
           </div>
-          <RouteTimetable routes={routes} />
+          <ul className="authorities">
+            {authorities.map((a) => (
+              <li key={a.name}>
+                <div className="authorities__mark">{a.logo && <Logo id={a.logo} />}</div>
+                <p className="authorities__en">
+                  {a.name}
+                  {a.short ? ` (${a.short})` : ""}
+                </p>
+                <p className="authorities__ar" lang="ar" dir="rtl">
+                  {a.nameAr}
+                </p>
+                <p className="authorities__what">{a.what}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="small-note">{independenceLine}</p>
         </div>
       </section>
 
@@ -68,11 +91,7 @@ export default async function SaudiHub() {
               checklist.
             </p>
           </div>
-          <ul className="ticks">
-            {intake.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
+          <Checklist items={intake} label="What to have ready" />
         </div>
       </section>
 
@@ -85,19 +104,7 @@ export default async function SaudiHub() {
               <Link href="/saudi/activation">Activation in detail</Link>
             </p>
           </div>
-          <ul className="ticks">
-            {activation.checklist.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section--tint">
-        <div className="wrap">
-          <div className="note-box note-box--paper">
-            {business.disclaimer}
-          </div>
+          <Checklist items={activation.checklist} label="Activation checklist" />
         </div>
       </section>
 

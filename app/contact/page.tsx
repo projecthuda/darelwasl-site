@@ -2,7 +2,8 @@ import { FirstMessage } from "@/components/FirstMessage";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Poster } from "@/components/Poster";
-import { getBusiness, getIntake, getRoutes, getStations } from "@/lib/content";
+import { Checklist } from "@/components/Sections";
+import { getBusiness, getIntake } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 
@@ -15,12 +16,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function ContactPage() {
-  const [business, intake, routes, stations] = await Promise.all([
-    getBusiness(),
-    getIntake(),
-    getRoutes(),
-    getStations(),
-  ]);
+  const [business, intake] = await Promise.all([getBusiness(), getIntake()]);
   const trail = [
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" },
@@ -45,7 +41,7 @@ export default async function ContactPage() {
         lede="WhatsApp is the easiest way to reach us. Fill in the blanks below, or write in your own words, and the adviser who reads it replies with the route that fits and what we need from you."
       />
       <section className="first first--compact" aria-label="Write your first message">
-        <FirstMessage routes={routes} stations={stations} size="compact" />
+        <FirstMessage size="compact" />
       </section>
 
       <section className="section" id="consultation">
@@ -59,11 +55,9 @@ export default async function ContactPage() {
                 </a>{" "}
                 and fill in what you can.
               </p>
-              <ul className="ticks mt-16">
-                {intake.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+              <div className="mt-16">
+                <Checklist items={intake} label="What to include" />
+              </div>
             </div>
           </div>
           <div className="stack">

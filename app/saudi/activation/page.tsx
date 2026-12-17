@@ -1,6 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { CtaBand, Spur } from "@/components/Sections";
+import { Checklist, CtaBand } from "@/components/Sections";
 import { getActivation, getBusiness } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 
@@ -38,13 +38,13 @@ export default async function ActivationPage() {
               Case by case. Details vary by activity and entity type.
             </p>
             <div className="mt-32">
-              <Spur name="Activation" items={a.checklist} />
+              <Checklist items={a.checklist} label="Activation checklist" />
             </div>
           </div>
           <div className="stack-lg">
             <div>
               <h2>Common causes of delay</h2>
-              <ul className="ticks ticks--plain mt-24">
+              <ul className="bullets mt-24">
                 {a.delays.map((x) => (
                   <li key={x}>{x}</li>
                 ))}

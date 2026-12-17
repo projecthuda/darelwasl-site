@@ -1,35 +1,36 @@
 import Link from "next/link";
-import { CircleLine } from "@/components/CircleLine";
 import { FirstMessage } from "@/components/FirstMessage";
 import { JsonLd } from "@/components/JsonLd";
+import { LogoBand, LogoTiles } from "@/components/Logo";
 import { Poster } from "@/components/Poster";
-import { StopTable } from "@/components/StopTable";
-import { ConnectList, CtaBand, FaqList, Spur, Testimonials } from "@/components/Sections";
+import { RouteCompare } from "@/components/RouteCompare";
+import { Checklist, ConnectList, CtaBand, FaqList, Testimonials } from "@/components/Sections";
 import {
   getActivation,
-  getAuthorities,
   getBusiness,
   getConnectingServices,
   getFaqs,
   getIntake,
   getProGro,
   getRoutes,
+  getHowWeWork,
   getStations,
   getTestimonials,
 } from "@/lib/content";
 import { asset } from "@/lib/deploy";
+import { independenceLine } from "@/lib/logos";
 import { faqGraph, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Business Setup in Saudi Arabia | Dar El Wasl",
   description:
-    "Set up a company in Saudi Arabia as a foreign investor, entrepreneur or GCC national, with one adviser on WhatsApp. See every stop on your route and get a written requirements checklist.",
+    "Set up a company in Saudi Arabia as a foreign investor, entrepreneur or GCC national, with one adviser on WhatsApp. See every step on your route and get a written requirements checklist.",
   path: "/",
   absoluteTitle: true,
 });
 
 export default async function Home() {
-  const [business, routes, stations, activation, proGro, connecting, faqs, testimonials, authorities, intake] =
+  const [business, routes, stations, activation, proGro, connecting, faqs, testimonials, intake, howWeWork] =
     await Promise.all([
       getBusiness(),
       getRoutes(),
@@ -39,11 +40,9 @@ export default async function Home() {
       getConnectingServices(),
       getFaqs(),
       getTestimonials(),
-      getAuthorities(),
       getIntake(),
+      getHowWeWork(),
     ]);
-
-  const firstSteps = ["first-call", "checklist"].map((id) => stations[id]);
 
   return (
     <>
@@ -53,8 +52,10 @@ export default async function Home() {
         <div className="wrap">
           <h1 id="hero-h">Company setup in Saudi Arabia, with one adviser on WhatsApp.</h1>
         </div>
-        <FirstMessage routes={routes} stations={stations} />
+        <FirstMessage />
       </section>
+
+      <LogoBand />
 
       <section className="section" aria-labelledby="reply-h">
         <div className="wrap reply">
@@ -64,20 +65,15 @@ export default async function Home() {
               You deal with one adviser, on WhatsApp, from the first message to the day you open for business. Before
               you spend anything, we confirm whether your activity allows 100% foreign ownership and on what conditions.
             </p>
-            <ol className="vline">
-              {firstSteps.map((s) => (
-                <li key={s.id}>
-                  <h3>{s.name.replace("\n", " ")}</h3>
-                  <p>{s.detail}</p>
+            <ol className="steps steps--compact">
+              {howWeWork.map((s) => (
+                <li key={s.title}>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.detail}</p>
+                  </div>
                 </li>
               ))}
-              <li>
-                <h3>We do the registrations</h3>
-                <p>
-                  Documents, submissions, formation and licensing, then activation. You get a confirmation as each one
-                  is done.
-                </p>
-              </li>
             </ol>
           </div>
           <figure className="reply__example">
@@ -108,33 +104,13 @@ export default async function Home() {
       <section className="section section--tint" id="routes" aria-labelledby="routes-h">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="routes-h">Every route, stop by stop.</h2>
+            <h2 id="routes-h">Three routes to a Saudi company.</h2>
             <p className="lede">
-              Your route depends on who owns the company. All three meet at commercial registration, and we confirm
+              Your route depends on who owns the company. All three lead to commercial registration, and we confirm
               yours against your activities on the first call.
             </p>
           </div>
-          <StopTable routes={routes} stations={stations} />
-          <div className="offices">
-            <div className="offices__head">
-              <h3>The offices on the way</h3>
-              <p>Dar El Wasl is an independent firm, not affiliated with these authorities.</p>
-            </div>
-            <ul>
-              {authorities.map((a) => (
-                <li key={a.name}>
-                  <span className="offices__en">
-                    {a.name}
-                    {a.short ? ` (${a.short})` : ""}
-                  </span>
-                  <span className="offices__ar" lang="ar" dir="rtl">
-                    {a.nameAr}
-                  </span>
-                  <span className="offices__what">{a.what}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <RouteCompare routes={routes} stations={stations} />
         </div>
       </section>
 
@@ -154,10 +130,10 @@ export default async function Home() {
             </p>
           </div>
           <div className="stack-lg">
-            <Spur name="Activation" items={activation.checklist} />
+            <Checklist items={activation.checklist} label="Activation checklist" />
             <div>
               <h3 className="subhead">Common causes of delay</h3>
-              <ul className="ticks ticks--plain">
+              <ul className="bullets">
                 {activation.delays.map((c) => (
                   <li key={c}>{c}</li>
                 ))}
@@ -168,19 +144,36 @@ export default async function Home() {
       </section>
 
       <section className="section section--navy" aria-labelledby="pro-h">
-        <div className="wrap circle-wrap">
-          <CircleLine areas={proGro.areas} />
-          <div>
+        <div className="wrap twocol">
+          <div className="stack">
             <h2 id="pro-h">{proGro.lead}</h2>
-            <p className="lede mt-16">{proGro.intro}</p>
-            <p className="mt-32">
+            <p className="lede">{proGro.intro}</p>
+            <p>
               <Link href="/saudi/pro-services">PRO/GRO services in detail</Link>
             </p>
+          </div>
+          <div className="stack-lg">
+            <ul className="areas">
+              {proGro.areas.map((a) => (
+                <li key={a.title}>
+                  <h3>{a.title}</h3>
+                  <p>{a.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <div>
+              <h3 className="subhead">Portals and authorities we deal with for you</h3>
+              <LogoTiles
+                ids={["qiwa", "muqeem", "absher-business", "jawazat", "balady", "hrsd"]}
+                label="Government platforms"
+              />
+              <p className="small-note">{independenceLine}</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="more-h">
+      <section className="section section--tight-end" aria-labelledby="more-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="more-h">Other services along the way.</h2>

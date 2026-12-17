@@ -39,7 +39,7 @@ export const serviceMenu: MenuGroup[] = [
       { href: "/saudi/foreign-investors", label: "Foreign investor setup", detail: "MISA registration, then your CR" },
       { href: "/saudi/entrepreneur", label: "Entrepreneur setup", detail: "For founder-led startups" },
       { href: "/saudi/gcc", label: "GCC national setup", detail: "Straight to commercial registration" },
-      { href: "/saudi", label: "Compare the routes", detail: "Every stop, side by side" },
+      { href: "/saudi", label: "Compare the routes", detail: "Every step, side by side" },
     ],
   },
   {
@@ -64,14 +64,16 @@ export const serviceMenu: MenuGroup[] = [
 ];
 
 export const authorities: Authority[] = [
-  { name: "Ministry of Investment", nameAr: "وزارة الاستثمار", short: "MISA", what: "Investment registration" },
+  { name: "Ministry of Investment", nameAr: "وزارة الاستثمار", short: "MISA", what: "Investment registration", logo: "misa" },
   { name: "Ministry of Commerce", nameAr: "وزارة التجارة", what: "Commercial registration" },
-  { name: "Zakat, Tax and Customs Authority", nameAr: "هيئة الزكاة والضريبة والجمارك", short: "ZATCA", what: "Zakat and tax" },
+  { name: "Zakat, Tax and Customs Authority", nameAr: "هيئة الزكاة والضريبة والجمارك", short: "ZATCA", what: "Zakat and tax", logo: "zatca" },
   { name: "Social Insurance", nameAr: "التأمينات الاجتماعية", short: "GOSI", what: "Employee registration" },
   { name: "Chamber of Commerce", nameAr: "الغرفة التجارية", what: "Membership" },
-  { name: "Qiwa", nameAr: "قوى", what: "Labour services" },
-  { name: "National Address", nameAr: "العنوان الوطني", short: "SPL", what: "Company address" },
-  { name: "Saudi Authority for Intellectual Property", nameAr: "الهيئة السعودية للملكية الفكرية", short: "SAIP", what: "Trademarks" },
+  { name: "Qiwa", nameAr: "قوى", what: "Labour services", logo: "qiwa" },
+  { name: "Muqeem", nameAr: "مقيم", what: "Residency and visa services", logo: "muqeem" },
+  { name: "National Address", nameAr: "العنوان الوطني", short: "SPL", what: "Company address", logo: "spl" },
+  { name: "Balady", nameAr: "بلدي", what: "Municipal licences", logo: "balady" },
+  { name: "Saudi Authority for Intellectual Property", nameAr: "الهيئة السعودية للملكية الفكرية", short: "SAIP", what: "Trademarks", logo: "saip" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
@@ -99,7 +101,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/contact", label: "Contact" },
       { href: "/resources/faqs", label: "FAQ" },
       { href: "/privacy", label: "Privacy" },
-      { href: "/about#photo-credits", label: "Photo credits" },
+      { href: "/about#photo-credits", label: "Photo and logo credits" },
     ],
   },
 ];

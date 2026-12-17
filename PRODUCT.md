@@ -47,6 +47,7 @@ Visitors compare setup providers on phones and laptops, often forwarded a link o
 - Name on the site: **Dar El Wasl** (matches darelwasl.com and the SVG logo, which reads "DAR EL WASL — Business Setup & Residency Solutions in Saudi Arabia"). An older raster logo reads "Dar Alwasl — House of Connection", Arabic دار الوصل. Treat all spellings as one organization.
 - Logo: rounded-diamond interlocking mark, navy #1F2147. Keep the artwork; do not redraw.
 - Voice: calm, specific, documented. No hype, no guarantees.
+- Professional (owner, December 2026): the drawn transit-map diagrams read as "baby style" and the site "doesnt look professional yet". Standing preference: the familiar look of an established corporate-services firm, played straight at full craft, at the level of the competitors the owner named (Analytix, Corprights): real logos, tables, numbered steps, photographs, clean rules. No playful or toy-like drawings.
 - Personal (owner, December 2026): after the first screen a visitor should believe the service is "simple and personal": one adviser on WhatsApp, no corporate runaround. The owner's own words for what must never happen: the site must not look AI-generated or templated.
 
 ## Evidence on Hand
@@ -57,7 +58,7 @@ Visitors compare setup providers on phones and laptops, often forwarded a link o
 - Old raster images were generic AI renders (skylines, glowing icons); not reused.
 - Photography (December 2026): real photographs of Riyadh from Wikimedia Commons under CC0 and CC BY-SA 4.0, credited on the About page (`lib/photos.ts`). Bank signs are retouched out. Photos hang as captioned posters; no text is set on them. Replace or add with the owner's own office and team photos when available.
 - The first-message form (home and contact) is a sentence with blanks that becomes the visitor's WhatsApp message, word for word. It runs only in the visitor's browser; the site collects nothing and contact stays WhatsApp-first.
-- Authorities are named, never shown by logo, and never described as partners.
+- Authority logos (owner, December 2026: "use logos of stuff where you can find. Increases legitimacy"): official logos of the Saudi authorities and platforms Dar El Wasl files with are shown, unaltered, to identify them. Each comes from the authority's own website (Jawazat and Absher Business from Muqeem, the Passports directorate's own residency platform), recorded with its source in `lib/logos.ts` and credited on the About page. Every place they appear carries the independence line: Dar El Wasl is an independent consultancy, not affiliated with or endorsed by these bodies. Never call an authority a partner, never imply approval or official status. Ministry of Commerce and GOSI have no logo yet (their sites could not be reached cleanly); they stay named in text until an official file is supplied. Open owner decision before the live domain: the MISA, Jawazat and SAIP marks contain the Saudi state emblem, whose use is regulated in the Kingdom; the owner confirms them or they are replaced by their names in text.
 
 ## Product Principles
 

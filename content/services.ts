@@ -109,18 +109,24 @@ export const connectingServices: ConnectingService[] = [
   },
 ];
 
+/** How an engagement runs, the same four steps on the home page and About. */
 export const howWeWork: Step[] = [
   {
-    title: "Consultation",
-    detail: "We collect the key inputs and confirm the scope.",
+    title: "First call",
+    detail: "A 15 to 30 minute consultation. We confirm your activities, your ownership and the route that fits.",
   },
   {
     title: "Requirements checklist",
-    detail: "A written list of documents and steps for your case.",
+    detail: "A written list of the documents and steps for your case, before you spend time or money.",
   },
   {
-    title: "Execution",
-    detail: "We complete the steps and hand you a practical readiness pack.",
+    title: "We do the registrations",
+    detail: "Documents, submissions, formation and licensing, ending with your commercial registration.",
+  },
+  {
+    title: "Activation and opening",
+    detail:
+      "National Address, ZATCA and the government portals set up in order, with a confirmation as each one is done.",
   },
 ];
 

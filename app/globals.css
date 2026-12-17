@@ -1,6 +1,7 @@
-/* Dar El Wasl: the visitor's first message, and the route it implies, on white paper.
-   Navy ink from the logo; route colours only as lines; night as flat fields, never washes.
-   One type family. Logical properties throughout so Arabic and Urdu (RTL) can follow. */
+/* Dar El Wasl: an established corporate-services firm on white paper.
+   Navy ink from the logo; official authority logos as the proof; tables, numbered steps and ruled lists
+   for process, never drawn diagrams. Night as flat fields, never washes. One type family.
+   Logical properties throughout so Arabic and Urdu (RTL) can follow. */
 
 /* Readex Pro @font-face rules live in app/fonts.ts so their URLs follow the base path. */
 
@@ -12,12 +13,10 @@
   --rule-2: #cfd2e0;
   --paper: #ffffff;
   --paper-2: #f2f3f8;
-  --unlit: #d8dae6;
 
   --blue: #0b6bcb;
   --orange: #d45f0c;
   --green: #00875a;
-  --purple: #7b3fa0;
 
   --night: #10122b;
   --on-night: #ffffff;
@@ -54,7 +53,6 @@
   --gutter: clamp(20px, 4vw, 48px);
   --max: 1280px;
   --radius: 10px;
-  --radius-lg: 16px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -190,7 +188,6 @@ a:hover {
   font-size: var(--step--1);
 }
 
-
 /* ---------- Header ---------- */
 
 .site-header {
@@ -262,7 +259,7 @@ a:hover {
   color: var(--ink);
 }
 
-/* The current page carries a short lit segment under its name. */
+/* The current page is underlined in ink. */
 .nav > a[aria-current="page"],
 .svc__btn[data-current] {
   color: var(--ink);
@@ -504,7 +501,7 @@ a:hover {
 
 /* ---------- Buttons ---------- */
 
-/* Capsules, the shape of an interchange on the map. */
+/* Capsule buttons. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -655,9 +652,9 @@ a:hover {
   margin-block-start: clamp(16px, 2.2vw, 28px);
 }
 
-.msg[data-line="none"],
-.route-band[data-line="none"] {
-  --c: var(--ink);
+/* The blanks are the one place the accent blue appears in type. */
+.msg {
+  --c: var(--blue);
 }
 
 /* The sentence is the form: what it says is what WhatsApp opens with. */
@@ -697,10 +694,10 @@ a:hover {
 
 .blank > svg {
   display: inline-block;
-  inline-size: 0.4em;
-  block-size: 0.4em;
-  margin-inline-start: 0.14em;
-  vertical-align: 0.14em;
+  inline-size: 0.56em;
+  block-size: 0.56em;
+  margin-inline-start: 0.06em;
+  vertical-align: 0.02em;
   color: var(--c);
 }
 
@@ -774,285 +771,7 @@ a:hover {
   }
 }
 
-/* The route the sentence implies, drawn as one continuous line. */
-.route-band {
-  margin-block-start: clamp(40px, 5vw, 64px);
-  padding-block: var(--s-6) clamp(32px, 4vw, 48px);
-  background: var(--paper-2);
-  border-block-start: 1px solid var(--rule);
-  overflow: clip;
-}
-
-.route-band__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s-2) var(--s-5);
-  font-size: 1rem;
-  color: var(--ink-2);
-}
-
-.route-band__head p {
-  max-inline-size: none;
-}
-
-.route-band__head strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.route-band__head a {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.rline {
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin-block-start: var(--s-6);
-}
-
-/* One stroke from the first stop to the terminal, never past it. */
-.rline::before {
-  content: "";
-  position: absolute;
-  inset-inline: calc(100% / var(--n, 8) / 2);
-  inset-block-start: 9px;
-  block-size: 6px;
-  background: var(--c);
-}
-
-.rline li {
-  position: relative;
-  display: grid;
-  grid-template-rows: 24px auto;
-  justify-items: center;
-  align-content: start;
-  gap: 10px;
-  padding-inline: 4px;
-  text-align: center;
-}
-
-/* A stop is a tick off the line, as on a printed diagram; only where routes meet is there a ring. */
-.rline__mark {
-  position: relative;
-  z-index: 1;
-  inline-size: 6px;
-  block-size: 17px;
-  margin-block-start: 9px;
-  background: var(--c);
-}
-
-.rline [data-kind="ix"] .rline__mark,
-.rline [data-kind="gap"] .rline__mark {
-  inline-size: 22px;
-  block-size: 22px;
-  margin-block-start: 1px;
-  border: 3.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-}
-
-.rline [data-kind="gap"] .rline__mark {
-  border: 2.5px dashed var(--ink-3);
-  background: var(--paper-2);
-}
-
-.rline__name {
-  font-size: 0.875rem;
-  font-weight: 450;
-  line-height: 1.3;
-  white-space: pre-line;
-  color: var(--ink);
-}
-
-.rline [data-kind="ix"] .rline__name {
-  font-weight: 600;
-}
-
-.rline [data-kind="gap"] .rline__name {
-  color: var(--ink-2);
-}
-
-/* Signature moment: a new route redraws from first call to open for business, its stations lighting in order. */
-.rline[data-draw]::before {
-  transform-origin: left center;
-  animation: rdraw 1000ms var(--ease-out) both;
-}
-
-[dir="rtl"] .rline[data-draw]::before {
-  transform-origin: right center;
-}
-
-.rline[data-draw] .rline__mark {
-  animation: rlight 420ms var(--ease-out) both;
-  animation-delay: calc(140ms + var(--i) * 85ms);
-}
-
-.rline[data-draw] .rline__name {
-  animation: rname 420ms var(--ease-out) both;
-  animation-delay: calc(180ms + var(--i) * 85ms);
-}
-
-@keyframes rdraw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes rdrawy {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes rlight {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}
-
-@keyframes rname {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-/* On phones the line runs down the screen, like the diagram on a train door. */
-@media (max-width: 899px) {
-  .rline {
-    grid-auto-flow: row;
-    margin-block-start: var(--s-5);
-  }
-  .rline::before {
-    inset-inline: 9px auto;
-    inset-block: 19px;
-    inline-size: 6px;
-    block-size: auto;
-  }
-  .rline li {
-    grid-template-columns: 24px minmax(0, 1fr);
-    grid-template-rows: none;
-    justify-items: start;
-    align-items: center;
-    gap: var(--s-3);
-    padding: 8px 0;
-    text-align: start;
-  }
-  .rline__mark {
-    inline-size: 17px;
-    block-size: 6px;
-    margin: 0 0 0 9px;
-  }
-  [dir="rtl"] .rline__mark {
-    margin: 0 9px 0 0;
-  }
-  .rline [data-kind="ix"] .rline__mark,
-  .rline [data-kind="gap"] .rline__mark {
-    justify-self: center;
-    margin: 0;
-  }
-  .rline__name {
-    font-size: 1rem;
-    white-space: normal;
-  }
-  .rline[data-draw]::before {
-    transform-origin: center top;
-    animation-name: rdrawy;
-  }
-}
-
-
-.network {
-  margin-block-start: clamp(24px, 3vw, 36px);
-}
-
-.network__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-}
-
-@media (min-width: 1101px) {
-  .network__bar {
-    display: none;
-  }
-}
-
-@media (max-width: 1100px) {
-  .route-head__cta {
-    display: none;
-  }
-}
-
-.picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.picker legend {
-  float: inline-start;
-  margin-inline-end: var(--s-3);
-  padding-block: 10px;
-  font-size: 1rem;
-  color: var(--ink-2);
-}
-
-.picker__btn {
-  --c: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 16px 9px 10px;
-  border: 1.5px solid var(--rule-2);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 400;
-  cursor: pointer;
-  transition:
-    border-color 160ms var(--ease-out),
-    background-color 160ms var(--ease-out),
-    color 160ms var(--ease-out);
-}
-
-.picker__btn:hover {
-  border-color: var(--c);
-  color: var(--ink);
-}
-
-.picker__btn[aria-pressed="true"] {
-  border-color: var(--c);
-  background: color-mix(in srgb, var(--c) 9%, var(--paper));
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.roundel {
-  --c: var(--ink);
-  position: relative;
-  display: inline-block;
-  flex: none;
-  inline-size: 16px;
-  block-size: 16px;
-  border-radius: 50%;
-  border: 4px solid var(--c);
-  background: var(--paper);
-}
-
+/* Route colours appear only as the rule heading each route's column. */
 [data-line="blue"] {
   --c: var(--blue);
 }
@@ -1062,371 +781,6 @@ a:hover {
 [data-line="green"] {
   --c: var(--green);
 }
-[data-line="purple"] {
-  --c: var(--purple);
-}
-[data-line="none"] {
-  --c: var(--ink);
-}
-
-.netmap {
-  margin-block-start: var(--s-2);
-}
-
-.netmap svg {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  overflow: visible;
-}
-
-.netmap .ln {
-  fill: none;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke: var(--unlit);
-  transition: stroke 300ms var(--ease-out);
-  cursor: pointer;
-}
-
-.netmap .ln--on {
-  stroke: var(--c);
-  cursor: default;
-}
-
-.netmap .ln--draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1100ms var(--ease-out) forwards;
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.netmap .stn line {
-  stroke: var(--unlit);
-  stroke-width: 6;
-  stroke-linecap: butt;
-}
-
-.netmap .stn--on line {
-  animation: light 380ms var(--ease-out) forwards;
-  animation-delay: calc(var(--i) * 120ms + 150ms);
-}
-
-@keyframes light {
-  to {
-    stroke: var(--c);
-  }
-}
-
-.netmap .ix rect {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-}
-
-.netmap .lbl {
-  font-family: var(--font);
-  font-size: 16px;
-  font-weight: 400;
-  fill: var(--ink-3);
-}
-
-.netmap .stn--on .lbl,
-.netmap .ix .lbl {
-  fill: var(--ink);
-  font-weight: 500;
-}
-
-.netmap .note {
-  font-size: 14px;
-  fill: var(--ink-3);
-  font-style: italic;
-}
-
-.netmap .note--on {
-  fill: var(--green);
-  font-weight: 500;
-}
-
-.netmap .loop {
-  fill: none;
-  stroke: var(--purple);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.netmap .loop-stn circle {
-  fill: var(--paper);
-  stroke: var(--purple);
-  stroke-width: 3;
-}
-
-.netmap .loop-stn .lbl {
-  fill: var(--ink);
-  font-weight: 400;
-}
-
-.netmap .loop-lbl {
-  font-family: var(--font);
-  font-size: 15px;
-  font-weight: 600;
-  fill: var(--purple);
-}
-
-/* The line key sits in the map's empty top-left corner, like the key on a printed metro map. */
-.netmap {
-  position: relative;
-}
-
-.map-key {
-  position: absolute;
-  inset-block-start: var(--s-4);
-  inset-inline-start: 0;
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.map-key legend {
-  padding: 0 0 6px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ink-3);
-}
-
-.map-key .picker__btn {
-  justify-self: start;
-  padding: 5px 12px 5px 4px;
-  border-color: transparent;
-  background: transparent;
-  font-size: 0.9375rem;
-}
-
-.map-key .picker__btn[aria-pressed="true"] {
-  border-color: var(--c);
-  background: color-mix(in srgb, var(--c) 9%, var(--paper));
-}
-
-.map-key .roundel {
-  inline-size: 20px;
-  block-size: 20px;
-  border-width: 5px;
-}
-
-/* Stop list: a grid on wide screens, a train-door strip on phones */
-
-.route-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2) var(--s-5);
-  margin-block-start: var(--s-4);
-  padding-block-start: var(--s-4);
-  border-block-start: 1px solid var(--rule);
-}
-
-.route-head__cta {
-  margin-inline-start: auto;
-}
-
-.network--route .netmap {
-  margin-block-start: 0;
-}
-
-.route-head h2 {
-  font-size: var(--step-1);
-}
-
-.route-head a {
-  font-size: 1rem;
-}
-
-.stops {
-  counter-reset: stop;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s-7) var(--s-6);
-  margin-block-start: var(--s-6);
-}
-
-.stops li {
-  counter-increment: stop;
-  position: relative;
-  padding-block-start: var(--s-5);
-  border-block-start: 2px solid var(--c);
-}
-
-.stops li::before {
-  content: counter(stop);
-  position: absolute;
-  inset-block-start: -16px;
-  inset-inline-start: 0;
-  display: grid;
-  place-items: center;
-  inline-size: 28px;
-  block-size: 28px;
-  border-radius: 50%;
-  border: 2.5px solid var(--c);
-  background: var(--paper);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.stops h3 {
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.stops p {
-  margin-block-start: 6px;
-  font-size: var(--step--1);
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.strip {
-  counter-reset: stop;
-  margin-block-start: var(--s-5);
-}
-
-.strip li {
-  counter-increment: stop;
-  position: relative;
-  padding-inline-start: 46px;
-  padding-block-end: var(--s-5);
-}
-
-.strip li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 12px;
-  inset-block: 14px 0;
-  inline-size: 4px;
-  background: var(--c);
-}
-
-.strip li:last-child::before {
-  display: none;
-}
-
-.strip li::after {
-  content: counter(stop);
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: 0;
-  display: grid;
-  place-items: center;
-  inline-size: 28px;
-  block-size: 28px;
-  border-radius: 50%;
-  border: 2.5px solid var(--c);
-  background: var(--paper);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.strip li[data-shared="true"]::after {
-  border-color: var(--ink);
-}
-
-.strip li:not([data-line="none"]):last-child::after {
-  box-shadow:
-    0 0 0 3px var(--paper),
-    0 0 0 5.5px var(--purple);
-}
-
-.strip h3 {
-  font-size: 1.125rem;
-  padding-block-start: 4px;
-}
-
-.strip p {
-  margin-block-start: 4px;
-  font-size: var(--step--1);
-  color: var(--ink-2);
-}
-
-@media (max-width: 1100px) {
-  .stops {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 1100px) {
-  .netmap {
-    display: none;
-  }
-  .network .stops {
-    display: block;
-    counter-reset: stop;
-  }
-  .network .stops li {
-    padding-inline-start: 46px;
-    padding-block: 0 var(--s-5);
-    border: 0;
-  }
-  .network .stops li::before {
-    content: "";
-    inset-inline-start: 12px;
-    inset-block: 14px 0;
-    inline-size: 4px;
-    block-size: auto;
-    border: 0;
-    border-radius: 0;
-    background: var(--c);
-  }
-  .network .stops li:last-child::before {
-    display: none;
-  }
-  .network .stops li::after {
-    content: counter(stop);
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: 0;
-    display: grid;
-    place-items: center;
-    inline-size: 28px;
-    block-size: 28px;
-    border-radius: 50%;
-    border: 2.5px solid var(--c);
-    background: var(--paper);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-  .network .stops li[data-shared="true"]::after {
-    border-color: var(--ink);
-  }
-  .network .stops li:last-child::after {
-    box-shadow:
-      0 0 0 3px var(--paper),
-      0 0 0 5.5px var(--purple);
-  }
-  .network .stops h3 {
-    padding-block-start: 4px;
-    font-size: 1.125rem;
-    white-space: normal;
-  }
-  .network__bar .btn {
-    inline-size: 100%;
-    justify-content: center;
-  }
-  .picker legend {
-    float: none;
-    inline-size: 100%;
-    padding-block: 0 4px;
-  }
-}
-
 
 /* ---------- Sections ---------- */
 
@@ -1436,6 +790,11 @@ a:hover {
 
 .section--tint {
   background: var(--paper-2);
+}
+
+/* Two white sections in a row share one gap, not two. */
+.section--tight-end {
+  padding-block-end: 0;
 }
 
 .section--navy {
@@ -1467,137 +826,6 @@ a:hover {
   border-block-start: 1px solid var(--rule);
 }
 
-/* Timetable comparison */
-
-.timetable {
-  inline-size: 100%;
-  border-collapse: collapse;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.timetable th,
-.timetable td {
-  padding: var(--s-4) var(--s-4);
-  text-align: start;
-  vertical-align: top;
-  border-block-end: 1px solid var(--rule-2);
-}
-
-.timetable thead th {
-  padding-block: 0 var(--s-4);
-  border-block-end: 0;
-}
-
-.timetable thead th[data-line] {
-  border-block-start: 8px solid var(--c);
-  padding-block-start: var(--s-4);
-}
-
-.timetable thead a {
-  font-size: var(--step-1);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.timetable thead a:hover {
-  text-decoration: underline;
-}
-
-.timetable tbody th {
-  inline-size: 18%;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-
-.timetable td ul li + li {
-  margin-block-start: 6px;
-}
-
-.mini-line {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-3);
-  font-weight: 500;
-}
-
-.mini-line__track {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  block-size: 20px;
-}
-
-.mini-line__track::before {
-  content: "";
-  position: absolute;
-  inset-inline: 5px;
-  inset-block-start: calc(50% - 1.5px);
-  block-size: 3px;
-  background: var(--c);
-}
-
-.mini-line__track i {
-  position: relative;
-  align-self: flex-start;
-  inline-size: 3px;
-  block-size: 8px;
-  margin-block-start: 10px;
-  background: var(--c);
-}
-
-.mini-line__track i[data-shared="true"] {
-  align-self: center;
-  inline-size: 11px;
-  block-size: 11px;
-  margin: 0;
-  border: 2.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-}
-
-.compare-cards {
-  display: none;
-}
-
-@media (max-width: 760px) {
-  .timetable {
-    display: none;
-  }
-  .compare-cards {
-    display: grid;
-    gap: var(--s-6);
-  }
-  .compare-cards li {
-    padding-block-start: var(--s-4);
-    border-block-start: 6px solid var(--c);
-  }
-  .compare-cards h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .compare-cards h3 a {
-    text-decoration: none;
-  }
-  .compare-cards dl {
-    display: grid;
-    gap: 4px;
-    margin: var(--s-3) 0 0;
-    font-size: 1rem;
-  }
-  .compare-cards dt {
-    margin-block-start: var(--s-3);
-    color: var(--ink-3);
-    font-size: var(--step--1);
-  }
-  .compare-cards dd {
-    margin: 0;
-  }
-}
-
 /* Activation */
 
 .twocol {
@@ -1613,57 +841,6 @@ a:hover {
   }
 }
 
-.ticks li {
-  position: relative;
-  padding-inline-start: 34px;
-  padding-block: 10px;
-}
-
-.ticks li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 5px;
-  inset-block-start: 19px;
-  inline-size: 12px;
-  block-size: 12px;
-  border-radius: 50%;
-  border: 3px solid var(--c, var(--ink));
-  background: var(--paper);
-  z-index: 1;
-}
-
-.ticks li::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 10px;
-  inset-block: 0;
-  inline-size: 2px;
-  background: var(--c, var(--ink));
-  opacity: 0.35;
-}
-
-.ticks li:first-child::after {
-  inset-block-start: 22px;
-}
-
-.ticks li:last-child::after {
-  inset-block-end: calc(100% - 22px);
-}
-
-.ticks--plain li::after {
-  display: none;
-}
-
-.ticks--plain li::before {
-  border-radius: 3px;
-  border-width: 2px;
-  inline-size: 12px;
-  block-size: 12px;
-  inset-block-start: 19px;
-  inset-inline-start: 5px;
-  border-color: var(--ink);
-}
-
 .sticky-col {
   position: sticky;
   inset-block-start: 110px;
@@ -1673,63 +850,6 @@ a:hover {
   .sticky-col {
     position: static;
   }
-}
-
-.spur__head {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  margin: 0;
-  font-size: var(--step-1);
-  font-weight: 600;
-}
-
-.spur__ix {
-  flex: none;
-  inline-size: 22px;
-  block-size: 22px;
-  border: 3.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-}
-
-/* A spur: one thin line hanging off the interchange, each item a tick toward its name. */
-.spur__list {
-  margin-inline-start: 9px;
-}
-
-.spur__list li {
-  position: relative;
-  padding-block: 10px;
-  padding-inline-start: 30px;
-}
-
-.spur__list li::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block: 0;
-  inline-size: 4px;
-  background: var(--ink);
-}
-
-.spur__list li:last-child {
-  padding-block-end: 0;
-}
-
-.spur__list li:last-child::after {
-  inset-block-end: auto;
-  block-size: calc(10px + 0.8lh + 2px);
-}
-
-.spur__list li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 2px;
-  inset-block-start: calc(10px + 0.5lh - 2px);
-  inline-size: 13px;
-  block-size: 4px;
-  background: var(--ink);
 }
 
 .connect__more {
@@ -1751,33 +871,6 @@ a:hover {
   margin-block-start: var(--s-4);
 }
 
-/* Circle line (PRO/GRO) */
-
-.circle-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
-}
-
-@media (max-width: 900px) {
-  .circle-wrap {
-    grid-template-columns: 1fr;
-  }
-}
-
-.circle-diagram {
-  inline-size: 100%;
-  max-inline-size: 520px;
-  margin-inline: auto;
-}
-
-.circle-diagram svg {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-
 .areas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1791,20 +884,13 @@ a:hover {
   }
 }
 
-.areas h3 {
-  font-size: 1.125rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.areas li {
+  padding-block-start: var(--s-4);
+  border-block-start: 1px solid rgb(255 255 255 / 0.2);
 }
 
-.areas h3::before {
-  content: "";
-  flex: none;
-  inline-size: 12px;
-  block-size: 12px;
-  border-radius: 50%;
-  border: 3px solid #c9a6e0;
+.areas h3 {
+  font-size: 1.125rem;
 }
 
 .areas p {
@@ -1812,38 +898,498 @@ a:hover {
   font-size: var(--step--1);
 }
 
-.steps-inline {
-  counter-reset: s;
+/* ---------- Official logos ---------- */
+
+/* Every logo is set by height, scaled by its own optical factor (--s) so wide and tall marks read as one size. */
+.logo {
+  display: block;
+  inline-size: auto;
+  block-size: calc(var(--logo-h, 40px) * var(--s, 1));
+  max-inline-size: 100%;
+  object-fit: contain;
+}
+
+/* Wide bilingual lockups are sized by width, so their lettering stays legible. */
+.logo[data-wide] {
+  inline-size: min(100%, var(--logo-w, 180px));
+  block-size: auto;
+}
+
+/* The band under the home hero: the authorities a new company deals with, in ruled cells. */
+.logo-band {
+  --logo-h: 64px;
+  --logo-w: 196px;
+  margin-block-start: clamp(40px, 5vw, 72px);
+  padding-block: clamp(32px, 4vw, 48px) 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+.logo-band__head {
+  display: grid;
+  gap: var(--s-1);
+  margin-block-end: var(--s-5);
+}
+
+.logo-band__head h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.logo-band__head p {
+  max-inline-size: 72ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.logo-band__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-block-start: 1px solid var(--rule);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.logo-band__grid li {
+  display: grid;
+  place-items: center;
+  block-size: 120px;
+  padding: var(--s-4) var(--s-5);
+  border-inline-end: 1px solid var(--rule);
+  border-block-end: 1px solid var(--rule);
+}
+
+@media (max-width: 1100px) {
+  .logo-band {
+    --logo-h: 52px;
+  }
+  .logo-band__grid li {
+    block-size: 100px;
+    padding: var(--s-3);
+  }
+}
+
+@media (max-width: 760px) {
+  .logo-band {
+    --logo-h: 46px;
+  }
+  .logo-band__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .logo-band__grid li {
+    block-size: 88px;
+  }
+}
+
+/* Platform logos on white tiles: they keep their own colours on the night band. */
+.logo-tiles {
+  --logo-h: 52px;
+  --logo-w: 150px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-5);
-  margin-block-start: var(--s-7);
-  padding-block-start: var(--s-6);
-  border-block-start: 1px solid rgb(255 255 255 / 0.18);
+  gap: var(--s-2);
 }
 
-.steps-inline li {
-  counter-increment: s;
+.logo-tiles li {
+  display: grid;
+  place-items: center;
+  block-size: 96px;
+  padding: var(--s-3) var(--s-4);
+  background: var(--paper);
+  border: 1px solid var(--rule);
 }
 
-.steps-inline h3 {
+@media (max-width: 480px) {
+  .logo-tiles {
+    --logo-h: 44px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .logo-tiles li {
+    block-size: 84px;
+  }
+}
+
+/* Equal ruled cells for the authorities a step or checklist row goes to. */
+.logo-cells {
+  --logo-h: 36px;
+  --logo-w: 140px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 160px));
+  margin-block-start: var(--s-4);
+  padding: 1px 0 0 1px;
+}
+
+.logo-cells li {
+  display: grid;
+  place-items: center;
+  block-size: 64px;
+  margin: -1px 0 0 -1px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+@media (max-width: 640px) {
+  .logo-cells {
+    --logo-h: 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.small-note {
+  margin-block-start: var(--s-4);
+  max-inline-size: 72ch;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.section--navy .small-note {
+  color: var(--on-navy-2);
+}
+
+/* ---------- Process: the route comparison, numbered steps, checklists ---------- */
+
+.cmp-wrap {
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+}
+
+.cmp {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.cmp__corner {
+  inline-size: 38%;
+  padding: var(--s-5);
+  vertical-align: bottom;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+.cmp thead th {
+  padding: var(--s-5) var(--s-4);
+  vertical-align: top;
+  text-align: center;
+  font-weight: 400;
+  border-block-start: 3px solid var(--c);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.cmp__route {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.cmp__who {
+  display: block;
+  max-inline-size: 24ch;
+  margin: 6px auto 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.cmp tbody th {
+  padding: var(--s-4) var(--s-5);
+  text-align: start;
+  font-weight: 400;
+  border-block-start: 1px solid var(--rule);
+}
+
+.cmp__step {
+  display: block;
   font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.35;
 }
 
-.steps-inline h3::before {
-  content: counter(s) ". ";
-  color: #c9a6e0;
+.cmp__sum {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-3);
 }
 
-.steps-inline p {
-  margin-block-start: 4px;
-  font-size: var(--step--1);
+.cmp tbody td {
+  padding: var(--s-3);
+  text-align: center;
+  vertical-align: middle;
+  border-block-start: 1px solid var(--rule);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.cmp tbody tr:nth-child(even) {
+  background: #fafbfd;
+}
+
+.cmp__yes svg {
+  display: inline-block;
+  inline-size: 24px;
+  block-size: 24px;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.cmp__no {
+  color: var(--ink-3);
+}
+
+.cmp tfoot td {
+  padding: var(--s-4);
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.cmp tfoot td + td {
+  border-inline-start: 1px solid var(--rule);
 }
 
 @media (max-width: 700px) {
-  .steps-inline {
-    grid-template-columns: 1fr;
+  /* On phones the table takes the gutters, so the three route heads fit whole. */
+  .cmp-wrap {
+    margin-inline: calc(8px - var(--gutter));
   }
+  .cmp__corner {
+    inline-size: 32%;
+    padding: var(--s-3) var(--s-2);
+  }
+  .cmp thead th {
+    padding: var(--s-3) 2px;
+  }
+  .cmp__route {
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+    hyphens: auto;
+  }
+  .cmp__who {
+    display: none;
+  }
+  .cmp tbody th {
+    padding: var(--s-3) var(--s-2);
+    hyphens: auto;
+  }
+  .cmp__step {
+    font-size: 0.875rem;
+  }
+  .cmp__sum {
+    display: none;
+  }
+  .cmp__yes svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+  .cmp tfoot td {
+    padding: var(--s-3) 4px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Numbered steps: a ruled list with the number in the margin, the way a firm's process page sets it. */
+.steps {
+  --logo-h: 40px;
+  counter-reset: step;
+  margin-block-start: var(--s-5);
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--s-2) var(--s-5);
+  align-items: start;
+  padding-block: var(--s-5);
+  border-block-end: 1px solid var(--rule-2);
+}
+
+.steps > li::before {
+  content: counter(step);
+  padding-block-start: 0.15em;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps h3 {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.steps p {
+  margin-block-start: 4px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 700px) {
+  .steps > li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+}
+
+.steps--compact {
+  margin-block-start: var(--s-6);
+}
+
+.steps--compact > li {
+  padding-block: var(--s-4);
+}
+
+.steps--compact h3 {
+  font-size: 1.0625rem;
+}
+
+.steps--compact p {
+  font-size: var(--step--1);
+}
+
+.steps--night,
+.steps--night > li {
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+.steps--night > li::before,
+.steps--night p {
+  color: var(--on-navy-2);
+}
+
+/* About: the same steps set side by side, each under its own rule. */
+.steps--cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-6) var(--s-5);
+  border: 0;
+}
+
+.steps--cols > li {
+  grid-template-columns: 1fr;
+  gap: var(--s-3);
+  padding-block: var(--s-4) 0;
+  border-block-start: 1px solid var(--rule-2);
+  border-block-end: 0;
+}
+
+/* A checklist: ruled rows, a tick, and the authority's logo at the row's end where one applies. */
+.checklist {
+  --logo-h: 36px;
+  --logo-w: 140px;
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.checklist > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: var(--s-2) var(--s-4);
+  align-items: center;
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--rule-2);
+}
+
+.checklist .icon-check {
+  align-self: start;
+  margin-block-start: 0.2em;
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--ink);
+}
+
+.checklist__logo {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* In an auto track a percentage width falls back to the image's natural size, so set it outright. */
+.checklist__logo .logo[data-wide] {
+  inline-size: var(--logo-w, 140px);
+}
+
+@media (max-width: 640px) {
+  .checklist__logo {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* A row that goes to several authorities sets them in equal cells under its text. */
+.checklist li[data-logos="many"] .logo-cells {
+  grid-column: 2 / -1;
+  margin-block-start: var(--s-1);
+}
+
+.checklist__text {
+  line-height: 1.45;
+}
+
+/* The authorities directory (setup routes page): logo, English name, what it handles, Arabic name. */
+.authorities {
+  --logo-h: 54px;
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.authorities > li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+  grid-template-areas: "mark en what ar";
+  gap: var(--s-2) var(--s-5);
+  align-items: center;
+  min-block-size: 88px;
+  padding-block: var(--s-3);
+  border-block-end: 1px solid var(--rule-2);
+}
+
+.authorities__mark {
+  grid-area: mark;
+  display: flex;
+  align-items: center;
+}
+
+.authorities__en {
+  grid-area: en;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.authorities__what {
+  grid-area: what;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+/* The Arabic name sits at the row's far end, as on a bilingual sign. */
+.authorities__ar {
+  grid-area: ar;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .authorities {
+    --logo-h: 44px;
+  }
+  .authorities > li {
+    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-areas: "mark en" "mark what" "mark ar";
+    gap: 2px var(--s-4);
+  }
+}
+
+.link-list li + li {
+  margin-block-start: var(--s-2);
+}
+
+.link-list a {
+  font-weight: 500;
 }
 
 /* Connecting services */
@@ -1959,8 +1505,7 @@ a:hover {
   }
 }
 
-
-/* "After you send it": three stops and an example reply */
+/* "After you send it": numbered steps and an example reply */
 
 .reply {
   display: grid;
@@ -1977,55 +1522,6 @@ a:hover {
 
 .reply__intro .lede {
   margin-block-start: var(--s-4);
-}
-
-.vline {
-  margin-block-start: var(--s-7);
-}
-
-.vline li {
-  position: relative;
-  padding-inline-start: 40px;
-  padding-block-end: var(--s-6);
-}
-
-.vline li:last-child {
-  padding-block-end: 0;
-}
-
-.vline li::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset-inline-start: 0;
-  inset-block-start: 3px;
-  inline-size: 20px;
-  block-size: 20px;
-  border-radius: 50%;
-  border: 3.5px solid var(--ink);
-  background: var(--paper);
-}
-
-.vline li::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 8px;
-  inset-block: 13px -13px;
-  inline-size: 4px;
-  background: var(--ink);
-}
-
-.vline li:last-child::after {
-  display: none;
-}
-
-.vline h3 {
-  font-size: 1.1875rem;
-}
-
-.vline p {
-  margin-block-start: 4px;
-  color: var(--ink-2);
 }
 
 .reply__example {
@@ -2066,256 +1562,18 @@ a:hover {
 .letter ul li::before {
   content: "";
   position: absolute;
-  inset-inline-start: 2px;
-  inset-block-start: 0.62em;
-  inline-size: 10px;
-  block-size: 10px;
+  inset-inline-start: 4px;
+  inset-block-start: 0.7em;
+  inline-size: 6px;
+  block-size: 6px;
   border-radius: 50%;
-  border: 2.5px solid var(--ink);
+  background: var(--ink);
 }
 
 .reply__example figcaption {
   margin-block-start: var(--s-3);
   font-size: 0.9375rem;
   color: var(--ink-3);
-}
-
-/* Timetable: stops down the side, one column per route, each line running down its column. */
-
-.tt-wrap {
-  overflow-x: auto;
-}
-
-.tt {
-  inline-size: 100%;
-  min-inline-size: 340px;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-}
-
-.tt thead td {
-  inline-size: 34%;
-}
-
-.tt thead th {
-  padding: 0 var(--s-2) var(--s-4);
-  vertical-align: top;
-  text-align: center;
-  font-weight: 400;
-}
-
-/* Each column is headed by its line, the way a timetable shows the line it covers. */
-.tt__dot {
-  display: block;
-  margin: 0 auto var(--s-3);
-  inline-size: 36px;
-  block-size: 6px;
-  background: var(--c);
-}
-
-.tt__route {
-  display: block;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.tt__who {
-  display: block;
-  margin-block-start: 4px;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--ink-3);
-}
-
-.tt tbody th {
-  block-size: 54px;
-  padding: 0 var(--s-3) 0 0;
-  border-block-start: 1px solid var(--rule-2);
-  text-align: start;
-  font-size: 1.0625rem;
-  font-weight: 450;
-  line-height: 1.3;
-}
-
-.tt tbody td {
-  position: relative;
-  padding: 0;
-  border-block-start: 1px solid var(--rule-2);
-}
-
-.tt tbody td::before {
-  content: "";
-  position: absolute;
-  inset-block: -1px 0;
-  inset-inline-start: calc(50% - 2.5px);
-  inline-size: 5px;
-  background: var(--c);
-}
-
-.tt tbody td:not([data-at])::before {
-  inset-inline-start: calc(50% - 1px);
-  inline-size: 2px;
-  background: var(--unlit);
-}
-
-.tt tbody td[data-first]::before {
-  inset-block-start: 50%;
-}
-
-.tt tbody td[data-last]::before {
-  inset-block-end: 50%;
-}
-
-/* A route's own stop: a tick toward the stop's name. A stop all routes share: an interchange ring. */
-.tt tbody td[data-at]::after {
-  content: "";
-  position: absolute;
-  inset-block-start: calc(50% - 2.5px);
-  inset-inline-end: 50%;
-  inline-size: 13px;
-  block-size: 5px;
-  background: var(--c);
-}
-
-.tt tbody td[data-at][data-ix]::after {
-  inset-block-start: calc(50% - 10px);
-  inset-inline: calc(50% - 10px) auto;
-  inline-size: 20px;
-  block-size: 20px;
-  border: 3.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-}
-
-.tt tfoot td {
-  padding: var(--s-4) var(--s-2) 0;
-  text-align: center;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-
-.tt tfoot a {
-  font-weight: 500;
-}
-
-@media (max-width: 700px) {
-  /* The table takes the gutters on phones so every route head fits whole. */
-  .tt-wrap {
-    margin-inline: calc(6px - var(--gutter));
-    padding-inline: 2px;
-  }
-  .tt thead td {
-    inline-size: 29%;
-  }
-  .tt__who {
-    display: none;
-  }
-  .tt__route {
-    font-size: 0.75rem;
-    letter-spacing: -0.005em;
-  }
-  .tt thead th {
-    padding-inline: 0;
-  }
-  .tt tfoot td {
-    font-size: 0.8125rem;
-  }
-  .tt tbody th {
-    padding-inline-end: 8px;
-    font-size: 0.875rem;
-    hyphens: auto;
-  }
-  .tt tbody td[data-at][data-ix]::after {
-    inset-block-start: calc(50% - 8px);
-    inset-inline: calc(50% - 8px) auto;
-    inline-size: 16px;
-    block-size: 16px;
-    border-width: 3px;
-  }
-  .tt tbody td[data-at]::after {
-    inline-size: 10px;
-  }
-}
-
-/* The offices on the way: bilingual names, like a station sign. */
-
-.offices {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: var(--s-5) clamp(24px, 4vw, 64px);
-  margin-block-start: clamp(56px, 7vw, 96px);
-  padding-block-start: var(--s-5);
-  border-block-start: 2px solid var(--ink);
-}
-
-.offices__head h3 {
-  font-size: 1.25rem;
-}
-
-.offices__head p {
-  margin-block-start: var(--s-2);
-  font-size: 0.9375rem;
-  color: var(--ink-2);
-}
-
-.offices ul {
-  display: grid;
-}
-
-.offices ul {
-  grid-template-columns: 1fr;
-}
-
-/* English, what it handles, then the Arabic name at the far end, as on a bilingual sign. */
-.offices li {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
-  gap: 2px var(--s-5);
-  align-items: baseline;
-  padding-block: var(--s-3);
-  border-block-end: 1px solid var(--rule-2);
-}
-
-.offices__en {
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.offices__ar {
-  grid-column: 3;
-  grid-row: 1;
-  font-size: 1.125rem;
-  line-height: 1.5;
-}
-
-.offices__what {
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-}
-
-@media (max-width: 960px) {
-  .offices {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .offices li {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .offices__ar {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    max-inline-size: 9em;
-    text-align: end;
-  }
-  .offices__what {
-    grid-column: 1;
-  }
 }
 
 /* Reviews */
@@ -2393,13 +1651,63 @@ a:hover {
   }
 }
 
-/* The close: a night field where the lines run in and stop at the terminal. */
+/* The close: a night field with the ask on one side and the firm's contact details on the other. */
 
 .close {
   background: var(--night);
   color: var(--on-night);
-  padding-block-start: clamp(72px, 9vw, 128px);
-  overflow: clip;
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.close__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--s-7) clamp(40px, 6vw, 96px);
+  align-items: end;
+}
+
+@media (max-width: 860px) {
+  .close__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.close__contact {
+  margin: 0;
+  border-block-start: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.close__contact > div {
+  padding-block: var(--s-4);
+  border-block-end: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.close__contact dt {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 0.875rem;
+  color: var(--on-night-2);
+}
+
+.close__contact dt svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.close__contact dd {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.close__contact a {
+  color: var(--on-night);
+  text-decoration: none;
+}
+
+.close__contact a:hover {
+  text-decoration: underline;
 }
 
 .close__body {
@@ -2421,59 +1729,9 @@ a:hover {
   color: var(--on-night-2);
 }
 
-.close__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-3) var(--s-6);
-  margin-block-start: var(--s-3);
-}
-
-.close__actions a:not(.btn) {
-  color: var(--on-night);
-}
-
 .close :focus-visible {
   outline-color: #9cc7ff;
 }
-
-.close__lines {
-  margin-block-start: clamp(56px, 7vw, 104px);
-  padding-block-end: clamp(48px, 6vw, 72px);
-}
-
-.close__label {
-  display: block;
-  margin-block-end: var(--s-4);
-  text-align: end;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.close__tracks {
-  position: relative;
-  display: grid;
-  gap: 7px;
-  padding-inline-end: 11px;
-}
-
-.close__tracks i {
-  display: block;
-  block-size: 5px;
-  margin-inline-start: -50vw;
-  background: var(--c);
-}
-
-.close__cap {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block: -9px;
-  inline-size: 22px;
-  border: 3.5px solid var(--paper);
-  border-radius: 11px;
-  background: var(--night);
-}
-
 
 /* Inner pages */
 
@@ -2549,12 +1807,32 @@ a:hover {
   background: var(--paper-2);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .route-layout {
     grid-template-columns: 1fr;
   }
   .route-layout aside {
     position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .route-layout aside {
+    padding: var(--s-5);
+  }
+}
+
+/* The aside's send button stays on one line in the narrow column. */
+.route-layout aside .btn {
+  justify-self: stretch;
+  padding-inline: var(--s-4);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .route-layout aside {
+    padding-inline: var(--s-4);
   }
 }
 
@@ -2569,10 +1847,10 @@ a:hover {
   position: absolute;
   inset-inline-start: 2px;
   inset-block-start: 0.85em;
-  inline-size: 8px;
-  block-size: 8px;
+  inline-size: 6px;
+  block-size: 6px;
   border-radius: 50%;
-  background: var(--c, var(--ink));
+  background: currentColor;
 }
 
 .note-box {
@@ -2580,27 +1858,6 @@ a:hover {
   border: 1px solid var(--rule-2);
   font-size: var(--step--1);
   color: var(--ink-2);
-}
-
-.other-lines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-3);
-}
-
-.other-lines a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px 10px 10px;
-  border: 1.5px solid var(--rule-2);
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 1rem;
-}
-
-.other-lines a:hover {
-  border-color: var(--c);
 }
 
 .prose {
@@ -2622,7 +1879,6 @@ a:hover {
   margin-inline-start: 1.2em;
   padding-block: 2px;
 }
-
 
 /* ---------- Footer ---------- */
 
@@ -2733,14 +1989,7 @@ a:hover {
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
-  .netmap .ln--draw {
-    stroke-dashoffset: 0;
-  }
-  .netmap .stn--on line {
-    stroke: var(--c);
-  }
 }
-
 
 /* Photo credits (about page) */
 .credits {
@@ -2785,44 +2034,34 @@ a:hover {
 .mt-32 { margin-block-start: 32px; }
 .mt-64 { margin-block-start: clamp(48px, 6vw, 64px); }
 .wrap--narrow { max-inline-size: 920px; }
-.strip--narrow { max-inline-size: 640px; }
-.note-box--paper { background: var(--paper); }
+
 .quote { margin: 0; }
-.section--map { padding-block-start: 40px; }
-.network--route { margin-block-start: 0; }
-.section--map:has(.network--route) { padding-block-end: 0; }
 
 /* Principles (about page) */
 
+/* What we hold ourselves to: ruled rows, the commitment on the left and what it means on the right. */
 .promises {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s-6);
+  border-block-start: 1px solid var(--rule-2);
 }
 
 .promises li {
-  padding-block-start: var(--s-4);
-  border-block-start: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--s-2) var(--s-6);
+  padding-block: var(--s-5);
+  border-block-end: 1px solid var(--rule-2);
 }
 
 .promises h3 {
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
 }
 
 .promises p {
-  margin-block-start: 6px;
-  font-size: var(--step--1);
   color: var(--ink-2);
 }
 
-@media (max-width: 960px) {
-  .promises {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .promises {
+@media (max-width: 700px) {
+  .promises li {
     grid-template-columns: 1fr;
   }
 }

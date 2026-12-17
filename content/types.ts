@@ -28,15 +28,17 @@ export interface Business {
 
 export interface Station {
   id: string;
-  /** Name as printed on the map. Use \n to break a label onto two lines. */
+  /** The step's name. A \n marks where a short label may break onto two lines. */
   name: string;
-  /** One sentence: what happens at this stop. */
+  /** A few words under the name in the route comparison table. */
+  summary: string;
+  /** One sentence: what happens at this step. */
   detail: string;
 }
 
 export interface SetupRoute {
   slug: "foreign-investors" | "entrepreneur" | "gcc";
-  /** Line name, e.g. "Foreign investor". */
+  /** Short route name, e.g. "Foreign investor". */
   line: string;
   color: Exclude<LineColor, "purple">;
   /** Page H1. */
@@ -103,10 +105,12 @@ export interface MenuGroup {
   items: MenuItem[];
 }
 
-/** A government body we file with. Listed by name only: no logos, no claim of partnership. */
+/** A government body we file with. Its logo, when shown, only identifies it: never a claim of partnership. */
 export interface Authority {
   name: string;
   nameAr: string;
   short?: string;
   what: string;
+  /** Its official logo, when one is on file in lib/logos.ts. */
+  logo?: import("@/lib/logos").LogoId;
 }
