@@ -5,3 +5,7 @@ next-env.d.ts
 *.tsbuildinfo
 .impeccable/review
 .impeccable/config.local.json
+
+# Hand-off files sent to the owner (backups and a one-file preview); not part of the site
+/darelwasl-*.zip
+/darelwasl-home-preview.html
