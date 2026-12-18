@@ -38,7 +38,7 @@ export function RouteCompare({ routes, stations }: { routes: SetupRoute[]; stati
         <caption className="visually-hidden">Which steps each company setup route includes</caption>
         <thead>
           <tr>
-            <td className="cmp__corner">Step</td>
+            <th className="cmp__corner" scope="col">Step</th>
             {routes.map((r) => (
               <th key={r.slug} scope="col" data-line={r.color}>
                 <span className="cmp__route">{soft(r.line)}</span>

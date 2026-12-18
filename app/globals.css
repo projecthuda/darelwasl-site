@@ -1136,8 +1136,11 @@ a:hover {
 }
 
 /* The head row is a navy field; each route keeps its colour as the rule along the top of its column. */
-.cmp__corner {
+.cmp thead .cmp__corner {
   inline-size: 38%;
+  text-align: start;
+  font-weight: 400;
+  border-inline-start: 0;
   padding: var(--s-5);
   vertical-align: bottom;
   font-size: 0.875rem;
@@ -1241,7 +1244,7 @@ a:hover {
   .cmp-wrap {
     margin-inline: calc(8px - var(--gutter));
   }
-  .cmp__corner {
+  .cmp thead .cmp__corner {
     inline-size: 32%;
     padding: var(--s-3) var(--s-2);
   }

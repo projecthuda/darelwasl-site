@@ -24,7 +24,7 @@ import { faqGraph, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Business Setup in Saudi Arabia | Dar El Wasl",
   description:
-    "Set up a company in Saudi Arabia as a foreign investor, entrepreneur or GCC national, with one adviser on WhatsApp. See every step on your route and get a written requirements checklist.",
+    "Business setup in Saudi Arabia for foreign investors, entrepreneurs and GCC nationals: one adviser on WhatsApp, a written checklist and every step.",
   path: "/",
   absoluteTitle: true,
 });
