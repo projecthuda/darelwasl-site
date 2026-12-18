@@ -1,0 +1,25 @@
+2:"$Sreact.fragment"
+3:"/darelwasl-site/_next/static/chunks/420rchmuhh4qb.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[22016,["$3"],""]
+b:I[97367,["$3"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$3"],"$11"]
+13:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[[["$","section",null,{"className":"phero","children":["$","div",null,{"className":"wrap","children":[["$","nav",null,{"className":"crumbs","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/",{"children":["$","$La",null,{"href":"/","children":"Home"}]}],["$","li","/privacy",{"aria-current":"page","children":"Privacy"}]]}]}],["$","h1",null,{"children":"Privacy"}],["$","p",null,{"className":"lede","children":"Plain-language summary of what this website collects and how we use what you send us."}],"$undefined","$undefined"]}]}],"$undefined"],["$","section",null,{"className":"section","children":["$","div",null,{"className":"wrap prose","children":[["$","h2",null,{"children":"This website"}],["$","p",null,{"children":"This website does not use cookies, analytics or advertising trackers. The message form on the home and contact pages sends nothing to us and stores nothing: it only opens WhatsApp with your message filled in, and you choose whether to send it. Our hosting provider may keep standard server logs, such as IP addresses and the pages requested, for security and reliability."}],["$","h2",null,{"children":"When you contact us"}],["$","p",null,{"children":"When you message us on WhatsApp, call, or email, we receive the details you choose to share, such as your name, contact details and information about your business. We use them only to answer you and, if you engage us, to deliver the work."}],["$","p",null,{"children":"WhatsApp messages are also handled by WhatsApp under its own privacy policy."}],["$","h2",null,{"children":"Your choices"}],["$","p",null,{"children":["You can ask us what information we hold about you, or ask us to correct or delete it, by emailing"," ",["$","a",null,{"href":"mailto:admin@darelwasl.com","children":"admin@darelwasl.com"}],"."]}]]}]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$8"}}]]
+1:[["children",{"s":"privacy","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#10122b"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy | Dar El Wasl"}],["$","meta","1",{"name":"description","content":"How Dar El Wasl handles your information when you use this website or contact us."}],["$","meta","2",{"name":"application-name","content":"Dar El Wasl"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","link","4",{"rel":"canonical","href":"https://darelwasl.com/privacy/"}],["$","meta","5",{"name":"format-detection","content":"telephone=no"}],["$","meta","6",{"property":"og:title","content":"Privacy | Dar El Wasl"}],["$","meta","7",{"property":"og:description","content":"How Dar El Wasl handles your information when you use this website or contact us."}],["$","meta","8",{"property":"og:url","content":"https://darelwasl.com/privacy/"}],["$","meta","9",{"property":"og:site_name","content":"Dar El Wasl"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://darelwasl.com/og.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Dar El Wasl: business setup in Saudi Arabia"}],["$","meta","15",{"property":"og:type","content":"website"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Privacy | Dar El Wasl"}],["$","meta","18",{"name":"twitter:description","content":"How Dar El Wasl handles your information when you use this website or contact us."}],["$","meta","19",{"name":"twitter:image","content":"https://darelwasl.com/og.jpg"}],["$","link","20",{"rel":"icon","href":"/darelwasl-site/icon.svg?icon.1ygo5nxfmsv0b.svg","sizes":"any","type":"image/svg+xml"}],["$","$L13","21",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$8"}},"u":"$@15","b":"JCIckOEBIxDEdivWYy1UM"}
+d:null
+15:true
+8:300
+8:C
+6:"$undefined"
+14:"$undefined"
+e:"$undefined"

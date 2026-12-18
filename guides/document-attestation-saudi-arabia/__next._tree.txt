@@ -1,0 +1,7 @@
+:HL["/darelwasl-site/_next/static/chunks/02sxd61k4ufbo.css","style"]
+:HL["/darelwasl-site/fonts/readex-pro-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/darelwasl-site/mark-light.svg","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"document-attestation-saudi-arabia","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"guides","h":262208,"c":"$Q2"}]]
+0:{"b":"JCIckOEBIxDEdivWYy1UM","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

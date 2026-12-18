@@ -1,0 +1,6 @@
+:HL["/darelwasl-site/_next/static/chunks/02sxd61k4ufbo.css","style"]
+:HL["/darelwasl-site/fonts/readex-pro-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/darelwasl-site/mark-light.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"about","h":64,"c":"$Q2"}]]
+0:{"b":"JCIckOEBIxDEdivWYy1UM","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
