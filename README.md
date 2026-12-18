@@ -57,6 +57,8 @@ A plain `npm run build` is the production build for the domain root.
 - `public/llms.txt`: a plain summary for AI assistants.
 - Answer-first copy and a route comparison table, so search engines and AI assistants can quote them as written.
 - Old URLs are kept (`/saudi/...`, `/resources/faqs`, `/about`, `/contact`).
+- Guides (`/guides/...`, content in `content/guides.ts`): one search question each, answered in the first screen, with a visible reviewed date, official sources, Article + BreadcrumbList + FAQPage JSON-LD, and links between the guides and the route pages. Update `reviewed` whenever a guide is re-checked against its sources; the sitemap uses it as `lastmod`.
+- `/resources/blog` and `/resources/saudi-business-setup-guide` redirect to the guides (`public/_redirects`).
 
 ## Moving to a CMS later
 

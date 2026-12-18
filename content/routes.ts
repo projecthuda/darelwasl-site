@@ -10,22 +10,19 @@ export const stations: Record<string, Station> = {
     id: "first-call",
     name: "First call",
     summary: "A 15 to 30 minute consultation",
-    detail:
-      "A 15 to 30 minute consultation. We confirm your activities, your ownership and the route that fits.",
+    detail: "A 15 to 30 minute consultation. We confirm your activities, your ownership and the route that fits.",
   },
   checklist: {
     id: "checklist",
     name: "Requirements\nchecklist",
     summary: "In writing, before you spend anything",
-    detail:
-      "A written list of the documents and steps for your case, before you spend time or money.",
+    detail: "A written list of the documents and steps for your case, before you spend time or money.",
   },
   documents: {
     id: "documents",
     name: "Documents\nattested",
     summary: "Attested, legalised and translated",
-    detail:
-      "Corporate and personal documents attested, legalised and translated into Arabic where required.",
+    detail: "Corporate and personal documents attested, legalised and translated into Arabic where required.",
   },
   investment: {
     id: "investment",
@@ -38,8 +35,7 @@ export const stations: Record<string, Station> = {
     id: "startup-docs",
     name: "Supporting\ndocuments",
     summary: "Business model and supporting documents",
-    detail:
-      "Your business model and the supporting documentation the entrepreneur option asks for.",
+    detail: "Your business model and the supporting documentation the entrepreneur option asks for.",
   },
   "entrepreneur-reg": {
     id: "entrepreneur-reg",
@@ -51,15 +47,13 @@ export const stations: Record<string, Station> = {
     id: "cr",
     name: "Commercial\nregistration",
     summary: "Formation, licensing and your CR",
-    detail:
-      "Company formation and licensing, ending with your commercial registration (CR).",
+    detail: "Company formation and licensing, ending with your commercial registration (CR).",
   },
   activation: {
     id: "activation",
     name: "Activation",
     summary: "National Address, ZATCA, GOSI, Chamber, portals",
-    detail:
-      "National Address, ZATCA, GOSI, Chamber of Commerce and government portals, set up in the right order.",
+    detail: "National Address, ZATCA, GOSI, Chamber of Commerce and government portals, set up in the right order.",
   },
   bank: {
     id: "bank",
@@ -71,8 +65,7 @@ export const stations: Record<string, Station> = {
     id: "open",
     name: "Open for\nbusiness",
     summary: "Ongoing PRO/GRO support if you want it",
-    detail:
-      "Your company is operational. Ongoing PRO/GRO support picks up from here if you want it.",
+    detail: "Your company is operational. Ongoing PRO/GRO support picks up from here if you want it.",
   },
 };
 
@@ -84,16 +77,7 @@ export const routes: SetupRoute[] = [
     title: "Foreign investor company setup in Saudi Arabia",
     summary:
       "For overseas founders and international companies that want a compliant Saudi company under the MISA (general investment) route, plus a clear plan to become operational.",
-    stations: [
-      "first-call",
-      "checklist",
-      "documents",
-      "investment",
-      "cr",
-      "activation",
-      "bank",
-      "open",
-    ],
+    stations: ["first-call", "checklist", "documents", "investment", "cr", "activation", "bank", "open"],
     forWho: [
       "Overseas founders setting up their first Saudi company",
       "Foreign companies expanding into the Kingdom",
@@ -123,8 +107,14 @@ export const routes: SetupRoute[] = [
       description:
         "Set up a foreign-owned company in Saudi Arabia under the MISA route: written checklist, attestation, investment registration, CR and activation.",
     },
-    whatsappIntro:
-      "Hello Dar El Wasl, I want to set up a company in Saudi Arabia as a foreign investor.",
+    whatsappIntro: "Hello Dar El Wasl, I want to set up a company in Saudi Arabia as a foreign investor.",
+    guides: [
+      "company-setup-saudi-arabia",
+      "misa-investment-registration",
+      "foreign-ownership-saudi-arabia",
+      "llc-vs-branch-saudi-arabia",
+      "document-attestation-saudi-arabia",
+    ],
   },
   {
     slug: "entrepreneur",
@@ -133,16 +123,7 @@ export const routes: SetupRoute[] = [
     title: "Entrepreneur company setup in Saudi Arabia",
     summary:
       "For founder-led startups using the entrepreneur option, with the right supporting documents prepared and a structured path to activation.",
-    stations: [
-      "first-call",
-      "checklist",
-      "startup-docs",
-      "entrepreneur-reg",
-      "cr",
-      "activation",
-      "bank",
-      "open",
-    ],
+    stations: ["first-call", "checklist", "startup-docs", "entrepreneur-reg", "cr", "activation", "bank", "open"],
     forWho: [
       "Founders and startups using an entrepreneur option",
       "Teams that want structured activation without surprises",
@@ -169,8 +150,13 @@ export const routes: SetupRoute[] = [
       description:
         "Set up your startup in Saudi Arabia under the entrepreneur option: route fit, supporting documents, registration, CR and activation.",
     },
-    whatsappIntro:
-      "Hello Dar El Wasl, I want to set up my startup in Saudi Arabia on the entrepreneur route.",
+    whatsappIntro: "Hello Dar El Wasl, I want to set up my startup in Saudi Arabia on the entrepreneur route.",
+    guides: [
+      "company-setup-saudi-arabia",
+      "misa-investment-registration",
+      "foreign-ownership-saudi-arabia",
+      "commercial-registration-saudi-arabia",
+    ],
   },
   {
     slug: "gcc",
@@ -197,16 +183,14 @@ export const routes: SetupRoute[] = [
       "Coordination of portals and registrations",
       "Optional ongoing PRO/GRO support",
     ],
-    notes: [
-      "Requirements still depend on the activity. We confirm them at the first call.",
-    ],
+    notes: ["Requirements still depend on the activity. We confirm them at the first call."],
     registration: "Commercial registration directly",
     seo: {
       title: "GCC National Company Setup in Saudi Arabia",
       description:
         "Company setup in Saudi Arabia for GCC nationals: requirements checklist, formation and CR, activation and portals. A shorter route, handled step by step.",
     },
-    whatsappIntro:
-      "Hello Dar El Wasl, I am a GCC national and want to set up a company in Saudi Arabia.",
+    whatsappIntro: "Hello Dar El Wasl, I am a GCC national and want to set up a company in Saudi Arabia.",
+    guides: ["company-setup-saudi-arabia", "commercial-registration-saudi-arabia", "saudi-government-portals"],
   },
 ];

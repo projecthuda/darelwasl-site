@@ -54,6 +54,10 @@ export default async function SaudiHub() {
           </div>
           <RouteCompare routes={routes} stations={stations} />
           <p className="small-note">{business.disclaimer}</p>
+          <p className="mt-24">
+            Every stage explained, with the 2025 rule changes:{" "}
+            <Link href="/guides/company-setup-saudi-arabia">how to set up a company in Saudi Arabia</Link>.
+          </p>
         </div>
       </section>
 
@@ -61,7 +65,9 @@ export default async function SaudiHub() {
         <div className="wrap">
           <div className="section-head">
             <h2>The authorities you will deal with</h2>
-            <p className="lede">We prepare and submit on your behalf, and tell you what each one needs before it asks.</p>
+            <p className="lede">
+              We prepare and submit on your behalf, and tell you what each one needs before it asks.
+            </p>
           </div>
           <ul className="authorities">
             {authorities.map((a) => (
@@ -90,6 +96,9 @@ export default async function SaudiHub() {
               Clean inputs keep a setup moving. Have these ready and the first call turns straight into your written
               checklist.
             </p>
+            <p>
+              <Link href="/guides/document-attestation-saudi-arabia">Apostille or embassy: document attestation</Link>
+            </p>
           </div>
           <Checklist items={intake} label="What to have ready" />
         </div>
@@ -98,11 +107,16 @@ export default async function SaudiHub() {
       <section className="section">
         <div className="wrap twocol">
           <div className="stack">
-            <h2>After the licence</h2>
+            <h2>After the CR</h2>
             <p className="lede">{activation.intro}</p>
-            <p>
-              <Link href="/saudi/activation">Activation in detail</Link>
-            </p>
+            <ul className="link-list">
+              <li>
+                <Link href="/saudi/activation">Activation in detail</Link>
+              </li>
+              <li>
+                <Link href="/guides/saudi-government-portals">The government portals, explained</Link>
+              </li>
+            </ul>
           </div>
           <Checklist items={activation.checklist} label="Activation checklist" />
         </div>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T22:17:40+00:00",
+  "generatedAt": "2026-12-18T15:30:09+00:00",
   "title": "Design System: Dar El Wasl",
   "extensions": {
     "colorMeta": {
@@ -19,7 +19,7 @@
           "#bec2dd",
           "#eceef8"
         ],
-        "purpose": "The field on every page top, the PRO/GRO band, the comparison table head row, the example reply header and the close."
+        "purpose": "The field on every page top, the PRO/GRO band, the comparison table head row, a guide's reference table head row, the example reply header and the close."
       },
       "navy-2": {
         "role": "primary",
@@ -138,7 +138,7 @@
           "#c9cace",
           "#edeef2"
         ],
-        "purpose": "The other half of the reading bands, the example reply body, the route aside."
+        "purpose": "The other half of the reading bands, the example reply body, the route aside, a guide's In short box, note boxes and aside ask, the guides index and related guides bands."
       },
       "row-tint": {
         "role": "neutral",
@@ -189,7 +189,7 @@
           "#c2c4cb",
           "#eeeef1"
         ],
-        "purpose": "Ruled rows, the logo band grid, the table frame, poster caption rule."
+        "purpose": "Ruled rows, guide section rules and contents lists, the logo band grid, the comparison and reference table frames, a guide note box's border, poster caption rule."
       },
       "on-navy": {
         "role": "neutral",
@@ -274,7 +274,7 @@
           "#9cc7ff",
           "#e4f0ff"
         ],
-        "purpose": "Progress and confirmation: step-number squares, tick discs, body links, focus on paper; the foreign investor column rule."
+        "purpose": "Progress and confirmation: step-number squares (the pillar guide's stages and the guides index included), tick discs, body links, focus on paper; the foreign investor column rule."
       },
       "wa": {
         "role": "tertiary",
@@ -476,6 +476,10 @@
         "displayName": "Offer",
         "purpose": "The home H1 that states the offer, in Navy Mist, quieter than the sentence beneath it."
       },
+      "guide-heading": {
+        "displayName": "Guide heading",
+        "purpose": "A guide's section H2s and the pillar guide's title on the guides index: the Offer step at 680, in navy, a step below the page's section Headline."
+      },
       "title": {
         "displayName": "Title",
         "purpose": "H3s and connecting-service titles; H2s at this size keep 680."
@@ -571,23 +575,28 @@
         "name": "focus-blank",
         "value": "3px solid #9cc7ff, offset 6px, 6px corners",
         "purpose": "A sentence blank in the first-message form on navy, ringed whole."
+      },
+      {
+        "name": "focus-table-region",
+        "value": "3px solid #0b6bcb, offset 2px",
+        "purpose": "A guide's reference table wrapper, a focusable scroll region on paper."
       }
     ],
     "grounds": [
       {
         "name": "navy-field",
         "value": "#1f2147",
-        "purpose": "Every page top, the strip behind a page-top photo, the PRO/GRO band, the comparison table head row, the example reply header, the close."
+        "purpose": "Every page top, the strip behind a page-top photo, the PRO/GRO band, the comparison table head row, a guide's reference table head row, the example reply header, the close."
       },
       {
         "name": "paper",
         "value": "#ffffff",
-        "purpose": "Reading bands, alternating with the tint."
+        "purpose": "Reading bands, alternating with the tint; a guide's article; the pillar guide's panel on the guides index."
       },
       {
         "name": "tint",
         "value": "#eef0f6",
-        "purpose": "Reading bands, alternating with paper; the example reply body; the route aside."
+        "purpose": "Reading bands, alternating with paper; the example reply body; the route aside; a guide's In short, note and ask boxes; the guides index and related guides bands."
       },
       {
         "name": "night",
@@ -908,6 +917,14 @@
       "css": ".ds-reply{margin:0;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147)} .ds-letter{font-size:1.0625rem;line-height:1.6;font-weight:380} .ds-letter__from{display:flex;align-items:center;gap:12px;margin:0;padding:16px clamp(24px,3vw,40px);background:var(--navy, #1f2147);color:var(--on-navy, #ffffff);font-weight:600} .ds-letter__from svg{flex:none;width:28px;height:auto} .ds-letter__body{padding:clamp(24px,3vw,40px);background:var(--paper-2, #eef0f6)} .ds-letter__body > *{margin:0} .ds-letter__body > * + *{margin-top:12px} .ds-letter__body ul{padding:0;list-style:none} .ds-letter__body li{position:relative;padding:2px 0 2px 22px} .ds-letter__body li::before{content:\"\";position:absolute;left:4px;top:0.7em;width:6px;height:6px;border-radius:50%;background:var(--ink, #1f2147)} .ds-reply figcaption{margin-top:12px;font-size:0.9375rem;line-height:1.5;color:var(--ink-3, #62658a)}"
     },
     {
+      "name": "Guide Article",
+      "kind": "custom",
+      "refersTo": "guide-article",
+      "description": "A guide's reading blocks at the 46rem measure: the In short tint box, a pillar stage heading with the blue step square, a reference table under a navy head row that stacks into labelled ruled rows at 600px, and a titled note box.",
+      "html": "<article class=\"ds-guide\"><div class=\"ds-inshort\"><h2>In short</h2><ul class=\"ds-bullets\"><li>The Investment Law, in force since early 2025, replaced MISA licensing with investment registration.</li><li>Since the November 2026 Investor Guide, MISA's beneficial-owner procedure applies to every applicant.</li></ul></div><section><h2 class=\"ds-stage\"><span class=\"ds-num\">1</span>Find your route</h2><p>Who registers where depends on who owns the company. <a href=\"#\">Compare the routes</a>.</p><div class=\"ds-gtable-wrap\" role=\"region\" aria-label=\"Where each kind of investor registers\" tabindex=\"0\"><table class=\"ds-gtable\"><caption>Where each kind of investor registers</caption><thead><tr><th scope=\"col\">Investor</th><th scope=\"col\">Registers with</th><th scope=\"col\">Note</th></tr></thead><tbody><tr><th scope=\"row\">A foreign company</th><td data-label=\"Registers with\">MISA</td><td data-label=\"Note\">The usual route for a Saudi subsidiary or a branch</td></tr><tr><th scope=\"row\">A holder of Saudi Premium Residency</th><td data-label=\"Registers with\">MISA</td><td data-label=\"Note\">Exempt from the company documents a foreign company files</td></tr><tr><th scope=\"row\">A founder backed by an approved support body</th><td data-label=\"Registers with\">MISA, as an entrepreneurial establishment</td><td data-label=\"Note\">Needs a support letter</td></tr></tbody></table></div><div class=\"ds-gnote\" role=\"note\"><p class=\"ds-gnote__title\">If you already hold a licence</p><p>MISA says existing investors need take no extra steps for the change. New requirements reach you at your next annual update, beneficial-owner disclosure for example.</p></div></section></article>",
+      "css": ".ds-guide{max-width:46rem;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1.125rem;font-weight:380;line-height:1.65;color:var(--ink, #1f2147);background:var(--paper, #ffffff)} .ds-guide > * + *{margin-top:48px} .ds-guide h2,.ds-guide p,.ds-guide ul{margin:0} .ds-guide section > * + *{margin-top:16px} .ds-guide section > h2 + *{margin-top:24px} .ds-inshort{padding:clamp(20px, 3vw, 32px);background:var(--paper-2, #eef0f6)} .ds-inshort h2{font-size:1.125rem;font-weight:680;line-height:1.2;letter-spacing:0} .ds-bullets{margin-top:12px !important;padding:0;list-style:none} .ds-bullets li{position:relative;padding:5px 0 5px 22px} .ds-bullets li::before{content:\"\";position:absolute;left:2px;top:0.85em;width:6px;height:6px;border-radius:50%;background:currentColor} .ds-stage{display:grid;grid-template-columns:2.125rem minmax(0,1fr);column-gap:16px;align-items:start;font-size:clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);font-weight:680;line-height:1.2;letter-spacing:-0.018em} .ds-num{display:grid;place-items:center;height:2.125rem;margin-top:0.08em;background:var(--blue, #0b6bcb);color:#ffffff;font-size:1.0625rem;font-weight:650;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums} .ds-guide a{color:var(--blue, #0b6bcb);text-decoration-thickness:1px;text-underline-offset:0.22em} .ds-guide a:hover{text-decoration-thickness:2px} .ds-guide a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-guide a:active{color:var(--ink, #1f2147)} .ds-gtable-wrap{overflow-x:auto;border:1px solid var(--rule-2, #cfd2e0)} .ds-gtable-wrap:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:2px} .ds-gtable{width:100%;min-width:34rem;border-collapse:collapse;font-size:0.9375rem;line-height:1.5;font-variant-numeric:tabular-nums} .ds-gtable caption{padding:12px 16px;text-align:start;font-size:0.875rem;color:var(--ink-2, #44476d)} .ds-gtable thead th{padding:12px 16px;text-align:start;vertical-align:bottom;font-weight:600;background:var(--navy, #1f2147);color:var(--on-navy, #ffffff)} .ds-gtable tbody th,.ds-gtable td{padding:12px 16px;text-align:start;vertical-align:top;border-top:1px solid var(--rule, #e3e4ee)} .ds-gtable tbody th{font-weight:550} .ds-gtable td{color:var(--ink-2, #44476d)} .ds-gnote{padding:24px clamp(20px, 3vw, 28px);background:var(--paper-2, #eef0f6);border:1px solid var(--rule-2, #cfd2e0)} .ds-gnote__title{font-weight:600} .ds-gnote p + p{margin-top:8px} @media (max-width:600px){.ds-gtable-wrap{overflow:visible;border:0} .ds-gtable{min-width:0} .ds-gtable caption{padding:0 0 12px} .ds-gtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .ds-gtable tbody,.ds-gtable tr,.ds-gtable tbody th,.ds-gtable td{display:block} .ds-gtable tr{border-top:3px solid var(--navy, #1f2147);border-bottom:1px solid var(--rule-2, #cfd2e0)} .ds-gtable tr + tr{margin-top:16px} .ds-gtable tbody th{padding:12px 0 8px;border:0;font-weight:600} .ds-gtable td{padding:8px 0 12px;border-top:1px solid var(--rule, #e3e4ee)} .ds-gtable td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:0.8125rem;font-weight:600;color:var(--ink-3, #62658a)}}"
+    },
+    {
       "name": "Close Band",
       "kind": "custom",
       "refersTo": "close",
@@ -918,9 +935,9 @@
   ],
   "narrative": {
     "northStar": "The Brief on Letterhead",
-    "overview": "The site presents itself the way an established corporate-services firm presents its work to a client: on its own letterhead, in writing, with nothing drawn for effect. The logo's navy is the letterhead. It fills the top of every page, and on the home page it holds the visitor's own first WhatsApp message, set in white as a sentence they complete in place. Below the letterhead the brief continues on white paper and a cool tint, band by band: the official logos of the ministries and platforms the company will meet, the three setup routes compared in a table under a navy head row, the process as numbered steps, activation as a checklist, PRO/GRO support on a second navy band, and a navy close that gives the firm's contact details. Only the footer drops to night.\n\nColour carries the hierarchy, and each colour has one job. The owner's verdict on the white-paper round was \"Nothing stands out. Everything is too white dont you think?\", so navy now owns the fields, blue marks progress and confirmation (white numerals in blue squares, white ticks in blue discs, body links), sky stands in for blue wherever the ground is navy, and WhatsApp green with night type marks every button that sends a message. The three route colours survive only as the rule heading each route's column. One typeface, Readex Pro, speaks in sentence case. Photographs of Riyadh hang flat and square-cornered with a caption line, and a page-top photo hangs from the navy field into the band below it. Structure otherwise comes from flat fields, 1px rules and generous section rhythm, never from cards, shadows or gradients.\n\nConfirmed rejections: drawn transit diagrams of any kind (route lines, stops, rings, circle lines, spurs), which the owner called \"baby style\"; a page that is all white paper held together by hairlines; anything that reads as AI-generated or templated; and the cheap version of the category: stock icon-card grids, stat counters and hero metrics.",
+    "overview": "The site presents itself the way an established corporate-services firm presents its work to a client: on its own letterhead, in writing, with nothing drawn for effect. The logo's navy is the letterhead. It fills the top of every page, and on the home page it holds the visitor's own first WhatsApp message, set in white as a sentence they complete in place. Below the letterhead the brief continues on white paper and a cool tint, band by band: the official logos of the ministries and platforms the company will meet, the three setup routes compared in a table under a navy head row, the process as numbered steps, activation as a checklist, PRO/GRO support on a second navy band, and a navy close that gives the firm's contact details. The guides carry the brief at length as briefing notes: the question and its answer on the navy field, then a ruled article on white paper, its tables under the same navy head row and its sources at the end. Only the footer drops to night.\n\nColour carries the hierarchy, and each colour has one job. The owner's verdict on the white-paper round was \"Nothing stands out. Everything is too white dont you think?\", so navy now owns the fields, blue marks progress and confirmation (white numerals in blue squares, white ticks in blue discs, body links), sky stands in for blue wherever the ground is navy, and WhatsApp green with night type marks every button that sends a message. The three route colours survive only as the rule heading each route's column. One typeface, Readex Pro, speaks in sentence case. Photographs of Riyadh hang flat and square-cornered with a caption line, and a page-top photo hangs from the navy field into the band below it. Structure otherwise comes from flat fields, 1px rules and generous section rhythm, never from cards, shadows or gradients.\n\nConfirmed rejections: drawn transit diagrams of any kind (route lines, stops, rings, circle lines, spurs), which the owner called \"baby style\"; a page that is all white paper held together by hairlines; anything that reads as AI-generated or templated; and the cheap version of the category: stock icon-card grids, stat counters and hero metrics.",
     "keyCharacteristics": [
-      "The logo's navy (#1f2147) as a field: every page top, the PRO/GRO band, the comparison table's head row, the example reply's header and the close. Night (#10122b) on the footer only.",
+      "The logo's navy (#1f2147) as a field: every page top, the PRO/GRO band, the comparison table's head row, a guide table's head row, the example reply's header and the close. Night (#10122b) on the footer only.",
       "White paper (#ffffff) and a cool tint (#eef0f6) alternating between the navy fields, with 1px rules inside them.",
       "Blue (#0b6bcb) for progress and confirmation only: step-number squares, tick discs, body links. Sky (#9cc7ff) does blue's job on navy: blanks, focus, caret.",
       "WhatsApp green (#25d366) with night type (#10122b) on every send button and nowhere else; route colours only as the 3px rule heading each column.",
@@ -931,7 +948,7 @@
     "rules": [
       {
         "name": "The Navy Field Rule",
-        "body": "The logo's navy is a field that owns a whole band from edge to edge: every page top, the PRO/GRO band and the close; inside components it heads the comparison table and the example reply. Night is kept for the footer alone, one step darker than the close above it. Between fields, paper and the cool tint alternate so two neighbouring bands never share a ground, except the band a page-top photo hangs into. A field is never a gradient, never a wash over a photo, never a card on paper.",
+        "body": "The logo's navy is a field that owns a whole band from edge to edge: every page top, the PRO/GRO band and the close; inside components it heads the comparison table, a guide's reference tables and the example reply. Night is kept for the footer alone, one step darker than the close above it. Between fields, paper and the cool tint alternate so two neighbouring bands never share a ground, except the band a page-top photo hangs into. A field is never a gradient, never a wash over a photo, never a card on paper.",
         "section": "colors"
       },
       {
@@ -986,6 +1003,8 @@
       "**Do** carry the independence line wherever a logo appears (Fine print, 0.8125rem, beneath lists and tiles), and credit every logo file with its source on the About page.",
       "**Do** set logos on white: white cells ruled in Hairline Strong (#cfd2e0) on the tinted logo band, ruled Hairline (#e3e4ee) cells on paper, square white tiles on navy or tint.",
       "**Do** show process as a comparison table under a navy head row, numbered ruled steps or a ruled checklist, separated by 1px rules (#e3e4ee, #cfd2e0).",
+      "**Do** set a guide's comparisons as a reference table: navy head row, rows ruled in Hairline (#e3e4ee), the first column as the row label, and at 600px and below a stack of ruled rows, each under a 3px navy rule with every cell labelled by its column name.",
+      "**Do** set a guide's article at a 46rem measure beside a sticky 20rem aside (contents, then the ask), with the contents in a closed disclosure above the article under 1100px; put a summary or a caution in a full Cool Tint (#eef0f6) box with its own title.",
       "**Do** give each route its colour (#0b6bcb, #d45f0c, #00875a) only as the 3px rule over its column on the navy head row.",
       "**Do** make every button a capsule (999px) with a 1.5px border.",
       "**Do** use logical properties (inline and block) so the RTL version mirrors without new rules.",
@@ -1001,7 +1020,7 @@
       "**Don't** add eyebrows, kickers, all-caps labels, positive tracking or a second typeface.",
       "**Don't** build icon-card grids, stat counters or hero metrics. Icons are only the small inline line icons beside a label (chat, phone, mail, pin, tick, chevron, menu), never emoji or font glyphs.",
       "**Don't** use gradients, glass or backdrop blur, or put a shadow on anything that does not float over the page.",
-      "**Don't** run a coloured stripe down the side of a box, card, quote or callout; rules run across, as hairlines or the 3px route rule.",
+      "**Don't** run a coloured stripe down the side of a box, card, quote or callout; rules run across, as hairlines, the 3px route rule or the 3px navy rule over a stacked table row.",
       "**Don't** set text on a photo, round its corners or wash it with navy; a page-top photo hangs below the text, never behind it.",
       "**Don't** put a price, a duration or a speed claim in any component; the \"15 to 30 minute consultation\" is the only stated length."
     ]

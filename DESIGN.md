@@ -71,6 +71,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.018em"
+  guide-heading:
+    fontFamily: "Readex Pro, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem)"
+    fontWeight: 680
+    lineHeight: 1.2
+    letterSpacing: "-0.018em"
   title:
     fontFamily: "Readex Pro, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.375rem"
@@ -300,6 +306,37 @@ components:
     backgroundColor: "{colors.paper-2}"
     rounded: "{rounded.none}"
     padding: "32px"
+  guide-article:
+    width: "46rem"
+  guide-ask:
+    backgroundColor: "{colors.paper-2}"
+    rounded: "{rounded.none}"
+    padding: "32px"
+  guide-inshort:
+    backgroundColor: "{colors.paper-2}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "clamp(20px, 3vw, 32px)"
+  guide-note:
+    backgroundColor: "{colors.paper-2}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "24px clamp(20px, 3vw, 28px)"
+  guide-table-head:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.on-navy}"
+    padding: "12px 16px"
+  guide-stage-number:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.paper}"
+    typography: "{typography.step-number}"
+    rounded: "{rounded.none}"
+    size: "2.125rem"
+  guide-index-number:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.none}"
+    size: "40px"
   sample-note:
     textColor: "{colors.ink}"
     typography: "{typography.small}"
@@ -328,14 +365,14 @@ components:
 
 **Creative North Star: "The Brief on Letterhead"**
 
-The site presents itself the way an established corporate-services firm presents its work to a client: on its own letterhead, in writing, with nothing drawn for effect. The logo's navy is the letterhead. It fills the top of every page, and on the home page it holds the visitor's own first WhatsApp message, set in white as a sentence they complete in place. Below the letterhead the brief continues on white paper and a cool tint, band by band: the official logos of the ministries and platforms the company will meet, the three setup routes compared in a table under a navy head row, the process as numbered steps, activation as a checklist, PRO/GRO support on a second navy band, and a navy close that gives the firm's contact details. Only the footer drops to night.
+The site presents itself the way an established corporate-services firm presents its work to a client: on its own letterhead, in writing, with nothing drawn for effect. The logo's navy is the letterhead. It fills the top of every page, and on the home page it holds the visitor's own first WhatsApp message, set in white as a sentence they complete in place. Below the letterhead the brief continues on white paper and a cool tint, band by band: the official logos of the ministries and platforms the company will meet, the three setup routes compared in a table under a navy head row, the process as numbered steps, activation as a checklist, PRO/GRO support on a second navy band, and a navy close that gives the firm's contact details. The guides carry the brief at length as briefing notes: the question and its answer on the navy field, then a ruled article on white paper, its tables under the same navy head row and its sources at the end. Only the footer drops to night.
 
 Colour carries the hierarchy, and each colour has one job. The owner's verdict on the white-paper round was "Nothing stands out. Everything is too white dont you think?", so navy now owns the fields, blue marks progress and confirmation (white numerals in blue squares, white ticks in blue discs, body links), sky stands in for blue wherever the ground is navy, and WhatsApp green with night type marks every button that sends a message. The three route colours survive only as the rule heading each route's column. One typeface, Readex Pro, speaks in sentence case. Photographs of Riyadh hang flat and square-cornered with a caption line, and a page-top photo hangs from the navy field into the band below it. Structure otherwise comes from flat fields, 1px rules and generous section rhythm, never from cards, shadows or gradients.
 
 Confirmed rejections: drawn transit diagrams of any kind (route lines, stops, rings, circle lines, spurs), which the owner called "baby style"; a page that is all white paper held together by hairlines; anything that reads as AI-generated or templated; and the cheap version of the category: stock icon-card grids, stat counters and hero metrics.
 
 **Key Characteristics:**
-- The logo's navy (#1f2147) as a field: every page top, the PRO/GRO band, the comparison table's head row, the example reply's header and the close. Night (#10122b) on the footer only.
+- The logo's navy (#1f2147) as a field: every page top, the PRO/GRO band, the comparison table's head row, a guide table's head row, the example reply's header and the close. Night (#10122b) on the footer only.
 - White paper (#ffffff) and a cool tint (#eef0f6) alternating between the navy fields, with 1px rules inside them.
 - Blue (#0b6bcb) for progress and confirmation only: step-number squares, tick discs, body links. Sky (#9cc7ff) does blue's job on navy: blanks, focus, caret.
 - WhatsApp green (#25d366) with night type (#10122b) on every send button and nowhere else; route colours only as the 3px rule heading each column.
@@ -348,12 +385,12 @@ Confirmed rejections: drawn transit diagrams of any kind (route lines, stops, ri
 Navy fields and white reading bands, with three accent jobs: blue confirms, green sends, a route colour heads its column.
 
 ### Primary
-- **Logo Navy** (#1f2147, `--navy`, the same value as `--ink`): as a field, the home hero, every inner page's hero, the contact page's form, the strip behind the top of a page-top photo, the PRO/GRO band on the home page, the comparison table's head row, the example reply's header and the close. As ink, headings and body copy on paper and tint, the nav's current-page marker, the FAQ chevron, the letter's bullets, text selection on paper and the skip link.
+- **Logo Navy** (#1f2147, `--navy`, the same value as `--ink`): as a field, the home hero, every inner page's hero, the contact page's form, the strip behind the top of a page-top photo, the PRO/GRO band on the home page, the comparison table's head row, the head row of a guide's reference table (and the 3px rule over each of its rows when they stack on a phone), the example reply's header and the close. As ink, headings and body copy on paper and tint, the nav's current-page marker, the FAQ chevron and the contents disclosure's chevron, the letter's bullets, text selection on paper and the skip link.
 - **Navy Raised** (#2c2f5c, `--navy-2`): the hover fill of a ghost button on a navy field.
 - **Navy Lifted** (#33366e): the hover of the primary button style, which no page currently places (see Buttons).
 
 ### Secondary
-- **Confirm Blue** (#0b6bcb, `--blue`): progress and confirmation on paper and tint. The square behind each step number, the disc behind each tick in the comparison table and the checklists, body links (`--link` in `main`, including the table's "Full route" links), and the focus ring and text caret on paper. It also heads the foreign investor column.
+- **Confirm Blue** (#0b6bcb, `--blue`): progress and confirmation on paper and tint. The square behind each step number (including the pillar guide's stage headings and each guide's place on the guides index), the disc behind each tick in the comparison table and the checklists, body links (`--link` in `main`, including the table's "Full route" links; contents links and guide titles turn blue on hover), and the focus ring and text caret on paper. It also heads the foreign investor column.
 - **Sky** (#9cc7ff, `--sky`): blue's stand-in on navy. The underline and chevron of each sentence blank, focus rings, the caret and the text-selection fill on every navy field (with navy text), and focus in the footer.
 
 ### Tertiary
@@ -361,13 +398,13 @@ Navy fields and white reading bands, with three accent jobs: blue confirms, gree
 - **Entrepreneur Orange** (#d45f0c, `--orange`) and **GCC Green** (#00875a, `--green`): with Confirm Blue, the 3px rule over each route's column head on the navy head row. Nowhere else.
 
 ### Neutral
-- **Paper** (#ffffff, `--paper`): the header, half of the reading bands, the comparison table's body, logo band cells, logo cells and logo tiles.
-- **Cool Tint** (#eef0f6, `--paper-2`): the other half of the reading bands (on the home page the band under the hero photo with the logo band, the routes, and the FAQ in production or the reviews in preview builds), the example reply's body, the route page aside, a ghost button's hover on paper, the placeholder behind a loading photo.
+- **Paper** (#ffffff, `--paper`): the header, half of the reading bands (a guide's article among them), the comparison table's body, logo band cells, logo cells and logo tiles, and the pillar guide's panel on the guides index.
+- **Cool Tint** (#eef0f6, `--paper-2`): the other half of the reading bands (on the home page the band under the hero photo with the logo band, the routes, and the FAQ in production or the reviews in preview builds), the example reply's body, the route page aside, a guide's In short box, note boxes and aside ask, the guides index and related guides bands, a ghost button's hover on paper, the placeholder behind a loading photo.
 - **Row Tint** (#f7f8fb): the even rows of the comparison table, and nothing else.
-- **Ink Slate** (#44476d, `--ink-2`): ledes on paper, step and row descriptions, nav links at rest, poster captions, the logo band's independence line, PRO/GRO area text on the tinted band of the PRO/GRO page.
-- **Ink Mist** (#62658a, `--ink-3`): muted text on paper: the table's step summaries, the en dash for a step a route skips, what an authority handles, fine print, the example reply's caption, the photo-credit link in a poster caption, the dashed border of the sample-reviews note, the phone menu's group titles.
-- **Hairline** (#e3e4ee, `--rule`): the header's bottom rule, the comparison table's cell dividers, logo cell and logo tile borders, credits.
-- **Hairline Strong** (#cfd2e0, `--rule-2`): ruled rows (numbered steps, checklists, FAQ, the authorities directory, connecting services, promises, reviews, PRO/GRO areas on paper or tint), the logo band's grid, the comparison table's frame, the poster caption rule, the services panel border.
+- **Ink Slate** (#44476d, `--ink-2`): ledes on paper, step and row descriptions, nav links at rest, poster captions, the logo band's independence line, PRO/GRO area text on the tinted band of the PRO/GRO page, contents links, a reference table's caption and cells, guide summaries on the index and in related guides, the guide aside's text, the numerals of an ordered list in a guide.
+- **Ink Mist** (#62658a, `--ink-3`): muted text on paper: the table's step summaries, the en dash for a step a route skips, what an authority handles, fine print, the example reply's caption, the photo-credit link in a poster caption, the dashed border of the sample-reviews note, the phone menu's group titles, a guide source's publisher and number, the column name over each stacked table cell on phones, the reviewed line on the guides index.
+- **Hairline** (#e3e4ee, `--rule`): the header's bottom rule, the comparison table's cell dividers, a reference table's row dividers, logo cell and logo tile borders, credits.
+- **Hairline Strong** (#cfd2e0, `--rule-2`): ruled rows (numbered steps, checklists, FAQ, the authorities directory, connecting services, promises, reviews, PRO/GRO areas on paper or tint, contents lists, the guides index and related guides), the rule opening each guide section, the logo band's grid, the comparison table's frame, a reference table's frame, a guide note box's border, the poster caption rule, the services panel border.
 - **On Navy** (#ffffff, `--on-navy`): headings, the sentence, the current breadcrumb, links and ghost buttons on a navy field.
 - **Navy Mist** (#c3c6e2, `--on-navy-2`): paragraphs and ledes on navy, the home H1, breadcrumb links, the sentence's placeholder, the table's corner cell and who-lines, the close's contact labels.
 - **Navy Dim** (#8f94c0, `--on-navy-3`): quiet marks on navy: the dashed underline of an empty blank and the breadcrumb separators. Never text.
@@ -385,7 +422,7 @@ Rules on navy are white at low alpha: 16 percent between the table's head cells,
 - **Known low pairs, recorded as they ship:** the green capsule's edge against the white header is 1.98:1 (1.74:1 against tint); its 9.26:1 label is what identifies the button. The route rules on the navy head row are orange 3.98:1, GCC green 3.38:1 and blue 2.91:1; the white route name above each rule names the column.
 
 ### Named Rules
-**The Navy Field Rule.** The logo's navy is a field that owns a whole band from edge to edge: every page top, the PRO/GRO band and the close; inside components it heads the comparison table and the example reply. Night is kept for the footer alone, one step darker than the close above it. Between fields, paper and the cool tint alternate so two neighbouring bands never share a ground, except the band a page-top photo hangs into. A field is never a gradient, never a wash over a photo, never a card on paper.
+**The Navy Field Rule.** The logo's navy is a field that owns a whole band from edge to edge: every page top, the PRO/GRO band and the close; inside components it heads the comparison table, a guide's reference tables and the example reply. Night is kept for the footer alone, one step darker than the close above it. Between fields, paper and the cool tint alternate so two neighbouring bands never share a ground, except the band a page-top photo hangs into. A field is never a gradient, never a wash over a photo, never a card on paper.
 
 **The One Job Rule.** Each colour does one thing. Blue confirms: step-number squares, tick discs, body links, focus on paper. Sky does blue's job on navy. Green sends. A route colour heads its own column as a 3px rule. None of them sets a heading, fills a section or draws a line, and nothing else on the page is coloured.
 
@@ -402,21 +439,22 @@ Rules on navy are white at low alpha: 16 percent between the table's head cells,
 - **Headline** (680, clamp(1.875rem → 3rem), 1.1, -0.024em): section H2s; 48px at 1440, 30px at 390. An H2 set at another size keeps the 680 weight unless it says otherwise: the privacy page's H2s and the other-services page's service titles take Title size at 680.
 - **Quote lead** (500, clamp(1.5rem → 2.375rem), 1.28, -0.018em, max 34ch): the first review.
 - **Offer** (600, clamp(1.375rem → 2.125rem), 1.2, -0.018em, Navy Mist, max 32ch): the home H1 that states the offer, deliberately quieter than the sentence beneath it; 34px at 1440, about 22px at 390.
-- **Title** (650, 1.375rem, 1.3, -0.01em): H3s and connecting-service titles.
+- **Guide heading** (680, clamp(1.375rem → 2.125rem), 1.2, -0.018em): the Offer step at section weight, in navy. A guide's section H2s, a step below the page's section Headline so a long article does not shout, and the pillar guide's title on the guides index (max 22ch).
+- **Title** (650, 1.375rem, 1.3, -0.01em): H3s, connecting-service titles and the other guides' titles on the guides index (max 30ch).
 - **Lede** (380, clamp(1.125rem → 1.3125rem), 1.55, max 60ch): the paragraph under a section or page heading; Ink Slate on paper, Navy Mist on navy.
 - **Close lede** (380, clamp(1.0625rem → 1.25rem), 1.6, Navy Mist, max 52ch): the paragraph in the close.
 - **Wordmark** (650, 1.25rem, -0.015em): the firm's name beside the mark in the header and footer.
 - **Quote** (380, 1.25rem, 1.5): reviews after the first.
-- **Row title** (650, 1.1875rem, 1.35, -0.01em): headings of ruled rows: numbered steps and the about page's promises. FAQ questions and the contact page's values take the same size at 500.
-- **Body** (380, 1.125rem, 1.6, max 68ch): running text. The comparison table's route names take the size at 600, close contact values at 500, PRO/GRO area titles at 650, and Arabic authority names at 380.
+- **Row title** (650, 1.1875rem, 1.35, -0.01em): headings of ruled rows: numbered steps and the about page's promises. FAQ questions and the contact page's values take the same size at 500; a guide's H3s and related guide titles take it at 650 and 1.3.
+- **Body** (380, 1.125rem, 1.6, max 68ch): running text. The comparison table's route names take the size at 600, close contact values at 500, PRO/GRO area titles at 650, and Arabic authority names at 380. A guide's paragraphs and list items take it at 1.65; the "In short" heading takes the size at 680 with no tracking, the guide aside's ask heading at 650 and 1.3, and a note box's title at 600.
 - **Item title** (600, 1.0625rem, 1.3): subheads, the logo band heading, the services menu aside heading; compact step headings take it at 650, the comparison table's step names at 550, phone menu links at 450.
-- **Step number** (650, 1.0625rem, line height 1, tabular): the white numeral centred in each blue step square.
+- **Step number** (650, 1.0625rem, line height 1, tabular): the white numeral centred in each blue step square, the pillar guide's stage squares included. The guides index squares (40px) use it too.
 - **Label large** (550, 1.0625rem, 1.2): large buttons. At 600px and below they take Label size, and at 374px and below Label small size, so they keep one line on a 320px phone.
 - **Label** (550, 1rem, 1.2): buttons. Nav links use the size at 450 (550 when current), footer group headings at 600.
 - **Label small** (550, 0.9375rem, 1.2): small buttons.
-- **Small** (380, 0.9375rem, 1.5): the footer, notes, the reassurance line under the send button, compact step descriptions, what an authority handles, breadcrumbs, review attributions, the example reply's caption, the table's "Full route" links (at 500).
-- **Caption** (380, 0.875rem, 1.45): poster captions, the comparison table's who-lines and step summaries, services menu details, the close's contact labels, the footer's legal line.
-- **Fine print** (380, 0.8125rem, 1.5, max 72ch): the independence line under logos, the disclaimer on the routes page, and the comparison table's foot on phones.
+- **Small** (380, 0.9375rem, 1.5): the footer, notes, the reassurance line under the send button, compact step descriptions, what an authority handles, breadcrumbs, review attributions, the example reply's caption, the table's "Full route" links (at 500), a guide's reviewed line on the navy field, contents lists (their "On this page" heading at 600), the guide aside's text, and reference tables (at 1.5; row labels at 550, the head row at 600).
+- **Caption** (380, 0.875rem, 1.45): poster captions, the comparison table's who-lines and step summaries, services menu details, the close's contact labels, the footer's legal line, a reference table's caption, a guide source's publisher, the reviewed line on the guides index.
+- **Fine print** (380, 0.8125rem, 1.5, max 72ch): the independence line under logos, the disclaimer on the routes page and under a guide's sources, the comparison table's foot on phones, and the column name over each stacked reference table cell on phones (at 600, Ink Mist).
 - **Table head compact** (600, 0.75rem, 1.3, -0.01em): the comparison table's route names under 700px, so three columns fit whole on a 390px phone. The only text below 0.8125rem.
 - **Share title** (650, 30px, -0.015em) and **Share message** (500, 58px, 1.25, -0.025em): the 1200×630 Open Graph image only, in fixed pixels because it is a raster. Its night strip takes 24px at 500.
 
@@ -431,13 +469,15 @@ The fixed steps, smallest to largest, are 0.75, 0.8125, 0.875, 0.9375, 1, 1.0625
 
 A single centred column: content max 1280px plus gutters of clamp(20px, 4vw, 48px), with logical (inline and block) properties throughout so Arabic and Urdu can mirror it. Reading bands breathe at clamp(64px, 9vw, 120px) of block padding, the close at clamp(72px, 9vw, 128px). An inner page's navy top runs clamp(28px, 4vw, 56px) above the breadcrumbs and clamp(56px, 7vw, 96px) below its last line; the home hero runs clamp(40px, 6vw, 84px) above and clamp(48px, 6vw, 88px) below. A band that follows a page top or a page-top photo starts at clamp(48px, 6vw, 80px). On the contact page the navy top ends 8px below its lede and the sentence form continues the same field. The logo band takes clamp(32px, 4vw, 56px) above and clamp(56px, 7vw, 96px) below. Section heads cap at 760px with 16px between heading and lede, and sit clamp(32px, 4vw, 56px) above their content. Spacing steps are 4, 8, 12, 16, 24, 32 and 48px; larger rhythm is set by the clamps.
 
-Grounds alternate down every page: navy top, then paper and tint in turn, a navy band where the page has one, and the navy close above the night footer. On the home page the sequence is navy hero, the photo hanging into the tinted logo band, paper (the reply), tint (routes), paper (activation), navy (PRO/GRO), paper (other services), tint (reviews, preview builds only), then the FAQ on paper when reviews show and on tint when they do not, then the close.
+Grounds alternate down every page: navy top, then paper and tint in turn, a navy band where the page has one, and the navy close above the night footer. On the home page the sequence is navy hero, the photo hanging into the tinted logo band, paper (the reply), tint (routes), paper (activation), navy (PRO/GRO), paper (other services), tint (reviews, preview builds only), then the FAQ on paper when reviews show and on tint when they do not, then the close. A guide runs navy top, the article on paper, related guides on tint, then the close; the guides index runs navy top, the list on tint, then the close.
 
 Two-column splits are asymmetric grids with a clamp(32px, 6vw, 96px) gap (clamp(40px, 6vw, 96px) for the reply and the close): the reply 6/5 (steps beside the example letter), activation 1/1 with a sticky left column (110px from the top), PRO/GRO 1/1, FAQ 4/8, route pages 7/4 with a sticky tinted aside (96px from the top), the close 7/4 (the ask beside the contact details), promises 4/8. Connecting services use a three-column subgrid so titles, text and links align across rows. Rows are separated by rules, never boxed.
 
+A guide sets its article (a 46rem reading measure) and a 20rem aside at the two ends of the content width, at least clamp(40px, 6vw, 96px) apart; the aside is sticky 96px from the top and holds the contents list above the ask, 32px apart. Inside the article, top-level blocks sit 48px apart and each section after the first opens under a Hairline Strong rule with 48px above its heading; blocks inside a section sit 16px apart, 24px after the H2 and 32px above an H3. Every section keeps a 96px scroll margin, so a contents jump lands its heading clear of the sticky header. Under 1100px the layout is one column: the article keeps its measure, the contents move into a closed disclosure at its top, and the aside follows unstuck with the ask alone. The guides index sets each row as a 40px number column beside the title and summary (24px apart), and from 900px as number, title and summary side by side (40px, 5fr, 6fr, 32px apart). Related guides run in up to two columns (420px minimum, 48px apart).
+
 The header is sticky, 72px tall (64px on phones), white with a hairline beneath and the green WhatsApp pill at its end. The home page's first viewport at 1440×900: the navy field from 73px to 668px holds the Offer H1 (34px, Navy Mist), the sentence (56px, white, sky-underlined blanks), the green send button (52px tall) and its reassurance; the KAFD photograph starts at 668px, so its top 232px close the viewport, the first 187px of them over navy. On a 390px phone the navy field runs from 65px to 608px with the H1 (about 22px), the sentence (about 28px) and a full-width green send; the photograph follows at 608px, its top 96px over navy, and the logo band follows at 944px as a two-column grid of white cells on the tint.
 
-Breakpoints are set per component: 1181px and wider with a hovering pointer (the services panel also opens on hover), 1100px (logo band cells shrink; route pages stack, their aside below the steps), 1060px (the nav collapses into a menu button), 900px (reply and FAQ layouts stack; footer to two columns), 860px (activation, PRO/GRO, the contact page's two columns, the close, connecting services and the authorities directory stack), 760px (logo band to two columns, reviews to one), 700px (comparison table phone mode, posters to 4:3, step squares to 2.125rem, promises stack), 640px (logo cells to two columns, single checklist logos drop under their text, the route aside padding drops to 24px), 600px (phone header; large buttons to Label size with 20px inline padding), 560px (send button full width, PRO/GRO areas to one column), 480px (logo tiles to two columns), 400px (the route aside inline padding drops to 16px), 374px (the brand shows its mark alone, large buttons to Label small with 16px inline padding, the route aside's send may wrap).
+Breakpoints are set per component: 1181px and wider with a hovering pointer (the services panel also opens on hover), 1100px (logo band cells shrink; route pages stack, their aside below the steps; guides stack, their contents into a disclosure), 1060px (the nav collapses into a menu button), 900px (reply and FAQ layouts stack; footer to two columns; a guides index row sets its summary under its title), 860px (activation, PRO/GRO, the contact page's two columns, the close, connecting services and the authorities directory stack), 760px (logo band to two columns, reviews to one), 700px (comparison table phone mode, posters to 4:3, step squares to 2.125rem, promises stack), 640px (logo cells to two columns, a guide's authority cells from three to two, single checklist logos drop under their text, the route aside padding drops to 24px), 600px (phone header; large buttons to Label size with 20px inline padding; reference tables stack into ruled rows), 560px (send button full width, PRO/GRO areas to one column), 480px (logo tiles to two columns), 400px (the route aside inline padding drops to 16px), 374px (the brand shows its mark alone, large buttons to Label small with 16px inline padding, the route aside's send may wrap).
 
 ### Named Rules
 **The Straddle Rule.** A page-top photo hangs from the navy field into the band below it. A navy strip `--straddle` tall (clamp(96px, 13vw, 232px)) sits behind the photo's top edge and the rest of its block takes the ground of the band that follows (`--below`: tint on the home page, paper on the about page). Measured, the strip covers about a third of the photo at both ends: 187 of 549px at 1440, 96 of 263px at 390. The photo always sits below the page top's text, never behind it.
@@ -454,7 +494,7 @@ Flat. Depth comes from the grounds (navy, paper, tint, night) and 1px rules, not
 
 ## Shapes
 
-Square is the default. Photos, the comparison table, the example reply, the route aside, note boxes, logo band cells, logo cells, the white logo tiles on navy, the blue step-number squares and every ruled row have square corners. **Capsules** (999px) are for controls only: every button and the menu button. **Discs** (50%) are the blue circles behind ticks and the 6px bullets in lists and in the letter. The skip link, seen only on keyboard focus, keeps a 10px corner (`--radius`). Rules are 1px; the only heavier rules are the 3px current-page marker in the nav and the 3px route rule over a comparison table column.
+Square is the default. Photos, the comparison table, a guide's reference tables, the example reply, the route aside, note boxes and In short boxes, logo band cells, logo cells, the white logo tiles on navy, the blue step-number squares and every ruled row have square corners. **Capsules** (999px) are for controls only: every button and the menu button. **Discs** (50%) are the blue circles behind ticks and the 6px bullets in lists and in the letter. The skip link, seen only on keyboard focus, keeps a 10px corner (`--radius`). Rules are 1px; the only heavier rules are the 3px current-page marker in the nav, the 3px route rule over a comparison table column and the 3px navy rule over each row of a reference table stacked on a phone.
 
 Focus outlines are 3px, offset 3px, with 4px corners: Confirm Blue on paper and tint, Sky on every navy field and in the footer. On buttons they follow the capsule; around a sentence blank they sit 6px out with 6px corners.
 
@@ -467,7 +507,7 @@ Focus outlines are 3px, offset 3px, with 4px corners: Confirm Blue on paper and 
 
 ### Buttons
 Capsules with a 1.5px border, Label type, a 20px line icon 10px from the text where there is one (8px on large buttons under 600px), colour changes over 160ms and a 1px press on active.
-- **Send** (WhatsApp Green fill and border, Send Ink label and icon, 12px 22px): the header pill and the services panel's action at the small size (the panel's with 16px inline padding, on one line), the phone menu's action and a route page aside's send at the default size, the sentence's send, the route page hero's send and the close at the large size (15px 28px, Label large), and the per-service sends on the other-services page at the small size. Hover Green Pressed (#1fbe5b). Under 560px the sentence's send runs full width; in the route aside it always runs the aside's full width at 0.9375rem with 16px inline padding.
+- **Send** (WhatsApp Green fill and border, Send Ink label and icon, 12px 22px): the header pill and the services panel's action at the small size (the panel's with 16px inline padding, on one line), the phone menu's action, a route page aside's send and a guide aside's ask at the default size, the sentence's send, the route page hero's send and the close at the large size (15px 28px, Label large), and the per-service sends on the other-services page at the small size. Hover Green Pressed (#1fbe5b). Under 560px the sentence's send runs full width; in the route aside it always runs the aside's full width at 0.9375rem with 16px inline padding.
 - **Ghost** (transparent; on a navy field, white border and label): the route page hero's "Compare all routes" and the 404's "Back to the home page", both large. Hover fills Navy Raised (#2c2f5c). On paper the style falls back to a navy border and label with a tint hover; no page places one there now.
 - **Primary** (Logo Navy fill and border, white label, hover Navy Lifted #33366e; on a navy field it inverts to a white fill with a navy label): kept in the stylesheet for a chrome action that does not send a message. No page places one now: every WhatsApp action became a Send.
 - **Small** (8px 16px, Label small, 18px icon) and **Large** (15px 28px, Label large) are sizes, not styles.
@@ -520,6 +560,21 @@ A tinted band. The first review spans both columns in Quote lead; the rest follo
 ### Route pages
 After the navy page top, the route splits 7/4 with a sticky Cool Tint aside (32px padding; 24px at 640px and below; 16px inline at 400px and below) holding Item title subheads, dot bullets and the Send button. "Important notes" sit in a square note box (1px Hairline Strong border, 24px padding, Small, Ink Slate).
 
+### Guides
+A guide reads like a firm's briefing note: the answer first, a short summary, ruled sections at a reading measure, tables that compare things side by side, and its sources at the end. Every guide is built from the same parts.
+- **Page top:** the inner page top with the question as the Page title, the answer as the Lede and, 24px beneath, a reviewed line in Small, Navy Mist ("Reviewed [date] by Dar El Wasl, against the official sources listed at the end").
+- **Aside:** sticky beside the article (see Layout): "On this page" (Small at 600) over the contents list, then the ask, a square Cool Tint box (32px padding, 12px gaps) with a heading at 1.125rem and 650, a Small line in Ink Slate and a default-size Send set at its start.
+- **Contents:** a list ruled in Hairline Strong above and between, links at Small size with 9px block padding, Ink Slate without underline, turning Confirm Blue and underlined on hover; the pillar guide's stages read "1. Title". Under 1100px the list sits in a closed disclosure at the article's top, ruled above and below in Hairline Strong, its "On this page" summary at 600 with a 10px navy chevron in 2px strokes that turns over when open.
+- **In short:** a full Cool Tint box (clamp(20px, 3vw, 32px) padding, no border) under its own "In short" heading, then dot bullets 12px below. It is the article's first block after the contents.
+- **Note:** a full Cool Tint box with a 1px Hairline Strong border (24px block, clamp(20px, 3vw, 28px) inline padding): its title at 600, then the text, 8px between paragraphs, marked as a note for assistive technology. Neither box ever takes a side stripe; the box and its title carry it.
+- **Stage heading (pillar guide):** each stage's Guide heading opens with the world's blue step square (2.125rem, a white Step number numeral, set 0.08em down), 16px before the text on a two-column grid so a wrapped title hangs clear of the square.
+- **Reference table (signature):** comparisons inside a guide. A frame of 1px Hairline Strong around a table at Small size and 1.5, scrolling sideways at narrow widths (34rem minimum) as a focusable region whose ring sits 3px out. The caption sits above it, start-aligned, in Caption, Ink Slate. The head row is a navy field: white labels at 600, bottom-aligned, 12px 16px padding. Rows divide on Hairline with no zebra and no column rules; the first column is the row label (ink at 550), the other cells Ink Slate, all top-aligned at 12px 16px. At 600px and below the frame and scroll drop and the head row is hidden to the eye but kept for screen readers: each row becomes a block under a 3px navy rule with a Hairline Strong foot, 16px from the next; the row label sits first at 600, then each cell under a Hairline with its column name above the value in Fine print at 600, Ink Mist.
+- **Guide checklist:** the checklist's ruled rows and 24px blue tick discs, in two columns (tick, text). Any platforms a row goes to sit side by side under its text, unboxed, in a wrapping row (40px logo height × each logo's `--s`, 12px by 32px gaps); wide lockups are sized by width at 232px, so their English line stays legible. The independence line follows when any row carries a logo.
+- **Inside a section:** guides reuse the compact numbered steps, dot bullets, an ordered list whose numerals sit at 600 in Ink Slate (1.4em indent), the FAQ (its last rule dropped so Questions and Sources share one section rule), and, under "Authorities in this guide", logo cells three across at equal widths (two under 640px, an odd last cell spanning the row) with the independence line.
+- **Sources:** the last section. A line naming the date the guide was checked, then an ordered list (numerals in Ink Mist, 6px rows): each source a Confirm Blue link opening in a new tab, its publisher on the line beneath in Caption, Ink Mist; then "General information, not legal advice." in Fine print.
+- **Guides index:** the guides in reading order on the tint band, each numbered by a 40px Confirm Blue square with its white numeral at 650. The title (Title, the link) sits beside its summary (Ink Slate, max 62ch) and a reviewed line (Caption, Ink Mist) from 900px, and above them below it. The first, pillar guide sits on a square white paper panel (clamp(16px, 3vw, 32px) padding, no rules, 24px below), its title in Guide heading; the rest are ruled beneath in Hairline Strong with 32px rows. Titles are navy without underline and turn Confirm Blue, underlined 0.18em below, on hover and focus.
+- **Related guides:** after the article, on the tint band under a Headline H2 (32px below it): up to two columns of guides, each under a Hairline Strong rule with 24px above its title and 32px below its summary; the title at 1.1875rem and 650 is the link, the summary in Ink Slate beneath.
+
 ### Close
 A navy field, the same navy as the page tops. The ask sits on the left: the Close heading, a Close lede in Navy Mist and the large Send button. The firm's contact details sit on the right, aligned to the bottom (a 7/4 split, stacked under 860px), as a ruled list: each row is a Caption label in Navy Mist with a 16px line icon (phone, mail, pin) over the value in white at 1.125rem and 500. Rules are white at 18 percent; focus is Sky. It ends every page except contact (whose form is already the ask), privacy and the 404.
 
@@ -542,6 +597,8 @@ The 1200×630 Open Graph image repeats the home page top: the light mark and Sha
 - **Do** carry the independence line wherever a logo appears (Fine print, 0.8125rem, beneath lists and tiles), and credit every logo file with its source on the About page.
 - **Do** set logos on white: white cells ruled in Hairline Strong (#cfd2e0) on the tinted logo band, ruled Hairline (#e3e4ee) cells on paper, square white tiles on navy or tint.
 - **Do** show process as a comparison table under a navy head row, numbered ruled steps or a ruled checklist, separated by 1px rules (#e3e4ee, #cfd2e0).
+- **Do** set a guide's comparisons as a reference table: navy head row, rows ruled in Hairline (#e3e4ee), the first column as the row label, and at 600px and below a stack of ruled rows, each under a 3px navy rule with every cell labelled by its column name.
+- **Do** set a guide's article at a 46rem measure beside a sticky 20rem aside (contents, then the ask), with the contents in a closed disclosure above the article under 1100px; put a summary or a caution in a full Cool Tint (#eef0f6) box with its own title.
 - **Do** give each route its colour (#0b6bcb, #d45f0c, #00875a) only as the 3px rule over its column on the navy head row.
 - **Do** make every button a capsule (999px) with a 1.5px border.
 - **Do** use logical properties (inline and block) so the RTL version mirrors without new rules.
@@ -557,6 +614,6 @@ The 1200×630 Open Graph image repeats the home page top: the light mark and Sha
 - **Don't** add eyebrows, kickers, all-caps labels, positive tracking or a second typeface.
 - **Don't** build icon-card grids, stat counters or hero metrics. Icons are only the small inline line icons beside a label (chat, phone, mail, pin, tick, chevron, menu), never emoji or font glyphs.
 - **Don't** use gradients, glass or backdrop blur, or put a shadow on anything that does not float over the page.
-- **Don't** run a coloured stripe down the side of a box, card, quote or callout; rules run across, as hairlines or the 3px route rule.
+- **Don't** run a coloured stripe down the side of a box, card, quote or callout; rules run across, as hairlines, the 3px route rule or the 3px navy rule over a stacked table row.
 - **Don't** set text on a photo, round its corners or wash it with navy; a page-top photo hangs below the text, never behind it.
 - **Don't** put a price, a duration or a speed claim in any component; the "15 to 30 minute consultation" is the only stated length.

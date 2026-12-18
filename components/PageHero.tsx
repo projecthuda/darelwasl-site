@@ -14,6 +14,7 @@ export function PageHero({
   children,
   photo,
   focus,
+  meta,
 }: {
   trail: { name: string; path: string }[];
   title: string;
@@ -21,6 +22,8 @@ export function PageHero({
   children?: React.ReactNode;
   photo?: PhotoName;
   focus?: string;
+  /** A quiet line under the answer, such as when a guide was last reviewed. */
+  meta?: React.ReactNode;
 }) {
   return (
     <>
@@ -29,6 +32,7 @@ export function PageHero({
           <Breadcrumbs trail={trail} />
           <h1>{title}</h1>
           {lede && <p className="lede">{lede}</p>}
+          {meta && <p className="phero__meta">{meta}</p>}
           {children && <div className="phero__actions">{children}</div>}
         </div>
       </section>

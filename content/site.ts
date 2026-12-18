@@ -27,6 +27,7 @@ export const business: Business = {
 /** Top-level links. "Services" opens the grouped menu below. */
 export const mainNav: NavItem[] = [
   { href: "/saudi", label: "Setup routes" },
+  { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/resources/faqs", label: "FAQ" },
   { href: "/contact", label: "Contact" },
@@ -97,6 +98,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Dar El Wasl",
     items: [
+      { href: "/guides", label: "Guides" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
       { href: "/resources/faqs", label: "FAQ" },

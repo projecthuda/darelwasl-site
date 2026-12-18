@@ -2171,3 +2171,542 @@ a:hover {
     display: none;
   }
 }
+
+/* ---------- Guides: long-form reading inside the same world ---------- */
+
+.phero__meta {
+  margin-block-start: var(--s-5);
+  font-size: 0.9375rem;
+}
+
+/* The article at a reading measure, with a sticky tint aside for contents and the WhatsApp ask. */
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) minmax(0, 20rem);
+  justify-content: space-between;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .guide-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.guide {
+  max-inline-size: 46rem;
+}
+
+.guide > * + * {
+  margin-block-start: var(--s-7);
+}
+
+/* Each section opens under a hairline, the way a firm's briefing note is ruled. */
+.guide > section {
+  scroll-margin-block-start: 96px;
+}
+
+.guide > section + section {
+  padding-block-start: var(--s-7);
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.guide > section > * + * {
+  margin-block-start: var(--s-4);
+}
+
+.guide > section > h2 + * {
+  margin-block-start: var(--s-5);
+}
+
+.guide h2 {
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+.guide > section > h3 {
+  margin-block-start: var(--s-6);
+  font-size: 1.1875rem;
+}
+
+.guide p,
+.guide li {
+  line-height: 1.65;
+}
+
+.inshort {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--paper-2);
+}
+
+.inshort h2 {
+  font-size: 1.125rem;
+  letter-spacing: 0;
+}
+
+.inshort .bullets {
+  margin-block-start: var(--s-3);
+}
+
+.numbered {
+  padding-inline-start: 1.4em;
+  list-style: decimal;
+}
+
+.numbered li {
+  padding-block: 4px;
+  padding-inline-start: 4px;
+}
+
+.numbered li::marker {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* A reference table: navy head row, ruled body, the first column as the row's label. */
+.gtable-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule-2);
+}
+
+.gtable-wrap:focus-visible {
+  outline-offset: 3px;
+}
+
+.gtable {
+  inline-size: 100%;
+  min-inline-size: 34rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.gtable caption {
+  padding: var(--s-3) var(--s-4);
+  text-align: start;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.gtable thead th {
+  padding: var(--s-3) var(--s-4);
+  text-align: start;
+  vertical-align: bottom;
+  font-weight: 600;
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.gtable tbody th,
+.gtable td {
+  padding: var(--s-3) var(--s-4);
+  text-align: start;
+  vertical-align: top;
+  border-block-start: 1px solid var(--rule);
+}
+
+.gtable tbody th {
+  font-weight: 550;
+}
+
+.gtable td {
+  color: var(--ink-2);
+}
+
+/* A note to check before acting: a full tint box with its own title, never a side bar. */
+.gnote {
+  padding: var(--s-5) clamp(20px, 3vw, 28px);
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+}
+
+.gnote__title {
+  font-weight: 600;
+}
+
+.gnote p + p {
+  margin-block-start: var(--s-2);
+}
+
+.sources {
+  padding-inline-start: 1.4em;
+  list-style: decimal;
+}
+
+.sources li {
+  padding-block: 6px;
+}
+
+.sources li::marker {
+  color: var(--ink-3);
+}
+
+.sources span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+/* Contents: a list in the aside on desktop, a closed disclosure above the article on smaller screens. */
+.toc__list {
+  border-block-start: 1px solid var(--rule-2);
+  font-size: 0.9375rem;
+}
+
+.toc__list li {
+  border-block-end: 1px solid var(--rule-2);
+}
+
+.toc__list a {
+  display: block;
+  padding-block: 9px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.toc__list a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.toc__h {
+  margin-block-end: var(--s-3);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.toc--inline {
+  border-block: 1px solid var(--rule-2);
+}
+
+.toc--inline summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--s-4);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc--inline summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc--inline summary::after {
+  content: "";
+  inline-size: 10px;
+  block-size: 10px;
+  border-inline-end: 2px solid var(--ink);
+  border-block-end: 2px solid var(--ink);
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+
+.toc--inline[open] summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.toc--inline .toc__list {
+  margin-block-end: var(--s-4);
+}
+
+.guide-aside {
+  position: sticky;
+  inset-block-start: 96px;
+  display: grid;
+  gap: var(--s-6);
+}
+
+.guide-ask {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  background: var(--paper-2);
+}
+
+.guide-ask__h {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.guide-ask p:not(.guide-ask__h) {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.guide-ask .btn {
+  justify-self: start;
+  margin-block-start: var(--s-2);
+}
+
+@media (min-width: 1101px) {
+  .toc--inline {
+    display: none;
+  }
+  .guide > .toc--inline + * {
+    margin-block-start: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .guide-aside {
+    position: static;
+  }
+  .toc--side {
+    display: none;
+  }
+}
+
+/* The guides index and related guides: ruled rows, the title as the link. */
+.guide-list {
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.guide-list > li {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-6);
+  border-block-end: 1px solid var(--rule-2);
+}
+
+.guide-list__title {
+  justify-self: start;
+  max-inline-size: 40ch;
+  font-size: var(--step-1);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.guide-list__title:hover,
+.guide-list__title:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.guide-list p {
+  color: var(--ink-2);
+}
+
+.guide-list__meta {
+  font-size: 0.875rem;
+}
+
+.guide-list p.guide-list__meta {
+  color: var(--ink-3);
+}
+
+.guide-list--compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  column-gap: var(--s-7);
+  border: 0;
+}
+
+.guide-list--compact > li {
+  border-block: 1px solid var(--rule-2);
+  border-block-end: 0;
+  padding-block: var(--s-5) var(--s-6);
+}
+
+.guide-list--compact .guide-list__title {
+  font-size: 1.1875rem;
+}
+
+.related__h {
+  margin-block-end: var(--s-6);
+}
+
+/* The authorities section: three wide cells a row, so a lockup's lettering stays legible. */
+.guide > section > .logo-cells {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .guide > section > .logo-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide > section > .logo-cells > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A stage of the pillar guide: the world's blue step square before the heading. */
+.guide h2:has(.guide__num) {
+  display: grid;
+  grid-template-columns: 2.125rem minmax(0, 1fr);
+  column-gap: var(--s-4);
+  align-items: start;
+}
+
+.guide__num {
+  display: grid;
+  place-items: center;
+  block-size: 2.125rem;
+  margin-block-start: 0.08em;
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Questions then Sources: one hairline between them, not two. */
+.guide #questions .faq details:last-child {
+  border-block-end: 0;
+}
+
+/* On phones a reference table becomes a stack of ruled rows: the row label, then each cell under its column name. */
+@media (max-width: 600px) {
+  .gtable-wrap {
+    overflow: visible;
+    border: 0;
+  }
+  .gtable {
+    min-inline-size: 0;
+  }
+  .gtable caption {
+    padding: 0 0 var(--s-3);
+  }
+  .gtable thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .gtable tbody,
+  .gtable tr,
+  .gtable tbody th,
+  .gtable td {
+    display: block;
+  }
+  .gtable tr {
+    border-block-start: 3px solid var(--navy);
+    border-block-end: 1px solid var(--rule-2);
+  }
+  .gtable tr + tr {
+    margin-block-start: var(--s-4);
+  }
+  .gtable tbody th {
+    padding: var(--s-3) 0 var(--s-2);
+    border: 0;
+    font-weight: 600;
+  }
+  .gtable td {
+    padding: var(--s-2) 0 var(--s-3);
+    border-block-start: 1px solid var(--rule);
+  }
+  .gtable td::before {
+    content: attr(data-label);
+    display: block;
+    margin-block-end: 2px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+}
+
+/* The index: guides in reading order, a blue square number, the title beside its summary. */
+.guide-list--index {
+  counter-reset: guide;
+}
+
+.guide-list--index > li {
+  counter-increment: guide;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: var(--s-5);
+  row-gap: var(--s-3);
+}
+
+.guide-list--index > li::before {
+  content: counter(guide);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--blue);
+  color: #fff;
+}
+
+.guide-list__h {
+  font-size: var(--step-1);
+  line-height: 1.3;
+}
+
+.guide-list--index .guide-list__title {
+  max-inline-size: 30ch;
+}
+
+.guide-list__body {
+  display: grid;
+  gap: var(--s-2);
+  max-inline-size: 62ch;
+}
+
+@media (min-width: 900px) {
+  .guide-list--index > li {
+    grid-template-columns: 40px minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--s-6);
+  }
+  .guide-list--index > li::before {
+    grid-row: auto;
+  }
+}
+
+/* Guide checklists: one logo treatment for every row, the platforms set side by side under the text,
+   wide lockups sized by width so their English line stays legible. */
+.checklist--guide > li {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+
+.checklist__logos {
+  --logo-h: 40px;
+  --logo-w: 232px;
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-6);
+  margin-block-start: var(--s-1);
+}
+
+.checklist__logos .logo[data-wide] {
+  inline-size: min(100%, var(--logo-w));
+}
+
+/* The index: the pillar guide on white paper, the rest ruled on the tint. */
+.guide-list--index > li:first-child {
+  margin-block-end: var(--s-5);
+  padding: clamp(16px, 3vw, 32px);
+  border: 0;
+  background: var(--paper);
+}
+
+.guide-list--index > li:first-child .guide-list__title {
+  max-inline-size: 22ch;
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+.guide-list--index {
+  border-block-start: 0;
+}

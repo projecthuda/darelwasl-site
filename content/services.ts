@@ -1,9 +1,9 @@
 import type { ConnectingService, ServiceArea, Step } from "./types";
 
 export const activation = {
-  lead: "Activation turns a licence into a working company.",
+  lead: "Activation turns a registered company into a working one.",
   intro:
-    "Most delays happen after the licence: registrations, address steps, portals and ongoing compliance. We set the sequence and track every step.",
+    "Most delays happen after registration: registrations, address steps, portals and ongoing compliance. We set the sequence and track every step.",
   checklist: [
     "National Address (SPL) and contact details",
     "ZATCA registration for zakat and tax, if applicable",
@@ -42,8 +42,7 @@ export const proGro = {
     },
     {
       title: "Employees and visas",
-      detail:
-        "Employee registrations, visas, health insurance and other operational requirements, case by case.",
+      detail: "Employee registrations, visas, health insurance and other operational requirements, case by case.",
     },
     {
       title: "Company changes",
@@ -88,8 +87,7 @@ export const connectingServices: ConnectingService[] = [
   {
     id: "trademarks",
     title: "Trademark registration",
-    summary:
-      "Guidance on registering and protecting your trademark in Saudi Arabia, on request.",
+    summary: "Guidance on registering and protecting your trademark in Saudi Arabia, on request.",
     points: [
       "Checking whether your mark and classes are ready to file",
       "Preparing and coordinating the application",
@@ -99,8 +97,7 @@ export const connectingServices: ConnectingService[] = [
   {
     id: "residency",
     title: "Investor and premium residency",
-    summary:
-      "Investor and premium residency pathways, where they apply to your situation.",
+    summary: "Investor and premium residency pathways, where they apply to your situation.",
     points: [
       "Checking which pathway fits your case",
       "Preparing the documents each pathway asks for",

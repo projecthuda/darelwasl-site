@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Checklist, CtaBand } from "@/components/Sections";
@@ -24,7 +25,12 @@ export default async function ActivationPage() {
     <>
       <JsonLd
         graph={[
-          serviceGraph({ name: "Company activation and compliance", description, path: "/saudi/activation", serviceType: "Company activation" }),
+          serviceGraph({
+            name: "Company activation and compliance",
+            description,
+            path: "/saudi/activation",
+            serviceType: "Company activation",
+          }),
           breadcrumbGraph(trail),
         ]}
       />
@@ -35,7 +41,8 @@ export default async function ActivationPage() {
           <div>
             <h2>Typical activation checklist</h2>
             <p className="muted mt-16">
-              Case by case. Details vary by activity and entity type.
+              Case by case. Details vary by activity and entity type. What each platform does:{" "}
+              <Link href="/guides/saudi-government-portals">the Saudi government portals, explained</Link>.
             </p>
             <div className="mt-32">
               <Checklist items={a.checklist} label="Activation checklist" />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { business } from "@/content/site";
-import type { Faq, SetupRoute } from "@/content/types";
+import type { Faq, Guide, SetupRoute } from "@/content/types";
 
 const ORG_ID = `${business.url}/#organization`;
 const SITE_ID = `${business.url}/#website`;
@@ -11,11 +11,18 @@ export function pageMetadata({
   description,
   path,
   absoluteTitle = false,
+  type = "website",
+  published,
+  modified,
 }: {
   title: string;
   description: string;
   path: string;
   absoluteTitle?: boolean;
+  /** "article" for guides, with their publish and review dates. */
+  type?: "website" | "article";
+  published?: string;
+  modified?: string;
 }): Metadata {
   const url = path === "/" ? business.url : `${business.url}${path}`;
   const fullTitle = absoluteTitle ? title : `${title} | ${business.name}`;
@@ -24,7 +31,9 @@ export function pageMetadata({
     description,
     alternates: { canonical: url },
     openGraph: {
-      type: "website",
+      ...(type === "article"
+        ? { type: "article", publishedTime: published, modifiedTime: modified }
+        : { type: "website" }),
       url,
       title: fullTitle,
       description,
@@ -150,4 +159,45 @@ export function faqGraph(items: Faq[], path: string) {
 
 export function jsonLd(graph: object[]) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
+/** A guide as an Article: written and reviewed by the firm, with its sources as citations. */
+export function articleGraph(g: Guide) {
+  const url = `${business.url}/guides/${g.slug}`;
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: g.title,
+    description: g.seo.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en",
+    datePublished: g.published,
+    dateModified: g.reviewed,
+    image: `${business.url}/og.jpg`,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    about: g.seo.primaryKeyword,
+    citation: g.sources.map((s) => ({
+      "@type": "CreativeWork",
+      name: s.title,
+      url: s.url,
+      publisher: { "@type": "Organization", name: s.publisher },
+    })),
+  };
+}
+
+/** The guides index as a list of articles. */
+export function guideListGraph(items: Guide[]) {
+  return {
+    "@type": "ItemList",
+    "@id": `${business.url}/guides#list`,
+    itemListElement: items.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${business.url}/guides/${g.slug}`,
+      name: g.title,
+    })),
+  };
 }

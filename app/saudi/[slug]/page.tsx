@@ -4,7 +4,7 @@ import { ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand, FaqList, RouteSteps } from "@/components/Sections";
-import { getBusiness, getFaqs, getRoute, getRoutes, getStations } from "@/lib/content";
+import { getBusiness, getFaqs, getGuides, getRoute, getRoutes, getStations } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, routeServiceGraph } from "@/lib/seo";
 import { routeMessage, whatsappLink } from "@/lib/whatsapp";
 
@@ -24,14 +24,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function RoutePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [route, routes, stations, business, faqs] = await Promise.all([
+  const [route, routes, stations, business, faqs, guides] = await Promise.all([
     getRoute(slug),
     getRoutes(),
     getStations(),
     getBusiness(),
     getFaqs(),
+    getGuides(),
   ]);
   if (!route) notFound();
+  const routeGuides = route.guides.flatMap((g) => guides.filter((x) => x.slug === g));
 
   const trail = [
     { name: "Home", path: "/" },
@@ -48,11 +50,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <JsonLd graph={[routeServiceGraph(route), breadcrumbGraph(trail)]} />
-      <PageHero
-        trail={trail}
-        title={route.title}
-        lede={route.summary}
-      >
+      <PageHero trail={trail} title={route.title} lede={route.summary}>
         <a className="btn btn--wa btn--lg" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
           <ChatIcon />
           Send this route on WhatsApp
@@ -129,6 +127,18 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
             </div>
+            {routeGuides.length > 0 && (
+              <div className="mt-32">
+                <h3 className="subhead">Guides for this route</h3>
+                <ul className="link-list">
+                  {routeGuides.map((g) => (
+                    <li key={g.slug}>
+                      <Link href={`/guides/${g.slug}`}>{g.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <FaqList items={routeFaqs} />
         </div>

@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is activation, and why does it matter?",
-    a: "Activation is everything between the licence and actually trading: National Address, ZATCA, GOSI, Chamber of Commerce, government portals, banking and invoicing. Most delays happen here, so we plan it from the start.",
+    a: "Activation is everything between the commercial registration (CR) and actually trading: National Address, ZATCA, GOSI, Chamber of Commerce, government portals, banking and invoicing. Most delays happen here, so we plan it from the start.",
   },
   {
     q: "Can you help if I’m outside Saudi Arabia?",
