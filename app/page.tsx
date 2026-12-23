@@ -9,7 +9,6 @@ import { Checklist, CtaBand, FaqList, ServiceTiles, Testimonials } from "@/compo
 import { Thread } from "@/components/Thread";
 import {
   getActivation,
-  getBusiness,
   getConnectingServices,
   getFaqs,
   getGuides,
@@ -29,30 +28,33 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+/** A picture that takes half the page on a wide screen and the text column on a narrow one. */
+const HALF = "(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw";
+
 export default async function Home() {
-  const [business, routes, stations, activation, proGro, connecting, faqs, testimonials, howWeWork, guides] =
-    await Promise.all([
-      getBusiness(),
-      getRoutes(),
-      getStations(),
-      getActivation(),
-      getProGro(),
-      getConnectingServices(),
-      getFaqs(),
-      getTestimonials(),
-      getHowWeWork(),
-      getGuides(),
-    ]);
+  const [routes, stations, activation, proGro, connecting, faqs, testimonials, howWeWork, guides] = await Promise.all([
+    getRoutes(),
+    getStations(),
+    getActivation(),
+    getProGro(),
+    getConnectingServices(),
+    getFaqs(),
+    getTestimonials(),
+    getHowWeWork(),
+    getGuides(),
+  ]);
 
   return (
     <>
-      <JsonLd graph={[faqGraph(faqs.slice(0, 6), "/")]} />
+      <JsonLd graph={[faqGraph(faqs.slice(0, 4), "/")]} />
 
       <section className="hero" aria-labelledby="hero-h">
-        <Photo name="hero-d" phone="hero-m" sizes="(min-width: 1600px) 1300px, 78vw" priority className="hero__art" />
-        <div className="wrap hero__body">
-          <h1 id="hero-h">Company setup in Saudi Arabia, with one adviser on WhatsApp.</h1>
-          <FirstMessage />
+        <div className="wrap hero__grid">
+          <div className="hero__text">
+            <h1 id="hero-h">Company setup in Saudi Arabia, with one adviser on WhatsApp.</h1>
+            <FirstMessage />
+          </div>
+          <Photo name="hero-s" sizes="(min-width: 1000px) 50vw, 92vw" priority className="hero__art" />
         </div>
       </section>
 
@@ -74,7 +76,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section--routes" id="routes" aria-labelledby="routes-h">
+      <section className="section" id="routes" aria-labelledby="routes-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="routes-h">Three routes to a Saudi company.</h2>
@@ -83,9 +85,7 @@ export default async function Home() {
               yours against your activities on the first call.
             </p>
           </div>
-        </div>
-        <Photo name="doors" sizes="100vw" className="routes__img" focus="50% 70%" />
-        <div className="wrap routes__sheets">
+          <Photo name="doors" sizes="(min-width: 1376px) 1280px, 92vw" className="routes__img" focus="50% 74%" />
           <RouteSheets routes={routes} stations={stations} />
           <p className="small-note">
             Shaded steps belong to that route only. <Link href="/saudi">Compare every step side by side</Link>.
@@ -93,17 +93,15 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="activation-h">
+      <section className="section section--stone" aria-labelledby="activation-h">
         <div className="wrap split">
-          <Photo
-            name="cards"
-            sizes="(min-width: 1376px) 600px, (min-width: 1000px) 46vw, 100vw"
-            className="split__img split__img--wide"
-          />
-          <div className="split__body">
+          <div className="split__head">
             <h2 id="activation-h">{activation.lead}</h2>
             <p className="lede">{activation.intro}</p>
-            <Checklist items={activation.checklist} label="Activation checklist" />
+          </div>
+          <Photo name="cards" sizes={HALF} className="split__img" />
+          <div className="split__body">
+            <Checklist items={activation.checklist} label="Activation checklist" logos={false} />
             <Link className="more" href="/saudi/activation">
               How activation works
               <ArrowIcon />
@@ -112,23 +110,27 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section--night pro" aria-labelledby="pro-h">
-        <Photo name="folders" sizes="(min-width: 1000px) 54vw, 100vw" className="pro__art" focus="0% 40%" />
-        <div className="wrap pro__body">
-          <h2 id="pro-h">{proGro.lead}</h2>
-          <p className="lede">{proGro.intro}</p>
-          <ul className="areas">
-            {proGro.areas.map((a) => (
-              <li key={a.title}>
-                <h3>{a.title}</h3>
-                <p>{a.detail}</p>
-              </li>
-            ))}
-          </ul>
-          <Link className="more" href="/saudi/pro-services">
-            PRO/GRO services in detail
-            <ArrowIcon />
-          </Link>
+      <section className="section section--night" aria-labelledby="pro-h">
+        <div className="wrap split split--end">
+          <div className="split__head">
+            <h2 id="pro-h">{proGro.lead}</h2>
+            <p className="lede">{proGro.intro}</p>
+          </div>
+          <Photo name="folders" sizes={HALF} className="split__img" />
+          <div className="split__body">
+            <ul className="areas">
+              {proGro.areas.map((a) => (
+                <li key={a.title}>
+                  <h3>{a.title}</h3>
+                  <p>{a.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <Link className="more" href="/saudi/pro-services">
+              PRO/GRO services in detail
+              <ArrowIcon />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -144,27 +146,31 @@ export default async function Home() {
 
       <Testimonials items={testimonials} />
 
-      <section className="section section--night guides-band" aria-labelledby="guides-h">
-        <Photo name="books" sizes="(min-width: 1000px) 54vw, 100vw" className="guides-band__art" focus="50% 50%" />
-        <div className="wrap guides-band__body">
-          <h2 id="guides-h">Read up before you write to us.</h2>
-          <p className="lede">
-            Plain-English guides to how each part of a Saudi setup works today, checked against the official sources.
-          </p>
-          <ul className="lines">
-            {guides.slice(0, 5).map((g) => (
-              <li key={g.slug}>
-                <Link href={`/guides/${g.slug}`}>
-                  {g.title}
-                  <ArrowIcon />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link className="more" href="/guides">
-            All guides
-            <ArrowIcon />
-          </Link>
+      <section className="section section--night" aria-labelledby="guides-h">
+        <div className="wrap split">
+          <div className="split__head">
+            <h2 id="guides-h">Read up before you write to us.</h2>
+            <p className="lede">
+              Plain-English guides to how each part of a Saudi setup works today, checked against the official sources.
+            </p>
+          </div>
+          <Photo name="books" sizes={HALF} className="split__img" />
+          <div className="split__body">
+            <ul className="lines">
+              {guides.slice(0, 3).map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`}>
+                    {g.title}
+                    <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link className="more" href="/guides">
+              All guides
+              <ArrowIcon />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -176,11 +182,11 @@ export default async function Home() {
               More in the <Link href="/resources/faqs">full list of questions</Link>.
             </p>
           </div>
-          <FaqList items={faqs.slice(0, 6)} />
+          <FaqList items={faqs.slice(0, 4)} />
         </div>
       </section>
 
-      <CtaBand business={business} />
+      <CtaBand />
     </>
   );
 }

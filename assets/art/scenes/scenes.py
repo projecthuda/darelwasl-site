@@ -37,7 +37,7 @@ def pic(n, color="#fdfcf8"):
 
 L = (-0.55, 0.6, 0.62)
 
-if name in ("hero-d", "hero-m"):
+if name in ("hero-d", "hero-m", "hero-s"):
     M = std()
     plane("ground", 60, 60, m=M["navy"])
     f = slab("folder", (2.75, 3.75, 0.05), (0.12, -0.05, 0.03), M["blue"], bevel=0.02)
@@ -48,10 +48,14 @@ if name in ("hero-d", "hero-m"):
     mark(0.58, 0.12, M["steel"], loc=(0.98, -1.28, 0.175), rot=(0, 0, -9), bevel=0.016)
     area((3.5, 3.5, 3), (0.9, -1.2, 0), 3, 60)
     sun(L, 7.5, angle=0.45, color=SUN)
-    screen(L, cell=1.75, hole=0.40, roll=53, offset=(0.05, 0.3), window=(-1.5, 6, -9, 9), feather=1.2, stretch=1.1)
+    screen(L, cell=1.75, hole=0.40, roll=53, offset=(0.05, 0.3), window=(-1.05, 1.4, -1.6, 1.35) if name == "hero-s" else (-1.5, 6, -9, 9), feather=0.7 if name == "hero-s" else 1.2, stretch=1.1)
     if name == "hero-d":
         camera((0.55, -5.2, 5.4), (-0.75, 0.0, 0), lens=58, fstop=6.3, focus=(0, -0.2, 0.1))
         render(name, 2400, 1500, smp, pct)
+    elif name == "hero-s":
+        # The whole folder with clear ground on every side, so nothing on the page has to lie on it or cut it.
+        camera((0.42, -4.2, 6.2), (0.1, -0.08, 0), lens=54, fstop=6.3, focus=(0, -0.2, 0.1))
+        render(name, 2100, 2100, smp, pct)
     else:
         camera((0.42, -4.2, 6.2), (0.1, 0.0, 0), lens=62, fstop=6.3, focus=(0, -0.2, 0.1))
         render(name, 1290, 1290, smp, pct)
@@ -178,8 +182,8 @@ elif name == "folders":
             q = slab(f"s{i}{k}", (3.05 - 0.05 * k, 0.012, 1.94), (0.02 * k, y + 0.05 + k * 0.035, z - 0.02), M["paper"], bevel=0.003, rot=(-a, 0, 0))
     D = (-0.6, -0.35, 0.62)
     sun(D, 6.0, angle=0.5, color=SUN)
-    screen(D, cell=1.5, hole=0.42, roll=50, offset=(0.1, 0.1), window=(-1.2, 3.2, -2.6, 3.4), feather=0.8, stretch=1.1)
-    camera((-0.9, -6.3, 5.6), (0.02, 0.35, 1.62), lens=66, fstop=9, focus=(0, -0.6, 1.9))
+    screen(D, cell=1.5, hole=0.42, roll=50, offset=(0.1, 0.1), window=(-1.2, 1.7, -2.0, 3.0), feather=0.5, stretch=1.1)
+    camera((-0.9, -6.3, 5.6), (0.02, 0.1, 0.86), lens=47, fstop=9, focus=(0, -0.6, 1.9))
     render(name, 1800, 1500, smp, pct)
 
 elif name == "seal":
@@ -284,30 +288,30 @@ elif name == "key":
 elif name == "cards":
     M = std()
     plane("ground", 60, 60, m=M["sky"])
-    # back row flat; each nearer card rests its far edge on the ones behind
-    pos = [(-1.16, 1.17, 4, None), (0.86, 1.2, -5, None), (-0.68, -0.1, -7, (0.031, 1.2)), (1.24, 0.08, 6, (0.031, 0.98)), (0.12, -1.2, 3, (0.031, 0.98))]
+    # every card lies free, with ground around it
+    pos = [(-1.02, 1.46, 2.5, None), (1.02, 1.5, -3, None), (-1.06, 0.04, -3, None), (1.04, 0.06, 2, None), (-0.98, -1.4, 2, None)]
     for i, (x, y, rz, over) in enumerate(pos):
         c, rot, nrm = lay((1.75, 1.12, 0.03), (x, y), rz, over)
         slab(f"c{i}", (1.75, 1.12, 0.03), c, M["paper"], bevel=0.008, rot=rot)
         plane(f"cf{i}", 1.735, 1.105, c + nrm * 0.0155, [math.radians(v) for v in rot], m=pic(f"card{i}"))
-    mark(0.5, 0.11, M["steel"], loc=(1.6, -1.12, 0.06), rot=(0, 0, 20), bevel=0.014)
+    mark(0.62, 0.12, M["steel"], loc=(0.98, -1.36, 0.065), rot=(0, 0, 20), bevel=0.014)
     area((3.5, 3.5, 3), (1, -1, 0), 3, 50)
     sun(L, 6.2, angle=1.1, color=SUN)
     screen(L, cell=3.3, hole=0.44, roll=52, offset=(0.80, 0.55), stretch=1.1)
-    camera((0.3, -5.4, 5.6), (0.17, 0.0, 0), lens=53, fstop=7, focus=(0, -0.3, 0.1))
+    camera((0.25, -5.0, 6.4), (0.02, 0.06, 0), lens=55, fstop=8, focus=(0, -0.2, 0.05))
     render(name, 1800, 1500, smp, pct)
 
 elif name == "books":
     M = std()
     plane("ground", 60, 60, m=M["navy"])
-    pos = [(1.75, 0.75, -14, None), (-1.75, 0.85, 12, None), (0.15, 0.95, 4, None), (-0.95, -0.55, -8, (0.062, 1.3)), (0.95, -0.6, 7, (0.062, 1.25))]
+    pos = [(1.84, 1.2, -4, None), (-1.84, 1.22, 3, None), (0.0, 1.28, -1.5, None), (-0.94, -1.2, -3, None), (0.96, -1.18, 3.5, None)]
     for i, (x, y, rz, over) in enumerate(pos):
         c, rot, nrm = lay((1.55, 2.14, 0.06), (x, y), rz, over)
         slab(f"b{i}", (1.55, 2.14, 0.06), c, M["paper"], bevel=0.006, rot=rot)
         plane(f"bf{i}", 1.555, 2.145, c + nrm * 0.0305, [math.radians(v) for v in rot], m=pic(f"guide{4 - i}"))
     sun(L, 7, angle=0.5, color=SUN)
-    screen(L, cell=1.95, hole=0.42, roll=52, offset=(0.2, 0.3), window=(-1.9, 2.0, -2.6, 1.7), feather=0.9, stretch=1.1)
-    camera((0.3, -5.8, 6.0), (0.1, 0.1, 0), lens=56, fstop=7, focus=(0, -0.3, 0.2))
+    screen(L, cell=1.95, hole=0.42, roll=52, offset=(0.2, 0.3), window=(-1.9, 1.9, -1.7, 1.7), feather=0.7, stretch=1.1)
+    camera((0.25, -5.6, 7.0), (0.0, 0.08, 0), lens=47, fstop=8, focus=(0, -0.2, 0.05))
     render(name, 1800, 1500, smp, pct)
 
 elif name.startswith("cover"):
@@ -335,7 +339,7 @@ elif name.startswith("cover"):
     plane("bf", 1.755, 2.425, c + nrm * 0.0305, [math.radians(v) for v in rot], m=pic(f"guide{i}"))
     if under == "choice":
         # two cards, both boxes still open: which one is it?
-        for k, (cx, cy, cr) in enumerate(((-0.64, -1.25, 5), (0.76, -1.23, -4))):
+        for k, (cx, cy, cr) in enumerate(((-0.7, -1.36, 4), (0.76, -1.34, -3))):
             q, rot, nrm = lay((1.3, 0.832, 0.03), (cx, cy), cr)
             slab("k", (1.3, 0.832, 0.03), q, M["paper"], bevel=0.007, rot=rot)
             plane("kf", 1.288, 0.82, q + nrm * 0.0155, [math.radians(v) for v in rot], m=pic(f"card{5 + k}"))
@@ -344,6 +348,7 @@ elif name.startswith("cover"):
         area((3.5, 3.5, 3), (1.5, -1, 0), 3, 55)
     D = (-0.55, 0.6, 0.62)
     sun(D, 6.8 if ground == "navy" else 6.2, angle=1.1, color=SUN)
-    screen(D, cell=3.7, hole=0.45, roll=50, offset=shift, stretch=1.1)
-    camera((0.1, -4.7, 5.2), (0, 0.0, 0), lens=66, fstop=8, focus=(0, -0.3, 0.05))
+    # on night the light stays on the paper, so the picture ends in plain ground
+    screen(D, cell=3.7, hole=0.45, roll=50, offset=shift, window=(-1.5, 1.6, -1.8, 1.5) if ground == "navy" else None, feather=0.8, stretch=1.1)
+    camera((0.1, -4.7, 5.2), (0, 0.0, 0), lens=58 if ground == "navy" or under is None else 66, fstop=8, focus=(0, -0.3, 0.05))
     render(name, 1200, 1000, smp, pct)

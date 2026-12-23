@@ -48,7 +48,6 @@ export function Thread({ steps }: { steps: Step[] }) {
         <p>{sentence(draft)}</p>
       </Out>
       <In>
-        <p>Hello, and thank you for your message.</p>
         <p>{firstReply(draft)}</p>
       </In>
       <In>
@@ -76,18 +75,12 @@ export function Thread({ steps }: { steps: Step[] }) {
           anything.
         </p>
       </In>
-      <Out>
-        <p>That’s clear, thank you.</p>
-      </Out>
     </>,
     <>
       <Out>
         <FileRow name="Certificate of incorporation" />
         <FileRow name="Passport copies" />
       </Out>
-      <In>
-        <p>Received. If anything is missing I tell you before we file, not after.</p>
-      </In>
       <In>
         <p>Your commercial registration is issued. Activation is next.</p>
       </In>
@@ -103,12 +96,6 @@ export function Thread({ steps }: { steps: Step[] }) {
           ))}
         </ul>
         <p>All confirmed. You’re ready to trade.</p>
-      </In>
-      <Out>
-        <p>Can you look after the renewals too?</p>
-      </Out>
-      <In>
-        <p>Yes. I put every deadline in one calendar and remind you before each is due.</p>
       </In>
     </>,
   ];

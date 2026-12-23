@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/Sections";
-import { getBusiness, getGuides } from "@/lib/content";
+import { getGuides } from "@/lib/content";
 import { guidePicture } from "@/lib/photos";
 import { breadcrumbGraph, guideListGraph, pageMetadata } from "@/lib/seo";
 
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function GuidesPage() {
-  const [guides, business] = await Promise.all([getGuides(), getBusiness()]);
+  const guides = await getGuides();
   const trail = [
     { name: "Home", path: "/" },
     { name: "Guides", path: "/guides" },
@@ -61,7 +61,7 @@ export default async function GuidesPage() {
           </ol>
         </div>
       </section>
-      <CtaBand business={business} />
+      <CtaBand />
     </>
   );
 }

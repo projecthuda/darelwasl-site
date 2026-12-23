@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { isPhoto, onNight, photos, type PictureName } from "@/lib/photos";
+import { isPhoto, photos, type PictureName } from "@/lib/photos";
 import { Photo } from "./Photo";
 import { Breadcrumbs } from "./Sections";
 
 /**
- * The top of an inner page: breadcrumbs, title and answer on the night field,
- * with a picture filling the other half to the edge of the screen.
+ * The top of an inner page on the night field: breadcrumbs, then title and answer beside a picture.
+ * The picture keeps to the page margins and its credit sits underneath, so nothing lies on it.
  */
 export function PageHero({
   trail,
@@ -30,26 +30,36 @@ export function PageHero({
 }) {
   return (
     <section className={`phero${compact ? " phero--compact" : ""}${image ? "" : " phero--plain"}`}>
-      <div className="phero__body">
+      <div className="wrap">
         <Breadcrumbs trail={trail} />
-        <h1>{title}</h1>
-        {lede && <p className="lede">{lede}</p>}
-        {meta && <p className="phero__meta">{meta}</p>}
-        {children && <div className="phero__actions">{children}</div>}
-      </div>
-      {image && (
-        <figure className="phero__fig" data-shade={onNight(image) ? "" : undefined}>
-          <Photo name={image} focus={focus} sizes="(min-width: 1000px) 48vw, 100vw" priority className="phero__img" />
-          {isPhoto(image) && (
-            <figcaption>
-              {photos[image].place}.{" "}
-              <Link href="/about#photo-credits">
-                Photo: {photos[image].credit.author}, {photos[image].credit.licence}
-              </Link>
-            </figcaption>
+        <div className="phero__grid">
+          <div>
+            <h1>{title}</h1>
+            {lede && <p className="lede">{lede}</p>}
+            {meta && <p className="phero__meta">{meta}</p>}
+            {children && <div className="phero__actions">{children}</div>}
+          </div>
+          {image && (
+            <figure className="phero__fig">
+              <Photo
+                name={image}
+                focus={focus}
+                sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
+                priority
+                className="phero__img"
+              />
+              {isPhoto(image) && (
+                <figcaption>
+                  {photos[image].place}.{" "}
+                  <Link href="/about#photo-credits">
+                    Photo: {photos[image].credit.author}, {photos[image].credit.licence}
+                  </Link>
+                </figcaption>
+              )}
+            </figure>
           )}
-        </figure>
-      )}
+        </div>
+      </div>
     </section>
   );
 }

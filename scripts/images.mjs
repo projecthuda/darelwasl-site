@@ -1,7 +1,7 @@
 // Builds the responsive picture set: assets/photos/<name>.jpg and assets/art/<name>.jpg
 // -> public/img/<name>-<width>.avif|webp. Run after adding or changing a master:
 //   node scripts/images.mjs            (everything)
-//   node scripts/images.mjs hero-d     (one picture)
+//   node scripts/images.mjs hero-s     (one picture)
 // Keep WIDTHS in step with lib/photos.ts.
 import fs from "node:fs";
 import path from "node:path";

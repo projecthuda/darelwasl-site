@@ -24,11 +24,6 @@ export function RouteSheets({ routes, stations }: { routes: SetupRoute[]; statio
                   <CheckIcon />
                 </span>
                 <span className="boxes__name">{stations[id].name.replace("\n", " ")}</span>
-                {stations[id].termAr && (
-                  <span className="ar" lang="ar" dir="rtl">
-                    {stations[id].termAr}
-                  </span>
-                )}
               </li>
             ))}
           </ol>

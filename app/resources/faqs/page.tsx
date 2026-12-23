@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand, FaqList } from "@/components/Sections";
-import { getBusiness, getFaqs } from "@/lib/content";
+import { getFaqs } from "@/lib/content";
 import { breadcrumbGraph, faqGraph, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function FaqPage() {
-  const [faqs, business] = await Promise.all([getFaqs(), getBusiness()]);
+  const faqs = await getFaqs();
   const trail = [
     { name: "Home", path: "/" },
     { name: "FAQ", path: "/resources/faqs" },
@@ -33,7 +33,7 @@ export default async function FaqPage() {
           <FaqList items={faqs} />
         </div>
       </section>
-      <CtaBand business={business} heading="Didn’t find your question? Ask it on WhatsApp." />
+      <CtaBand heading="Didn’t find your question? Ask it on WhatsApp." />
     </>
   );
 }

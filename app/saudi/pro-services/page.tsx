@@ -3,7 +3,7 @@ import { independenceLine } from "@/lib/logos";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
-import { getBusiness, getProGro } from "@/lib/content";
+import { getProGro } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 
 const description =
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function ProPage() {
-  const [p, business] = await Promise.all([getProGro(), getBusiness()]);
+  const p = await getProGro();
   const trail = [
     { name: "Home", path: "/" },
     { name: "Setup routes", path: "/saudi" },
@@ -103,7 +103,6 @@ export default async function ProPage() {
       </section>
 
       <CtaBand
-        business={business}
         heading="Hand us the renewals and portals. Keep running your business."
         body="Tell us your entity and what you want handled. We reply with a scope and what we need from you."
       />

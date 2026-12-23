@@ -20,11 +20,11 @@ related_targets: ["app/guides/page.tsx", "components/Guide.tsx"]
 
 **THESIS:** A guide is one of the firm's printed booklets, opened: its own cover beside the question, the answer first, then a calm reading column with tables, checklists and the sources. It refuses the content-marketing blog.
 
-**OWN-WORLD:** The page top is night with the question as the H1, the answer as the lede and the guide's own printed cover, lying in the sun, at the right edge. Below it, white paper: an 18px reading column of 700px beside a sticky aside (contents, then a night card with the WhatsApp button). "In short" sits on a sky panel, notes on limestone. Section numbers are blue figures inside the heading. Tables have a night caption row and hairlines, and stack into labelled lines on phones.
+**OWN-WORLD:** The page top is night with the question as the H1, the answer as the lede and the guide's own printed cover, lying in the sun, in its frame at the right. Below it, white paper: an 18px reading column of 700px beside a sticky aside (contents, then a night card with the WhatsApp button). "In short" sits on a sky panel, notes on limestone. Section numbers are blue figures inside the heading. Tables have a night caption row and hairlines, and stack into labelled lines on phones.
 
 **STORY:** The reader sees their question and the answer before scrolling, skims "In short", jumps by the contents list, checks a table, reads the sources, and either opens a related guide or sends a WhatsApp message about their own case.
 
-**FIRST VIEWPORT:** At 1440x900: header, breadcrumb, H1 at 54px light on two to four lines, the answer, the reviewed line, and the guide's cover at the right edge. At 390: the same in one column, the picture after the reviewed line, then the contents disclosure and "In short".
+**FIRST VIEWPORT:** At 1440x900: header, breadcrumb, H1 at 54px light on two to four lines, the answer, the reviewed line, and the guide's cover at the right. At 390: the same in one column, the picture after the reviewed line, then the contents disclosure and "In short".
 
 **FORM:** The reading surface of the established world. seed: none (pinned): extends app-page-tsx.md with no new roll.
 

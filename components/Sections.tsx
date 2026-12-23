@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { Business, ConnectingService, Faq, SetupRoute, Station, Testimonial } from "@/content/types";
+import type { ConnectingService, Faq, SetupRoute, Station, Testimonial } from "@/content/types";
 import { independenceLine, logosForText, stepLogos } from "@/lib/logos";
 import { generalMessage, routeMessage, whatsappLink } from "@/lib/whatsapp";
 import type { PictureName } from "@/lib/photos";
-import { ArrowIcon, ChatIcon, CheckIcon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
+import { ArrowIcon, ChatIcon, CheckIcon } from "./Icons";
 import { Logo, LogoCells } from "./Logo";
 import { Photo } from "./Photo";
 
@@ -157,15 +157,13 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   );
 }
 
-/** The close of every page: the open doorway, the one action, and the firm's contact details. */
+/** The close of every page: the one action beside the open doorway. The contact details follow in the footer. */
 export function CtaBand({
-  business,
   route,
   heading = "Tell us what you want to open.",
   image = "enfilade",
   body = "One adviser reads your message and writes back with your route and a checklist of what we need from you, in English, Arabic or Urdu.",
 }: {
-  business: Business;
   route?: SetupRoute;
   heading?: string;
   body?: string;
@@ -174,35 +172,24 @@ export function CtaBand({
   const href = whatsappLink(route ? routeMessage(route) : generalMessage);
   return (
     <section className="close" aria-labelledby="cta-h">
-      <Photo
-        name={image}
-        phone={image === "enfilade" ? "enfilade-m" : undefined}
-        sizes="(min-width: 1000px) 56vw, 100vw"
-        className="close__img"
-        focus={image === "enfilade" ? "62% 60%" : undefined}
-        decorative
-      />
-      <div className="close__panel">
-        <h2 id="cta-h">{heading}</h2>
-        <p className="lede">{body}</p>
-        <a className="btn btn--wa btn--lg" href={href} target="_blank" rel="noopener">
-          <ChatIcon />
-          {route ? "Send this route on WhatsApp" : "Message us on WhatsApp"}
-        </a>
-        <ul className="close__contact">
-          <li>
-            <PhoneIcon />
-            <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
-          </li>
-          <li>
-            <MailIcon />
-            <a href={`mailto:${business.email}`}>{business.email}</a>
-          </li>
-          <li>
-            <PinIcon />
-            {business.city}, Saudi Arabia
-          </li>
-        </ul>
+      <div className="wrap close__grid">
+        <div className="close__text">
+          <h2 id="cta-h">{heading}</h2>
+          <p className="lede">{body}</p>
+          <a className="btn btn--wa btn--lg" href={href} target="_blank" rel="noopener">
+            <ChatIcon />
+            {route ? "Send this route on WhatsApp" : "Message us on WhatsApp"}
+          </a>
+        </div>
+        <Photo
+          name={image}
+          phone={image === "enfilade" ? "enfilade-m" : undefined}
+          sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
+          phoneSizes="92vw"
+          className="close__img"
+          focus={image === "enfilade" ? "62% 60%" : undefined}
+          decorative
+        />
       </div>
     </section>
   );
@@ -231,9 +218,20 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
 /**
  * A ruled checklist; a line that names an authority or platform carries its logo.
  * Ticked lines are what we deliver or confirm; `todo` lines are open boxes, for what the client still has to bring.
+ * `logos={false}` leaves the logos out where the page already shows them.
  */
-export function Checklist({ items, label, todo = false }: { items: string[]; label?: string; todo?: boolean }) {
-  const rows = items.map((x) => ({ text: x, ids: logosForText(x) }));
+export function Checklist({
+  items,
+  label,
+  todo = false,
+  logos = true,
+}: {
+  items: string[];
+  label?: string;
+  todo?: boolean;
+  logos?: boolean;
+}) {
+  const rows = items.map((x) => ({ text: x, ids: logos ? logosForText(x) : [] }));
   return (
     <div>
       <ul className="checklist" aria-label={label}>

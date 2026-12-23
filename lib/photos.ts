@@ -79,14 +79,10 @@ export const photos = {
 const cover = { width: 1200, height: 1000 };
 
 export const art = {
-  "hero-d": {
-    width: 2400,
-    height: 1500,
-    alt: "A printed company setup checklist on a blue folder, half of its boxes ticked, in diamond-shaped sunlight",
-  },
-  "hero-m": {
-    width: 1290,
-    height: 1290,
+  /** The same folder whole, with clear ground on every side. */
+  "hero-s": {
+    width: 2100,
+    height: 2100,
     alt: "A printed company setup checklist on a blue folder, half of its boxes ticked, in diamond-shaped sunlight",
   },
   doors: {
@@ -144,10 +140,6 @@ export type PictureName = PhotoName | ArtName;
 
 export const isPhoto = (name: PictureName): name is PhotoName => name in photos;
 export const picture = (name: PictureName): ArtInfo => (isPhoto(name) ? photos[name] : art[name]);
-
-/** Pictures whose background is the night field, so a page top can let them run into it without an edge. */
-const NIGHT = new Set<PictureName>(["hero-d", "hero-m", "folders", "books", "guide-legal-form", "guide-misa"]);
-export const onNight = (name: PictureName) => NIGHT.has(name);
 
 /** Each guide is a printed booklet; its cover opens the page and stands for it in lists. */
 const GUIDE_PICTURE: Record<string, { name: PictureName; focus?: string }> = {

@@ -192,23 +192,23 @@ components:
 
 **Creative North Star: "The written checklist, in Riyadh light."** What a client buys is a piece of paper that says what happens next. The site photographs that paper, and everything that goes with it, as real objects in hard sun. The light falls through a Najdi screen and lands as diamonds, the shape of the logo. The page then behaves like the paper: sheets, ticked boxes, plain sentences, the Arabic term beside the English one.
 
-The register is an established firm that is simple to deal with: big pictures, large light type, one action. Every page opens on night, and the header, the page top, the bands, the close and the footer are the same night, so a picture can run into a field without an edge.
+The register is an established firm that is simple to deal with: big pictures, large light type, one action, and clear space between one thing and the next. Every page opens on night and ends on the night footer; in between, each section is its own field of colour with its own heading.
 
-**Key characteristics:** a single series of artwork; light type at large sizes; full-width fields of night, sky and white; documents that look like the firm's own paper; WhatsApp green for sending only; one motion idea.
+**Key characteristics:** a single series of artwork; light type at large sizes; full-width fields of night, sky, stone and white, never two alike in a row; documents that look like the firm's own paper; WhatsApp green for sending only; one motion idea.
 
-It refuses: stock handshakes, skyline collages, icon-card grids, stat counters, drawn diagrams, an all-white page, eyebrows above headings, text on pictures.
+It refuses: stock handshakes, skyline collages, icon-card grids, stat counters, drawn diagrams, an all-white page, eyebrows above headings, text on pictures, anything lying on top of anything else.
 
 ## Colors
 
 Colours are taken from the pictures.
 
 ### Primary
-- **Night** `#00123c`: the shade in the renderings. Header, page tops, PRO/GRO, guides, close, footer. **Night 2** `#12255c` marks the current page in the header.
+- **Night** `#00123c`: the shade in the renderings. Header, page tops, PRO/GRO, guides, footer. **Night 2** `#12255c` marks the current page in the header.
 - **Blue** `#1351bd`: the ticked box, links, step figures, the diamond bullet. **Blue 2** `#0d3f98` is the words filled into the message.
 
 ### Secondary
 - **Sky** `#dbe7fa`: paper in the shade. Section fields, the "In short" panel, the shaded steps, the blanks. **Sky 2** `#eef4fd`: the conversation's ground, table heads, menu hover.
-- **Stone** `#f1e6d2`: limestone, for notes only.
+- **Stone** `#f1e6d2`: limestone. The close of every page, activation on Home, and notes.
 - **Day** `#a9c8f8`: blue's stand-in on night (ticks, focus, current link in the phone menu).
 
 ### Tertiary
@@ -222,8 +222,8 @@ Ink on white 16.6. Ink 2 on white 8.3, on sky 6.7. Ink 3 on white 6.0, on Sky 2 
 
 ### Named rules
 - **Green sends.** Green appears only on controls that open WhatsApp, and in the visitor's own message bubble.
-- **Pictures and fields share a shade.** A picture on night is blended with a mask, never boxed with a border.
-- **Colour alternates.** Two white sections never follow each other without a picture or a field of colour between or inside them.
+- **Night pictures end in night.** A rendering for the night field settles to exactly `#00123c` at every edge (`grade.py`), so it needs no mask and no border.
+- **Neighbours differ.** Two sections in a row never share a colour, and the close never shares the footer's.
 
 ## Typography
 
@@ -244,13 +244,20 @@ Readex Pro (variable, self-hosted, covers Arabic) is the only face. Headings are
 
 ## Layout
 
-Text sits on a 1280px measure with a fluid gutter (20 to 64px); pictures and fields run to the window edge. `--edge` is the text's distance from the window, so a half-width picture can meet the edge while its text stays on the measure. Sections breathe at 72 to 144px. Section heads put the H2 at the left and the lede at the right, on one baseline.
+Text and pictures sit on a 1280px measure with a fluid gutter (20 to 64px); only fields of colour run to the window edge. Section heads put the H2 at the left and the lede at the right, on one baseline.
 
-Breakpoints: 1100 (menu), 1000 (split sections and page tops), 900 (conversation, sheets), 820 (hero, tables, logos), 600 (message button). Below 900 the three route sheets slide sideways with snap. Below 820 the hero's picture moves under the message card. Logical properties throughout, for Arabic and Urdu.
+**One thing at a time.** These rules hold on every page and at every width; `scripts/check-separation.mjs` tests them.
+- **Nothing overlaps.** No card, caption or text lies on a picture, and nothing is pulled over its neighbour with a negative margin.
+- **Heading first.** A section opens with its heading, then its picture, then the rest. A picture never opens a section.
+- **Pictures are framed.** On the measure, with rounded corners (`--r-pane`) and space on all sides. A photograph's credit sits underneath it.
+- **Three distances.** `--pad` (88 to 152px) above and below a section, `--pad-head` (44 to 76px) under its heading, `--pad-part` (44 to 88px) between a picture and what comes next. Rows in a list have at least 14px above and below.
+- **Say it once.** Home shows the authorities' logos in one band and leaves them out of its checklists. The close has one question and one button; contact details are in the footer.
+
+Breakpoints: 1100 (menu), 1000 (hero, split sections, page tops and the close), 980 (route sheets), 900 (conversation), 820 (tables, logos). The message card lays out its button by its own width. Below 980 the three route sheets slide sideways with snap. Below 1000 every picture comes after the text it belongs to. Logical properties throughout, for Arabic and Urdu.
 
 ## Elevation & Depth
 
-Paper lies on surfaces. `--lay` (three soft, offset layers in night) is for sheets and the comparison table. The message card has one deep shadow because it lies on the picture. The menu opens above everything with its own. Nothing else has a shadow, except a 1px one under chat bubbles.
+Paper lies on surfaces. `--lay` (three soft, offset layers in night) is for sheets and the comparison table. The message card has one deep shadow because it is the thing to use on its screen. The menu opens above everything with its own. Nothing else has a shadow, except a 1px one under chat bubbles.
 
 ## Shapes
 
@@ -265,13 +272,13 @@ Green pill, 48px high (58px large, 44px small), glyph and label. Full width insi
 The first WhatsApp message as a sentence with three blanks: two native selects on sky and one text field with an outline until it is filled. It writes the exact message WhatsApp opens with. The choice is shared with the conversation below through `lib/message.ts`.
 
 ### Example conversation (signature)
-Four steps at the left, each held beside its part of the conversation at the right. The first bubble repeats the visitor's own sentence and the first reply follows the route they picked. Labelled as an example.
+Four steps at the left, each held beside its part of the conversation at the right. The first bubble repeats the visitor's own sentence and the first reply follows the route they picked. One short exchange per step. Labelled as an example.
 
 ### Route sheets (signature)
-Three sheets laid out like the printed checklist, in front of the doorways. Steps that only one route has are shaded sky, and neighbouring shaded steps read as one block. Every step is one row of one height (Arabic at the end of the line, or under the name in every row of a narrow sheet); a shorter route is a shorter sheet. Three across from 980px, a sideways slide below that.
+Three outlined sheets laid out like the printed checklist, below the picture of the three doorways. Steps that only one route has are shaded sky, and neighbouring shaded steps read as one block. Every step is one row of one height, the name only (the Arabic terms are on each route's own page); a shorter route is a shorter sheet. Three across from 980px, a sideways slide below that.
 
 ### Page top
-Night, breadcrumb, H1, lede; the picture fills the right 46vw (38vw compact) to the edge. A night picture (`onNight` in `lib/photos.ts`) is shown whole instead and fades into the page at its left and top, so no edge shows. Real photographs carry a caption and credit in a night tab at the corner (under the picture, on the page margin, below 1000px); renderings carry none.
+Night, breadcrumb, H1, lede at the left; the picture at the right in a 6/5 frame (narrower on compact tops), with night below it before the next section starts. Below 1000px the picture follows the text. Real photographs carry a caption and credit underneath; renderings carry none.
 
 ### Official logos
 Set by optical height, never recoloured or boxed. The two longest lockups (ZATCA, SAIP) take a full row on phones so their lettering stays readable. On Home they appear once, in the band under the hero. On white directly; on night inside one white panel. The independence line always accompanies them.
@@ -286,10 +293,10 @@ Night head, ticks in blue boxes, dashes for steps a route does not have. On phon
 Each guide is a printed booklet with its own cover (`cover0` to `cover6`): the cover opens the page and stands for the guide in lists, related links and share cards. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
 
 ### Close
-The open doorway beside a night panel with one question, one button and the firm's contact details.
+On stone: one question and one button beside the open doorway in its frame.
 
 ### Share cards
-One per page (`scripts/og.mjs`): the page's heading on night beside its picture. No authority logos. Night pictures fade into the card and printed words are never cut, as on the site.
+One per page (`scripts/og.mjs`): the page's heading on night beside its picture. No authority logos. Night pictures stand whole on the card, the others in the site's 6/5 frame, so printed words are never cut.
 
 ## Artwork
 
@@ -297,9 +304,11 @@ One per page (`scripts/og.mjs`): the page's heading on night beside its picture.
 
 **Plaster.** Walls are built like walls: mud plaster with straw, trowel marks and worn edges (`plaster()` and `handmade()` in `kit.py`), timber rain spouts, long shadows. A smooth peach wall reads as plastic.
 
+**Room.** Cards and booklets lie side by side with ground between them, never fanned over each other. The light stays on the subject and leaves the ground around it plain.
+
 **Resting.** Everything lies on the table or on the sheet below it (`lay()`), with its shadow touching it. A shadow standing clear of its object means it floats.
 
-**Cropping.** A picture with words in it is shown whole, or runs off the window edge; a crop never cuts a label in half (`.split__img--wide`, `.pro__art`, `.guides-band__art`). A page does not repeat its top picture directly below.
+**Cropping.** A picture with words in it is shown whole; a crop never cuts a label in half. A page does not repeat its top picture directly below.
 
 **The photographs.** Three real views of Riyadh (Wikimedia Commons, credited) for the route pages, More services, About and Contact, given one grade by `scripts/grade-photos.py`: navy shade, limestone light. Photographs of the firm's own people and office replace them as soon as the owner supplies some.
 
@@ -311,14 +320,15 @@ One idea: messages arrive and boxes tick as they scroll into view (scroll-driven
 
 ### Do
 - Tick a box only for what the firm delivers or confirms; use an open box for what the client still has to bring, and a diamond bullet for rules.
-- Give every page a picture from the series or a real photograph, and let it reach the window edge.
+- Give every page a picture from the series or a real photograph, in its frame with room around it.
 - Keep headings light and large, and short enough for three lines on a phone.
 - Write in the client's words; put the Arabic term beside official documents.
 - Keep the independence line with every group of logos.
 
 ### Don't
 - Don't draw diagrams, icons-in-circles or illustrations.
-- Don't put text on a photograph or rendering.
+- Don't put text, a card or a caption on a photograph or rendering.
+- Don't let two sections in a row share a colour, or a picture touch the section before it.
 - Don't use green for anything but sending.
 - Don't bold a heading to make it louder; make it larger or give it space.
 - Don't publish prices, durations, client counts or credentials that the owner has not supplied.

@@ -23,10 +23,9 @@ const master = (name) => {
   return data(file, "image/jpeg");
 };
 
-// Night pictures (onNight in lib/photos.ts) are shown whole and fade into the card, as on the site.
-const NIGHT = ["books", "folders", "guide-legal-form", "guide-misa"];
-// Five cards side by side need a wider panel, so no printed word is cut.
-const PANEL = { cards: 600 };
+// These end in plain night at every edge, so they stand whole on the card beside the heading.
+const NIGHT = ["hero-s", "books", "folders", "guide-legal-form", "guide-misa"];
+// Every other picture sits in the site's 6/5 frame, so no printed word is cut.
 
 const pages = fs
   .readdirSync(out, { recursive: true })
@@ -47,18 +46,16 @@ for (const { file, url } of pages) {
       focus: img?.style.getPropertyValue("--focus") || "50% 50%",
     };
   });
-  const wide = name === "hero-d";
   const night = NIGHT.includes(name);
-  const panel = wide ? 1000 : night ? 560 : (PANEL[name] ?? 500);
-  const size = PANEL[name] ? 54 : title.length > 58 ? 54 : title.length > 40 ? 62 : 74;
+  const size = title.length > 58 ? 50 : title.length > 40 ? 56 : 68;
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await p.setContent(`<!doctype html><style>
 @font-face{font-family:"Readex Pro";src:url(${font}) format("woff2");font-weight:160 700}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;font-family:"Readex Pro";color:#fff;background:#00123c}
-.img{position:absolute;inset:${night ? "auto 0 0 auto" : "0 0 0 auto"};width:${panel}px;${night ? "aspect-ratio:6/5;" : ""}background:url(${master(name)}) ${wide ? "100% 40%" : focus} / cover}
-.img{${wide ? "mask-image:linear-gradient(to right,transparent 4%,#000 40%)" : night ? "mask-image:linear-gradient(to right,transparent,#000 6%),linear-gradient(to bottom,transparent,#000 14%);mask-composite:intersect" : ""}}
-.in{position:absolute;inset:0 auto 0 0;width:${wide ? 590 : night ? 660 : 1190 - panel}px;padding:60px 48px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.img{position:absolute;background:url(${master(name)}) ${night ? "50% 50% / contain no-repeat" : `${focus} / cover`}}
+.img{${night ? "inset:0 0 0 auto;width:580px" : "inset:90px 48px 90px auto;width:540px;border-radius:28px"}}
+.in{position:absolute;inset:0 auto 0 0;width:612px;padding:60px 36px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:16px;font-weight:500;font-size:30px;letter-spacing:-.02em}
 .mk{width:50px;height:auto}
 h1{font-size:${size}px;font-weight:300;line-height:1.07;letter-spacing:-.038em;text-wrap:balance}

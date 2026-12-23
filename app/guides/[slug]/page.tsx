@@ -98,7 +98,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
-      <CtaBand business={business} heading="Tell us your activity. We check it against these rules." />
+      <CtaBand heading="Tell us your activity. We check it against these rules." />
     </>
   );
 }

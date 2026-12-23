@@ -2,7 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/Sections";
-import { getBusiness, getHowWeWork } from "@/lib/content";
+import { getHowWeWork } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { independenceLine, logos } from "@/lib/logos";
 import { photos } from "@/lib/photos";
@@ -35,7 +35,7 @@ const principles = [
 ];
 
 export default async function AboutPage() {
-  const [business, steps] = await Promise.all([getBusiness(), getHowWeWork()]);
+  const steps = await getHowWeWork();
   const trail = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
@@ -60,17 +60,18 @@ export default async function AboutPage() {
             ))}
           </ul>
         </div>
+        <div className="wrap">
+          <figure className="shot">
+            <Photo name="kingdom-sunset" sizes="(min-width: 1376px) 1280px, 92vw" focus="60% 62%" />
+            <figcaption>
+              {photos["kingdom-sunset"].place}.{" "}
+              <a href="#photo-credits">
+                Photo: {photos["kingdom-sunset"].credit.author}, {photos["kingdom-sunset"].credit.licence}
+              </a>
+            </figcaption>
+          </figure>
+        </div>
       </section>
-
-      <figure className="shot">
-        <Photo name="kingdom-sunset" sizes="100vw" focus="60% 62%" />
-        <figcaption>
-          {photos["kingdom-sunset"].place}.{" "}
-          <a href="#photo-credits">
-            Photo: {photos["kingdom-sunset"].credit.author}, {photos["kingdom-sunset"].credit.licence}
-          </a>
-        </figcaption>
-      </figure>
 
       <section className="section section--sky">
         <div className="wrap">
@@ -152,7 +153,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <CtaBand business={business} />
+      <CtaBand />
     </>
   );
 }

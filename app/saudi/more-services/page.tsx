@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand, ServiceRows } from "@/components/Sections";
-import { getBusiness, getConnectingServices } from "@/lib/content";
+import { getConnectingServices } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 
 const description =
@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function MoreServicesPage() {
-  const [services, business] = await Promise.all([getConnectingServices(), getBusiness()]);
+  const services = await getConnectingServices();
   const trail = [
     { name: "Home", path: "/" },
     { name: "Setup routes", path: "/saudi" },
@@ -48,7 +48,7 @@ export default async function MoreServicesPage() {
           <p className="small-note mt-32">Availability depends on your case. General information, not legal advice.</p>
         </div>
       </section>
-      <CtaBand business={business} />
+      <CtaBand />
     </>
   );
 }

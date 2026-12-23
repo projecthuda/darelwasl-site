@@ -3,7 +3,7 @@ import { ArrowIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Checklist, CtaBand } from "@/components/Sections";
-import { getActivation, getBusiness } from "@/lib/content";
+import { getActivation } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 
 const description =
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function ActivationPage() {
-  const [a, business] = await Promise.all([getActivation(), getBusiness()]);
+  const a = await getActivation();
   const trail = [
     { name: "Home", path: "/" },
     { name: "Setup routes", path: "/saudi" },
@@ -69,7 +69,6 @@ export default async function ActivationPage() {
       </section>
 
       <CtaBand
-        business={business}
         heading="Licence issued but not trading yet? We’ll sequence the rest."
         body="Tell us where your company stands: licence issued, CR done, or partly set up. We reply with the steps left and what we need from you."
       />

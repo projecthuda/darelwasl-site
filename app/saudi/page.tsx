@@ -138,11 +138,11 @@ export default async function SaudiHub() {
               </li>
             </ul>
           </div>
-          <Checklist items={activation.checklist} label="Activation checklist" />
+          <Checklist items={activation.checklist} label="Activation checklist" logos={false} />
         </div>
       </section>
 
-      <CtaBand business={business} />
+      <CtaBand />
     </>
   );
 }
