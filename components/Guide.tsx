@@ -86,7 +86,10 @@ function Block({ block }: { block: GuideBlock }) {
                   </th>
                   {r.slice(1).map((c, i) => (
                     <td key={i} data-label={block.head[i + 1]}>
-                      <Inline text={c} />
+                      {/* one box, so text and links stay together beside the label on a phone */}
+                      <span>
+                        <Inline text={c} />
+                      </span>
                     </td>
                   ))}
                 </tr>

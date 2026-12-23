@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand, ServiceRows } from "@/components/Sections";
-import { getConnectingServices } from "@/lib/content";
+import { getConnectingServices, getGuides } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 
 const description =
@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function MoreServicesPage() {
-  const services = await getConnectingServices();
+  const [services, guides] = await Promise.all([getConnectingServices(), getGuides()]);
   const trail = [
     { name: "Home", path: "/" },
     { name: "Setup routes", path: "/saudi" },
@@ -44,7 +44,7 @@ export default async function MoreServicesPage() {
       />
       <section className="section">
         <div className="wrap">
-          <ServiceRows items={services} />
+          <ServiceRows items={services} guides={guides} />
           <p className="small-note mt-32">Availability depends on your case. General information, not legal advice.</p>
         </div>
       </section>

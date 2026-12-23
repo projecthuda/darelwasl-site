@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 rm -rf out
 BASE_PATH="/$REPO" PREVIEW=1 npx next build
 touch out/.nojekyll        # GitHub Pages would otherwise hide the _next folder
-rm -f out/_redirects       # Netlify / Cloudflare Pages only
+rm -f out/_redirects out/_headers  # Netlify / Cloudflare Pages only
 cd out
 git init -q -b gh-pages
 git add -A

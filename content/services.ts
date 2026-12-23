@@ -83,6 +83,7 @@ export const connectingServices: ConnectingService[] = [
       "Personal documents for owners and managers",
       "Translation into Arabic where an authority requires it",
     ],
+    guides: ["document-attestation-saudi-arabia"],
   },
   {
     id: "trademarks",
@@ -93,6 +94,7 @@ export const connectingServices: ConnectingService[] = [
       "Preparing and coordinating the application",
       "Keeping the registration on your renewal calendar",
     ],
+    guides: ["trademark-registration-saudi-arabia"],
   },
   {
     id: "residency",
@@ -103,6 +105,7 @@ export const connectingServices: ConnectingService[] = [
       "Preparing the documents each pathway asks for",
       "Coordinating the application alongside your company setup",
     ],
+    guides: ["premium-residency-saudi-arabia", "investor-visa-saudi-arabia"],
   },
 ];
 

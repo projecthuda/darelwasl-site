@@ -22,6 +22,8 @@ const P = [
   "/guides/misa-investment-registration",
   "/guides/company-setup-saudi-arabia",
   "/guides/saudi-government-portals",
+  "/guides/premium-residency-saudi-arabia",
+  "/guides/trademark-registration-saudi-arabia",
   "/resources/faqs",
   "/privacy",
   "/404",

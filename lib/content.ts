@@ -8,7 +8,7 @@ import { IS_PREVIEW } from "./deploy";
 import { activation, connectingServices, howWeWork, intake, proGro } from "@/content/services";
 import { faqs } from "@/content/faqs";
 import { testimonials } from "@/content/testimonials";
-import { guides } from "@/content/guides";
+import { guideGroups, guides } from "@/content/guides";
 import type { SetupRoute, Station } from "@/content/types";
 
 export const getBusiness = async () => business;
@@ -24,6 +24,7 @@ export const getHowWeWork = async () => howWeWork;
 export const getIntake = async () => intake;
 export const getFaqs = async () => faqs;
 export const getGuides = async () => guides;
+export const getGuideGroups = async () => guideGroups;
 export const getGuide = async (slug: string) => guides.find((g) => g.slug === slug);
 /** Sample quotes are placeholders: preview builds only, never the live site. */
 export const getTestimonials = async () => testimonials.filter((t) => !t.sample || IS_PREVIEW);

@@ -28,6 +28,14 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+/** The guides people search for most, linked from the home page. */
+const HOME_GUIDES = [
+  "company-setup-saudi-arabia",
+  "foreign-ownership-saudi-arabia",
+  "investor-visa-saudi-arabia",
+  "premium-residency-saudi-arabia",
+];
+
 /** A picture that takes half the page on a wide screen and the text column on a narrow one. */
 const HALF = "(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw";
 
@@ -157,7 +165,7 @@ export default async function Home() {
           <Photo name="books" sizes={HALF} className="split__img" />
           <div className="split__body">
             <ul className="lines">
-              {guides.slice(0, 3).map((g) => (
+              {HOME_GUIDES.flatMap((slug) => guides.filter((g) => g.slug === slug)).map((g) => (
                 <li key={g.slug}>
                   <Link href={`/guides/${g.slug}`}>
                     {g.title}

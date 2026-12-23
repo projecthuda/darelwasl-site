@@ -326,6 +326,12 @@ elif name.startswith("cover"):
         ("navy", 8, "letter", (0.05, 0.30)),
         ("sky", -7, "checklist", (0.80, 0.55)),
         ("blue", -9, "letter", (0.15, 0.50)),
+        ("stone", 8, "letter", (0.30, 0.62)),
+        ("sky", -8, "checklist", (0.55, 0.40)),
+        ("stone", -7, "letter", (0.70, 0.28)),
+        ("blue", 8, "letter", (0.35, 0.70)),
+        ("sky", 7, None, (0.12, 0.62)),
+        ("stone", -9, "checklist", (0.25, 0.55)),
     ][i]
     plane("ground", 60, 60, m=M[ground])
     base = 0.0

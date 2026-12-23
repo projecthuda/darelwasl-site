@@ -76,6 +76,8 @@ export interface ConnectingService {
   title: string;
   summary: string;
   points: string[];
+  /** Slugs of the guides that explain this service. */
+  guides?: string[];
 }
 
 export interface Faq {

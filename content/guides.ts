@@ -1,3 +1,42 @@
+import {
+  misaGuide,
+  investmentLaw,
+  investmentRegs,
+  misaLaws,
+  misaFaq,
+  scbcService,
+  crLaw,
+  tradeNamesLaw,
+  companiesLaw,
+  mcInForce,
+  mcConfirmation,
+  mcConfirmService,
+  mcCrFaq,
+  mcCertificate,
+  mcUbo,
+  samaUnified,
+  zatcaIncomeTax,
+  hcchStatus,
+  hcchSaudi,
+  apostilleText,
+  hcchRegister,
+  mofaVerify,
+  samaApostille,
+  splAddress,
+  zatcaZakatReg,
+  zatcaSme,
+  zatcaEinvoicing,
+  socialInsuranceLaw,
+  chambersLaw,
+  hrsdPermits,
+  hrsdContracts,
+  hrsdNitaqat,
+  hrsdWages,
+  mcUboFines,
+  hrsdNitaqatProgram,
+  absher,
+} from "./guide-sources";
+import { india, investorVisa, pakistan, premiumResidency, rhq, trademark } from "./guides-more";
 import type { Guide } from "./types";
 
 /**
@@ -6,190 +45,13 @@ import type { Guide } from "./types";
  * sources; no prices, fees, processing times or durations (legal thresholds are stated with their source).
  */
 
-const misaGuide = {
-  title: "MISA Investor Guide, 13th edition (November 2026)",
-  publisher: "Ministry of Investment (MISA)",
-  url: "https://misa.gov.sa/app/uploads/2026/11/Investor_Guide_13_04_EN.pdf",
-};
-const investmentLaw = {
-  title: "Investment Law",
-  publisher: "Ministry of Investment (MISA)",
-  url: "https://misa.gov.sa/app/uploads/2025/07/Investment-Law.pdf",
-};
-const investmentRegs = {
-  title: "Implementing Regulations of the Investment Law",
-  publisher: "Ministry of Investment (MISA)",
-  url: "https://misa.gov.sa/app/uploads/2025/06/THE-INVESTMENT-LAW-IMPLEMENTING-REGULATIONS.pdf",
-};
-const misaLaws = {
-  title: "Updated Investment Law: questions and answers",
-  publisher: "Ministry of Investment (MISA)",
-  url: "https://misa.gov.sa/en/laws-regulations/",
-};
-const misaFaq = {
-  title: "Frequently asked questions",
-  publisher: "Ministry of Investment (MISA)",
-  url: "https://misa.gov.sa/frequently-asked-questions/",
-};
-const scbcService = {
-  title: "Establishment of Company Under Investment Registration Certificate",
-  publisher: "Saudi Center for Competitiveness and Business",
-  url: "https://scbc.gov.sa/en/eservices/details/2487249f-078c-44e3-1063-08dd6aa798b2",
-};
-
-const crLaw = {
-  title: "Commercial Register Law (official translation)",
-  publisher: "Bureau of Experts at the Council of Ministers, published by MISA",
-  url: "https://misa.gov.sa/app/uploads/2025/07/Commercial-Register-Law.pdf",
-};
-const tradeNamesLaw = {
-  title: "Trade Names Law (official translation)",
-  publisher: "Bureau of Experts at the Council of Ministers, published by MISA",
-  url: "https://misa.gov.sa/app/uploads/2025/08/Law-of-Tradenames.pdf",
-};
-const companiesLaw = {
-  title: "Companies Law (official translation)",
-  publisher: "Bureau of Experts at the Council of Ministers, published by MISA",
-  url: "https://misa.gov.sa/app/uploads/2025/07/Companies-Law.pdf",
-};
-const mcInForce = {
-  title: "The Commercial Register and Trade Names Laws come into force (Arabic)",
-  publisher: "Ministry of Commerce",
-  url: "https://mc.gov.sa/ar/mediacenter/News/Pages/03-04-25-01.aspx",
-};
-const mcConfirmation = {
-  title: "Annual confirmation of company commercial registration (Arabic)",
-  publisher: "Ministry of Commerce",
-  url: "https://mc.gov.sa/ar/mediacenter/News/Pages/22-05-25-03.aspx",
-};
-const mcConfirmService = {
-  title: "Service: annual confirmation of a company’s commercial registration",
-  publisher: "Ministry of Commerce",
-  url: "https://mc.gov.sa/en/eservices/Pages/ServiceDetails.aspx?sID=2",
-};
-const mcCrFaq = {
-  title: "Commercial register: frequently asked questions",
-  publisher: "Ministry of Commerce",
-  url: "https://mc.gov.sa/en/FAQ/pages/default.aspx?sid=400",
-};
-const mcCertificate = {
-  title: "The new commercial registration certificate (Arabic)",
-  publisher: "Ministry of Commerce",
-  url: "https://mc.gov.sa/ar/mediacenter/News/Pages/25-05-25-01.aspx",
-};
-const mcUbo = {
-  title: "Beneficial owner rules (Arabic)",
-  publisher: "Ministry of Commerce",
-  url: "https://mc.gov.sa/ar/mediacenter/News/Pages/08-12-25-01.aspx",
-};
-const samaUnified = {
-  title: "Circular on the unified national number",
-  publisher: "Saudi Central Bank (SAMA)",
-  url: "https://rulebook.sama.gov.sa/en/node/10428",
-};
-const zatcaIncomeTax = {
-  title: "Income tax",
-  publisher: "Zakat, Tax and Customs Authority (ZATCA)",
-  url: "https://zatca.gov.sa/en/Pages/IncomeTax.aspx",
-};
-
-const hcchStatus = {
-  title: "Apostille Convention: status table",
-  publisher: "Hague Conference on Private International Law (HCCH)",
-  url: "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
-};
-const hcchSaudi = {
-  title: "Entry into force of the Apostille Convention for Saudi Arabia",
-  publisher: "Hague Conference on Private International Law (HCCH)",
-  url: "https://www.hcch.net/en/news-archive/details/?varevent=887",
-};
-const apostilleText = {
-  title: "Convention Abolishing the Requirement of Legalisation for Foreign Public Documents",
-  publisher: "Hague Conference on Private International Law (HCCH)",
-  url: "https://www.hcch.net/en/instruments/conventions/full-text/?cid=41",
-};
-const hcchRegister = {
-  title: "e-APP notification 5/2026: Saudi Arabia’s apostille e-Register",
-  publisher: "Hague Conference on Private International Law (HCCH)",
-  url: "https://assets.hcch.net/docs/c8b22720-a788-4e70-86d4-08f62c11718a.pdf",
-};
-const mofaVerify = {
-  title: "Apostille verification",
-  publisher: "Ministry of Foreign Affairs",
-  url: "https://ratification.mofa.gov.sa/ApostilleRatification/Search",
-};
-const samaApostille = {
-  title: "Circular on accepting apostilled documents",
-  publisher: "Saudi Central Bank (SAMA)",
-  url: "https://rulebook.sama.gov.sa/en/node/2863",
-};
-const splAddress = {
-  title: "National Address for business",
-  publisher: "Saudi Post (SPL)",
-  url: "https://splonline.com.sa/en/business/national-address-for-business/",
-};
-const zatcaZakatReg = {
-  title: "Zakat and income tax registration",
-  publisher: "Zakat, Tax and Customs Authority (ZATCA)",
-  url: "https://zatca.gov.sa/en/eServices/Pages/eServices-048.aspx",
-};
-const zatcaSme = {
-  title: "Guidelines for small and medium enterprises",
-  publisher: "Zakat, Tax and Customs Authority (ZATCA)",
-  url: "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/%28SMEs%29%20Guidelines%20%E2%80%93%20Zatca%201.pdf",
-};
-const zatcaEinvoicing = {
-  title: "What is e-invoicing",
-  publisher: "Zakat, Tax and Customs Authority (ZATCA)",
-  url: "https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/What-is-e-invoicing.aspx",
-};
-const socialInsuranceLaw = {
-  title: "Social Insurance Law (official translation)",
-  publisher: "Bureau of Experts at the Council of Ministers, published by MISA",
-  url: "https://misa.gov.sa/app/uploads/2025/07/Social-Insurance-Law.pdf",
-};
-const chambersLaw = {
-  title: "Chambers of Commerce Law (official translation)",
-  publisher: "Bureau of Experts at the Council of Ministers, published by MISA",
-  url: "https://misa.gov.sa/app/uploads/2025/07/Chambers-of-Commerce-Law.pdf",
-};
-const hrsdPermits = {
-  title: "Issuing and renewing work permits",
-  publisher: "Ministry of Human Resources and Social Development",
-  url: "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
-};
-const hrsdContracts = {
-  title: "Contract management",
-  publisher: "Ministry of Human Resources and Social Development",
-  url: "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF",
-};
-const hrsdNitaqat = {
-  title: "Establishment Nitaqat enquiry",
-  publisher: "Ministry of Human Resources and Social Development",
-  url: "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D9%86%D8%B7%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9",
-};
-const hrsdWages = {
-  title: "Wage protection file upload",
-  publisher: "Ministry of Human Resources and Social Development",
-  url: "https://hrsd.gov.sa/en/ministry-services/services/wage-protection-file-upload-service",
-};
-const mcUboFines = {
-  title: "Beneficial owner violations: warning and correction period (Arabic)",
-  publisher: "Ministry of Commerce",
-  url: "https://mc.gov.sa/ar/mediacenter/News/Pages/14-02-26-01.aspx",
-};
-const hrsdNitaqatProgram = {
-  title: "The Developed Nitaqat programme",
-  publisher: "Ministry of Human Resources and Social Development",
-  url: "https://www.hrsd.gov.sa/sites/default/files/2023-04/Nitaqat%20Mutawar%20Program.pdf",
-};
-const absher = {
-  title: "Absher and Absher Business",
-  publisher: "Ministry of Interior",
-  url: "https://www.absher.sa/",
-};
-
 const all: Guide[] = [
+  india,
+  pakistan,
+  investorVisa,
+  premiumResidency,
+  trademark,
+  rhq,
   {
     slug: "misa-investment-registration",
     title: "MISA investment registration: what replaced the MISA licence",
@@ -292,7 +154,7 @@ const all: Guide[] = [
           {
             type: "note",
             title: "Premium Residency holders",
-            text: "Holders of the Premium (Special) Residency Permit are exempt from items 1 to 3. They still meet the activity’s own requirements.",
+            text: "Holders of the [Premium (Special) Residency Permit](/guides/premium-residency-saudi-arabia) are exempt from items 1 to 3. They still meet the activity’s own requirements.",
           },
           { type: "h3", text: "Beneficial-owner disclosure" },
           {
@@ -311,7 +173,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Since the November 2026 edition, one registration can cover several activities across different sectors. Professional activities need their own registration, and MISA keeps regional headquarters and scientific and economic offices separate.",
+            text: "Since the November 2026 edition, one registration can cover several activities across different sectors. Professional activities need their own registration, and MISA keeps [regional headquarters](/guides/regional-headquarters-saudi-arabia) and scientific and economic offices separate.",
           },
           {
             type: "p",
@@ -723,7 +585,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "A trade name is not a trademark. To protect a brand, register it with the Saudi Authority for Intellectual Property as well: see [trademark registration](/saudi/more-services).",
+            text: "A trade name is not a trademark. To protect a brand, register it with the Saudi Authority for Intellectual Property as well: see [trademark registration](/guides/trademark-registration-saudi-arabia).",
           },
         ],
       },
@@ -915,7 +777,7 @@ const all: Guide[] = [
                 "A board of at least three people; issued capital of at least SAR 500,000",
               ],
               [
-                "Regional headquarters (RHQ)",
+                "[Regional headquarters (RHQ)](/guides/regional-headquarters-saudi-arabia)",
                 "A multinational’s regional head office, set up as a company or a branch",
                 "May not directly run revenue-earning commercial operations beyond its RHQ activities; at least 15 full-time staff, 3 of them senior executives, within a year",
               ],
@@ -1026,7 +888,11 @@ const all: Guide[] = [
             head: ["Issuing country", "Apostille Convention", "What the document needs"],
             rows: [
               ["United Kingdom, United States, Canada", "Member", "An apostille from the issuing country"],
-              ["India, Pakistan, China", "Member", "An apostille from the issuing country"],
+              [
+                "[India](/guides/start-business-saudi-arabia-from-india), [Pakistan](/guides/start-business-saudi-arabia-from-pakistan), China",
+                "Member",
+                "An apostille from the issuing country",
+              ],
               ["Bahrain, Oman, T\u00fcrkiye", "Member", "An apostille from the issuing country"],
               [
                 "United Arab Emirates, Kuwait, Qatar",
@@ -1468,7 +1334,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "If you are a foreign individual with no company abroad and no Premium Residency, read [who registers with MISA](/guides/misa-investment-registration) first: MISA’s published list shows no route for you, and the usual answer is to invest through a company you own.",
+            text: "If you are a foreign individual with no company abroad and no Premium Residency, read [who registers with MISA](/guides/misa-investment-registration) first: MISA’s published list shows no route for you, and the usual answer is to invest through a company you own. We have separate guides for founders in [India](/guides/start-business-saudi-arabia-from-india) and [Pakistan](/guides/start-business-saudi-arabia-from-pakistan).",
           },
           {
             type: "p",
@@ -1589,7 +1455,7 @@ const all: Guide[] = [
               { text: "The beneficial-owner register, confirmed every year." },
               { text: "Zakat, tax and VAT filings with ZATCA.", logos: ["zatca"] },
               {
-                text: "Work permits, contracts, iqamas and wage protection on Qiwa, Muqeem and Mudad.",
+                text: "Work permits, contracts, iqamas and wage protection on Qiwa, Muqeem and Mudad. For the owner’s own permit, see [investor visa and iqama](/guides/investor-visa-saudi-arabia).",
                 logos: ["qiwa", "muqeem"],
               },
             ],
@@ -1645,15 +1511,36 @@ const all: Guide[] = [
   },
 ];
 
-/** Reading order: the pillar guide first, then one guide per stage, in the pillar's stage order. */
-const order = [
-  "company-setup-saudi-arabia",
-  "foreign-ownership-saudi-arabia",
-  "llc-vs-branch-saudi-arabia",
-  "document-attestation-saudi-arabia",
-  "misa-investment-registration",
-  "commercial-registration-saudi-arabia",
-  "saudi-government-portals",
+/** How the guides are listed: the setup in stage order, then the guides for one situation. */
+const groups = [
+  {
+    title: "Setting up, step by step",
+    slugs: [
+      "company-setup-saudi-arabia",
+      "foreign-ownership-saudi-arabia",
+      "llc-vs-branch-saudi-arabia",
+      "document-attestation-saudi-arabia",
+      "misa-investment-registration",
+      "commercial-registration-saudi-arabia",
+      "saudi-government-portals",
+    ],
+  },
+  {
+    title: "For your situation",
+    slugs: [
+      "start-business-saudi-arabia-from-india",
+      "start-business-saudi-arabia-from-pakistan",
+      "investor-visa-saudi-arabia",
+      "premium-residency-saudi-arabia",
+      "trademark-registration-saudi-arabia",
+      "regional-headquarters-saudi-arabia",
+    ],
+  },
 ];
 
-export const guides: Guide[] = order.flatMap((slug) => all.filter((g) => g.slug === slug));
+export const guideGroups: { title: string; guides: Guide[] }[] = groups.map(({ title, slugs }) => ({
+  title,
+  guides: slugs.flatMap((slug) => all.filter((g) => g.slug === slug)),
+}));
+
+export const guides: Guide[] = guideGroups.flatMap((g) => g.guides);

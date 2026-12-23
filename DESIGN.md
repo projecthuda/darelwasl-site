@@ -290,7 +290,7 @@ Ticked checklist (blue box, hairlines, the authority's logo at the end of its li
 Night head, ticks in blue boxes, dashes for steps a route does not have. On phones the summaries drop out and all three routes stay in view.
 
 ### Guides
-Each guide is a printed booklet with its own cover (`cover0` to `cover6`): the cover opens the page and stands for the guide in lists, related links and share cards. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
+Each guide is a printed booklet with its own cover (`cover0` to `cover12`): the cover opens the page and stands for the guide in lists, related links and share cards. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
 
 ### Close
 On stone: one question and one button beside the open doorway in its frame.

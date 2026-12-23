@@ -118,6 +118,10 @@ export const routes: SetupRoute[] = [
       "foreign-ownership-saudi-arabia",
       "llc-vs-branch-saudi-arabia",
       "document-attestation-saudi-arabia",
+      "investor-visa-saudi-arabia",
+      "start-business-saudi-arabia-from-india",
+      "start-business-saudi-arabia-from-pakistan",
+      "regional-headquarters-saudi-arabia",
     ],
   },
   {
@@ -160,6 +164,8 @@ export const routes: SetupRoute[] = [
       "misa-investment-registration",
       "foreign-ownership-saudi-arabia",
       "commercial-registration-saudi-arabia",
+      "premium-residency-saudi-arabia",
+      "trademark-registration-saudi-arabia",
     ],
   },
   {
@@ -195,6 +201,11 @@ export const routes: SetupRoute[] = [
         "Company setup in Saudi Arabia for GCC nationals: requirements checklist, formation and CR, activation and portals. A shorter route, handled step by step.",
     },
     whatsappIntro: "Hello Dar El Wasl, I am a GCC national and want to set up a company in Saudi Arabia.",
-    guides: ["company-setup-saudi-arabia", "commercial-registration-saudi-arabia", "saudi-government-portals"],
+    guides: [
+      "company-setup-saudi-arabia",
+      "commercial-registration-saudi-arabia",
+      "saudi-government-portals",
+      "trademark-registration-saudi-arabia",
+    ],
   },
 ];

@@ -29,11 +29,17 @@ After editing content, change `CONTENT_UPDATED` in `lib/content.ts` so the sitem
 
 ## Deploy
 
-Any static host works. On **Cloudflare Pages** or **Netlify**: build command `npm run build`, output directory `out`. Both read `public/_redirects`, which sends the old `/uk`, `/ar`, `/ur`, `/terms` and guide URLs to the right new pages.
+Any static host works. On **Cloudflare Pages** or **Netlify**: build command `npm run build`, output directory `out`. Both read `public/_redirects`, which sends the old `/uk`, `/ar`, `/ur`, `/terms` and guide URLs to the right new pages, and `public/_headers`, which sets caching and keeps the host's own `pages.dev` address out of search.
+
+Moving darelwasl.com (registered at Porkbun) to a new host changes the web records only. Keep these DNS records, or email and Search Console stop working:
+
+- the five Google `MX` records (`aspmx.l.google.com` and `alt1` to `alt4`)
+- the two `google-site-verification` `TXT` records
+- the `SPF` `TXT` record, which should also name Google (`include:_spf.google.com`), plus DKIM and DMARC records, so mail from the domain is not marked as spam
 
 After the first deploy:
 
-1. Add the site to Google Search Console and Bing Webmaster Tools, and submit `https://darelwasl.com/sitemap.xml`.
+1. Add the site to Google Search Console and Bing Webmaster Tools, submit `https://darelwasl.com/sitemap.xml`, and run `node scripts/indexnow.mjs`.
 2. Check the structured data with Google's Rich Results Test.
 3. Set up or claim the Google Business Profile with the same name, phone and city as `content/site.ts`.
 
@@ -55,7 +61,8 @@ A plain `npm run build` is the production build for the domain root.
 - `public/llms.txt`: a plain summary for AI assistants.
 - Answer-first copy and a route comparison table, so search engines and AI assistants can quote them as written.
 - Old URLs are kept (`/saudi/...`, `/resources/faqs`, `/about`, `/contact`).
-- Guides (`/guides/...`, content in `content/guides.ts`): one search question each, answered in the first screen, with a visible reviewed date, official sources, Article + BreadcrumbList + FAQPage JSON-LD, and links between the guides and the route pages. Update `reviewed` whenever a guide is re-checked against its sources; the sitemap uses it as `lastmod`.
+- Guides (`/guides/...`, content in `content/guides.ts` and `content/guides-more.ts`, sources in `content/guide-sources.ts`, order at the end of `guides.ts`): one search question each, answered in the first screen, with a visible reviewed date, official sources, Article + BreadcrumbList + FAQPage JSON-LD, and links between the guides and the route pages. Update `reviewed` whenever a guide is re-checked against its sources; the sitemap uses it as `lastmod`.
+- `node scripts/indexnow.mjs` tells Bing and the other IndexNow engines about every page. Run it after a release on the live domain only, never for the preview. Google reads the sitemap instead.
 - `/resources/blog` and `/resources/saudi-business-setup-guide` redirect to the guides (`public/_redirects`).
 
 ## Moving to a CMS later

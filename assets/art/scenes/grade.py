@@ -4,7 +4,8 @@ import numpy as np
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__))+'/'
 D=S+'../'
-NAMES={'cover0':'guide-setup','cover1':'guide-ownership','cover2':'guide-legal-form','cover3':'guide-attestation','cover4':'guide-misa','cover5':'guide-cr','cover6':'guide-portals'}
+NAMES={'cover0':'guide-setup','cover1':'guide-ownership','cover2':'guide-legal-form','cover3':'guide-attestation','cover4':'guide-misa','cover5':'guide-cr','cover6':'guide-portals',
+       'cover7':'guide-pakistan','cover8':'guide-india','cover9':'guide-investor-visa','cover10':'guide-premium-residency','cover11':'guide-trademark','cover12':'guide-rhq'}
 NIGHT=np.array([0,18,60],np.float32)/255
 for n in sys.argv[1:]:
     a=np.asarray(Image.open(f'{S}render/{n}.png').convert('RGB')).astype(np.float32)/255

@@ -132,6 +132,15 @@ export const art = {
   "guide-misa": { ...cover, alt: "The printed guide MISA investment registration, beside a letter" },
   "guide-cr": { ...cover, alt: "The printed guide Commercial registration, on a setup checklist" },
   "guide-portals": { ...cover, alt: "The printed guide Government portals, beside a letter" },
+  "guide-pakistan": { ...cover, alt: "The printed guide From Pakistan to Saudi Arabia, beside a letter" },
+  "guide-india": { ...cover, alt: "The printed guide From India to Saudi Arabia, on a setup checklist" },
+  "guide-investor-visa": { ...cover, alt: "The printed guide Investor visa and iqama, beside a letter" },
+  "guide-premium-residency": { ...cover, alt: "The printed guide Premium Residency, beside a letter" },
+  "guide-trademark": {
+    ...cover,
+    alt: "The printed guide Trademark registration, beside the Dar El Wasl mark in steel",
+  },
+  "guide-rhq": { ...cover, alt: "The printed guide Regional headquarters, on a setup checklist" },
 } satisfies Record<string, ArtInfo>;
 
 export type PhotoName = keyof typeof photos;
@@ -150,6 +159,12 @@ const GUIDE_PICTURE: Record<string, { name: PictureName; focus?: string }> = {
   "misa-investment-registration": { name: "guide-misa" },
   "commercial-registration-saudi-arabia": { name: "guide-cr", focus: "80% 50%" },
   "saudi-government-portals": { name: "guide-portals", focus: "80% 50%" },
+  "start-business-saudi-arabia-from-pakistan": { name: "guide-pakistan", focus: "25% 50%" },
+  "start-business-saudi-arabia-from-india": { name: "guide-india", focus: "75% 50%" },
+  "investor-visa-saudi-arabia": { name: "guide-investor-visa", focus: "75% 50%" },
+  "premium-residency-saudi-arabia": { name: "guide-premium-residency", focus: "25% 50%" },
+  "trademark-registration-saudi-arabia": { name: "guide-trademark" },
+  "regional-headquarters-saudi-arabia": { name: "guide-rhq", focus: "75% 50%" },
 };
 
 export const guidePicture = (slug: string) => GUIDE_PICTURE[slug] ?? { name: "books" as const };

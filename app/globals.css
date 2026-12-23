@@ -1996,6 +1996,12 @@ a:hover h3 > .icon-arrow {
   margin-block-start: var(--s-5);
 }
 
+.row__guides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+}
+
 .row h2 {
   font-size: var(--t-h2s);
 }
@@ -2840,6 +2846,15 @@ a:hover h3 > .icon-arrow {
 
 /* ---------- Guides ---------- */
 
+/* Each group of guides has its own heading, with clear space before the next group. */
+.guide-group + .guide-group {
+  margin-block-start: clamp(72px, 8vw, 120px);
+}
+
+.guide-group > h2 {
+  margin-block-end: clamp(28px, 3vw, 44px);
+}
+
 .guide-list {
   display: grid;
   gap: 0 clamp(20px, 2.4vw, 36px);
@@ -2861,14 +2876,15 @@ a:hover h3 > .icon-arrow {
   text-decoration: none;
 }
 
-.guide-row h2 {
+.guide-row h3 {
   font-size: var(--t-h2s);
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.034em;
   transition: color 0.15s;
 }
 
-.guide-row:hover h2 {
+.guide-row:hover h3 {
   color: var(--blue);
 }
 

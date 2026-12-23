@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ConnectingService, Faq, SetupRoute, Station, Testimonial } from "@/content/types";
+import type { ConnectingService, Faq, Guide, SetupRoute, Station, Testimonial } from "@/content/types";
 import { independenceLine, logosForText, stepLogos } from "@/lib/logos";
 import { generalMessage, routeMessage, whatsappLink } from "@/lib/whatsapp";
 import type { PictureName } from "@/lib/photos";
@@ -84,7 +84,7 @@ export function ServiceTiles({ items }: { items: ConnectingService[] }) {
 }
 
 /** The same services in full: a picture beside what the work includes. */
-export function ServiceRows({ items }: { items: ConnectingService[] }) {
+export function ServiceRows({ items, guides }: { items: ConnectingService[]; guides: Guide[] }) {
   return (
     <div className="rows">
       {items.map((s) => (
@@ -105,6 +105,18 @@ export function ServiceRows({ items }: { items: ConnectingService[] }) {
                 </li>
               ))}
             </ul>
+            {s.guides && (
+              <p className="row__guides">
+                {s.guides
+                  .flatMap((slug) => guides.filter((g) => g.slug === slug))
+                  .map((g) => (
+                    <Link key={g.slug} className="more" href={`/guides/${g.slug}`}>
+                      Guide: {g.short}
+                      <ArrowIcon />
+                    </Link>
+                  ))}
+              </p>
+            )}
             <a
               className="btn btn--wa"
               href={whatsappLink(`Hello Dar El Wasl, I’d like help with ${s.title.toLowerCase()}.`)}
