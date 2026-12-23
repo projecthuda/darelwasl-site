@@ -130,7 +130,7 @@ export type GuideBlock =
   | { type: "steps"; items: { title: string; detail: string }[] }
   | { type: "table"; caption: string; head: string[]; rows: string[][] }
   | { type: "note"; title: string; text: string }
-  /** A ruled checklist with blue ticks; logos name the platform a row happens on. */
+  /** A ruled checklist with open boxes, for what the reader has to do; logos name the platform a row happens on. */
   | { type: "checklist"; items: { text: string; logos?: import("@/lib/logos").LogoId[] }[] };
 
 export interface GuideSection {

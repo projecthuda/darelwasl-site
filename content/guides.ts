@@ -362,20 +362,12 @@ const all: Guide[] = [
         title: "Keeping the registration valid",
         blocks: [
           {
-            type: "checklist",
+            type: "list",
             items: [
-              {
-                text: "Annual update: mandatory, through MISA’s portal, with a fee MISA sets. If the fee is not paid in time, the registration is void.",
-              },
-              {
-                text: "A lapsed registration can be reactivated within a set window. After that, you register again from the start.",
-              },
-              {
-                text: "Changes to partners, shares, capital or activities go to MISA first, then into the CR by the deadline MISA sets. If the CR is not updated, MISA can reverse the change.",
-              },
-              {
-                text: "Tell MISA when the company moves or changes its account manager. Late notice is a listed violation.",
-              },
+              "Annual update: mandatory, through MISA’s portal, with a fee MISA sets. If the fee is not paid in time, the registration is void.",
+              "A lapsed registration can be reactivated within a set window. After that, you register again from the start.",
+              "Changes to partners, shares, capital or activities go to MISA first, then into the CR by the deadline MISA sets. If the CR is not updated, MISA can reverse the change.",
+              "Tell MISA when the company moves or changes its account manager. Late notice is a listed violation.",
             ],
           },
           {

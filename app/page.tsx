@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FirstMessage } from "@/components/FirstMessage";
 import { ArrowIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import { LogoBand, LogoTiles } from "@/components/Logo";
+import { LogoBand } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
 import { RouteSheets } from "@/components/RouteSheets";
 import { Checklist, CtaBand, FaqList, ServiceTiles, Testimonials } from "@/components/Sections";
@@ -19,7 +19,6 @@ import {
   getStations,
   getTestimonials,
 } from "@/lib/content";
-import { independenceLine } from "@/lib/logos";
 import { faqGraph, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -130,14 +129,6 @@ export default async function Home() {
             PRO/GRO services in detail
             <ArrowIcon />
           </Link>
-        </div>
-        <div className="wrap pro__logos">
-          <h3>Portals and authorities we deal with for you</h3>
-          <LogoTiles
-            ids={["qiwa", "muqeem", "absher-business", "jawazat", "balady", "hrsd"]}
-            label="Government platforms"
-          />
-          <p className="small-note">{independenceLine}</p>
         </div>
       </section>
 

@@ -99,6 +99,131 @@ def mat(name, color, rough=0.6, metallic=0.0, bump=0.0, scale=400.0, detail=6, i
     return m
 
 
+def plaster(name, lo="#c39c6b", mid="#d8b688", hi="#e8cfa6", streaks=0.16, cracks=0.5, grit=1.0):
+    """Mud plaster laid by hand: uneven colour, straw flecks, trowel marks, fine cracks, weather streaks, dust at the foot.
+    Laid out in world space, so every wall in a scene differs."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    n, l = nt.nodes, nt.links
+    b = n["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.96
+    b.inputs["Specular IOR Level"].default_value = 0.04
+    pos = n.new("ShaderNodeNewGeometry").outputs["Position"]
+
+    def noise(scale=(1, 1, 1), detail=6, rough=0.55, distort=0.0):
+        mp = n.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = scale
+        l.new(pos, mp.inputs[0])
+        t = n.new("ShaderNodeTexNoise")
+        t.inputs["Scale"].default_value = 1
+        t.inputs["Detail"].default_value = detail
+        t.inputs["Roughness"].default_value = rough
+        t.inputs["Distortion"].default_value = distort
+        l.new(mp.outputs[0], t.inputs["Vector"])
+        return t.outputs[0]
+
+    def span(v, a, z, lo_=0.0, hi_=1.0):
+        q = n.new("ShaderNodeMapRange")
+        l.new(v, q.inputs[0])
+        for k, x in zip(("From Min", "From Max", "To Min", "To Max"), (a, z, lo_, hi_)):
+            q.inputs[k].default_value = x
+        return q.outputs[0]
+
+    def mul(col, fac_value):
+        h = n.new("ShaderNodeHueSaturation")
+        l.new(col, h.inputs["Color"])
+        l.new(fac_value, h.inputs["Value"])
+        return h.outputs[0]
+
+    ramp = n.new("ShaderNodeValToRGB")
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.30, srgb(lo)
+    e[1].position, e[1].color = 0.72, srgb(hi)
+    k = e.new(0.5)
+    k.color = srgb(mid)
+    l.new(noise((0.55, 0.55, 0.75), 9, 0.62, 0.6), ramp.inputs[0])
+    col = ramp.outputs[0]
+    col = mul(col, span(noise((9, 9, 11), 8, 0.7), 0.3, 0.7, 0.93, 1.07))
+    col = mul(col, span(noise((70, 70, 16), 3, 0.6, 1.5), 0.60, 0.70, 1.0, 0.86))
+    col = mul(col, span(noise((22, 22, 95), 3, 0.6, 1.5), 0.63, 0.72, 1.0, 1.16))
+    if streaks:
+        col = mul(col, span(noise((3.4, 3.4, 0.22), 6, 0.6, 0.4), 0.42, 0.68, 1.0, 1 - streaks))
+    sep = n.new("ShaderNodeSeparateXYZ")
+    l.new(pos, sep.inputs[0])
+    col = mul(col, span(sep.outputs[2], 0.0, 0.85, 0.84, 1.0))
+    l.new(col, b.inputs["Base Color"])
+    vo = n.new("ShaderNodeTexVoronoi")
+    vo.feature = "DISTANCE_TO_EDGE"
+    vo.inputs["Scale"].default_value = 1.15
+    wob = n.new("ShaderNodeMix")
+    wob.data_type = "VECTOR"
+    wob.inputs["Factor"].default_value = 0.16
+    tn = n.new("ShaderNodeTexNoise")
+    tn.inputs["Scale"].default_value = 2.4
+    tn.inputs["Detail"].default_value = 8
+    l.new(pos, tn.inputs["Vector"])
+    l.new(pos, wob.inputs[4])
+    l.new(tn.outputs[1], wob.inputs[5])
+    l.new(wob.outputs[1], vo.inputs["Vector"])
+    last = None
+    for h, dist, st in (
+        (noise((1.7, 1.7, 2.1), 5, 0.5), 0.10, 0.6),
+        (noise((3.2, 3.2, 10.0), 6, 0.6, 0.8), 0.030, 0.6),
+        (noise((26, 26, 26), 8, 0.7), 0.010, 0.75 * grit),
+        (noise((110, 110, 110), 4, 0.7), 0.004, 0.8 * grit),
+        (span(vo.outputs[0], 0.0, 0.007), 0.006, cracks * 0.8),
+    ):
+        bp = n.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = st
+        bp.inputs["Distance"].default_value = dist
+        l.new(h, bp.inputs["Height"])
+        if last:
+            l.new(last.outputs[0], bp.inputs["Normal"])
+        last = bp
+    l.new(last.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def handmade(o, voxel=0.03, amp=0.06, fine=0.014):
+    """Turns a sharp shape into one built by hand: rounded, slightly swollen edges and faces."""
+    bpy.context.view_layer.objects.active = o
+    for x in bpy.data.objects:
+        x.select_set(x == o)
+    if o.type == "CURVE":
+        bpy.ops.object.convert(target="MESH")
+        o = bpy.context.object
+    w = o.modifiers.new("w", "WELD")
+    w.merge_threshold = 0.002
+    r = o.modifiers.new("r", "REMESH")
+    r.mode = "VOXEL"
+    r.voxel_size = voxel
+    r.use_smooth_shade = True
+    s = o.modifiers.new("s", "SMOOTH")
+    s.factor, s.iterations = 0.5, 3
+    for size, strength in ((0.75, amp), (0.16, fine)):
+        t = bpy.data.textures.new("c", "CLOUDS")
+        t.noise_scale = size
+        t.noise_depth = 3
+        d = o.modifiers.new("d", "DISPLACE")
+        d.texture = t
+        d.texture_coords = "GLOBAL"
+        d.strength = strength
+        d.mid_level = 0.5
+    return o
+
+
+def lay(size, loc, rz, over=None):
+    """Where a stiff sheet rests: flat on the table, or with its far edge lifted onto the sheet it overlaps.
+    over=(height, distance): height of the edge it rests on, and how far that edge is from its own near edge.
+    Returns centre, rotation (degrees) and the face normal."""
+    t = math.asin(over[0] / over[1]) if over else 0.0
+    z = size[2] / 2 + math.sin(t) * size[1] / 2
+    r = math.radians(rz)
+    nrm = Vector((math.sin(r) * math.sin(t), -math.cos(r) * math.sin(t), math.cos(t)))
+    return Vector((loc[0], loc[1], z)), (math.degrees(t), 0, rz), nrm
+
+
 def plane(name, sx, sy, loc=(0, 0, 0), rot=(0, 0, 0), m=None, sub=1):
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=sub, y_subdivisions=sub, size=1, location=loc, rotation=rot)
     o = bpy.context.object

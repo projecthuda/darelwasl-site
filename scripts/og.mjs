@@ -23,8 +23,13 @@ const master = (name) => {
   return data(file, "image/jpeg");
 };
 
-// The card is narrower than the page top: these two start at their left edge, so no printed word is cut there.
-const CROP = { books: "0% 40%", folders: "0% 40%" };
+// The card is narrower than the page top: these are placed so that no printed word is cut at its edge.
+const CROP = {
+  books: "0% 40%",
+  folders: "0% 40%",
+  "guide-legal-form": "50% 50%",
+  "guide-misa": "0% 50%",
+};
 
 const pages = fs
   .readdirSync(out, { recursive: true })

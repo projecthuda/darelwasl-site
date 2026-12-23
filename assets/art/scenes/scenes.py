@@ -63,9 +63,10 @@ elif name in ("doors", "enfilade", "enfilade-m"):
     wn.links.new(tc.outputs["Generated"], sp_.inputs[0]); wn.links.new(sp_.outputs[2], cr.inputs[0]); wn.links.new(cr.outputs[0], wn.nodes["Background"].inputs[0])
     cr.color_ramp.elements[0].color = srgb("#9ecbf8"); cr.color_ramp.elements[0].position = 0.0
     cr.color_ramp.elements[1].color = srgb("#1657cc"); cr.color_ramp.elements[1].position = 0.55
-    wall = mat("wall", "#dcbf95", rough=0.95, bump=0.55, scale=34, detail=10, bump2=0.7, scale2=1.6, mottled=0.1, spec=0.05)
-    gyp = mat("gyp", "#f4eee2", rough=0.9, bump=0.3, scale=40, spec=0.05)
-    floor = mat("floor", "#d9c3a0", rough=0.95, bump=0.35, scale=20, detail=10, mottled=0.08, scale2=3, spec=0.05)
+    wall = plaster("wall")
+    gyp = plaster("gyp", "#e2d8c4", "#efe7d8", "#f8f3e8", streaks=0.08, cracks=0.35, grit=0.7)
+    floor = plaster("floor", "#b8976b", "#cbab7e", "#dcc198", streaks=0, cracks=0.7, grit=1.2)
+    wood = mat("wood", "#6b4a2f", rough=0.8, bump=0.8, scale=22, bump2=0.6, scale2=5, mottled=0.25, spec=0.1)
     plane("floor", 80, 80, m=floor)
 
     def wallmesh(n, x0, x1, h, doors, y, thick=0.5, tri=True, crenel=True, m=wall):
@@ -111,13 +112,19 @@ elif name in ("doors", "enfilade", "enfilade-m"):
         o.rotation_euler[0] = math.radians(90)
         o.location = (0, y, 0)
         c.materials.append(m)
-        return o
+        return handmade(o)
+
+    def spout(x, y, z, out=1.0):
+        """The wooden rainwater spouts of Najdi roofs; their long shadows tell the time of day."""
+        for s in (-1, 1):
+            slab("sp", (0.035, out + 0.5, 0.13), (x + s * 0.075, y - out / 2, z), wood, bevel=0.012, rot=(5, 0, 0))
+        slab("sp", (0.16, out + 0.5, 0.04), (x, y - out / 2, z - 0.05), wood, bevel=0.01, rot=(5, 0, 0))
 
     def frame(dx, dw, dh, y):
         t = 0.09
         for sx in (-1, 1):
-            slab("fr", (t, 0.06, dh), (dx + sx * (dw / 2 + t / 2), y, dh / 2), gyp, bevel=0.012)
-        slab("fr", (dw + 2 * t + 0.02, 0.075, t), (dx, y, dh + t / 2 - 0.004), gyp, bevel=0.012)
+            slab("fr", (t, 0.06, dh), (dx + sx * (dw / 2 + t / 2), y, dh / 2), gyp, bevel=0.02)
+        slab("fr", (dw + 2 * t + 0.02, 0.075, t), (dx, y, dh + t / 2 - 0.004), gyp, bevel=0.02)
 
     if name == "doors":
         ds = [(-3.3, 1.35, 2.9), (0, 1.35, 2.9), (3.3, 1.35, 2.9)]
@@ -125,11 +132,13 @@ elif name in ("doors", "enfilade", "enfilade-m"):
         for d in ds:
             frame(*d, -0.27)
         for x in (-1.65, 1.65, -5.2, 5.2):
-            slab("div", (0.3, 5, 4.2), (x, 2.75, 2.1), wall, bevel=0.03)
+            handmade(slab("div", (0.3, 5, 4.2), (x, 2.75, 2.1), wall, bevel=0.03), 0.04)
+        for x in (-1.65, 1.65, -4.95, 4.95):
+            spout(x, -0.2, 4.02)
         wallmesh("back", -9, 9, 2.2, [], 5.2, tri=False)
-        sun((-0.86, -0.42, 0.62), 5.6, angle=0.5, color="#ffdcae")
+        sun((-0.86, -0.42, 0.62), 5.6, angle=0.5, color="#ffe4c0")
         slab("off", (0.5, 9, 7.2), (-10.6, -4.2, 3.6), wall, bevel=0.03)
-        slab("step", (18, 1.1, 0.16), (0, -0.75, 0.08), floor, bevel=0.03)
+        handmade(slab("step", (18, 1.1, 0.16), (0, -0.75, 0.08), floor, bevel=0.03), 0.03, 0.05)
         camera((-1.6, -12.2, 1.7), (0.15, 0, 2.5), lens=40)
         render(name, 2400, 1350, smp, pct)
     else:
@@ -137,7 +146,9 @@ elif name in ("doors", "enfilade", "enfilade-m"):
             d = (0.0, 1.5, 3.05)
             wallmesh(f"w{i}", -7, 7, 4.4 + (0.5 if i % 2 else 0), [d], y, crenel=(i in (0, 3)))
             frame(*d, y - 0.27)
-        sun((-0.8, -0.5, 0.6), 5.8, angle=0.5, color="#ffdaaa")
+        for x in (-2.0, 2.0):
+            spout(x, -0.2, 4.0)
+        sun((-0.8, -0.5, 0.6), 5.8, angle=0.5, color="#ffe2bc")
         slab("off", (0.5, 6, 4.6), (-5.2, -4.4, 2.3), wall, bevel=0.03)
         if name == "enfilade":
             camera((1.0, -10.6, 1.6), (-0.95, 0, 2.55), lens=37)
@@ -241,7 +252,7 @@ elif name == "key":
             s = c.splines.new("POLY"); s.points.add(len(pts) - 1)
             for p, q in zip(s.points, pts): p.co = (q[0], q[1], 0, 1)
             s.use_cyclic_u = True
-        r = 0.27; bow = [(r * math.cos(t), r * math.sin(t)) for t in [math.radians(a) for a in range(18, 343, 5)]]
+        r = 0.25; bow = [(r * math.cos(t), r * math.sin(t)) for t in [math.radians(a) for a in range(18, 343, 5)]]
         cuts = [(0.36, -0.085), (0.5, -0.085)]
         xs = 0.5; teeth = []
         for d in (0.0, 0.05, 0.02, 0.065, 0.03, 0.05, 0.01):
@@ -251,8 +262,13 @@ elif name == "key":
         sp([(-0.13 + 0.075 * math.cos(t), 0.075 * math.sin(t)) for t in [math.radians(a) for a in range(0, 360, 12)]])
         o = bpy.data.objects.new("key", c); bpy.context.collection.objects.link(o); c.materials.append(metal)
         o.location = (x, y, z); o.rotation_euler[2] = math.radians(rz)
-    key(-0.05, 0.12, -32, 0.155); key(-0.02, 0.1, -58, 0.2)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.016, major_segments=128, location=(-0.38, 0.2, 0.17), rotation=(math.radians(5), math.radians(4), 0))
+    # each key hangs from its own point on the ring, so they read as two
+    for ring, rz, z in ((2, -13, 0.147), (-60, -58, 0.196)):
+        a = math.radians(ring)
+        hx, hy = -0.42 + 0.3 * math.cos(a), 0.2 + 0.3 * math.sin(a)
+        q = math.radians(rz)
+        key(hx + 0.13 * math.cos(q), hy + 0.13 * math.sin(q), rz, z)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.016, major_segments=128, location=(-0.42, 0.2, 0.17), rotation=(math.radians(5), math.radians(4), 0))
     t = bpy.context.object; t.data.materials.append(metal)
     for p in t.data.polygons: p.use_smooth = True
     fob = mat("fob", "#20245c", rough=0.45, bump=0.25, scale=200, spec=0.4)
@@ -262,16 +278,18 @@ elif name == "key":
     D = (-0.55, 0.6, 0.5)
     sun(D, 6.4, angle=0.5, color=SUN)
     screen(D, cell=2.0, hole=0.42, roll=50, offset=(0.05, 0.45), stretch=1.1)
-    camera((0.25, -3.5, 3.4), (-0.05, -0.02, 0.05), lens=70, fstop=7, focus=(0, 0, 0.15))
+    camera((0.28, -3.5, 3.4), (0.02, -0.06, 0.05), lens=64, fstop=7, focus=(0, 0, 0.15))
     render(name, 1500, 1500, smp, pct)
 
 elif name == "cards":
     M = std()
     plane("ground", 60, 60, m=M["sky"])
-    pos = [(-1.55, 0.95, 9), (0.5, 1.2, -5), (-0.85, -0.05, -7), (1.35, 0.1, 6), (0.05, -1.2, 3)]
-    for i, (x, y, r) in enumerate(pos):
-        o = slab(f"c{i}", (1.75, 1.12, 0.03), (x, y, 0.03 + i * 0.024), M["paper"], bevel=0.012, rot=(0, 0, r))
-        fc = plane(f"cf{i}", 1.73, 1.1, (x, y, 0.0465 + i * 0.024), (0, 0, math.radians(r)), m=pic(f"card{i}"))
+    # back row flat; each nearer card rests its far edge on the ones behind
+    pos = [(-1.55, 0.95, 9, None), (0.5, 1.2, -5, None), (-0.85, -0.05, -7, (0.031, 0.9)), (1.35, 0.1, 6, (0.031, 0.98)), (0.05, -1.2, 3, (0.031, 0.98))]
+    for i, (x, y, rz, over) in enumerate(pos):
+        c, rot, nrm = lay((1.75, 1.12, 0.03), (x, y), rz, over)
+        slab(f"c{i}", (1.75, 1.12, 0.03), c, M["paper"], bevel=0.008, rot=rot)
+        plane(f"cf{i}", 1.735, 1.105, c + nrm * 0.0155, [math.radians(v) for v in rot], m=pic(f"card{i}"))
     mark(0.5, 0.11, M["steel"], loc=(2.05, -1.05, 0.06), rot=(0, 0, 20), bevel=0.014)
     area((3.5, 3.5, 3), (1, -1, 0), 3, 50)
     sun(L, 6.2, angle=1.1, color=SUN)
@@ -282,14 +300,50 @@ elif name == "cards":
 elif name == "books":
     M = std()
     plane("ground", 60, 60, m=M["navy"])
-    pos = [(1.75, 0.75, -14), (-1.75, 0.85, 12), (0.15, 0.95, 4), (-0.95, -0.55, -8), (0.95, -0.6, 7)]
-    order = [4, 3, 2, 1, 0]
-    for i, (x, y, r) in enumerate(pos):
-        g = order[i]
-        z = 0.05 + i * 0.075
-        slab(f"b{i}", (1.55, 2.14, 0.06), (x, y, z), M["paper"], bevel=0.008, rot=(0, 0, r))
-        plane(f"bf{i}", 1.56, 2.15, (x, y, z + 0.0315), (0, 0, math.radians(r)), m=pic(f"guide{g}"))
+    pos = [(1.75, 0.75, -14, None), (-1.75, 0.85, 12, None), (0.15, 0.95, 4, None), (-0.95, -0.55, -8, (0.062, 1.3)), (0.95, -0.6, 7, (0.062, 1.25))]
+    for i, (x, y, rz, over) in enumerate(pos):
+        c, rot, nrm = lay((1.55, 2.14, 0.06), (x, y), rz, over)
+        slab(f"b{i}", (1.55, 2.14, 0.06), c, M["paper"], bevel=0.006, rot=rot)
+        plane(f"bf{i}", 1.555, 2.145, c + nrm * 0.0305, [math.radians(v) for v in rot], m=pic(f"guide{4 - i}"))
     sun(L, 7, angle=0.5, color=SUN)
     screen(L, cell=1.95, hole=0.42, roll=52, offset=(0.2, 0.3), window=(-1.9, 2.0, -2.6, 1.7), feather=0.9, stretch=1.1)
     camera((0.3, -5.8, 6.0), (0.1, 0.1, 0), lens=56, fstop=7, focus=(0, -0.3, 0.2))
     render(name, 1800, 1500, smp, pct)
+
+elif name.startswith("cover"):
+    # one booklet per guide, as it would lie on the desk with the paper it is about
+    M = std()
+    i = int(name[5:])
+    ground, rz, under, shift = [
+        ("stone", -8, "checklist", (0.10, 0.35)),
+        ("blue", 7, None, (0.12, 0.62)),
+        ("navy", -5, "choice", (0.62, 0.86)),
+        ("sky", 9, "letter", (0.45, 0.75)),
+        ("navy", 8, "letter", (0.05, 0.30)),
+        ("sky", -7, "checklist", (0.80, 0.55)),
+        ("blue", -9, "letter", (0.15, 0.50)),
+    ][i]
+    plane("ground", 60, 60, m=M[ground])
+    base = 0.0
+    if under in ("checklist", "letter"):
+        paper("u", pic(under), loc=(-0.75 if rz < 0 else 0.75, 0.22, 0.008), rz=rz * -1.6, seed=4 + i, wave=0.004)
+        base = 0.014
+    x, y = {None: (0, 0), "choice": (0.02, 0.52)}.get(under, (0.45 if rz < 0 else -0.45, 0))
+    c, rot, nrm = lay((1.75, 2.42, 0.06), (x, y), rz)
+    c.z += base
+    slab("b", (1.75, 2.42, 0.06), c, M["paper"], bevel=0.006, rot=rot)
+    plane("bf", 1.755, 2.425, c + nrm * 0.0305, [math.radians(v) for v in rot], m=pic(f"guide{i}"))
+    if under == "choice":
+        # two cards, both boxes still open: which one is it?
+        for k, (cx, cy, cr) in enumerate(((-0.64, -1.25, 5), (0.76, -1.23, -4))):
+            q, rot, nrm = lay((1.3, 0.832, 0.03), (cx, cy), cr)
+            slab("k", (1.3, 0.832, 0.03), q, M["paper"], bevel=0.007, rot=rot)
+            plane("kf", 1.288, 0.82, q + nrm * 0.0155, [math.radians(v) for v in rot], m=pic(f"card{5 + k}"))
+    if under is None:
+        mark(0.62, 0.12, M["steel"], loc=(1.42, -0.9, 0.065), rot=(0, 0, 18), bevel=0.016)
+        area((3.5, 3.5, 3), (1.5, -1, 0), 3, 55)
+    D = (-0.55, 0.6, 0.62)
+    sun(D, 6.8 if ground == "navy" else 6.2, angle=1.1, color=SUN)
+    screen(D, cell=3.7, hole=0.45, roll=50, offset=shift, stretch=1.1)
+    camera((0.1, -4.7, 5.2), (0, 0.0, 0), lens=66, fstop=8, focus=(0, -0.3, 0.05))
+    render(name, 1200, 1000, smp, pct)

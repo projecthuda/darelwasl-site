@@ -125,7 +125,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/contact", label: "Contact" },
       { href: "/resources/faqs", label: "FAQ" },
       { href: "/privacy", label: "Privacy" },
-      { href: "/about#photo-credits", label: "Photo and logo credits" },
+      { href: "/about#photo-credits", label: "Picture and logo credits" },
     ],
   },
 ];

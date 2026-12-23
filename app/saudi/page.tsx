@@ -114,7 +114,7 @@ export default async function SaudiHub() {
               <ArrowIcon />
             </Link>
           </div>
-          <Checklist items={intake} label="What to have ready" />
+          <Checklist items={intake} label="What to have ready" todo />
         </div>
       </section>
 

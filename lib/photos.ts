@@ -32,7 +32,7 @@ export type ArtInfo = { width: number; height: number; alt: string };
 export const photos = {
   "kafd-night": {
     width: 2560,
-    height: 1920,
+    height: 1651,
     alt: "Towers of the King Abdullah Financial District lit up at night in Riyadh",
     place: "King Abdullah Financial District, Riyadh, at night",
     credit: {
@@ -41,7 +41,7 @@ export const photos = {
       licence: "CC0 1.0",
       licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
       source: "https://commons.wikimedia.org/wiki/File:KAFD_6.jpg",
-      changes: "Resized; a bank sign retouched out.",
+      changes: "Resized, cropped and colour graded; a bank sign retouched out.",
     },
   },
   "kingdom-sunset": {
@@ -56,7 +56,7 @@ export const photos = {
       licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
       source:
         "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline_showing_the_King_Abdullah_Financial_District_(KAFD)_and_the_famous_Kingdom_Tower_.jpg",
-      changes: "Resized and cropped for display. The adapted image is shared under the same licence.",
+      changes: "Resized, cropped and colour graded. The adapted image is shared under the same licence.",
     },
   },
   "kafd-metro": {
@@ -70,10 +70,13 @@ export const photos = {
       licence: "CC0 1.0",
       licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
       source: "https://commons.wikimedia.org/wiki/File:KAFD_51.jpg",
-      changes: "Resized; bank signs retouched out.",
+      changes: "Resized and colour graded; bank signs retouched out.",
     },
   },
 } satisfies Record<string, PhotoInfo>;
+
+/** Every guide has its own printed cover, rendered to one size. */
+const cover = { width: 1200, height: 1000 };
 
 export const art = {
   "hero-d": {
@@ -123,6 +126,16 @@ export const art = {
     height: 1500,
     alt: "Five printed Dar El Wasl guides on company setup, ownership, legal form, attestation and MISA registration",
   },
+  "guide-setup": { ...cover, alt: "The printed guide How to set up a company in Saudi Arabia, on a setup checklist" },
+  "guide-ownership": { ...cover, alt: "The printed guide Can a foreigner own 100% of a company?, on blue card" },
+  "guide-legal-form": {
+    ...cover,
+    alt: "The printed guide LLC or branch, with two cards, LLC and Branch, whose boxes are still open",
+  },
+  "guide-attestation": { ...cover, alt: "The printed guide Document attestation, beside a letter" },
+  "guide-misa": { ...cover, alt: "The printed guide MISA investment registration, beside a letter" },
+  "guide-cr": { ...cover, alt: "The printed guide Commercial registration, on a setup checklist" },
+  "guide-portals": { ...cover, alt: "The printed guide Government portals, beside a letter" },
 } satisfies Record<string, ArtInfo>;
 
 export type PhotoName = keyof typeof photos;
@@ -132,15 +145,19 @@ export type PictureName = PhotoName | ArtName;
 export const isPhoto = (name: PictureName): name is PhotoName => name in photos;
 export const picture = (name: PictureName): ArtInfo => (isPhoto(name) ? photos[name] : art[name]);
 
-/** The picture that opens each guide and stands for it in lists. */
+/** Pictures whose background is the night field, so a page top can let them run into it without an edge. */
+const NIGHT = new Set<PictureName>(["hero-d", "hero-m", "folders", "books", "guide-legal-form", "guide-misa"]);
+export const onNight = (name: PictureName) => NIGHT.has(name);
+
+/** Each guide is a printed booklet; its cover opens the page and stands for it in lists. */
 const GUIDE_PICTURE: Record<string, { name: PictureName; focus?: string }> = {
-  "company-setup-saudi-arabia": { name: "doors", focus: "50% 60%" },
-  "foreign-ownership-saudi-arabia": { name: "kafd-night", focus: "62% 40%" },
-  "llc-vs-branch-saudi-arabia": { name: "books", focus: "0% 40%" },
-  "document-attestation-saudi-arabia": { name: "seal", focus: "50% 60%" },
-  "misa-investment-registration": { name: "hero-m", focus: "40% 40%" },
-  "commercial-registration-saudi-arabia": { name: "folders", focus: "0% 45%" },
-  "saudi-government-portals": { name: "cards", focus: "46% 50%" },
+  "company-setup-saudi-arabia": { name: "guide-setup", focus: "80% 50%" },
+  "foreign-ownership-saudi-arabia": { name: "guide-ownership", focus: "60% 50%" },
+  "llc-vs-branch-saudi-arabia": { name: "guide-legal-form" },
+  "document-attestation-saudi-arabia": { name: "guide-attestation", focus: "25% 50%" },
+  "misa-investment-registration": { name: "guide-misa" },
+  "commercial-registration-saudi-arabia": { name: "guide-cr", focus: "80% 50%" },
+  "saudi-government-portals": { name: "guide-portals", focus: "80% 50%" },
 };
 
 export const guidePicture = (slug: string) => GUIDE_PICTURE[slug] ?? { name: "books" as const };

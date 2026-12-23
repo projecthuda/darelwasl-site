@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isPhoto, photos, type PictureName } from "@/lib/photos";
+import { isPhoto, onNight, photos, type PictureName } from "@/lib/photos";
 import { Photo } from "./Photo";
 import { Breadcrumbs } from "./Sections";
 
@@ -38,7 +38,7 @@ export function PageHero({
         {children && <div className="phero__actions">{children}</div>}
       </div>
       {image && (
-        <figure className="phero__fig">
+        <figure className="phero__fig" data-shade={onNight(image) ? "" : undefined}>
           <Photo name={image} focus={focus} sizes="(min-width: 1000px) 48vw, 100vw" priority className="phero__img" />
           {isPhoto(image) && (
             <figcaption>

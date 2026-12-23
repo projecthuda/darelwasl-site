@@ -767,12 +767,6 @@ a:hover h3 > .icon-arrow {
   }
 }
 
-@media (min-width: 900px) and (max-width: 1239px) {
-  .boxes .ar {
-    display: none;
-  }
-}
-
 @media (max-width: 420px) {
   .site-header__cta-us {
     display: none;
@@ -808,11 +802,13 @@ a:hover h3 > .icon-arrow {
   inset-block: 0;
   inset-inline-end: 0;
   inline-size: min(82%, 1500px);
-  mask-image: linear-gradient(to right, transparent 4%, #000 34%);
+  /* Fades at the top as well, so the light never stops in a line under the header. */
+  mask-image: linear-gradient(to right, transparent 4%, #000 34%), linear-gradient(to bottom, transparent, #000 24%);
+  mask-composite: intersect;
 }
 
 :dir(rtl) .hero__art {
-  mask-image: linear-gradient(to left, transparent 4%, #000 34%);
+  mask-image: linear-gradient(to left, transparent 4%, #000 34%), linear-gradient(to bottom, transparent, #000 24%);
 }
 
 .hero__art img {
@@ -831,7 +827,7 @@ a:hover h3 > .icon-arrow {
 .hero h1 {
   font-size: var(--t-display);
   line-height: 1.02;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.04em;
   max-inline-size: 11.5em;
 }
 
@@ -1076,11 +1072,18 @@ a:hover h3 > .icon-arrow {
 
   .logo-band__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
     gap: var(--s-6) var(--s-5);
   }
 
   .logo-band__grid li {
     min-block-size: 56px;
+  }
+
+  /* The longest lockups are mostly lettering: on a phone they take a full row to stay readable. */
+  .logo-band__grid li:has(.logo[data-wide="most"]) {
+    --logo-w: 240px;
+    grid-column: 1 / -1;
   }
 }
 
@@ -1412,10 +1415,13 @@ a:hover h3 > .icon-arrow {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: clamp(16px, 2vw, 28px);
 }
 
+/* A shorter route is a shorter sheet of paper. */
 .sheet {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 2.4vw, 36px);
@@ -1438,7 +1444,8 @@ a:hover h3 > .icon-arrow {
 
 .sheet h3 {
   margin-block-start: var(--s-6);
-  font-size: var(--t-h2s);
+  /* The longest route name stays on one line, so the three lists start level. */
+  font-size: min(var(--t-h2s), 13.2cqi);
   font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.034em;
@@ -1472,7 +1479,21 @@ a:hover h3 > .icon-arrow {
   padding-inline: 10px;
   background: var(--sky);
   border-block-color: transparent;
-  border-radius: var(--r-1);
+}
+
+/* A run of steps that only one route has reads as one shaded block. */
+.boxes li:not([data-only]) + li[data-only] {
+  border-start-start-radius: var(--r-1);
+  border-start-end-radius: var(--r-1);
+}
+
+.boxes li[data-only]:has(+ li:not([data-only])) {
+  border-end-start-radius: var(--r-1);
+  border-end-end-radius: var(--r-1);
+}
+
+.boxes li[data-only] + li[data-only] {
+  border-block-start-color: var(--rule-2);
 }
 
 .boxes li[data-only] + li {
@@ -1505,6 +1526,48 @@ a:hover h3 > .icon-arrow {
   min-inline-size: 0;
 }
 
+/* Rows keep one height: the Arabic sits at the end of the line, or under the name in every row of a narrow sheet. */
+@media (min-width: 980px) {
+  .boxes li {
+    gap: 12px;
+    block-size: 50px;
+    padding-block: 0;
+  }
+
+  .boxes__name {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .boxes .ar {
+    font-size: 0.875rem;
+  }
+
+  @container (max-width: 335px) {
+    .boxes li {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      align-content: center;
+      gap: 0 12px;
+      block-size: 62px;
+    }
+
+    .boxes .box {
+      grid-row: span 2;
+    }
+
+    .boxes .boxes__name:last-child {
+      grid-row: span 2;
+    }
+
+    .boxes .ar {
+      grid-column: 2;
+      text-align: left;
+      line-height: 1.3;
+    }
+  }
+}
+
 .boxes li[data-only] .ar {
   color: var(--ink-2);
 }
@@ -1530,7 +1593,7 @@ a:hover h3 > .icon-arrow {
   text-decoration: underline;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 979px) {
   .routes__img {
     block-size: 92vw;
     max-block-size: 520px;
@@ -1805,6 +1868,14 @@ a:hover h3 > .icon-arrow {
   color: #fff;
 }
 
+/* An open box is something you still have to bring or do; a ticked one is what we deliver or confirm. */
+.checklist__open {
+  inline-size: 24px;
+  block-size: 24px;
+  border: 1.75px solid var(--ink-3);
+  border-radius: var(--r-1);
+}
+
 .checklist__text {
   font-weight: 420;
   line-height: 1.4;
@@ -1898,15 +1969,6 @@ a:hover h3 > .icon-arrow {
   color: var(--on-night-2);
 }
 
-.pro__logos {
-  margin-block-start: clamp(48px, 6vw, 88px);
-}
-
-.pro__logos h3 {
-  margin-block-end: var(--s-5);
-  font-weight: 400;
-}
-
 .lines li {
   border-block-start: 1px solid rgb(255 255 255 / 0.2);
 }
@@ -1945,7 +2007,7 @@ a:hover h3 > .icon-arrow {
     inset-block-start: clamp(24px, 4vw, 72px);
     inset-inline-end: 0;
     inline-size: min(58%, 1120px);
-    max-block-size: calc(100% - 230px);
+    max-block-size: calc(100% - 24px);
     aspect-ratio: 6 / 5;
     mask-image: linear-gradient(to right, transparent, #000 6%), linear-gradient(to top, transparent, #000 26%);
     mask-composite: intersect;
@@ -2595,12 +2657,30 @@ a:hover h3 > .icon-arrow {
     position: absolute;
     inset: 0;
   }
+
+  /* A picture whose background is the night field is shown whole, standing on the lower edge and running into the page. */
+  .phero__fig[data-shade] .phero__img {
+    position: relative;
+    align-self: end;
+    aspect-ratio: 6 / 5;
+    max-block-size: 100%;
+    mask-image: linear-gradient(to right, transparent, #000 6%), linear-gradient(to bottom, transparent, #000 14%);
+    mask-composite: intersect;
+  }
+
+  :dir(rtl) .phero__fig[data-shade] .phero__img {
+    mask-image: linear-gradient(to left, transparent, #000 6%), linear-gradient(to bottom, transparent, #000 14%);
+  }
 }
 
 @media (max-width: 999px) {
   .phero__img {
     aspect-ratio: 5 / 4;
     max-block-size: 62vh;
+  }
+
+  .phero__fig[data-shade] .phero__img {
+    mask-image: linear-gradient(to bottom, transparent, #000 20%);
   }
 }
 
@@ -2930,12 +3010,20 @@ a:hover h3 > .icon-arrow {
   position: absolute;
   inset-block-end: 0;
   inset-inline-start: 0;
-  padding: 8px 18px 8px var(--gutter);
+  padding: 8px 18px 8px var(--edge);
   border-start-end-radius: var(--r-3);
   background: var(--paper);
   color: var(--ink-2);
   font-size: 0.8125rem;
   line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .shot figcaption {
+    position: static;
+    padding: 10px var(--gutter);
+    border-radius: 0;
+  }
 }
 
 .credits {
@@ -3276,7 +3364,7 @@ a:hover h3 > .icon-arrow {
   padding-block: 16px;
 }
 
-.checklist--guide > li > .icon-check {
+.checklist--guide > li > .checklist__open {
   margin-block-start: 3px;
 }
 

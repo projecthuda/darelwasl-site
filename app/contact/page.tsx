@@ -61,7 +61,7 @@ export default async function ContactPage() {
               </a>{" "}
               and fill in what you can.
             </p>
-            <Checklist items={intake} label="What to include" />
+            <Checklist items={intake} label="What to include" todo />
           </div>
           <div className="stack">
             <h2>Other ways to reach us</h2>

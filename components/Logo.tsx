@@ -13,7 +13,7 @@ export function Logo({ id, lazy = true }: { id: LogoId; lazy?: boolean }) {
       height={Math.round(l.height)}
       loading={lazy ? "lazy" : undefined}
       decoding="async"
-      data-wide={isWide(l) ? "" : undefined}
+      data-wide={isWide(l) ? (l.width / l.height > 3.8 ? "most" : "") : undefined}
       style={{ "--s": opticalScale(l).toFixed(3) } as React.CSSProperties}
     />
   );

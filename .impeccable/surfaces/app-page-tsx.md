@@ -26,7 +26,7 @@ related_targets: []
 
 **FIRST VIEWPORT:** At 1440x900: a night header that is one piece with the hero; H1 at 84px light, four lines, at the left; under it the white message card with its three blanks and the green send button; from the right edge the checklist on a blue folder, lit in diamonds, running under the card. At 390: H1, the whole message card and its button above the fold, the checklist's top edge rising into view under it.
 
-**FORM:** The category standard at the craft level of the best product sites: big artwork with real pieces of the service in it, large light type, full-width fields. seed: none (pinned): the owner kept the concept and rejected the visuals ("Conceptually it is not that bad but visually it is 2/10", "get it to 10/10 ... a state of the art website").
+**FORM:** The category standard at the craft level of the best product sites: big artwork with real pieces of the service in it, large light type, full-width fields. seed: none (pinned): the owner kept the concept and rejected the visuals ("Conceptually it is not that bad but visually it is 2/10") and named the world to aim for and to avoid: "they feel looking more professional" of Analytix and Corprights, "Simple and personal", not "AI or template", not "baby style diagrams", and "Everything is too white". No new roll was run for this round; the still lifes are the answer to those words.
 
 **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 

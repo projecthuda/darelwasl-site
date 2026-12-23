@@ -24,11 +24,11 @@ for (const dir of ["assets/photos", "assets/art"]) {
         const resized = master.clone().resize({ width: w });
         await resized
           .clone()
-          .avif({ quality: w > 1300 ? 46 : 54, effort: 5 })
+          .avif({ quality: w > 1300 ? 60 : 62, effort: 4 })
           .toFile(path.join(out, `${name}-${w}.avif`));
         await resized
           .clone()
-          .webp({ quality: w > 1300 ? 70 : 76 })
+          .webp({ quality: w > 1300 ? 80 : 82 })
           .toFile(path.join(out, `${name}-${w}.webp`));
       }),
     );

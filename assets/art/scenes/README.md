@@ -11,7 +11,8 @@ python grade.py hero-d                    # grades it into assets/art/hero-d.jpg
 cd ../../.. && node scripts/images.mjs hero-d   # cuts the responsive sizes in public/img
 ```
 
-Scenes: `hero-d`, `hero-m`, `doors`, `enfilade`, `enfilade-m`, `cards`, `folders`, `seal`, `stone`, `key`, `books`. Use 25 percent and 20 samples for drafts.
+Scenes: `hero-d`, `hero-m`, `doors`, `enfilade`, `enfilade-m`, `cards`, `folders`, `seal`, `stone`, `key`, `books`, and `cover0` to `cover6`, one booklet per guide (`grade.py` names them `guide-setup`, `guide-ownership`, `guide-legal-form`, `guide-attestation`, `guide-misa`, `guide-cr`, `guide-portals`). Use 25 percent and 20 samples for drafts.
 
-- `kit.py`: materials (paper, card, steel, limestone), the sun, the Najdi screen that casts the diamonds, the logo mark from `public/mark.svg`, camera and render settings.
+- `kit.py`: materials (paper, card, steel, limestone, mud plaster), `handmade()` for walls that look built by hand, `lay()` for sheets that rest on each other, the sun, the Najdi screen that casts the diamonds, the logo mark from `public/mark.svg`, camera and render settings.
 - `scenes.py`: the scenes.
+- `grade.py`: the grade; it also sets the unlit ground of the night scenes to exactly `#00123c`, the page colour, so those pictures have no edge.

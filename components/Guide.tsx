@@ -102,7 +102,7 @@ function Block({ block }: { block: GuideBlock }) {
           <ul className="checklist checklist--guide">
             {block.items.map(({ text, logos = [] }) => (
               <li key={text}>
-                <CheckIcon />
+                <span className="checklist__open" aria-hidden="true" />
                 <span className="checklist__text">
                   <Inline text={text} />
                 </span>

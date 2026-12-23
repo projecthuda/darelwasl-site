@@ -268,22 +268,22 @@ The first WhatsApp message as a sentence with three blanks: two native selects o
 Four steps at the left, each held beside its part of the conversation at the right. The first bubble repeats the visitor's own sentence and the first reply follows the route they picked. Labelled as an example.
 
 ### Route sheets (signature)
-Three sheets laid out like the printed checklist, in front of the doorways. Steps that only one route has are shaded sky.
+Three sheets laid out like the printed checklist, in front of the doorways. Steps that only one route has are shaded sky, and neighbouring shaded steps read as one block. Every step is one row of one height (Arabic at the end of the line, or under the name in every row of a narrow sheet); a shorter route is a shorter sheet. Three across from 980px, a sideways slide below that.
 
 ### Page top
-Night, breadcrumb, H1, lede; the picture fills the right 46vw (38vw compact) to the edge. Real photographs carry a caption and credit in a night tab at the corner; renderings carry none.
+Night, breadcrumb, H1, lede; the picture fills the right 46vw (38vw compact) to the edge. A night picture (`onNight` in `lib/photos.ts`) is shown whole instead and fades into the page at its left and top, so no edge shows. Real photographs carry a caption and credit in a night tab at the corner; renderings carry none.
 
 ### Official logos
-Set by optical height, never recoloured or boxed. On white directly; on night inside one white panel. The independence line always accompanies them.
+Set by optical height, never recoloured or boxed. The two longest lockups (ZATCA, SAIP) take a full row on phones so their lettering stays readable. On Home they appear once, in the band under the hero. On white directly; on night inside one white panel. The independence line always accompanies them.
 
 ### Lists
-Ticked checklist (blue box, hairlines, the authority's logo at the end of its line), numbered steps, diamond bullets, ruled link rows.
+Ticked checklist (blue box, hairlines, the authority's logo at the end of its line) for what the firm delivers or confirms, the same list with open boxes for what the client brings or has to do, numbered steps, diamond bullets, ruled link rows.
 
 ### Comparison table
 Night head, ticks in blue boxes, dashes for steps a route does not have. On phones the summaries drop out and all three routes stay in view.
 
 ### Guides
-Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
+Each guide is a printed booklet with its own cover (`cover0` to `cover6`): the cover opens the page and stands for the guide in lists, related links and share cards. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
 
 ### Close
 The open doorway beside a night panel with one question, one button and the firm's contact details.
@@ -293,11 +293,15 @@ One per page (`scripts/og.mjs`): the page's heading on night beside its picture.
 
 ## Artwork
 
-**The series.** Modelled and rendered in Blender for this site (`assets/art/scenes`), masters in `assets/art`, credited as renderings on the About page. Four materials: white paper with a slight tooth, blue card, polished steel, limestone. One hard warm sun, blue sky fill, diamonds of light that are large, few and soft at the edge; more than about six reads as a chessboard. Only the firm's own paper appears: never a government certificate, seal or emblem, never a person.
+**The series.** Modelled and rendered in Blender for this site (`assets/art/scenes`), masters in `assets/art`, credited as renderings on the About page. Five materials: white paper with a slight tooth, coloured card, polished steel, limestone, mud plaster. One hard warm sun, blue sky fill, diamonds of light that are large, few and soft at the edge; more than about six reads as a chessboard. Only the firm's own paper appears: never a government certificate, seal or emblem, never a person.
+
+**Plaster.** Walls are built like walls: mud plaster with straw, trowel marks and worn edges (`plaster()` and `handmade()` in `kit.py`), timber rain spouts, long shadows. A smooth peach wall reads as plastic.
+
+**Resting.** Everything lies on the table or on the sheet below it (`lay()`), with its shadow touching it. A shadow standing clear of its object means it floats.
 
 **Cropping.** A picture with words in it is shown whole, or runs off the window edge; a crop never cuts a label in half (`.split__img--wide`, `.pro__art`, `.guides-band__art`). A page does not repeat its top picture directly below.
 
-**The photographs.** Three real views of Riyadh (Wikimedia Commons, credited) for the route pages, More services, About and Contact.
+**The photographs.** Three real views of Riyadh (Wikimedia Commons, credited) for the route pages, More services, About and Contact, given one grade by `scripts/grade-photos.py`: navy shade, limestone light. Photographs of the firm's own people and office replace them as soon as the owner supplies some.
 
 ## Motion
 
@@ -306,6 +310,7 @@ One idea: messages arrive and boxes tick as they scroll into view (scroll-driven
 ## Do's and Don'ts
 
 ### Do
+- Tick a box only for what the firm delivers or confirms; use an open box for what the client still has to bring, and a diamond bullet for rules.
 - Give every page a picture from the series or a real photograph, and let it reach the window edge.
 - Keep headings light and large, and short enough for three lines on a phone.
 - Write in the client's words; put the Arabic term beside official documents.

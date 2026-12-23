@@ -228,15 +228,18 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
   );
 }
 
-/** A ruled checklist; a line that names an authority or platform carries its logo. */
-export function Checklist({ items, label }: { items: string[]; label?: string }) {
+/**
+ * A ruled checklist; a line that names an authority or platform carries its logo.
+ * Ticked lines are what we deliver or confirm; `todo` lines are open boxes, for what the client still has to bring.
+ */
+export function Checklist({ items, label, todo = false }: { items: string[]; label?: string; todo?: boolean }) {
   const rows = items.map((x) => ({ text: x, ids: logosForText(x) }));
   return (
     <div>
       <ul className="checklist" aria-label={label}>
         {rows.map(({ text, ids }) => (
           <li key={text} data-logos={ids.length > 1 ? "many" : undefined}>
-            <CheckIcon />
+            {todo ? <span className="checklist__open" aria-hidden="true" /> : <CheckIcon />}
             <span className="checklist__text">{text}</span>
             {ids.length === 1 && (
               <span className="checklist__logo">

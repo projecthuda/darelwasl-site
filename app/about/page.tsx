@@ -109,10 +109,11 @@ export default async function AboutPage() {
       <section className="section section--sky">
         <div className="wrap twocol">
           <div id="photo-credits">
-            <h2 className="credits-head">Photo credits</h2>
+            <h2 className="credits-head">Picture credits</h2>
             <p className="muted mt-16">
               Photographs of Riyadh used on this site, from Wikimedia Commons. Our thanks to the photographers. The
-              pictures of our checklist, folders, seal, keys and doorways are 3D renderings made for Dar El Wasl.
+              pictures of our checklist, cards, folders, guides, seal, keys and doorways are 3D renderings made for Dar
+              El Wasl.
             </p>
             <ul className="credits mt-24">
               {Object.values(photos).map(({ credit }) => (
