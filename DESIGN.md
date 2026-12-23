@@ -271,7 +271,7 @@ Four steps at the left, each held beside its part of the conversation at the rig
 Three sheets laid out like the printed checklist, in front of the doorways. Steps that only one route has are shaded sky, and neighbouring shaded steps read as one block. Every step is one row of one height (Arabic at the end of the line, or under the name in every row of a narrow sheet); a shorter route is a shorter sheet. Three across from 980px, a sideways slide below that.
 
 ### Page top
-Night, breadcrumb, H1, lede; the picture fills the right 46vw (38vw compact) to the edge. A night picture (`onNight` in `lib/photos.ts`) is shown whole instead and fades into the page at its left and top, so no edge shows. Real photographs carry a caption and credit in a night tab at the corner; renderings carry none.
+Night, breadcrumb, H1, lede; the picture fills the right 46vw (38vw compact) to the edge. A night picture (`onNight` in `lib/photos.ts`) is shown whole instead and fades into the page at its left and top, so no edge shows. Real photographs carry a caption and credit in a night tab at the corner (under the picture, on the page margin, below 1000px); renderings carry none.
 
 ### Official logos
 Set by optical height, never recoloured or boxed. The two longest lockups (ZATCA, SAIP) take a full row on phones so their lettering stays readable. On Home they appear once, in the band under the hero. On white directly; on night inside one white panel. The independence line always accompanies them.

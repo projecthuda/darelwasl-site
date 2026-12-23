@@ -98,7 +98,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </div>
             <div>
               <h2>What we need from you</h2>
-              <ul className="bullets">
+              <ul className="bullets bullets--open">
                 {route.needFromYou.map((x) => (
                   <li key={x}>{x}</li>
                 ))}

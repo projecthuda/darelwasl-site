@@ -94,7 +94,7 @@ export default async function ProPage() {
       <section className="section">
         <div className="wrap twocol">
           <h2>What we need from you</h2>
-          <ul className="bullets">
+          <ul className="bullets bullets--open">
             {p.needFromYou.map((x) => (
               <li key={x}>{x}</li>
             ))}

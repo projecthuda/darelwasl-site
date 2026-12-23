@@ -1930,6 +1930,22 @@ a:hover h3 > .icon-arrow {
   background: var(--day);
 }
 
+/* What the client still has to bring: an open box instead of the diamond. */
+.bullets--open li {
+  padding-inline-start: 32px;
+}
+
+.bullets--open li::before {
+  inset-inline-start: 0;
+  inset-block-start: 0.2em;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 5px;
+  background: none;
+  rotate: none;
+}
+
 /* ---------- PRO/GRO on the night field ---------- */
 
 .pro,
@@ -2668,6 +2684,11 @@ a:hover h3 > .icon-arrow {
     mask-composite: intersect;
   }
 
+  /* The single covers leave more ground at the side, so their light can fade out over a longer way. */
+  .phero--compact .phero__fig[data-shade] .phero__img {
+    mask-image: linear-gradient(to right, transparent, #000 12%), linear-gradient(to bottom, transparent, #000 16%);
+  }
+
   :dir(rtl) .phero__fig[data-shade] .phero__img {
     mask-image: linear-gradient(to left, transparent, #000 6%), linear-gradient(to bottom, transparent, #000 14%);
   }
@@ -2681,6 +2702,13 @@ a:hover h3 > .icon-arrow {
 
   .phero__fig[data-shade] .phero__img {
     mask-image: linear-gradient(to bottom, transparent, #000 20%);
+  }
+
+  /* On narrow screens the credit sits under the picture, on the page margin. */
+  .phero__fig figcaption {
+    position: static;
+    padding: 10px var(--gutter);
+    border-radius: 0;
   }
 }
 

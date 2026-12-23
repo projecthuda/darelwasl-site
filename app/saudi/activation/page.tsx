@@ -63,11 +63,7 @@ export default async function ActivationPage() {
           </div>
           <div className="stack">
             <h2>What you get</h2>
-            <ul className="bullets">
-              {a.youGet.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
+            <Checklist items={a.youGet} label="What you get" />
           </div>
         </div>
       </section>

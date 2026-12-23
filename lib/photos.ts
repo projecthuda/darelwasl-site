@@ -41,7 +41,7 @@ export const photos = {
       licence: "CC0 1.0",
       licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
       source: "https://commons.wikimedia.org/wiki/File:KAFD_6.jpg",
-      changes: "Resized, cropped and colour graded; a bank sign retouched out.",
+      changes: "Resized, cropped and colour graded; bank signs retouched out.",
     },
   },
   "kingdom-sunset": {
