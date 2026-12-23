@@ -1,14 +1,25 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChatIcon } from "@/components/Icons";
+import { ArrowIcon, ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { CtaBand, FaqList, RouteSteps } from "@/components/Sections";
+import { Photo } from "@/components/Photo";
+import { Checklist, CtaBand, FaqList, RouteSteps } from "@/components/Sections";
 import { getBusiness, getFaqs, getGuides, getRoute, getRoutes, getStations } from "@/lib/content";
+import { asset } from "@/lib/deploy";
+import { routeName } from "@/lib/names";
+import type { PictureName } from "@/lib/photos";
 import { breadcrumbGraph, pageMetadata, routeServiceGraph } from "@/lib/seo";
 import { routeMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
+
+/** Riyadh, one photograph per route. */
+const ROUTE_IMAGE: Record<string, [PictureName, string]> = {
+  "foreign-investors": ["kafd-night", "62% 40%"],
+  entrepreneur: ["kafd-metro", "40% 50%"],
+  gcc: ["kingdom-sunset", "62% 50%"],
+};
 
 export async function generateStaticParams() {
   const routes = await getRoutes();
@@ -42,7 +53,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   ];
   const others = routes.filter((r) => r.slug !== route.slug);
   const routeFaqs = faqs.filter((f) =>
-    ["Can a foreigner own 100%", "Can you help if I'm outside", "Do you publish prices", "What is activation"].some(
+    ["Can a foreigner own 100%", "Can you help if I’m outside", "Do you publish prices", "What is activation"].some(
       (q) => f.q.startsWith(q),
     ),
   );
@@ -50,7 +61,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <JsonLd graph={[routeServiceGraph(route), breadcrumbGraph(trail)]} />
-      <PageHero trail={trail} title={route.title} lede={route.summary}>
+      <PageHero
+        trail={trail}
+        title={route.title}
+        lede={route.summary}
+        image={ROUTE_IMAGE[route.slug][0]}
+        focus={ROUTE_IMAGE[route.slug][1]}
+      >
         <a className="btn btn--wa btn--lg" href={whatsappLink(routeMessage(route))} target="_blank" rel="noopener">
           <ChatIcon />
           Send this route on WhatsApp
@@ -60,44 +77,29 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </Link>
       </PageHero>
 
-      <section className="section">
+      <section className="section section--sky">
         <div className="wrap route-layout">
-          <div className="stack-lg">
-            <div>
-              <h2>Your route, step by step</h2>
-              <RouteSteps route={route} stations={stations} />
+          <div className="route-sheet">
+            <div className="sheet__head">
+              <img src={asset("/mark.svg")} alt="" width={30} height={27} />
+              <span>{business.name}</span>
             </div>
+            <h2>Your route, step by step</h2>
+            <RouteSteps route={route} stations={stations} />
+          </div>
+          <aside className="route-aside" aria-label="What to prepare">
             <div>
               <h2>Who this route is for</h2>
-              <ul className="bullets mt-16">
+              <ul className="bullets">
                 {route.forWho.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
             </div>
-            <div className="note-box">
-              <h3 className="subhead">Important notes</h3>
-              <ul className="stack">
-                {route.notes.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-                <li>General information, not legal advice.</li>
-              </ul>
-            </div>
-          </div>
-          <aside aria-label="What to prepare">
             <div>
-              <h2 className="subhead">What we need from you</h2>
+              <h2>What we need from you</h2>
               <ul className="bullets">
                 {route.needFromYou.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="subhead">What you get</h2>
-              <ul className="bullets">
-                {route.youGet.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
@@ -110,35 +112,56 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section">
+        <div className="wrap split">
+          <Photo
+            name="hero-m"
+            sizes="(min-width: 1376px) 600px, (min-width: 1000px) 46vw, 100vw"
+            className="split__img"
+          />
+          <div className="split__body">
+            <h2>What you get</h2>
+            <Checklist items={route.youGet} label="What you get" />
+            <div className="note-box">
+              <h3 className="subhead">Important notes</h3>
+              <ul>
+                {route.notes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+                <li>General information, not legal advice.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {routeGuides.length > 0 && (
+        <section className="section section--sky" aria-labelledby="route-guides-h">
+          <div className="wrap twocol">
+            <h2 id="route-guides-h">Guides for this route</h2>
+            <ul className="link-list">
+              {routeGuides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`}>
+                    {g.title}
+                    <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="section">
         <div className="wrap faq-grid">
           <div className="stack">
             <h2>Common questions on this route</h2>
             <p className="muted">
-              More in the <Link href="/resources/faqs">full FAQ</Link>.
+              More in the <Link href="/resources/faqs">full FAQ</Link>. Not your route? See{" "}
+              <Link href={`/saudi/${others[0].slug}`}>{routeName(others[0])} setup</Link> or{" "}
+              <Link href={`/saudi/${others[1].slug}`}>{routeName(others[1])} setup</Link>.
             </p>
-            <div className="mt-32">
-              <h3 className="subhead">Other routes</h3>
-              <ul className="link-list">
-                {others.map((o) => (
-                  <li key={o.slug}>
-                    <Link href={`/saudi/${o.slug}`}>{o.title}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {routeGuides.length > 0 && (
-              <div className="mt-32">
-                <h3 className="subhead">Guides for this route</h3>
-                <ul className="link-list">
-                  {routeGuides.map((g) => (
-                    <li key={g.slug}>
-                      <Link href={`/guides/${g.slug}`}>{g.title}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
           <FaqList items={routeFaqs} />
         </div>

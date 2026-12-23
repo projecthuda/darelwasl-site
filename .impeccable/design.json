@@ -1,1028 +1,188 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-12-18T15:30:09+00:00",
-  "title": "Design System: Dar El Wasl",
-  "extensions": {
-    "colorMeta": {
-      "navy": {
-        "role": "primary",
-        "displayName": "Logo Navy",
-        "canonical": "#1f2147",
-        "oklch": "oklch(26.8% 0.070 278)",
-        "tonalRamp": [
-          "#080918",
-          "#1c1e3a",
-          "#33365c",
-          "#4f547f",
-          "#7176a3",
-          "#969bc3",
-          "#bec2dd",
-          "#eceef8"
-        ],
-        "purpose": "The field on every page top, the PRO/GRO band, the comparison table head row, a guide's reference table head row, the example reply header and the close."
-      },
-      "navy-2": {
-        "role": "primary",
-        "displayName": "Navy Raised",
-        "canonical": "#2c2f5c",
-        "oklch": "oklch(32.7% 0.079 278)",
-        "tonalRamp": [
-          "#08081d",
-          "#1f223f",
-          "#3b3f64",
-          "#585d8c",
-          "#797faf",
-          "#9ca3ce",
-          "#c2c8ee",
-          "#ebedfe"
-        ],
-        "purpose": "Ghost button hover on a navy field."
-      },
-      "ink": {
-        "role": "primary",
-        "displayName": "Logo Navy (ink)",
-        "canonical": "#1f2147",
-        "oklch": "oklch(26.8% 0.070 278)",
-        "tonalRamp": [
-          "#080918",
-          "#1c1e3a",
-          "#33365c",
-          "#4f547f",
-          "#7176a3",
-          "#969bc3",
-          "#bec2dd",
-          "#eceef8"
-        ],
-        "purpose": "Headings and body copy on paper and tint; same value as navy."
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Ink Slate",
-        "canonical": "#44476d",
-        "oklch": "oklch(41.2% 0.063 280)",
-        "tonalRamp": [
-          "#090a17",
-          "#1d1f38",
-          "#343759",
-          "#51547b",
-          "#7277a0",
-          "#979bc0",
-          "#bfc2db",
-          "#eceef7"
-        ],
-        "purpose": "Ledes, descriptions, nav links at rest, captions on paper."
-      },
-      "ink-3": {
-        "role": "neutral",
-        "displayName": "Ink Mist",
-        "canonical": "#62658a",
-        "oklch": "oklch(51.9% 0.058 281)",
-        "tonalRamp": [
-          "#090a16",
-          "#1e1f36",
-          "#353757",
-          "#525478",
-          "#73779d",
-          "#989bbd",
-          "#c0c2d9",
-          "#edeef6"
-        ],
-        "purpose": "Muted text and the skipped-step dash on paper."
-      },
-      "ink-hover": {
-        "role": "primary",
-        "displayName": "Navy Lifted",
-        "canonical": "#33366e",
-        "oklch": "oklch(36.1% 0.095 278)",
-        "tonalRamp": [
-          "#08081d",
-          "#1b1c43",
-          "#313468",
-          "#4c518c",
-          "#6d74b2",
-          "#929ad1",
-          "#bcc1e6",
-          "#ebeefc"
-        ],
-        "purpose": "Hover of the primary button style, which no page currently places."
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 90)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#222222",
-          "#3a3a3a",
-          "#585858",
-          "#7a7a7a",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
-        ],
-        "purpose": "Header, half the reading bands, table body, logo cells and tiles."
-      },
-      "paper-2": {
-        "role": "neutral",
-        "displayName": "Cool Tint",
-        "canonical": "#eef0f6",
-        "oklch": "oklch(95.5% 0.008 271)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#242528",
-          "#414246",
-          "#606266",
-          "#818388",
-          "#a4a6aa",
-          "#c9cace",
-          "#edeef2"
-        ],
-        "purpose": "The other half of the reading bands, the example reply body, the route aside, a guide's In short box, note boxes and aside ask, the guides index and related guides bands."
-      },
-      "row-tint": {
-        "role": "neutral",
-        "displayName": "Row Tint",
-        "canonical": "#f7f8fb",
-        "oklch": "oklch(97.9% 0.004 271)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#252527",
-          "#424244",
-          "#616264",
-          "#828385",
-          "#a5a6a8",
-          "#cacacc",
-          "#eeeef0"
-        ],
-        "purpose": "Even rows of the comparison table only."
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#e3e4ee",
-        "oklch": "oklch(92.1% 0.014 282)",
-        "tonalRamp": [
-          "#0b0b0e",
-          "#212127",
-          "#393a41",
-          "#565760",
-          "#797982",
-          "#9d9ea6",
-          "#c3c4c9",
-          "#eeeef0"
-        ],
-        "purpose": "Header rule, table cell dividers, logo cell and tile borders, credits."
-      },
-      "rule-2": {
-        "role": "neutral",
-        "displayName": "Hairline Strong",
-        "canonical": "#cfd2e0",
-        "oklch": "oklch(86.6% 0.020 276)",
-        "tonalRamp": [
-          "#0a0b0f",
-          "#202129",
-          "#383a44",
-          "#555763",
-          "#777a86",
-          "#9b9ea9",
-          "#c2c4cb",
-          "#eeeef1"
-        ],
-        "purpose": "Ruled rows, guide section rules and contents lists, the logo band grid, the comparison and reference table frames, a guide note box's border, poster caption rule."
-      },
-      "on-navy": {
-        "role": "neutral",
-        "displayName": "On Navy",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 90)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#222222",
-          "#3a3a3a",
-          "#585858",
-          "#7a7a7a",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
-        ],
-        "purpose": "Headings, the sentence, links and ghost buttons on navy."
-      },
-      "on-navy-2": {
-        "role": "neutral",
-        "displayName": "Navy Mist",
-        "canonical": "#c3c6e2",
-        "oklch": "oklch(83.3% 0.039 281)",
-        "tonalRamp": [
-          "#0a0a12",
-          "#1f2030",
-          "#37384e",
-          "#54566e",
-          "#767892",
-          "#9a9db3",
-          "#c1c3d2",
-          "#edeef4"
-        ],
-        "purpose": "Paragraphs and ledes on navy, the home H1, breadcrumb links, table head who-lines."
-      },
-      "on-navy-3": {
-        "role": "neutral",
-        "displayName": "Navy Dim",
-        "canonical": "#8f94c0",
-        "oklch": "oklch(67.8% 0.065 279)",
-        "tonalRamp": [
-          "#08091a",
-          "#21233b",
-          "#3c3f5e",
-          "#5a5e84",
-          "#7b80a8",
-          "#9fa3c7",
-          "#c4c8e8",
-          "#ebedfe"
-        ],
-        "purpose": "Non-text marks on navy: the empty blank dash, breadcrumb separators."
-      },
-      "sky": {
-        "role": "secondary",
-        "displayName": "Sky",
-        "canonical": "#9cc7ff",
-        "oklch": "oklch(81.9% 0.092 255)",
-        "tonalRamp": [
-          "#010b1c",
-          "#072142",
-          "#173b67",
-          "#33598a",
-          "#547cb0",
-          "#7ea1cf",
-          "#afc6e5",
-          "#e7effb"
-        ],
-        "purpose": "Blue's stand-in on navy: blank underlines and chevrons, focus, caret, selection; footer focus."
-      },
-      "blue": {
-        "role": "secondary",
-        "displayName": "Confirm Blue",
-        "canonical": "#0b6bcb",
-        "oklch": "oklch(53.3% 0.169 255)",
-        "tonalRamp": [
-          "#000b1f",
-          "#002147",
-          "#003974",
-          "#0256a8",
-          "#227adb",
-          "#5ca1f5",
-          "#9cc7ff",
-          "#e4f0ff"
-        ],
-        "purpose": "Progress and confirmation: step-number squares (the pillar guide's stages and the guides index included), tick discs, body links, focus on paper; the foreign investor column rule."
-      },
-      "wa": {
-        "role": "tertiary",
-        "displayName": "WhatsApp Green",
-        "canonical": "#25d366",
-        "oklch": "oklch(76.1% 0.201 150)",
-        "tonalRamp": [
-          "#001003",
-          "#002e10",
-          "#025121",
-          "#057634",
-          "#039e47",
-          "#4ac26c",
-          "#85e49a",
-          "#c8ffd2"
-        ],
-        "purpose": "Every button that opens WhatsApp, and nothing else."
-      },
-      "wa-2": {
-        "role": "tertiary",
-        "displayName": "Green Pressed",
-        "canonical": "#1fbe5b",
-        "oklch": "oklch(70.3% 0.187 150)",
-        "tonalRamp": [
-          "#001003",
-          "#012e10",
-          "#025121",
-          "#047634",
-          "#029e47",
-          "#55c071",
-          "#8be29e",
-          "#c8ffd1"
-        ],
-        "purpose": "Hover of a WhatsApp button."
-      },
-      "wa-ink": {
-        "role": "tertiary",
-        "displayName": "Send Ink",
-        "canonical": "#10122b",
-        "oklch": "oklch(19.6% 0.050 277)",
-        "tonalRamp": [
-          "#090a15",
-          "#1d2033",
-          "#343853",
-          "#515674",
-          "#737898",
-          "#979db9",
-          "#bfc3d6",
-          "#edeef5"
-        ],
-        "purpose": "Label and icon on a WhatsApp button."
-      },
-      "orange": {
-        "role": "tertiary",
-        "displayName": "Entrepreneur Orange",
-        "canonical": "#d45f0c",
-        "oklch": "oklch(62.2% 0.167 47)",
-        "tonalRamp": [
-          "#180500",
-          "#3a1501",
-          "#612701",
-          "#8e3c02",
-          "#c35501",
-          "#e5804a",
-          "#f6b291",
-          "#feeae0"
-        ],
-        "purpose": "3px rule over the entrepreneur column head only."
-      },
-      "green": {
-        "role": "tertiary",
-        "displayName": "GCC Green",
-        "canonical": "#00875a",
-        "oklch": "oklch(55.1% 0.122 161)",
-        "tonalRamp": [
-          "#000f07",
-          "#002a19",
-          "#03462d",
-          "#066945",
-          "#189062",
-          "#5db38a",
-          "#9ed2b6",
-          "#e1f4e9"
-        ],
-        "purpose": "3px rule over the GCC national column head only."
-      },
-      "night": {
-        "role": "neutral",
-        "displayName": "Night",
-        "canonical": "#10122b",
-        "oklch": "oklch(19.6% 0.050 277)",
-        "tonalRamp": [
-          "#090a15",
-          "#1d2033",
-          "#343853",
-          "#515674",
-          "#737898",
-          "#979db9",
-          "#bfc3d6",
-          "#edeef5"
-        ],
-        "purpose": "The footer only."
-      },
-      "night-edge": {
-        "role": "neutral",
-        "displayName": "Night Edge",
-        "canonical": "#2c2f55",
-        "oklch": "oklch(32.2% 0.067 278)",
-        "tonalRamp": [
-          "#080a18",
-          "#1c1f39",
-          "#33375b",
-          "#4f547d",
-          "#7177a2",
-          "#969bc2",
-          "#bec2dc",
-          "#eceef8"
-        ],
-        "purpose": "The footer top edge."
-      },
-      "on-night": {
-        "role": "neutral",
-        "displayName": "On Night",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 90)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#222222",
-          "#3a3a3a",
-          "#585858",
-          "#7a7a7a",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
-        ],
-        "purpose": "Footer headings and icons; same value as on-navy."
-      },
-      "on-night-2": {
-        "role": "neutral",
-        "displayName": "Night Mist",
-        "canonical": "#c3c6e2",
-        "oklch": "oklch(83.3% 0.039 281)",
-        "tonalRamp": [
-          "#0a0a12",
-          "#1f2030",
-          "#37384e",
-          "#54566e",
-          "#767892",
-          "#9a9db3",
-          "#c1c3d2",
-          "#edeef4"
-        ],
-        "purpose": "Footer text and the close contact labels; same value as on-navy-2."
-      },
-      "on-night-3": {
-        "role": "neutral",
-        "displayName": "Night Dim",
-        "canonical": "#a9acce",
-        "oklch": "oklch(75.3% 0.049 281)",
-        "tonalRamp": [
-          "#090a14",
-          "#1e1f33",
-          "#363852",
-          "#535573",
-          "#757797",
-          "#999cb8",
-          "#c1c2d6",
-          "#edeef5"
-        ],
-        "purpose": "The footer legal line."
-      }
-    },
-    "typographyMeta": {
-      "page-title": {
-        "displayName": "Page title",
-        "purpose": "Inner page and 404 H1s, white on the navy field, max 22ch."
-      },
-      "close-heading": {
-        "displayName": "Close heading",
-        "purpose": "The close H2 on navy; the same size as a page title so the close never outranks it."
-      },
-      "message": {
-        "displayName": "Message",
-        "purpose": "The first-message sentence on the home page, white on navy, the largest type there."
-      },
-      "message-compact": {
-        "displayName": "Message compact",
-        "purpose": "The same sentence form on the contact page."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section H2s at 680."
-      },
-      "quote-lead": {
-        "displayName": "Quote lead",
-        "purpose": "The first review, max 34ch."
-      },
-      "offer": {
-        "displayName": "Offer",
-        "purpose": "The home H1 that states the offer, in Navy Mist, quieter than the sentence beneath it."
-      },
-      "guide-heading": {
-        "displayName": "Guide heading",
-        "purpose": "A guide's section H2s and the pillar guide's title on the guides index: the Offer step at 680, in navy, a step below the page's section Headline."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "H3s and connecting-service titles; H2s at this size keep 680."
-      },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "The paragraph under a section or page heading: Ink Slate on paper, Navy Mist on navy, max 60ch."
-      },
-      "close-lede": {
-        "displayName": "Close lede",
-        "purpose": "The paragraph in the close, Navy Mist, max 52ch."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "The firm's name beside the mark in the header and footer."
-      },
-      "quote": {
-        "displayName": "Quote",
-        "purpose": "Reviews after the first."
-      },
-      "row-title": {
-        "displayName": "Row title",
-        "purpose": "Headings of ruled rows: numbered steps, promises; FAQ questions and contact values at 500."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Running text, max 68ch; table route names at 600, close contact values at 500."
-      },
-      "item-title": {
-        "displayName": "Item title",
-        "purpose": "Subheads, the logo band heading, the menu aside heading; compact steps at 650, table step names at 550."
-      },
-      "step-number": {
-        "displayName": "Step number",
-        "purpose": "The white numeral centred in each Confirm Blue step square."
-      },
-      "label-lg": {
-        "displayName": "Label large",
-        "purpose": "Large buttons; Label size at 600px and below, Label small at 374px and below."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Buttons; nav links at 450 (550 current); footer headings at 600."
-      },
-      "label-sm": {
-        "displayName": "Label small",
-        "purpose": "Small buttons."
-      },
-      "small": {
-        "displayName": "Small",
-        "purpose": "Footer, notes, the reassurance line, compact step descriptions, breadcrumbs, attributions."
-      },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Poster captions, table who-lines and summaries, menu details, close contact labels, footer legal line."
-      },
-      "fine-print": {
-        "displayName": "Fine print",
-        "purpose": "The independence line under logos, disclaimers, the phone table foot; the floor for all text."
-      },
-      "table-head-compact": {
-        "displayName": "Table head compact",
-        "purpose": "Comparison table route names under 700px only; the one size below the floor."
-      },
-      "share-title": {
-        "displayName": "Share title",
-        "purpose": "The 1200x630 Open Graph image's name line and offer line, fixed pixels."
-      },
-      "share-message": {
-        "displayName": "Share message",
-        "purpose": "The 1200x630 Open Graph image's sentence, fixed pixels."
-      }
-    },
-    "shadows": [
-      {
-        "name": "lift",
-        "value": "0 24px 48px -28px rgb(16 18 43 / 0.45)",
-        "purpose": "The one elevation: the services menu panel and the phone navigation sheet, menus that open over the page."
-      }
-    ],
-    "focus": [
-      {
-        "name": "focus-paper",
-        "value": "3px solid #0b6bcb, offset 3px, 4px corners (capsule on buttons)",
-        "purpose": "Every focusable element on paper and tint."
-      },
-      {
-        "name": "focus-navy",
-        "value": "3px solid #9cc7ff, offset 3px, 4px corners (capsule on buttons)",
-        "purpose": "Focus on every navy field (page tops, the PRO/GRO band, the close) and in the footer."
-      },
-      {
-        "name": "focus-blank",
-        "value": "3px solid #9cc7ff, offset 6px, 6px corners",
-        "purpose": "A sentence blank in the first-message form on navy, ringed whole."
-      },
-      {
-        "name": "focus-table-region",
-        "value": "3px solid #0b6bcb, offset 2px",
-        "purpose": "A guide's reference table wrapper, a focusable scroll region on paper."
-      }
-    ],
-    "grounds": [
-      {
-        "name": "navy-field",
-        "value": "#1f2147",
-        "purpose": "Every page top, the strip behind a page-top photo, the PRO/GRO band, the comparison table head row, a guide's reference table head row, the example reply header, the close."
-      },
-      {
-        "name": "paper",
-        "value": "#ffffff",
-        "purpose": "Reading bands, alternating with the tint; a guide's article; the pillar guide's panel on the guides index."
-      },
-      {
-        "name": "tint",
-        "value": "#eef0f6",
-        "purpose": "Reading bands, alternating with paper; the example reply body; the route aside; a guide's In short, note and ask boxes; the guides index and related guides bands."
-      },
-      {
-        "name": "night",
-        "value": "#10122b",
-        "purpose": "The footer only."
-      },
-      {
-        "name": "straddle",
-        "value": "clamp(96px, 13vw, 232px)",
-        "purpose": "Height of the navy strip behind the top of a page-top photo (.hero-photo::before); measured 187 of 549px at 1440, 96 of 263px at 390."
-      }
-    ],
-    "contrast": [
-      {
-        "pair": "#1f2147 on #ffffff",
-        "ratio": 15.36,
-        "use": "Ink on paper"
-      },
-      {
-        "pair": "#1f2147 on #eef0f6",
-        "ratio": 13.48,
-        "use": "Ink on tint"
-      },
-      {
-        "pair": "#1f2147 on #f7f8fb",
-        "ratio": 14.47,
-        "use": "Ink on even table rows"
-      },
-      {
-        "pair": "#44476d on #ffffff",
-        "ratio": 8.87,
-        "use": "Ink Slate on paper"
-      },
-      {
-        "pair": "#44476d on #eef0f6",
-        "ratio": 7.78,
-        "use": "Ink Slate on tint"
-      },
-      {
-        "pair": "#62658a on #ffffff",
-        "ratio": 5.6,
-        "use": "Ink Mist on paper"
-      },
-      {
-        "pair": "#62658a on #eef0f6",
-        "ratio": 4.92,
-        "use": "Ink Mist on tint"
-      },
-      {
-        "pair": "#62658a on #f7f8fb",
-        "ratio": 5.28,
-        "use": "Ink Mist on even table rows"
-      },
-      {
-        "pair": "#0b6bcb on #ffffff",
-        "ratio": 5.28,
-        "use": "Body links, focus on paper"
-      },
-      {
-        "pair": "#0b6bcb on #eef0f6",
-        "ratio": 4.63,
-        "use": "Body links, focus on tint"
-      },
-      {
-        "pair": "#ffffff on #0b6bcb",
-        "ratio": 5.28,
-        "use": "Step numerals, ticks"
-      },
-      {
-        "pair": "#ffffff on #1f2147",
-        "ratio": 15.36,
-        "use": "Headings and the sentence on navy"
-      },
-      {
-        "pair": "#c3c6e2 on #1f2147",
-        "ratio": 9.14,
-        "use": "Paragraphs on navy"
-      },
-      {
-        "pair": "#ffffff on #2c2f5c",
-        "ratio": 12.59,
-        "use": "Ghost button hover on navy"
-      },
-      {
-        "pair": "#1f2147 on #9cc7ff",
-        "ratio": 8.8,
-        "use": "Selection on navy"
-      },
-      {
-        "pair": "#9cc7ff on #1f2147",
-        "ratio": 8.8,
-        "use": "Blank underlines, focus on navy (non-text)"
-      },
-      {
-        "pair": "#8f94c0 on #1f2147",
-        "ratio": 5.24,
-        "use": "Empty blank dash, breadcrumb separators (non-text)"
-      },
-      {
-        "pair": "#10122b on #25d366",
-        "ratio": 9.26,
-        "use": "Send label"
-      },
-      {
-        "pair": "#10122b on #1fbe5b",
-        "ratio": 7.5,
-        "use": "Send label on hover"
-      },
-      {
-        "pair": "#25d366 on #ffffff",
-        "ratio": 1.98,
-        "use": "Green capsule edge on the white header (the label identifies the button)"
-      },
-      {
-        "pair": "#25d366 on #eef0f6",
-        "ratio": 1.74,
-        "use": "Green capsule edge on tint"
-      },
-      {
-        "pair": "#25d366 on #1f2147",
-        "ratio": 7.75,
-        "use": "Green capsule on navy"
-      },
-      {
-        "pair": "#ffffff on #10122b",
-        "ratio": 18.37,
-        "use": "Footer headings"
-      },
-      {
-        "pair": "#c3c6e2 on #10122b",
-        "ratio": 10.93,
-        "use": "Footer text"
-      },
-      {
-        "pair": "#a9acce on #10122b",
-        "ratio": 8.29,
-        "use": "Footer legal line"
-      },
-      {
-        "pair": "#9cc7ff on #10122b",
-        "ratio": 10.52,
-        "use": "Footer focus (non-text)"
-      },
-      {
-        "pair": "#d45f0c on #1f2147",
-        "ratio": 3.98,
-        "use": "Entrepreneur column rule on the navy head row"
-      },
-      {
-        "pair": "#00875a on #1f2147",
-        "ratio": 3.38,
-        "use": "GCC column rule on the navy head row"
-      },
-      {
-        "pair": "#0b6bcb on #1f2147",
-        "ratio": 2.91,
-        "use": "Foreign investor column rule on the navy head row; why sky replaces blue elsewhere on navy"
-      }
-    ],
-    "motion": [
-      {
-        "name": "ease-out",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The only easing curve."
-      },
-      {
-        "name": "state",
-        "value": "160ms",
-        "purpose": "Button colour changes and the services chevron turning."
-      },
-      {
-        "name": "press",
-        "value": "translateY(1px)",
-        "purpose": "A button on active."
-      },
-      {
-        "name": "menu-drop",
-        "value": "180ms, from 6px above and transparent",
-        "purpose": "The services panel opening."
-      },
-      {
-        "name": "faq-turn",
-        "value": "220ms",
-        "purpose": "The FAQ chevron turning over."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "durations 0.01ms; smooth scrolling off",
-        "purpose": "Every motion lands on its final state at once."
-      }
-    ],
-    "breakpoints": [
-      {
-        "name": "narrowest",
-        "value": "374px"
-      },
-      {
-        "name": "route-aside-tight",
-        "value": "400px"
-      },
-      {
-        "name": "logo-tiles-two-up",
-        "value": "480px"
-      },
-      {
-        "name": "send-full-width",
-        "value": "560px"
-      },
-      {
-        "name": "phone-header",
-        "value": "600px"
-      },
-      {
-        "name": "logo-cells-two-up",
-        "value": "640px"
-      },
-      {
-        "name": "table-phone",
-        "value": "700px"
-      },
-      {
-        "name": "logo-band-two-up",
-        "value": "760px"
-      },
-      {
-        "name": "twocol-stack",
-        "value": "860px"
-      },
-      {
-        "name": "layouts-stack",
-        "value": "900px"
-      },
-      {
-        "name": "nav-collapse",
-        "value": "1060px"
-      },
-      {
-        "name": "logo-band-shrink",
-        "value": "1100px"
-      },
-      {
-        "name": "services-hover",
-        "value": "1181px"
-      }
-    ]
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-23T14:12:37+00:00",
+ "title": "Design System: Dar El Wasl",
+ "extensions": {
+  "colorMeta": {
+   "night": {
+    "role": "The shade in the pictures; header, page tops, bands, close, footer",
+    "displayName": "Night"
+   },
+   "sky": {
+    "role": "Paper in the shade; section fields, blanks, In short",
+    "displayName": "Sky"
+   },
+   "blue": {
+    "role": "Ticks, links, figures",
+    "displayName": "Ticked blue"
+   },
+   "stone": {
+    "role": "Notes",
+    "displayName": "Limestone"
+   },
+   "wa": {
+    "role": "Controls that open WhatsApp",
+    "displayName": "WhatsApp green"
+   },
+   "day": {
+    "role": "Blue on night",
+    "displayName": "Day"
+   },
+   "ink": {
+    "role": "Text",
+    "displayName": "Ink"
+   }
   },
-  "components": [
-    {
-      "name": "Send Button",
-      "kind": "button",
-      "refersTo": "button-send",
-      "description": "WhatsApp green capsule with night type; every button that opens WhatsApp, and nothing else. Shown at the large size.",
-      "html": "<button class=\"ds-btn ds-btn--wa ds-btn--lg\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Send this on WhatsApp</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--lg{padding:15px 28px;font-size:1.0625rem} .ds-btn--sm{padding:8px 16px;font-size:0.9375rem} .ds-btn--sm svg{width:18px;height:18px} @media (max-width:600px){.ds-btn--lg{gap:8px;padding-inline:20px;font-size:1rem}} @media (max-width:374px){.ds-btn--lg{padding-inline:16px;font-size:0.9375rem}} .ds-btn--wa{background:var(--wa, #25d366);border-color:var(--wa, #25d366);color:var(--wa-ink, #10122b)} .ds-btn--wa:hover{background:var(--wa-2, #1fbe5b);border-color:var(--wa-2, #1fbe5b)}"
-    },
-    {
-      "name": "Ghost Button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Transparent capsule with a white border on a navy field, for a secondary step that does not send; hover fills Navy Raised.",
-      "html": "<div class=\"ds-on-navy\"><a class=\"ds-btn ds-btn--ghost ds-btn--lg\" href=\"#\">Compare all routes</a></div>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--lg{padding:15px 28px;font-size:1.0625rem} .ds-btn--sm{padding:8px 16px;font-size:0.9375rem} .ds-btn--sm svg{width:18px;height:18px} @media (max-width:600px){.ds-btn--lg{gap:8px;padding-inline:20px;font-size:1rem}} @media (max-width:374px){.ds-btn--lg{padding-inline:16px;font-size:0.9375rem}} .ds-on-navy{display:inline-block;padding:24px;background:var(--navy, #1f2147)} .ds-on-navy .ds-btn--ghost{background:transparent;color:var(--on-navy, #ffffff);border-color:var(--on-navy, #ffffff)} .ds-on-navy .ds-btn--ghost:hover{background:var(--navy-2, #2c2f5c)} .ds-on-navy .ds-btn:focus-visible{outline-color:var(--sky, #9cc7ff)}"
-    },
-    {
-      "name": "Navigation",
-      "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "White sticky header: links in Ink Slate, the current page in navy at 550 with a 3px navy segment, and the green WhatsApp pill at its end.",
-      "html": "<header class=\"ds-head\"><nav class=\"ds-nav\" aria-label=\"Main\"><button class=\"ds-nav__link\" type=\"button\" aria-expanded=\"false\">Services<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><a class=\"ds-nav__link\" href=\"#\" aria-current=\"page\">Setup routes</a><a class=\"ds-nav__link\" href=\"#\">About</a><a class=\"ds-nav__link\" href=\"#\">FAQ</a><a class=\"ds-nav__link\" href=\"#\">Contact</a></nav><a class=\"ds-btn ds-btn--wa ds-btn--sm\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"18\" height=\"18\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>WhatsApp us</a></header>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--lg{padding:15px 28px;font-size:1.0625rem} .ds-btn--sm{padding:8px 16px;font-size:0.9375rem} .ds-btn--sm svg{width:18px;height:18px} @media (max-width:600px){.ds-btn--lg{gap:8px;padding-inline:20px;font-size:1rem}} @media (max-width:374px){.ds-btn--lg{padding-inline:16px;font-size:0.9375rem}} .ds-btn--wa{background:var(--wa, #25d366);border-color:var(--wa, #25d366);color:var(--wa-ink, #10122b)} .ds-btn--wa:hover{background:var(--wa-2, #1fbe5b);border-color:var(--wa-2, #1fbe5b)} .ds-head{display:flex;align-items:center;gap:24px;padding:0 16px;min-height:72px;background:var(--paper, #ffffff);border-bottom:1px solid var(--rule, #e3e4ee);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-nav{display:flex;align-items:center;gap:2px;margin-inline-start:auto} .ds-nav__link{position:relative;display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:0;background:none;font:inherit;font-size:1rem;font-weight:450;line-height:1.2;color:var(--ink-2, #44476d);text-decoration:none;white-space:nowrap;cursor:pointer} .ds-nav__link svg{width:16px;height:16px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)} .ds-nav__link[aria-expanded=\"true\"] svg{transform:rotate(180deg)} .ds-nav__link:hover{color:var(--ink, #1f2147)} .ds-nav__link[aria-current=\"page\"]{color:var(--ink, #1f2147);font-weight:550} .ds-nav__link[aria-current=\"page\"]::after{content:\"\";position:absolute;inset-inline:12px;bottom:0;height:3px;background:var(--ink, #1f2147)} .ds-nav__link:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-nav__link:active{color:var(--ink, #1f2147)}"
-    },
-    {
-      "name": "Page Top",
-      "kind": "custom",
-      "refersTo": "page-top",
-      "description": "Signature: an inner page opens on the navy field (breadcrumbs, white title, Navy Mist lede, send and ghost actions); its photo hangs from the field into the band below.",
-      "html": "<div class=\"ds-top-wrap\"><section class=\"ds-top ds-on-navy\"><nav class=\"ds-crumbs\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\">Home</a></li><li><a href=\"#\">Setup routes</a></li><li aria-current=\"page\">Foreign investor</li></ol></nav><h1>Foreign investor company setup in Saudi Arabia</h1><p class=\"ds-top__lede\">For overseas founders and international companies that want a compliant Saudi company under the MISA (general investment) route, plus a clear plan to become operational.</p><div class=\"ds-top__actions\"><a class=\"ds-btn ds-btn--wa ds-btn--lg\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Send this route on WhatsApp</a><a class=\"ds-btn ds-btn--ghost ds-btn--lg\" href=\"#\">Compare all routes</a></div></section><div class=\"ds-hero-photo\"><figure class=\"ds-poster\"><img class=\"ds-poster__img\" src=\"/img/kafd-metro-1280.webp\" alt=\"The white ribbed canopy of the KAFD metro station in Riyadh\" width=\"1280\" height=\"960\"><figcaption><span>KAFD metro station, Riyadh</span><a href=\"#\">Photo: Kolaiel, CC0 1.0</a></figcaption></figure></div></div>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--lg{padding:15px 28px;font-size:1.0625rem} .ds-btn--sm{padding:8px 16px;font-size:0.9375rem} .ds-btn--sm svg{width:18px;height:18px} @media (max-width:600px){.ds-btn--lg{gap:8px;padding-inline:20px;font-size:1rem}} @media (max-width:374px){.ds-btn--lg{padding-inline:16px;font-size:0.9375rem}} .ds-btn--wa{background:var(--wa, #25d366);border-color:var(--wa, #25d366);color:var(--wa-ink, #10122b)} .ds-btn--wa:hover{background:var(--wa-2, #1fbe5b);border-color:var(--wa-2, #1fbe5b)} .ds-on-navy .ds-btn--ghost{background:transparent;color:var(--on-navy, #ffffff);border-color:var(--on-navy, #ffffff)} .ds-on-navy .ds-btn--ghost:hover{background:var(--navy-2, #2c2f5c)} .ds-on-navy .ds-btn:focus-visible{outline-color:var(--sky, #9cc7ff)} .ds-top-wrap{font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-top{padding:clamp(28px,4vw,56px) clamp(20px,4vw,48px) clamp(56px,7vw,96px);background:var(--navy, #1f2147);color:var(--on-navy, #ffffff);caret-color:var(--sky, #9cc7ff)} .ds-crumbs ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:0.9375rem;color:var(--on-navy, #ffffff)} .ds-crumbs li:not(:last-child)::after{content:\"/\";margin-inline-start:6px;color:var(--on-navy-3, #8f94c0)} .ds-crumbs a{color:var(--on-navy-2, #c3c6e2);text-decoration:none} .ds-crumbs a:hover{text-decoration:underline} .ds-crumbs a:focus-visible{outline:3px solid var(--sky, #9cc7ff);outline-offset:3px;border-radius:4px} .ds-crumbs a:active{color:var(--on-navy, #ffffff)} .ds-top h1{margin:24px 0 0;max-width:22ch;font-size:clamp(2.125rem,1.3rem + 3vw,3.75rem);font-weight:620;line-height:1.04;letter-spacing:-0.032em;text-wrap:balance} .ds-top__lede{margin:16px 0 0;max-width:60ch;font-size:clamp(1.125rem,1rem + 0.5vw,1.3125rem);line-height:1.55;font-weight:380;color:var(--on-navy-2, #c3c6e2)} .ds-top__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px} .ds-hero-photo{position:relative;padding:0 clamp(20px,4vw,48px);background:var(--below, var(--paper, #ffffff))} .ds-hero-photo::before{content:\"\";position:absolute;inset-inline:0;top:0;height:clamp(96px,13vw,232px);background:var(--navy, #1f2147)} .ds-poster{position:relative;margin:0} .ds-poster__img{display:block;width:100%;aspect-ratio:21 / 9;object-fit:cover;background:var(--paper-2, #eef0f6)} .ds-poster figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--rule-2, #cfd2e0);font-size:0.875rem;color:var(--ink-2, #44476d)} .ds-poster figcaption a{color:var(--ink-3, #62658a);text-decoration-thickness:1px;text-underline-offset:0.22em} .ds-poster figcaption a:hover{text-decoration-thickness:2px} .ds-poster figcaption a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} @media (max-width:700px){.ds-poster__img{aspect-ratio:4 / 3}}"
-    },
-    {
-      "name": "Sentence Form",
-      "kind": "input",
-      "refersTo": "sentence-form",
-      "description": "Signature: the visitor's first WhatsApp message as a sentence in white on the navy field; blanks underlined in sky, the typed blank dashed in Navy Dim while empty, then the green send.",
-      "html": "<section class=\"ds-first\"><p class=\"ds-offer\">Company setup in Saudi Arabia, with one adviser on WhatsApp.</p><p class=\"ds-msg\">Hello, <label class=\"ds-blank\"><span class=\"ds-blank__val\">I’m a foreign investor</span><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><select aria-label=\"Who you are\"><option>I’m a foreign investor</option><option>I’m an entrepreneur</option><option>I’m a GCC national</option></select></label> and want to set up a <label class=\"ds-blank ds-blank--type\"><input type=\"text\" placeholder=\"what kind of\" size=\"12\" aria-label=\"What kind of business\"></label> business in Saudi Arabia.</p><div class=\"ds-send\"><button class=\"ds-btn ds-btn--wa ds-btn--lg\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Send this on WhatsApp</button><p>Opens WhatsApp with this message. Nothing is sent until you press send there. We reply in English, Arabic or Urdu.</p></div></section>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink, #1f2147);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1rem;font-weight:550;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-btn svg{flex:none;width:20px;height:20px} .ds-btn:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:999px} .ds-btn:active{transform:translateY(1px)} .ds-btn--lg{padding:15px 28px;font-size:1.0625rem} .ds-btn--sm{padding:8px 16px;font-size:0.9375rem} .ds-btn--sm svg{width:18px;height:18px} @media (max-width:600px){.ds-btn--lg{gap:8px;padding-inline:20px;font-size:1rem}} @media (max-width:374px){.ds-btn--lg{padding-inline:16px;font-size:0.9375rem}} .ds-btn--wa{background:var(--wa, #25d366);border-color:var(--wa, #25d366);color:var(--wa-ink, #10122b)} .ds-btn--wa:hover{background:var(--wa-2, #1fbe5b);border-color:var(--wa-2, #1fbe5b)} .ds-first{--c:var(--sky, #9cc7ff);padding:clamp(40px,6vw,84px) clamp(20px,4vw,48px) clamp(48px,6vw,88px);background:var(--navy, #1f2147);color:var(--on-navy, #ffffff);caret-color:var(--sky, #9cc7ff);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-first ::selection{background:var(--sky, #9cc7ff);color:var(--navy, #1f2147)} .ds-offer{margin:0;max-width:32ch;font-size:clamp(1.375rem,1.1rem + 1.2vw,2.125rem);line-height:1.2;letter-spacing:-0.018em;font-weight:600;color:var(--on-navy-2, #c3c6e2)} .ds-msg{margin:clamp(16px,2.2vw,28px) 0 0;max-width:21.5em;font-size:clamp(1.75rem,0.95rem + 3.4vw,3.5rem);line-height:1.32;font-weight:500;letter-spacing:-0.024em;color:var(--on-navy, #ffffff);text-wrap:pretty} .ds-blank{position:relative;display:inline-block;max-width:100%;color:inherit;cursor:pointer} .ds-blank__val{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:0.075em;text-underline-offset:0.17em;text-decoration-skip-ink:none} .ds-blank:hover .ds-blank__val,.ds-blank:active .ds-blank__val{text-decoration-thickness:0.11em} .ds-blank > svg{display:inline-block;width:0.56em;height:0.56em;margin-inline-start:0.06em;vertical-align:0.02em;color:var(--c)} .ds-blank select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;background:var(--paper, #ffffff);color:var(--ink, #1f2147);font-size:1rem;cursor:pointer;appearance:none} .ds-blank:has(select:focus-visible),.ds-blank:has(input:focus-visible){outline:3px solid var(--c);outline-offset:6px;border-radius:6px} .ds-blank--type input{margin:0;padding:0 0.04em;border:0;border-bottom:0.075em solid var(--c);border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.12;field-sizing:content;min-width:4ch;max-width:100%} .ds-blank--type input::placeholder{color:var(--on-navy-2, #c3c6e2);opacity:1} .ds-blank--type input:placeholder-shown{border-bottom-style:dashed;border-bottom-color:var(--on-navy-3, #8f94c0)} .ds-blank--type input:focus{outline:none} .ds-send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:clamp(24px,3vw,40px)} .ds-send p{margin:0;max-width:48ch;font-size:0.9375rem;line-height:1.5;font-weight:380;color:var(--on-navy-2, #c3c6e2)} .ds-first .ds-btn:focus-visible{outline-color:var(--sky, #9cc7ff)} @media (max-width:560px){.ds-send .ds-btn{width:100%}}"
-    },
-    {
-      "name": "Logo Band",
-      "kind": "custom",
-      "refersTo": "logo-band-cell",
-      "description": "Signature: the authorities' official logos, unaltered, at an even optical height in a 5x2 grid of white cells on the tint, with the independence line.",
-      "html": "<section class=\"ds-band\"><div class=\"ds-band__head\"><h2>The authorities and portals your company will deal with</h2><p>Logos identify the authorities and platforms involved. Dar El Wasl is an independent consultancy, not affiliated with or endorsed by any of them.</p></div><ul class=\"ds-band__grid\"><li><img class=\"ds-logo\" src=\"/logos/misa.svg\" alt=\"Ministry of Investment (MISA)\" width=\"768\" height=\"230\" data-wide=\"\" style=\"--s:0.714\"></li><li><img class=\"ds-logo\" src=\"/logos/zatca.svg\" alt=\"Zakat, Tax and Customs Authority (ZATCA)\" width=\"210\" height=\"50\" data-wide=\"\" style=\"--s:0.670\"></li><li><img class=\"ds-logo\" src=\"/logos/qiwa.png\" alt=\"Qiwa\" width=\"181\" height=\"160\" style=\"--s:0.966\"></li><li><img class=\"ds-logo\" src=\"/logos/muqeem.svg\" alt=\"Muqeem\" width=\"237\" height=\"130\" style=\"--s:0.846\"></li><li><img class=\"ds-logo\" src=\"/logos/spl.svg\" alt=\"SPL, National Address\" width=\"75\" height=\"44\" style=\"--s:0.859\"></li><li><img class=\"ds-logo\" src=\"/logos/balady.svg\" alt=\"Balady\" width=\"389\" height=\"180\" style=\"--s:0.805\"></li><li><img class=\"ds-logo\" src=\"/logos/hrsd.svg\" alt=\"Ministry of Human Resources and Social Development (HRSD)\" width=\"222\" height=\"71\" data-wide=\"\" style=\"--s:0.727\"></li><li><img class=\"ds-logo\" src=\"/logos/absher-business.png\" alt=\"Absher Business\" width=\"222\" height=\"160\" style=\"--s:1.049\"></li><li><img class=\"ds-logo\" src=\"/logos/jawazat.png\" alt=\"General Directorate of Passports (Jawazat)\" width=\"143\" height=\"160\" style=\"--s:1.150\"></li><li><img class=\"ds-logo\" src=\"/logos/saip.svg\" alt=\"Saudi Authority for Intellectual Property (SAIP)\" width=\"157\" height=\"40\" data-wide=\"\" style=\"--s:0.680\"></li></ul></section>",
-      "css": ".ds-band{--logo-h:64px;--logo-w:196px;padding:clamp(32px,4vw,56px) clamp(20px,4vw,48px) clamp(56px,7vw,96px);background:var(--paper-2, #eef0f6);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147)} .ds-band__head{display:grid;gap:4px;margin-bottom:24px} .ds-band__head h2{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.4} .ds-band__head p{margin:0;max-width:72ch;font-size:0.9375rem;line-height:1.5;color:var(--ink-2, #44476d)} .ds-band__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--rule-2, #cfd2e0);border-left:1px solid var(--rule-2, #cfd2e0)} .ds-band__grid li{display:grid;place-items:center;height:120px;padding:16px 24px;background:var(--paper, #ffffff);border-right:1px solid var(--rule-2, #cfd2e0);border-bottom:1px solid var(--rule-2, #cfd2e0)} .ds-logo{display:block;width:auto;height:calc(var(--logo-h, 40px) * var(--s, 1));max-width:100%;object-fit:contain} .ds-logo[data-wide]{width:min(100%, var(--logo-w, 180px));height:auto} @media (max-width:1100px){.ds-band{--logo-h:52px} .ds-band__grid li{height:100px;padding:12px}} @media (max-width:760px){.ds-band{--logo-h:46px} .ds-band__grid{grid-template-columns:repeat(2,minmax(0,1fr))} .ds-band__grid li{height:88px}}"
-    },
-    {
-      "name": "Route Comparison Table",
-      "kind": "custom",
-      "refersTo": "compare-table",
-      "description": "The three routes compared row by row under a navy head row; each column head topped by a 3px rule in its route colour, white ticks in Confirm Blue discs, Ink Mist dashes, zebra rows.",
-      "html": "<div class=\"ds-cmp-wrap\"><table class=\"ds-cmp\"><thead><tr><td class=\"ds-cmp__corner\">Step</td><th scope=\"col\" style=\"--c:#0b6bcb\"><span class=\"ds-cmp__route\">Foreign investor</span><span class=\"ds-cmp__who\">Overseas founders setting up their first Saudi company</span></th><th scope=\"col\" style=\"--c:#d45f0c\"><span class=\"ds-cmp__route\">Entrepreneur</span><span class=\"ds-cmp__who\">Founders and startups using an entrepreneur option</span></th><th scope=\"col\" style=\"--c:#00875a\"><span class=\"ds-cmp__route\">GCC national</span><span class=\"ds-cmp__who\">GCC nationals formalising a Saudi entity</span></th></tr></thead><tbody><tr><th scope=\"row\"><span class=\"ds-cmp__step\">First call</span><span class=\"ds-cmp__sum\">A 15 to 30 minute consultation</span></th><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td></tr><tr><th scope=\"row\"><span class=\"ds-cmp__step\">Investment registration</span><span class=\"ds-cmp__sum\">With the Ministry of Investment (MISA)</span></th><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td class=\"ds-cmp__no\">–</td><td class=\"ds-cmp__no\">–</td></tr><tr><th scope=\"row\"><span class=\"ds-cmp__step\">Commercial registration</span><span class=\"ds-cmp__sum\">Formation, licensing and your CR</span></th><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td><td><svg class=\"ds-tick\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></td></tr></tbody><tfoot><tr><td></td><td><a href=\"#\">Full route</a></td><td><a href=\"#\">Full route</a></td><td><a href=\"#\">Full route</a></td></tr></tfoot></table></div>",
-      "css": ".ds-cmp-wrap{background:var(--paper, #ffffff);border:1px solid var(--rule-2, #cfd2e0);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147)} .ds-cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums} .ds-cmp__corner{width:38%;padding:24px;vertical-align:bottom;font-size:0.875rem;background:var(--navy, #1f2147);color:var(--on-navy-2, #c3c6e2);border-top:3px solid var(--navy, #1f2147)} .ds-cmp thead th{padding:24px 16px;vertical-align:top;text-align:center;font-weight:400;background:var(--navy, #1f2147);color:var(--on-navy, #ffffff);border-top:3px solid var(--c);border-left:1px solid rgb(255 255 255 / 0.16)} .ds-cmp__route{display:block;font-size:1.125rem;font-weight:600;line-height:1.3;letter-spacing:-0.01em} .ds-cmp__who{display:block;max-width:24ch;margin:6px auto 0;font-size:0.875rem;line-height:1.45;color:var(--on-navy-2, #c3c6e2)} .ds-cmp tbody th{padding:16px 24px;text-align:start;font-weight:400;border-top:1px solid var(--rule, #e3e4ee)} .ds-cmp__step{display:block;font-size:1.0625rem;font-weight:550;line-height:1.35} .ds-cmp__sum{display:block;margin-top:2px;font-size:0.875rem;line-height:1.45;color:var(--ink-3, #62658a)} .ds-cmp tbody td{padding:12px;text-align:center;vertical-align:middle;border-top:1px solid var(--rule, #e3e4ee);border-left:1px solid var(--rule, #e3e4ee)} .ds-cmp tbody tr:nth-child(even){background:#f7f8fb} .ds-tick{display:inline-block;width:28px;height:28px;padding:5px;border-radius:50%;vertical-align:middle;background:var(--blue, #0b6bcb);color:#ffffff;box-sizing:border-box} .ds-cmp__no{color:var(--ink-3, #62658a)} .ds-cmp tfoot td{padding:16px;text-align:center;font-size:0.9375rem;font-weight:500;border-top:1px solid var(--rule-2, #cfd2e0)} .ds-cmp tfoot td + td{border-left:1px solid var(--rule, #e3e4ee)} .ds-cmp a{color:var(--blue, #0b6bcb);text-decoration-thickness:1px;text-underline-offset:0.22em} .ds-cmp a:hover{text-decoration-thickness:2px} .ds-cmp a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-cmp a:active{color:var(--ink, #1f2147)} @media (max-width:700px){.ds-cmp__route{font-size:0.75rem;hyphens:auto} .ds-cmp__who,.ds-cmp__sum{display:none} .ds-cmp__step{font-size:0.875rem} .ds-tick{width:24px;height:24px;padding:4px} .ds-cmp tfoot td{padding:12px 4px;font-size:0.8125rem}}"
-    },
-    {
-      "name": "Numbered Steps",
-      "kind": "custom",
-      "refersTo": "step-row",
-      "description": "A ruled ordered list with a white numeral in a square Confirm Blue block in the margin; a step that goes to an authority carries equal ruled logo cells under its text.",
-      "html": "<ol class=\"ds-steps\"><li><div><h3>First call</h3><p>A 15 to 30 minute consultation. We confirm your activities, your ownership and the route that fits.</p></div></li><li><div><h3>Investment registration</h3><p>Your investment registration with the Ministry of Investment.</p><ul class=\"ds-cells\"><li><img class=\"ds-logo\" src=\"/logos/misa.svg\" alt=\"Ministry of Investment (MISA)\" width=\"768\" height=\"230\" data-wide=\"\" style=\"--s:0.714\"></li></ul></div></li><li><div><h3>Activation</h3><p>National Address, ZATCA and the government portals set up in order.</p><ul class=\"ds-cells\"><li><img class=\"ds-logo\" src=\"/logos/spl.svg\" alt=\"SPL, National Address\" width=\"75\" height=\"44\" style=\"--s:0.859\"></li><li><img class=\"ds-logo\" src=\"/logos/zatca.svg\" alt=\"Zakat, Tax and Customs Authority (ZATCA)\" width=\"210\" height=\"50\" data-wide=\"\" style=\"--s:0.670\"></li><li><img class=\"ds-logo\" src=\"/logos/qiwa.png\" alt=\"Qiwa\" width=\"181\" height=\"160\" style=\"--s:0.966\"></li><li><img class=\"ds-logo\" src=\"/logos/muqeem.svg\" alt=\"Muqeem\" width=\"237\" height=\"130\" style=\"--s:0.846\"></li></ul></div></li></ol><p class=\"ds-note\">Logos identify the authorities and platforms involved. Dar El Wasl is an independent consultancy, not affiliated with or endorsed by any of them.</p>",
-      "css": ".ds-steps{--logo-h:40px;counter-reset:step;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule-2, #cfd2e0);font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147);font-size:1.125rem;line-height:1.6;font-weight:380} .ds-steps > li{--num:2.5rem;counter-increment:step;display:grid;grid-template-columns:var(--num) minmax(0,1fr);gap:8px 24px;align-items:start;padding-block:24px;border-bottom:1px solid var(--rule-2, #cfd2e0)} .ds-steps > li::before{content:counter(step);display:grid;place-items:center;width:var(--num);height:var(--num);background:var(--blue, #0b6bcb);color:#ffffff;font-size:1.0625rem;font-weight:650;line-height:1;font-variant-numeric:tabular-nums} .ds-steps h3{margin:0;font-size:1.1875rem;font-weight:650;line-height:1.35;letter-spacing:-0.01em} .ds-steps p{margin:4px 0 0;color:var(--ink-2, #44476d)} .ds-cells{--logo-h:36px;--logo-w:140px;display:grid;grid-template-columns:repeat(4,minmax(0,160px));margin:16px 0 0;padding:1px 0 0 1px;list-style:none} .ds-cells li{display:grid;place-items:center;height:64px;margin:-1px 0 0 -1px;padding:8px 12px;border:1px solid var(--rule, #e3e4ee);background:var(--paper, #ffffff)} .ds-logo{display:block;width:auto;height:calc(var(--logo-h, 40px) * var(--s, 1));max-width:100%;object-fit:contain} .ds-logo[data-wide]{width:min(100%, var(--logo-w, 180px));height:auto} .ds-note{margin:16px 0 0;max-width:72ch;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:0.8125rem;line-height:1.5;color:var(--ink-3, #62658a)} @media (max-width:700px){.ds-steps > li{--num:2.125rem;gap:8px 16px}} @media (max-width:640px){.ds-cells{--logo-h:32px;grid-template-columns:repeat(2,minmax(0,1fr))}}"
-    },
-    {
-      "name": "Example Reply",
-      "kind": "card",
-      "refersTo": "letter-header",
-      "description": "The example first reply: a square navy header with the light mark and the firm's name, the message on the cool tint below, captioned as an example.",
-      "html": "<figure class=\"ds-reply\"><div class=\"ds-letter\"><p class=\"ds-letter__from\"><svg aria-hidden=\"true\" width=\"28\" height=\"25\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"34 108 215 192\"><path fill=\"#FFFFFF\" d=\"M134.9,250.91c-3.5,3.79-7.08,7.28-10.67,10.96c-0.66,0.67-1.19,0.67-1.83,0.02 c-9.67-9.76-19.58-19.29-28.95-29.35c-2.97-3.83-14.16-11.98-12.53-16.62c2.62-6.84,9.16-11.23,13.93-16.53 c3.18-3.22,6.37-6.43,9.57-9.63c6.18-6.13,12.3-12.33,18.45-18.49c7.14-7.42,18.55-10.55,28.16-6.46 c8.6,3.58,14.38,11.47,21.01,17.68c3.52,3.46,7.03,6.94,10.51,10.43c3.59,3.59,7.22,7.13,10.69,10.83c1.72,1.84,3.24,3.89,4.05,6.37 c0.78,2.44,1.55,4.83,1.34,7.38c0.12,1.01-0.28,1.86-0.62,2.78c-0.49,3.38-2.27,6.05-4.62,8.4c-13.8,13.91-27.84,27.58-41.44,41.68 c-3.16,3.25-6.24,6.58-9.41,9.82c-4.53,4.43-8.66,9.5-14.32,12.54c-6.29,3.48-14.09,3.86-20.92,1.87 c-6.13-2.06-10.91-6.56-15.24-11.18c-12.15-12.13-24.22-24.35-36.39-36.47c-10.49-10.33-18.12-16.58-17.32-32.62 c1.28-13.49,10.31-19.85,19-28.98c9-9.12,18.16-18.09,27-27.36c9.05-9.18,18.32-18.13,27.21-27.47c5.24-5.2,9.88-11.23,16.47-14.81 c8.57-4.57,19.47-4.78,27.9,0.22c7.37,4.52,12.65,11.59,18.92,17.44c11.72,11.79,23.49,23.53,35.24,35.29 c6.65,6.74,13.35,13.43,20.05,20.11c6.86,6.55,14.16,14.12,14.77,24.09c1.14,3.12,0.12,6.22-0.13,9.36 c-1.05,7.28-5.25,13.76-10.61,18.67c-12.97,13.12-26.12,26.06-39.09,39.18c-4.57,4.47-8.81,9.45-14.44,12.63 c-2.97,1.26-5.99,2.97-9.3,2.99c-2.34,0.73-4.75,0.91-7.11,0.45c-4.38-0.68-8.78-2.23-12.25-5.08c-0.81-1.08-4.73-2.82-2.85-4.28 c3.3-3.31,6.6-6.62,9.9-9.93c0.72-0.71,1.07-0.77,1.77-0.21c6.66,5.27,13.8,1.73,18.66-4.05c12.24-12.05,24.17-24.41,35.88-36.96 c3.43-3.47,6.85-6.94,10.09-10.58c2.09-2.19,3.14-5.27,2.85-8.26c0.73-7.94-7.53-12.42-12.07-17.76 c-22.32-22.21-44.43-44.63-66.74-66.86c-1.79-1.66-4.35-2.36-6.72-2.21c-2.28-0.04-4.6-0.18-6.64,0.96c-3.66,1.97-6.2,5.5-9.22,8.29 c-8.12,8.24-16.23,16.49-24.34,24.75c-14.2,13.95-28.03,28.25-42.18,42.25c-4.82,3.95-6.95,10.99-4.01,16.72 c1.07,2.24,2.86,3.83,4.52,5.54c3.23,3.33,6.44,6.66,9.69,9.96c7.39,7.46,14.78,14.93,22.12,22.45c4.97,5.01,9.96,9.99,14.92,15.01 c3.79,3.89,11.13,4.76,15.23,0.93c16.01-15.94,31.69-32.21,47.59-48.25c3.19-3.62,7.58-6.52,9.94-10.73 c0.31-1.73,0.11-3.29-1.26-4.63c-3.65-3.59-7.25-7.24-10.83-10.9c-4.39-4.54-8.68-9.17-13.17-13.61 c-4.52-4.53-10.34-12.33-17.44-8.01c-5.28,3.54-9.2,8.71-13.79,13.05c-6.13,6-12.24,12.02-18.11,18.28 c-1.14,1.19-2.3,2.37-3.44,3.56c-0.84,0.87-0.86,1.33-0.03,2.18c3.6,3.72,7.19,7.45,10.82,11.14 C120.3,236.34,127.84,243.37,134.9,250.91z\"/></svg>Dar El Wasl</p><div class=\"ds-letter__body\"><p>Hello, and thank you for your message.</p><p>A foreign-owned business takes the foreign investor route: investment registration with MISA first, then your commercial registration. Some activities have extra conditions, so we check yours on the first call.</p><p>To prepare your checklist, please send:</p><ul><li>Your activities, in one to three lines</li><li>Ownership: individual, company or shareholders</li><li>Nationality and residency of the owners</li><li>The documents you already have</li></ul><p>When suits you for a 15 to 30 minute call?</p></div></div><figcaption>An example of a first reply. Yours depends on your activity and ownership.</figcaption></figure>",
-      "css": ".ds-reply{margin:0;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);color:var(--ink, #1f2147)} .ds-letter{font-size:1.0625rem;line-height:1.6;font-weight:380} .ds-letter__from{display:flex;align-items:center;gap:12px;margin:0;padding:16px clamp(24px,3vw,40px);background:var(--navy, #1f2147);color:var(--on-navy, #ffffff);font-weight:600} .ds-letter__from svg{flex:none;width:28px;height:auto} .ds-letter__body{padding:clamp(24px,3vw,40px);background:var(--paper-2, #eef0f6)} .ds-letter__body > *{margin:0} .ds-letter__body > * + *{margin-top:12px} .ds-letter__body ul{padding:0;list-style:none} .ds-letter__body li{position:relative;padding:2px 0 2px 22px} .ds-letter__body li::before{content:\"\";position:absolute;left:4px;top:0.7em;width:6px;height:6px;border-radius:50%;background:var(--ink, #1f2147)} .ds-reply figcaption{margin-top:12px;font-size:0.9375rem;line-height:1.5;color:var(--ink-3, #62658a)}"
-    },
-    {
-      "name": "Guide Article",
-      "kind": "custom",
-      "refersTo": "guide-article",
-      "description": "A guide's reading blocks at the 46rem measure: the In short tint box, a pillar stage heading with the blue step square, a reference table under a navy head row that stacks into labelled ruled rows at 600px, and a titled note box.",
-      "html": "<article class=\"ds-guide\"><div class=\"ds-inshort\"><h2>In short</h2><ul class=\"ds-bullets\"><li>The Investment Law, in force since early 2025, replaced MISA licensing with investment registration.</li><li>Since the November 2026 Investor Guide, MISA's beneficial-owner procedure applies to every applicant.</li></ul></div><section><h2 class=\"ds-stage\"><span class=\"ds-num\">1</span>Find your route</h2><p>Who registers where depends on who owns the company. <a href=\"#\">Compare the routes</a>.</p><div class=\"ds-gtable-wrap\" role=\"region\" aria-label=\"Where each kind of investor registers\" tabindex=\"0\"><table class=\"ds-gtable\"><caption>Where each kind of investor registers</caption><thead><tr><th scope=\"col\">Investor</th><th scope=\"col\">Registers with</th><th scope=\"col\">Note</th></tr></thead><tbody><tr><th scope=\"row\">A foreign company</th><td data-label=\"Registers with\">MISA</td><td data-label=\"Note\">The usual route for a Saudi subsidiary or a branch</td></tr><tr><th scope=\"row\">A holder of Saudi Premium Residency</th><td data-label=\"Registers with\">MISA</td><td data-label=\"Note\">Exempt from the company documents a foreign company files</td></tr><tr><th scope=\"row\">A founder backed by an approved support body</th><td data-label=\"Registers with\">MISA, as an entrepreneurial establishment</td><td data-label=\"Note\">Needs a support letter</td></tr></tbody></table></div><div class=\"ds-gnote\" role=\"note\"><p class=\"ds-gnote__title\">If you already hold a licence</p><p>MISA says existing investors need take no extra steps for the change. New requirements reach you at your next annual update, beneficial-owner disclosure for example.</p></div></section></article>",
-      "css": ".ds-guide{max-width:46rem;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);font-size:1.125rem;font-weight:380;line-height:1.65;color:var(--ink, #1f2147);background:var(--paper, #ffffff)} .ds-guide > * + *{margin-top:48px} .ds-guide h2,.ds-guide p,.ds-guide ul{margin:0} .ds-guide section > * + *{margin-top:16px} .ds-guide section > h2 + *{margin-top:24px} .ds-inshort{padding:clamp(20px, 3vw, 32px);background:var(--paper-2, #eef0f6)} .ds-inshort h2{font-size:1.125rem;font-weight:680;line-height:1.2;letter-spacing:0} .ds-bullets{margin-top:12px !important;padding:0;list-style:none} .ds-bullets li{position:relative;padding:5px 0 5px 22px} .ds-bullets li::before{content:\"\";position:absolute;left:2px;top:0.85em;width:6px;height:6px;border-radius:50%;background:currentColor} .ds-stage{display:grid;grid-template-columns:2.125rem minmax(0,1fr);column-gap:16px;align-items:start;font-size:clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);font-weight:680;line-height:1.2;letter-spacing:-0.018em} .ds-num{display:grid;place-items:center;height:2.125rem;margin-top:0.08em;background:var(--blue, #0b6bcb);color:#ffffff;font-size:1.0625rem;font-weight:650;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums} .ds-guide a{color:var(--blue, #0b6bcb);text-decoration-thickness:1px;text-underline-offset:0.22em} .ds-guide a:hover{text-decoration-thickness:2px} .ds-guide a:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:3px;border-radius:4px} .ds-guide a:active{color:var(--ink, #1f2147)} .ds-gtable-wrap{overflow-x:auto;border:1px solid var(--rule-2, #cfd2e0)} .ds-gtable-wrap:focus-visible{outline:3px solid var(--blue, #0b6bcb);outline-offset:2px} .ds-gtable{width:100%;min-width:34rem;border-collapse:collapse;font-size:0.9375rem;line-height:1.5;font-variant-numeric:tabular-nums} .ds-gtable caption{padding:12px 16px;text-align:start;font-size:0.875rem;color:var(--ink-2, #44476d)} .ds-gtable thead th{padding:12px 16px;text-align:start;vertical-align:bottom;font-weight:600;background:var(--navy, #1f2147);color:var(--on-navy, #ffffff)} .ds-gtable tbody th,.ds-gtable td{padding:12px 16px;text-align:start;vertical-align:top;border-top:1px solid var(--rule, #e3e4ee)} .ds-gtable tbody th{font-weight:550} .ds-gtable td{color:var(--ink-2, #44476d)} .ds-gnote{padding:24px clamp(20px, 3vw, 28px);background:var(--paper-2, #eef0f6);border:1px solid var(--rule-2, #cfd2e0)} .ds-gnote__title{font-weight:600} .ds-gnote p + p{margin-top:8px} @media (max-width:600px){.ds-gtable-wrap{overflow:visible;border:0} .ds-gtable{min-width:0} .ds-gtable caption{padding:0 0 12px} .ds-gtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .ds-gtable tbody,.ds-gtable tr,.ds-gtable tbody th,.ds-gtable td{display:block} .ds-gtable tr{border-top:3px solid var(--navy, #1f2147);border-bottom:1px solid var(--rule-2, #cfd2e0)} .ds-gtable tr + tr{margin-top:16px} .ds-gtable tbody th{padding:12px 0 8px;border:0;font-weight:600} .ds-gtable td{padding:8px 0 12px;border-top:1px solid var(--rule, #e3e4ee)} .ds-gtable td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:0.8125rem;font-weight:600;color:var(--ink-3, #62658a)}}"
-    },
-    {
-      "name": "Close Band",
-      "kind": "custom",
-      "refersTo": "close",
-      "description": "The navy close: the ask and the green send beside the firm's contact details as a ruled list; the same navy as the page tops.",
-      "html": "<section class=\"ds-close\"><div class=\"ds-close__body\"><h2>Tell us what you want to open.</h2><p>One adviser reads your message and writes back with your route and a checklist of what we need from you, in English, Arabic or Urdu.</p><a class=\"ds-close__btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" width=\"20\" height=\"20\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M9.2 8.1c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.5-2.6-.6-4.6-2.6-5.2-5.1-.1-.7.1-1.3.5-1.7Z\" fill=\"currentColor\"/></svg>Message us on WhatsApp</a></div><dl class=\"ds-close__contact\"><div><dt><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/></svg>WhatsApp and phone</dt><dd><a href=\"#\">+966 57 937 3003</a></dd></div><div><dt><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"m3.5 6.5 8.5 6.5 8.5-6.5\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Email</dt><dd><a href=\"#\">admin@darelwasl.com</a></dd></div><div><dt><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/></svg>Office</dt><dd>Riyadh, Saudi Arabia</dd></div></dl></section>",
-      "css": ".ds-close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px clamp(40px,6vw,96px);align-items:end;padding:clamp(72px,9vw,128px) 32px;background:var(--navy, #1f2147);color:#ffffff;font-family:var(--font, \"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif)} .ds-close__body{display:grid;gap:24px;justify-items:start} .ds-close h2{margin:0;max-width:18ch;font-size:clamp(2.125rem,1.3rem + 3vw,3.75rem);line-height:1.05;letter-spacing:-0.03em;font-weight:680} .ds-close__body > p{margin:0;max-width:52ch;font-size:clamp(1.0625rem,1rem + 0.3vw,1.25rem);line-height:1.6;font-weight:380;color:var(--on-navy-2, #c3c6e2)} .ds-close__btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;border:1.5px solid var(--wa, #25d366);background:var(--wa, #25d366);color:var(--wa-ink, #10122b);font-size:1.0625rem;font-weight:550;line-height:1.2;text-decoration:none;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-close__btn svg{width:20px;height:20px;flex:none} .ds-close__btn:hover{background:var(--wa-2, #1fbe5b);border-color:var(--wa-2, #1fbe5b)} .ds-close__btn:focus-visible{outline:3px solid var(--sky, #9cc7ff);outline-offset:3px;border-radius:999px} .ds-close__btn:active{transform:translateY(1px)} .ds-close__contact{margin:0;border-top:1px solid rgb(255 255 255 / 0.18)} .ds-close__contact > div{padding-block:16px;border-bottom:1px solid rgb(255 255 255 / 0.18)} .ds-close__contact dt{display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--on-navy-2, #c3c6e2)} .ds-close__contact dt svg{width:16px;height:16px} .ds-close__contact dd{margin:4px 0 0;font-size:1.125rem;font-weight:500} .ds-close__contact a{color:#ffffff;text-decoration:none} .ds-close__contact a:hover{text-decoration:underline} .ds-close__contact a:focus-visible{outline:3px solid var(--sky, #9cc7ff);outline-offset:3px;border-radius:4px} @media (max-width:860px){.ds-close{grid-template-columns:1fr}}"
-    }
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Home H1"
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Section headings"
+   },
+   "message": {
+    "displayName": "Message",
+    "purpose": "The sentence form"
+   }
+  },
+  "shadows": [
+   {
+    "name": "lay",
+    "value": "0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34)",
+    "purpose": "Paper lying on a surface"
+   },
+   {
+    "name": "message card",
+    "value": "0 40px 80px -32px rgb(2 7 32 / 0.8)",
+    "purpose": "The card on the hero picture"
+   },
+   {
+    "name": "menu",
+    "value": "0 32px 80px -24px rgb(5 15 60 / 0.6)",
+    "purpose": "The services menu"
+   },
+   {
+    "name": "bubble",
+    "value": "0 1px 2px rgb(5 15 60 / 0.1)",
+    "purpose": "Chat bubbles"
+   }
   ],
-  "narrative": {
-    "northStar": "The Brief on Letterhead",
-    "overview": "The site presents itself the way an established corporate-services firm presents its work to a client: on its own letterhead, in writing, with nothing drawn for effect. The logo's navy is the letterhead. It fills the top of every page, and on the home page it holds the visitor's own first WhatsApp message, set in white as a sentence they complete in place. Below the letterhead the brief continues on white paper and a cool tint, band by band: the official logos of the ministries and platforms the company will meet, the three setup routes compared in a table under a navy head row, the process as numbered steps, activation as a checklist, PRO/GRO support on a second navy band, and a navy close that gives the firm's contact details. The guides carry the brief at length as briefing notes: the question and its answer on the navy field, then a ruled article on white paper, its tables under the same navy head row and its sources at the end. Only the footer drops to night.\n\nColour carries the hierarchy, and each colour has one job. The owner's verdict on the white-paper round was \"Nothing stands out. Everything is too white dont you think?\", so navy now owns the fields, blue marks progress and confirmation (white numerals in blue squares, white ticks in blue discs, body links), sky stands in for blue wherever the ground is navy, and WhatsApp green with night type marks every button that sends a message. The three route colours survive only as the rule heading each route's column. One typeface, Readex Pro, speaks in sentence case. Photographs of Riyadh hang flat and square-cornered with a caption line, and a page-top photo hangs from the navy field into the band below it. Structure otherwise comes from flat fields, 1px rules and generous section rhythm, never from cards, shadows or gradients.\n\nConfirmed rejections: drawn transit diagrams of any kind (route lines, stops, rings, circle lines, spurs), which the owner called \"baby style\"; a page that is all white paper held together by hairlines; anything that reads as AI-generated or templated; and the cheap version of the category: stock icon-card grids, stat counters and hero metrics.",
-    "keyCharacteristics": [
-      "The logo's navy (#1f2147) as a field: every page top, the PRO/GRO band, the comparison table's head row, a guide table's head row, the example reply's header and the close. Night (#10122b) on the footer only.",
-      "White paper (#ffffff) and a cool tint (#eef0f6) alternating between the navy fields, with 1px rules inside them.",
-      "Blue (#0b6bcb) for progress and confirmation only: step-number squares, tick discs, body links. Sky (#9cc7ff) does blue's job on navy: blanks, focus, caret.",
-      "WhatsApp green (#25d366) with night type (#10122b) on every send button and nowhere else; route colours only as the 3px rule heading each column.",
-      "Official authority logos, unaltered, on white cells at an even optical size, always with the independence line.",
-      "Readex Pro alone, sentence case, hierarchy by size, weight and ground.",
-      "Capsule buttons and round tick discs; everything else square. Flat; one shadow, under menus that open over the page."
-    ],
-    "rules": [
-      {
-        "name": "The Navy Field Rule",
-        "body": "The logo's navy is a field that owns a whole band from edge to edge: every page top, the PRO/GRO band and the close; inside components it heads the comparison table, a guide's reference tables and the example reply. Night is kept for the footer alone, one step darker than the close above it. Between fields, paper and the cool tint alternate so two neighbouring bands never share a ground, except the band a page-top photo hangs into. A field is never a gradient, never a wash over a photo, never a card on paper.",
-        "section": "colors"
-      },
-      {
-        "name": "The One Job Rule",
-        "body": "Each colour does one thing. Blue confirms: step-number squares, tick discs, body links, focus on paper. Sky does blue's job on navy. Green sends. A route colour heads its own column as a 3px rule. None of them sets a heading, fills a section or draws a line, and nothing else on the page is coloured.",
-        "section": "colors"
-      },
-      {
-        "name": "The Green Means Send Rule",
-        "body": "Every button that opens WhatsApp, and only those, is WhatsApp green with night type. Plain-text WhatsApp links (the footer's address block, the contact page's prompt link) stay text in their ground's link colour.",
-        "section": "colors"
-      },
-      {
-        "name": "The One Voice Rule",
-        "body": "One family, sentence case everywhere. Hierarchy comes from size, weight and ground alone: no all-caps, no positive tracking, no eyebrow or kicker above a heading, no second typeface.",
-        "section": "typography"
-      },
-      {
-        "name": "The Fine Print Floor Rule",
-        "body": "Nothing reads below 0.8125rem, except the comparison table's route names on phones at 0.75rem and weight 600.",
-        "section": "typography"
-      },
-      {
-        "name": "The Straddle Rule",
-        "body": "A page-top photo hangs from the navy field into the band below it. A navy strip `--straddle` tall (clamp(96px, 13vw, 232px)) sits behind the photo's top edge and the rest of its block takes the ground of the band that follows (`--below`: tint on the home page, paper on the about page). Measured, the strip covers about a third of the photo at both ends: 187 of 549px at 1440, 96 of 263px at 390. The photo always sits below the page top's text, never behind it.",
-        "section": "layout"
-      },
-      {
-        "name": "The One Lift Rule",
-        "body": "If it does not float over the page, it has no shadow. No glass, no backdrop blur, no gradients anywhere.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Square Paper Rule",
-        "body": "Corners are square, on paper, on tint and on navy, logos and step numbers included. The only rounding is the capsule on controls, the disc behind a tick, the 6px bullet dot, the corners of a focus ring and the skip link's 10px corner.",
-        "section": "shapes"
-      },
-      {
-        "name": "The Poster Rule",
-        "body": "A photo hangs flat and square-cornered at 21:9 (4:3 under 700px), with a caption line beneath naming the place and the photographer, closed by a Hairline Strong rule. Nothing is ever set on a photo.",
-        "section": "shapes"
-      }
-    ],
-    "dos": [
-      "**Do** open every page on the logo's navy (#1f2147): white headings, Navy Mist (#c3c6e2) paragraphs, Sky (#9cc7ff) blanks, focus and caret.",
-      "**Do** alternate paper (#ffffff) and the cool tint (#eef0f6) between navy fields, so two neighbouring bands never share a ground; when an optional band drops out, swap the next band's ground, as the FAQ does when reviews are absent.",
-      "**Do** keep night (#10122b) for the footer alone.",
-      "**Do** mark progress and confirmation in Confirm Blue (#0b6bcb): white numerals in square blocks (2.5rem; 2.125rem compact and on phones), white ticks in discs (28px in the table, 24px in checklists and on phones), body links.",
-      "**Do** make every button that opens WhatsApp WhatsApp Green (#25d366, hover #1fbe5b) with night type (#10122b).",
-      "**Do** hang a page-top photo from the navy field into the band below it (`--straddle`, clamp(96px, 13vw, 232px)), captioned, under the page top's text.",
-      "**Do** show each authority by its official logo, unaltered, sized by optical height (`--logo-h` × the logo's `--s`, 0.66 to 1.15) or, for lockups wider than 2.8:1, by width (`--logo-w`).",
-      "**Do** carry the independence line wherever a logo appears (Fine print, 0.8125rem, beneath lists and tiles), and credit every logo file with its source on the About page.",
-      "**Do** set logos on white: white cells ruled in Hairline Strong (#cfd2e0) on the tinted logo band, ruled Hairline (#e3e4ee) cells on paper, square white tiles on navy or tint.",
-      "**Do** show process as a comparison table under a navy head row, numbered ruled steps or a ruled checklist, separated by 1px rules (#e3e4ee, #cfd2e0).",
-      "**Do** set a guide's comparisons as a reference table: navy head row, rows ruled in Hairline (#e3e4ee), the first column as the row label, and at 600px and below a stack of ruled rows, each under a 3px navy rule with every cell labelled by its column name.",
-      "**Do** set a guide's article at a 46rem measure beside a sticky 20rem aside (contents, then the ask), with the contents in a closed disclosure above the article under 1100px; put a summary or a caution in a full Cool Tint (#eef0f6) box with its own title.",
-      "**Do** give each route its colour (#0b6bcb, #d45f0c, #00875a) only as the 3px rule over its column on the navy head row.",
-      "**Do** make every button a capsule (999px) with a 1.5px border.",
-      "**Do** use logical properties (inline and block) so the RTL version mirrors without new rules.",
-      "**Do** give every motion a final state: under reduced motion, durations drop to 0.01ms."
-    ],
-    "donts": [
-      "**Don't** return to an all-white page held together by hairlines; the owner's words were \"Nothing stands out. Everything is too white dont you think?\"",
-      "**Don't** draw transit diagrams: no route lines, stops, rings, circle lines, spurs or interchanges, in any colour.",
-      "**Don't** use green for anything but a WhatsApp button: no green ticks, text, links, fills or highlights, and no send in navy or blue.",
-      "**Don't** use Confirm Blue for headings, section fills or decoration, or put it on navy (2.91:1); use Sky there.",
-      "**Don't** set a route colour as text, a fill or a line.",
-      "**Don't** recolour, crop, outline, animate or set a logo on a coloured ground, show one without the independence line, or call an authority a partner.",
-      "**Don't** add eyebrows, kickers, all-caps labels, positive tracking or a second typeface.",
-      "**Don't** build icon-card grids, stat counters or hero metrics. Icons are only the small inline line icons beside a label (chat, phone, mail, pin, tick, chevron, menu), never emoji or font glyphs.",
-      "**Don't** use gradients, glass or backdrop blur, or put a shadow on anything that does not float over the page.",
-      "**Don't** run a coloured stripe down the side of a box, card, quote or callout; rules run across, as hairlines, the 3px route rule or the 3px navy rule over a stacked table row.",
-      "**Don't** set text on a photo, round its corners or wash it with navy; a page-top photo hangs below the text, never behind it.",
-      "**Don't** put a price, a duration or a speed claim in any component; the \"15 to 30 minute consultation\" is the only stated length."
-    ]
+  "motion": [
+   {
+    "name": "arrive",
+    "value": "animation-timeline: view(); entry 0% to 90px; translateY(24px) scale(0.94)",
+    "purpose": "Messages arrive on scroll"
+   },
+   {
+    "name": "tick",
+    "value": "animation-timeline: view(); cover 14% to 26%",
+    "purpose": "Boxes tick on scroll"
+   },
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "purpose": "Menus, disclosures, arrows"
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "menu",
+    "value": "1100px"
+   },
+   {
+    "name": "split",
+    "value": "1000px"
+   },
+   {
+    "name": "conversation",
+    "value": "900px"
+   },
+   {
+    "name": "hero",
+    "value": "820px"
+   },
+   {
+    "name": "message",
+    "value": "600px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Send Button",
+   "kind": "button",
+   "refersTo": "button-send",
+   "description": "Green pill; every control that opens WhatsApp, and nothing else.",
+   "html": "<button class=\"btn btn--wa btn--lg\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>Send this on WhatsApp</button>",
+   "css": ":root{--ink:#171a42;--ink-2:#454b78;--ink-3:#5b618b;--rule:#dde2f0;--rule-2:#b9c3de;--paper:#ffffff;--sky:#dbe7fa;--sky-2:#eef4fd;--stone:#f1e6d2;--night:#00123c;--night-2:#12255c;--night-3:#2b3a7c;--on-night:#ffffff;--on-night-2:#c0cbee;--blue:#1351bd;--blue-2:#0d3f98;--day:#a9c8f8;--wa:#25d366;--wa-2:#1fbe5b;--wa-ink:#071238;--chat:#d5f7df;--link:var(--on-night);--focus:var(--day);--lay:0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34);--font:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--t-display:clamp(2.625rem, 1.35rem + 4.6vw, 5.25rem);--t-h1:clamp(2.375rem, 1.35rem + 3.6vw, 4.25rem);--t-h2:clamp(2rem, 1.3rem + 2.7vw, 3.625rem);--t-h3:clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);--t-lede:clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;--gutter:clamp(20px, 4.4vw, 64px);--max:1280px;--head:64px;--r-pane:clamp(16px, 2vw, 28px);--r-1:6px;--r-2:8px;--r-3:14px;--r-4:20px;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--logo-h:54px;--logo-w:190px} .btn{display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding: 10px 22px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: 1rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.15s, border-color 0.15s;} .btn svg{inline-size: 22px; block-size: 22px;} .btn--wa{background: var(--wa); color: var(--wa-ink);} .btn--wa:hover{background: var(--wa-2);} .btn--lg{min-block-size: 58px; padding: 14px 28px; font-size: 1.0625rem;}"
+  },
+  {
+   "name": "Message Blank",
+   "kind": "input",
+   "refersTo": "message-blank",
+   "description": "A word of the first message the visitor chooses.",
+   "html": "<span class=\"blank\">I’m a foreign investor</span>",
+   "css": ":root{--ink:#171a42;--ink-2:#454b78;--ink-3:#5b618b;--rule:#dde2f0;--rule-2:#b9c3de;--paper:#ffffff;--sky:#dbe7fa;--sky-2:#eef4fd;--stone:#f1e6d2;--night:#00123c;--night-2:#12255c;--night-3:#2b3a7c;--on-night:#ffffff;--on-night-2:#c0cbee;--blue:#1351bd;--blue-2:#0d3f98;--day:#a9c8f8;--wa:#25d366;--wa-2:#1fbe5b;--wa-ink:#071238;--chat:#d5f7df;--link:var(--on-night);--focus:var(--day);--lay:0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34);--font:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--t-display:clamp(2.625rem, 1.35rem + 4.6vw, 5.25rem);--t-h1:clamp(2.375rem, 1.35rem + 3.6vw, 4.25rem);--t-h2:clamp(2rem, 1.3rem + 2.7vw, 3.625rem);--t-h3:clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);--t-lede:clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;--gutter:clamp(20px, 4.4vw, 64px);--max:1280px;--head:64px;--r-pane:clamp(16px, 2vw, 28px);--r-1:6px;--r-2:8px;--r-3:14px;--r-4:20px;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--logo-h:54px;--logo-w:190px} .blank{position: relative; display: inline-flex; align-items: center; gap: 0.25em; max-inline-size: 100%; padding: 0.02em 0.42em 0.06em; border-radius: var(--r-2); background: var(--sky); color: var(--blue-2); font-weight: 450; line-height: 1.36; cursor: pointer; transition: background-color 0.15s;} .blank:hover{background: color-mix(in srgb, var(--sky) 88%, var(--blue));}"
+  },
+  {
+   "name": "Tick Box",
+   "kind": "custom",
+   "refersTo": "tick-box",
+   "description": "A done step on a sheet.",
+   "html": "<span class=\"box\"><svg class=\"icon-check\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 12.5 4 4 8-9\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>",
+   "css": ":root{--ink:#171a42;--ink-2:#454b78;--ink-3:#5b618b;--rule:#dde2f0;--rule-2:#b9c3de;--paper:#ffffff;--sky:#dbe7fa;--sky-2:#eef4fd;--stone:#f1e6d2;--night:#00123c;--night-2:#12255c;--night-3:#2b3a7c;--on-night:#ffffff;--on-night-2:#c0cbee;--blue:#1351bd;--blue-2:#0d3f98;--day:#a9c8f8;--wa:#25d366;--wa-2:#1fbe5b;--wa-ink:#071238;--chat:#d5f7df;--link:var(--on-night);--focus:var(--day);--lay:0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34);--font:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--t-display:clamp(2.625rem, 1.35rem + 4.6vw, 5.25rem);--t-h1:clamp(2.375rem, 1.35rem + 3.6vw, 4.25rem);--t-h2:clamp(2rem, 1.3rem + 2.7vw, 3.625rem);--t-h3:clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);--t-lede:clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;--gutter:clamp(20px, 4.4vw, 64px);--max:1280px;--head:64px;--r-pane:clamp(16px, 2vw, 28px);--r-1:6px;--r-2:8px;--r-3:14px;--r-4:20px;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--logo-h:54px;--logo-w:190px} .box{display: grid; place-items: center; flex: none; inline-size: 22px; block-size: 22px; border: 1.5px solid var(--blue); border-radius: var(--r-1); background: var(--blue); color: #fff;} .box .icon-check{inline-size: 18px; block-size: 18px;}"
+  },
+  {
+   "name": "Reply Bubble",
+   "kind": "custom",
+   "refersTo": "bubble-in",
+   "description": "The adviser’s message.",
+   "html": "<div class=\"bubble bubble--in\">When suits you for a 15 to 30 minute call?</div>",
+   "css": ":root{--ink:#171a42;--ink-2:#454b78;--ink-3:#5b618b;--rule:#dde2f0;--rule-2:#b9c3de;--paper:#ffffff;--sky:#dbe7fa;--sky-2:#eef4fd;--stone:#f1e6d2;--night:#00123c;--night-2:#12255c;--night-3:#2b3a7c;--on-night:#ffffff;--on-night-2:#c0cbee;--blue:#1351bd;--blue-2:#0d3f98;--day:#a9c8f8;--wa:#25d366;--wa-2:#1fbe5b;--wa-ink:#071238;--chat:#d5f7df;--link:var(--on-night);--focus:var(--day);--lay:0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34);--font:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--t-display:clamp(2.625rem, 1.35rem + 4.6vw, 5.25rem);--t-h1:clamp(2.375rem, 1.35rem + 3.6vw, 4.25rem);--t-h2:clamp(2rem, 1.3rem + 2.7vw, 3.625rem);--t-h3:clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);--t-lede:clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;--gutter:clamp(20px, 4.4vw, 64px);--max:1280px;--head:64px;--r-pane:clamp(16px, 2vw, 28px);--r-1:6px;--r-2:8px;--r-3:14px;--r-4:20px;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--logo-h:54px;--logo-w:190px} .bubble{max-inline-size: min(88%, 440px); padding: 12px 16px; border-radius: var(--r-3); font-size: 1rem; line-height: 1.5;} .bubble--in{background: var(--paper); border-start-start-radius: var(--r-1); box-shadow: 0 1px 2px rgb(5 15 60 / 0.1); transform-origin: 0 0;}"
+  },
+  {
+   "name": "Visitor Bubble",
+   "kind": "custom",
+   "refersTo": "bubble-out",
+   "description": "The visitor’s message.",
+   "html": "<div class=\"bubble bubble--out\">That’s clear, thank you.</div>",
+   "css": ":root{--ink:#171a42;--ink-2:#454b78;--ink-3:#5b618b;--rule:#dde2f0;--rule-2:#b9c3de;--paper:#ffffff;--sky:#dbe7fa;--sky-2:#eef4fd;--stone:#f1e6d2;--night:#00123c;--night-2:#12255c;--night-3:#2b3a7c;--on-night:#ffffff;--on-night-2:#c0cbee;--blue:#1351bd;--blue-2:#0d3f98;--day:#a9c8f8;--wa:#25d366;--wa-2:#1fbe5b;--wa-ink:#071238;--chat:#d5f7df;--link:var(--on-night);--focus:var(--day);--lay:0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34);--font:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--t-display:clamp(2.625rem, 1.35rem + 4.6vw, 5.25rem);--t-h1:clamp(2.375rem, 1.35rem + 3.6vw, 4.25rem);--t-h2:clamp(2rem, 1.3rem + 2.7vw, 3.625rem);--t-h3:clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);--t-lede:clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;--gutter:clamp(20px, 4.4vw, 64px);--max:1280px;--head:64px;--r-pane:clamp(16px, 2vw, 28px);--r-1:6px;--r-2:8px;--r-3:14px;--r-4:20px;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--logo-h:54px;--logo-w:190px} .bubble{max-inline-size: min(88%, 440px); padding: 12px 16px; border-radius: var(--r-3); font-size: 1rem; line-height: 1.5;} .bubble--out{align-self: flex-end; background: var(--chat); border-end-end-radius: var(--r-1); box-shadow: 0 1px 2px rgb(5 15 60 / 0.1); transform-origin: 100% 100%;}"
+  },
+  {
+   "name": "In Short",
+   "kind": "card",
+   "refersTo": "in-short",
+   "description": "A guide’s answer on a sky panel.",
+   "html": "<div class=\"inshort\"><h2>In short</h2><p>An LLC has its own legal personality.</p></div>",
+   "css": ":root{--ink:#171a42;--ink-2:#454b78;--ink-3:#5b618b;--rule:#dde2f0;--rule-2:#b9c3de;--paper:#ffffff;--sky:#dbe7fa;--sky-2:#eef4fd;--stone:#f1e6d2;--night:#00123c;--night-2:#12255c;--night-3:#2b3a7c;--on-night:#ffffff;--on-night-2:#c0cbee;--blue:#1351bd;--blue-2:#0d3f98;--day:#a9c8f8;--wa:#25d366;--wa-2:#1fbe5b;--wa-ink:#071238;--chat:#d5f7df;--link:var(--on-night);--focus:var(--day);--lay:0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34);--font:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--t-display:clamp(2.625rem, 1.35rem + 4.6vw, 5.25rem);--t-h1:clamp(2.375rem, 1.35rem + 3.6vw, 4.25rem);--t-h2:clamp(2rem, 1.3rem + 2.7vw, 3.625rem);--t-h3:clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);--t-lede:clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;--gutter:clamp(20px, 4.4vw, 64px);--max:1280px;--head:64px;--r-pane:clamp(16px, 2vw, 28px);--r-1:6px;--r-2:8px;--r-3:14px;--r-4:20px;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--logo-h:54px;--logo-w:190px} .inshort{padding: clamp(24px, 3vw, 40px); border-radius: var(--r-pane); background: var(--sky);} .inshort h2{margin-block-end: var(--s-4); font-size: 1.375rem; font-weight: 450; letter-spacing: -0.022em;}"
+  },
+  {
+   "name": "Note",
+   "kind": "card",
+   "refersTo": "note",
+   "description": "Limestone note.",
+   "html": "<div class=\"gnote\"><p class=\"gnote__title\">Good to know</p><p>Confirm with MISA first.</p></div>",
+   "css": ":root{--ink:#171a42;--ink-2:#454b78;--ink-3:#5b618b;--rule:#dde2f0;--rule-2:#b9c3de;--paper:#ffffff;--sky:#dbe7fa;--sky-2:#eef4fd;--stone:#f1e6d2;--night:#00123c;--night-2:#12255c;--night-3:#2b3a7c;--on-night:#ffffff;--on-night-2:#c0cbee;--blue:#1351bd;--blue-2:#0d3f98;--day:#a9c8f8;--wa:#25d366;--wa-2:#1fbe5b;--wa-ink:#071238;--chat:#d5f7df;--link:var(--on-night);--focus:var(--day);--lay:0 1px 1px rgb(5 15 60 / 0.06), 0 10px 20px -12px rgb(5 15 60 / 0.22), 0 40px 60px -40px rgb(5 15 60 / 0.34);--font:\"Readex Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif;--t-display:clamp(2.625rem, 1.35rem + 4.6vw, 5.25rem);--t-h1:clamp(2.375rem, 1.35rem + 3.6vw, 4.25rem);--t-h2:clamp(2rem, 1.3rem + 2.7vw, 3.625rem);--t-h3:clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);--t-lede:clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;--gutter:clamp(20px, 4.4vw, 64px);--max:1280px;--head:64px;--r-pane:clamp(16px, 2vw, 28px);--r-1:6px;--r-2:8px;--r-3:14px;--r-4:20px;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--logo-h:54px;--logo-w:190px} .gnote{padding: clamp(20px, 2.4vw, 28px); border-radius: var(--r-3); background: var(--stone);} .gnote__title{margin-block-end: 4px; font-weight: 500;}"
   }
+ ],
+ "narrative": {
+  "northStar": "The written checklist, in Riyadh light.",
+  "overview": "Large light type, one series of still lifes, and documents laid out like the firm’s own paper.",
+  "keyCharacteristics": [
+   "One series of artwork",
+   "Light type at large sizes",
+   "Fields of night, sky and white",
+   "Green only sends"
+  ],
+  "dos": [
+   "Let a picture reach the window edge",
+   "Keep the independence line with logos"
+  ],
+  "donts": [
+   "No diagrams or icon cards",
+   "No text on pictures"
+  ]
+ }
 }

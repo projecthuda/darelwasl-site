@@ -1,6 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { ConnectList, CtaBand } from "@/components/Sections";
+import { CtaBand, ServiceRows } from "@/components/Sections";
 import { getBusiness, getConnectingServices } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 
@@ -25,7 +25,12 @@ export default async function MoreServicesPage() {
       <JsonLd
         graph={[
           ...services.map((s) =>
-            serviceGraph({ name: s.title, description: s.summary, path: `/saudi/more-services#${s.id}`, serviceType: s.title }),
+            serviceGraph({
+              name: s.title,
+              description: s.summary,
+              path: `/saudi/more-services#${s.id}`,
+              serviceType: s.title,
+            }),
           ),
           breadcrumbGraph(trail),
         ]}
@@ -34,13 +39,13 @@ export default async function MoreServicesPage() {
         trail={trail}
         title="Connecting services for your Saudi company"
         lede="Services you can add during setup or at any point after you open: document attestation and translation, trademark registration, and investor or premium residency."
+        image="kafd-metro"
+        focus="40% 50%"
       />
       <section className="section">
         <div className="wrap">
-          <ConnectList items={services} detailed level={2} />
-          <p className="muted small mt-24">
-            Availability depends on your case. General information, not legal advice.
-          </p>
+          <ServiceRows items={services} />
+          <p className="small-note mt-32">Availability depends on your case. General information, not legal advice.</p>
         </div>
       </section>
       <CtaBand business={business} />

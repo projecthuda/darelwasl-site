@@ -1,10 +1,10 @@
 # darelwasl.com
 
-The Dar El Wasl website: business setup in Saudi Arabia, drawn as a transit network map.
+The Dar El Wasl website: business setup in Saudi Arabia, with one adviser on WhatsApp.
 
 - **Stack:** Next.js (App Router, TypeScript), exported as a static site to `out/`. No server is needed to host it.
 - **Content:** typed files in `content/`, read only through `lib/content.ts`.
-- **Design rules:** `DESIGN.md` (tokens and components), `PRODUCT.md` (product facts), `.impeccable/surfaces/home.md` (the direction contract).
+- **Design rules:** `DESIGN.md` (tokens and components), `PRODUCT.md` (product facts), `.impeccable/surfaces/` (the direction for the home page and the guides).
 
 ## Run it
 
@@ -20,12 +20,10 @@ node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
 | What | File |
 |---|---|
 | Phone, WhatsApp, email, city, disclaimer, navigation | `content/site.ts` |
-| The three routes and every station on the map | `content/routes.ts` |
+| The three routes and their steps, with the Arabic terms | `content/routes.ts` |
 | Activation, PRO/GRO, extra services, promises | `content/services.ts` |
 | FAQ | `content/faqs.ts` |
 | Client testimonials (hidden until the list has real quotes) | `content/testimonials.ts` |
-
-Station names use `\n` to break onto two lines on the map. If you add a station, also give it a position in `lib/geometry.ts`.
 
 After editing content, change `CONTENT_UPDATED` in `lib/content.ts` so the sitemap shows the new date.
 
@@ -51,7 +49,7 @@ A plain `npm run build` is the production build for the domain root.
 
 ## SEO built in
 
-- A unique title, description and self-referencing canonical on every page, plus Open Graph and Twitter cards (`public/og.jpg`).
+- A unique title, description and self-referencing canonical on every page, plus an Open Graph and Twitter card per page (`public/og/`).
 - `sitemap.xml` and `robots.txt` are generated at build time. robots.txt allows all crawlers, including AI assistants.
 - JSON-LD structured data: Organization + ProfessionalService (name, phone, email, city, languages), WebSite, a Service for each route and service page, BreadcrumbList, and FAQPage. FAQPage is only on pages that show those questions.
 - `public/llms.txt`: a plain summary for AI assistants.
@@ -73,10 +71,13 @@ The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), 
 3. Add `hreflang` alternates in `lib/seo.ts`.
 4. Remove the temporary `/ar` and `/ur` redirects from `public/_redirects`.
 
-## Regenerate the social image
+## Pictures
+
+Masters live in `assets/photos` (three real views of Riyadh, credited on the About page) and `assets/art` (the still lifes, modelled and rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
 
 ```bash
-node scripts/serve.mjs out 4321 &
-node scripts/images.mjs # builds the responsive photo set in public/img
-node scripts/og.mjs     # writes public/og.jpg, the share card
+node scripts/images.mjs [name ...]     # cuts the responsive AVIF and WebP sizes in public/img
+npx next build && node scripts/og.mjs  # draws one share card per page into public/og, then build again
 ```
+
+Run the second line after changing a page's heading or picture, or adding a page.

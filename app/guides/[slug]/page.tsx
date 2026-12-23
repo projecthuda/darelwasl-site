@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { formatDate, GuideArticle } from "@/components/Guide";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { CtaBand, FaqList } from "@/components/Sections";
 import { getBusiness, getGuide, getGuides } from "@/lib/content";
+import { guidePicture } from "@/lib/photos";
 import { articleGraph, breadcrumbGraph, faqGraph, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -57,6 +59,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         trail={trail}
         title={guide.title}
         lede={guide.answer}
+        image={guidePicture(guide.slug).name}
+        focus={guidePicture(guide.slug).focus}
+        compact
         meta={
           <>
             Reviewed <time dateTime={guide.reviewed}>{formatDate(guide.reviewed)}</time> by {business.name}, against the
@@ -70,18 +75,22 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </section>
 
       {related.length > 0 && (
-        <section className="section section--tint" aria-labelledby="related-h">
+        <section className="section section--sky" aria-labelledby="related-h">
           <div className="wrap">
-            <h2 id="related-h" className="related__h">
-              Related guides
-            </h2>
-            <ul className="guide-list guide-list--compact">
+            <h2 id="related-h">Related guides</h2>
+            <ul className="related">
               {related.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}`} className="guide-list__title">
-                    {g.title}
+                  <Link href={`/guides/${g.slug}`}>
+                    <Photo
+                      name={guidePicture(g.slug).name}
+                      focus={guidePicture(g.slug).focus}
+                      sizes="(min-width: 1000px) 420px, 100vw"
+                      decorative
+                    />
+                    <h3>{g.title}</h3>
+                    <p>{g.seo.description}</p>
                   </Link>
-                  <p>{g.seo.description}</p>
                 </li>
               ))}
             </ul>

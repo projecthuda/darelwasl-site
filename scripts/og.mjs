@@ -1,44 +1,69 @@
-// Renders public/og.jpg (1200x630, kept small for WhatsApp previews): the share card WhatsApp and social apps show.
-// Same look as the home page: the first message in white on the navy field, its blank underlined in sky,
-// over a night strip of what the firm does. No authority logos here: a card travels without the independence line.
-// Run: node scripts/og.mjs
+// Draws one share card per page (1200x630, small enough for WhatsApp previews) into public/og/<page>.jpg:
+// the page's own heading beside the picture that opens it. No authority logos here: a card travels without
+// the independence line. Reads the built pages, so run `npx next build` first, then: node scripts/og.mjs
 import { createRequire } from "node:module";
-const { chromium } = createRequire(import.meta.url)("playwright"); // uses the machine-wide Playwright
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const { chromium } = createRequire(import.meta.url)("playwright"); // uses the machine-wide Playwright
 
-const read = (p) => fs.readFileSync(new URL(p, import.meta.url));
-const font = read("../public/fonts/readex-pro-latin.woff2").toString("base64");
-const mark = read("../public/mark-light.svg").toString("utf8").replace("<svg ", '<svg class="mk" ');
+const root = fileURLToPath(new URL("..", import.meta.url));
+const out = path.join(root, "out");
+const dest = path.join(root, "public/og");
+fs.rmSync(dest, { recursive: true, force: true });
+fs.mkdirSync(dest, { recursive: true });
 
-const services = ["Company setup", "PRO/GRO services", "Attestation and translation"];
+const data = (file, type) => `data:${type};base64,${fs.readFileSync(path.join(root, file)).toString("base64")}`;
+const font = data("public/fonts/readex-pro-latin.woff2", "font/woff2");
+const mark = fs.readFileSync(path.join(root, "public/mark-light.svg"), "utf8").replace("<svg ", '<svg class="mk" ');
+const master = (name) => {
+  const file = ["assets/art", "assets/photos"]
+    .map((d) => `${d}/${name}.jpg`)
+    .find((f) => fs.existsSync(path.join(root, f)));
+  return data(file, "image/jpeg");
+};
+
+// The card is narrower than the page top: these two start at their left edge, so no printed word is cut there.
+const CROP = { books: "0% 40%", folders: "0% 40%" };
+
+const pages = fs
+  .readdirSync(out, { recursive: true })
+  .map(String)
+  .filter((f) => f.endsWith(".html") && !/404|_not-found/.test(f))
+  .map((f) => ({ file: path.join(out, f), url: "/" + f.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "") }));
 
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-await p.setContent(`<!doctype html><html><head><style>
-@font-face{font-family:"Readex Pro";src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900}
+const reader = await b.newPage({ javaScriptEnabled: false });
+for (const { file, url } of pages) {
+  await reader.goto("about:blank");
+  await reader.setContent(fs.readFileSync(file, "utf8").replace(/<(script|link)[^>]*>(?:[\s\S]*?<\/script>)?/g, ""));
+  const { title, name, focus } = await reader.evaluate(() => {
+    const img = document.querySelector("main .hero__art img, main .phero__img img");
+    return {
+      title: document.querySelector("h1").textContent,
+      name: img?.getAttribute("src").match(/([\w-]+)-\d+\.webp/)?.[1] ?? "stone",
+      focus: img?.style.getPropertyValue("--focus") || "50% 50%",
+    };
+  });
+  const wide = name === "hero-d";
+  const size = title.length > 58 ? 54 : title.length > 40 ? 62 : 74;
+  const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  await p.setContent(`<!doctype html><style>
+@font-face{font-family:"Readex Pro";src:url(${font}) format("woff2");font-weight:160 700}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;font-family:"Readex Pro";color:#fff;background:#1f2147}
-.in{padding:56px 72px 0}
-.top{display:flex;align-items:center;gap:16px;font-weight:650;font-size:30px;letter-spacing:-.015em}
-.top svg.mk{width:50px;height:auto;flex:none}
-.h{margin-top:40px;font-size:30px;font-weight:600;color:#c3c6e2;letter-spacing:-.015em}
-.msg{margin-top:14px;max-width:1040px;font-size:58px;line-height:1.25;font-weight:500;letter-spacing:-.025em}
-.msg u{text-decoration-color:#9cc7ff;text-decoration-thickness:4px;text-underline-offset:9px}
-.band{position:absolute;left:0;right:0;bottom:0;height:112px;padding:0 72px;background:#10122b;color:#fff;
-  display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:500}
-.sv{display:flex}
-.sv span+span{margin-left:22px;padding-left:22px;border-left:1px solid rgb(255 255 255 / .28)}
-.loc{color:#c3c6e2}
-</style></head><body>
-<div class="in">
-  <div class="top">${mark}Dar El Wasl</div>
-  <p class="h">Company setup in Saudi Arabia, with one adviser on WhatsApp.</p>
-  <p class="msg">Hello, <u>I’m a foreign investor</u> and want to set up a business in Saudi Arabia.</p>
-</div>
-<div class="band"><div class="sv">${services.map((x) => `<span>${x}</span>`).join("")}</div><div class="loc">Riyadh</div></div>
-</body></html>`);
-await p.evaluate(() => document.fonts.ready);
-await p.waitForTimeout(300);
-await p.screenshot({ path: new URL("../public/og.jpg", import.meta.url).pathname, type: "jpeg", quality: 88 });
+body{width:1200px;height:630px;overflow:hidden;font-family:"Readex Pro";color:#fff;background:#00123c}
+.img{position:absolute;inset:0 0 0 auto;width:${wide ? 1000 : 500}px;background:url(${master(name)}) ${wide ? "100% 40%" : (CROP[name] ?? focus)} / cover}
+.img{${wide ? "mask-image:linear-gradient(to right,transparent 4%,#000 40%)" : ""}}
+.in{position:absolute;inset:0 auto 0 0;width:${wide ? 590 : 690}px;padding:60px 48px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;gap:16px;font-weight:500;font-size:30px;letter-spacing:-.02em}
+.mk{width:50px;height:auto}
+h1{font-size:${size}px;font-weight:300;line-height:1.07;letter-spacing:-.038em;text-wrap:balance}
+</style><div class="img"></div><div class="in"><div class="top">${mark}Dar El Wasl</div><h1></h1></div>`);
+  await p.evaluate((t) => (document.querySelector("h1").textContent = t), title);
+  await p.evaluate(() => document.fonts.ready);
+  const to = path.join(dest, (url === "/" ? "home" : url.slice(1).replaceAll("/", "-")) + ".jpg");
+  await p.screenshot({ path: to, type: "jpeg", quality: 84 });
+  await p.close();
+  console.log(path.basename(to), Math.round(fs.statSync(to).size / 1024) + " KB", name);
+}
 await b.close();
-console.log("wrote public/og.jpg");

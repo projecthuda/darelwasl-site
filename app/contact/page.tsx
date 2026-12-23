@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { FirstMessage } from "@/components/FirstMessage";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero } from "@/components/PageHero";
-import { Poster } from "@/components/Poster";
-import { Checklist } from "@/components/Sections";
+import { Photo } from "@/components/Photo";
+import { Breadcrumbs, Checklist } from "@/components/Sections";
 import { getBusiness, getIntake } from "@/lib/content";
+import { photos } from "@/lib/photos";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 
@@ -35,30 +36,32 @@ export default async function ContactPage() {
           breadcrumbGraph(trail),
         ]}
       />
-      <PageHero
-        trail={trail}
-        title="Start with a message"
-        lede="WhatsApp is the easiest way to reach us. Fill in the blanks below, or write in your own words, and the adviser who reads it replies with the route that fits and what we need from you."
-      />
-      <section className="first first--compact" aria-label="Write your first message">
-        <FirstMessage size="compact" />
+      <section className="hero hero--contact" aria-labelledby="contact-h">
+        <Photo name="hero-d" phone="hero-m" sizes="(min-width: 1600px) 1300px, 78vw" priority className="hero__art" />
+        <div className="wrap hero__body">
+          <Breadcrumbs trail={trail} />
+          <div className="hero__intro">
+            <h1 id="contact-h">Start with a message</h1>
+            <p className="lede">
+              WhatsApp is the easiest way to reach us. Fill in the blanks below, or write in your own words, and the
+              adviser who reads it replies with the route that fits and what we need from you.
+            </p>
+          </div>
+          <FirstMessage />
+        </div>
       </section>
 
       <section className="section" id="consultation">
         <div className="wrap twocol">
-          <div className="stack-lg">
-            <div className="stack">
-              <h2>Writing in your own words?</h2>
-              <p className="muted">
-                <a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
-                  Open WhatsApp with these prompts
-                </a>{" "}
-                and fill in what you can.
-              </p>
-              <div className="mt-16">
-                <Checklist items={intake} label="What to include" />
-              </div>
-            </div>
+          <div className="stack">
+            <h2>Writing in your own words?</h2>
+            <p className="muted">
+              <a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+                Open WhatsApp with these prompts
+              </a>{" "}
+              and fill in what you can.
+            </p>
+            <Checklist items={intake} label="What to include" />
           </div>
           <div className="stack">
             <h2>Other ways to reach us</h2>
@@ -88,10 +91,17 @@ export default async function ContactPage() {
             </dl>
           </div>
         </div>
-        <div className="wrap mt-64">
-          <Poster name="kafd-night" focus="60% 45%" />
-        </div>
       </section>
+
+      <figure className="shot">
+        <Photo name="kafd-night" sizes="100vw" focus="60% 45%" />
+        <figcaption>
+          {photos["kafd-night"].place}.{" "}
+          <Link href="/about#photo-credits">
+            Photo: {photos["kafd-night"].credit.author}, {photos["kafd-night"].credit.licence}
+          </Link>
+        </figcaption>
+      </figure>
     </>
   );
 }

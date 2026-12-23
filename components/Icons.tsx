@@ -60,7 +60,13 @@ export function PinIcon() {
 export function CheckIcon() {
   return (
     <svg className="icon-check" viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
-      <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M4.5 10.5l3.5 3.5 7.5-8"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -74,6 +80,25 @@ export function PhoneIcon() {
         strokeWidth="1.7"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+/** A document, for files in the example conversation. */
+export function FileIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+      <path d="M6 3h8l4.5 4.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" {...line} />
+      <path d="M13.5 3.2V8h4.8M8.5 12.5h7M8.5 16h5" {...line} />
+    </svg>
+  );
+}
+
+/** Points forward, on links that lead to a page. */
+export function ArrowIcon() {
+  return (
+    <svg className="icon-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" {...line} />
     </svg>
   );
 }

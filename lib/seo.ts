@@ -5,6 +5,9 @@ import type { Faq, Guide, SetupRoute } from "@/content/types";
 const ORG_ID = `${business.url}/#organization`;
 const SITE_ID = `${business.url}/#website`;
 
+/** The share card for a page, drawn from its heading and picture by scripts/og.mjs. */
+export const shareCard = (path: string) => `/og/${path === "/" ? "home" : path.slice(1).replaceAll("/", "-")}.jpg`;
+
 /** Per-page metadata with a self-referencing canonical and matching social cards. */
 export function pageMetadata({
   title,
@@ -39,13 +42,13 @@ export function pageMetadata({
       description,
       siteName: business.name,
       locale: "en_US",
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${business.name}: business setup in Saudi Arabia` }],
+      images: [{ url: shareCard(path), width: 1200, height: 630, alt: fullTitle }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/og.jpg"],
+      images: [shareCard(path)],
     },
   };
 }
@@ -60,7 +63,7 @@ export function organizationGraph() {
       alternateName: business.alternateNames,
       url: business.url,
       logo: `${business.url}/logo-full.svg`,
-      image: `${business.url}/og.jpg`,
+      image: `${business.url}${shareCard("/")}`,
       description: business.description,
       telephone: business.phoneE164,
       email: business.email,
@@ -174,7 +177,7 @@ export function articleGraph(g: Guide) {
     inLanguage: "en",
     datePublished: g.published,
     dateModified: g.reviewed,
-    image: `${business.url}/og.jpg`,
+    image: `${business.url}${shareCard(`/guides/${g.slug}`)}`,
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": SITE_ID },

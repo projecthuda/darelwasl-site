@@ -21,12 +21,14 @@ export const stations: Record<string, Station> = {
   documents: {
     id: "documents",
     name: "Documents\nattested",
+    termAr: "تصديق الوثائق",
     summary: "Attested, legalised and translated",
     detail: "Corporate and personal documents attested, legalised and translated into Arabic where required.",
   },
   investment: {
     id: "investment",
     name: "Investment\nregistration",
+    termAr: "تسجيل الاستثمار",
     summary: "With the Ministry of Investment (MISA)",
     detail:
       "Registration of the foreign investment with the Ministry of Investment (MISA), with submissions prepared step by step.",
@@ -46,6 +48,7 @@ export const stations: Record<string, Station> = {
   cr: {
     id: "cr",
     name: "Commercial\nregistration",
+    termAr: "السجل التجاري",
     summary: "Formation, licensing and your CR",
     detail: "Company formation and licensing, ending with your commercial registration (CR).",
   },
@@ -58,6 +61,7 @@ export const stations: Record<string, Station> = {
   bank: {
     id: "bank",
     name: "Bank and\ninvoicing",
+    termAr: "الحساب البنكي",
     summary: "Banking and invoicing readiness",
     detail: "Banking and invoicing readiness, so you can trade and get paid.",
   },

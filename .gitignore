@@ -12,3 +12,5 @@ next-env.d.ts
 
 # Design skill copy used while building (vendored locally, not part of the site)
 /.claude/skills/
+assets/art/scenes/render
+__pycache__

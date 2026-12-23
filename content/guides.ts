@@ -63,7 +63,7 @@ const mcConfirmation = {
   url: "https://mc.gov.sa/ar/mediacenter/News/Pages/22-05-25-03.aspx",
 };
 const mcConfirmService = {
-  title: "Service: annual confirmation of a company's commercial registration",
+  title: "Service: annual confirmation of a company’s commercial registration",
   publisher: "Ministry of Commerce",
   url: "https://mc.gov.sa/en/eservices/Pages/ServiceDetails.aspx?sID=2",
 };
@@ -109,7 +109,7 @@ const apostilleText = {
   url: "https://www.hcch.net/en/instruments/conventions/full-text/?cid=41",
 };
 const hcchRegister = {
-  title: "e-APP notification 5/2026: Saudi Arabia's apostille e-Register",
+  title: "e-APP notification 5/2026: Saudi Arabia’s apostille e-Register",
   publisher: "Hague Conference on Private International Law (HCCH)",
   url: "https://assets.hcch.net/docs/c8b22720-a788-4e70-86d4-08f62c11718a.pdf",
 };
@@ -205,9 +205,9 @@ const all: Guide[] = [
     keyPoints: [
       "The Investment Law, in force since early 2025, replaced MISA licensing with investment registration.",
       "Foreign companies, Premium Residency holders and supported entrepreneurs can register. GCC investors with no foreign owners use the Ministry of Commerce.",
-      "A foreign company files its commercial registration and last year's financial statements, certified for use in Saudi Arabia, plus what its activity requires.",
-      "Since the November 2026 Investor Guide, MISA's beneficial-owner procedure applies to every applicant.",
-      "The registration needs an update every year. If MISA's fee is not paid in time, the registration is void.",
+      "A foreign company files its commercial registration and last year’s financial statements, certified for use in Saudi Arabia, plus what its activity requires.",
+      "Since the November 2026 Investor Guide, MISA’s beneficial-owner procedure applies to every applicant.",
+      "The registration needs an update every year. If MISA’s fee is not paid in time, the registration is void.",
       "Then comes the company itself: incorporation and the [commercial registration (CR)](/guides/commercial-registration-saudi-arabia).",
     ],
     reviewed: "2026-12-18",
@@ -219,7 +219,7 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "Until 2025, foreign investment ran under the Foreign Investment Law of 2000, and MISA (called SAGIA until 2020) issued investment licences. The Investment Law repealed that system. In MISA's own words, the new law \u201creplaced the licensing procedures with registration\u201d.",
+            text: "Until 2025, foreign investment ran under the Foreign Investment Law of 2000, and MISA (called SAGIA until 2020) issued investment licences. The Investment Law repealed that system. In MISA’s own words, the new law \u201creplaced the licensing procedures with registration\u201d.",
           },
           {
             type: "p",
@@ -266,7 +266,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "One gap matters for individual founders. MISA's published list covers companies, Premium Residency holders and supported entrepreneurs. We have not found an official route for a foreign individual who lives abroad and fits none of these. The usual answer is to invest through a company you own, or to qualify for one of the two personal routes.",
+            text: "One gap matters for individual founders. MISA’s published list covers companies, Premium Residency holders and supported entrepreneurs. We have not found an official route for a foreign individual who lives abroad and fits none of these. The usual answer is to invest through a company you own, or to qualify for one of the two personal routes.",
           },
         ],
       },
@@ -274,25 +274,25 @@ const all: Guide[] = [
         id: "documents",
         title: "What a foreign company files",
         blocks: [
-          { type: "p", text: "For a regular registration, MISA's Investor Guide lists four items:" },
+          { type: "p", text: "For a regular registration, MISA’s Investor Guide lists four items:" },
           {
             type: "list",
             ordered: true,
             items: [
-              "The foreign shareholder's commercial registration, certified for use in Saudi Arabia. If the parent company is from a different country, its registration as well.",
+              "The foreign shareholder’s commercial registration, certified for use in Saudi Arabia. If the parent company is from a different country, its registration as well.",
               "An ID copy for any GCC national shareholder who is not registered on Absher.",
-              "The foreign company's financial statements for the last financial year, certified for use in Saudi Arabia.",
+              "The foreign company’s financial statements for the last financial year, certified for use in Saudi Arabia.",
               "Whatever the activity itself requires. Some activities need a Saudi partner, minimum capital or a licence from another authority: see [foreign ownership rules](/guides/foreign-ownership-saudi-arabia).",
             ],
           },
           {
             type: "p",
-            text: "The Guide asks for certification by the Saudi embassy. How that works now that Saudi Arabia accepts apostilles is in [document attestation](/guides/document-attestation-saudi-arabia). MISA's FAQ says documents submitted to it need no translation; other authorities in the setup may still ask for Arabic.",
+            text: "The Guide asks for certification by the Saudi embassy. How that works now that Saudi Arabia accepts apostilles is in [document attestation](/guides/document-attestation-saudi-arabia). MISA’s FAQ says documents submitted to it need no translation; other authorities in the setup may still ask for Arabic.",
           },
           {
             type: "note",
             title: "Premium Residency holders",
-            text: "Holders of the Premium (Special) Residency Permit are exempt from items 1 to 3. They still meet the activity's own requirements.",
+            text: "Holders of the Premium (Special) Residency Permit are exempt from items 1 to 3. They still meet the activity’s own requirements.",
           },
           { type: "h3", text: "Beneficial-owner disclosure" },
           {
@@ -307,7 +307,7 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "You register for specific activities, coded under the international ISIC4 system. MISA places each activity in one of two tracks, available or restricted. Restricted activities need MISA's approval, and some come with a minimum Saudi share, minimum capital or a professional licence.",
+            text: "You register for specific activities, coded under the international ISIC4 system. MISA places each activity in one of two tracks, available or restricted. Restricted activities need MISA’s approval, and some come with a minimum Saudi share, minimum capital or a professional licence.",
           },
           {
             type: "p",
@@ -329,15 +329,15 @@ const all: Guide[] = [
               {
                 title: "Choose the activities",
                 detail:
-                  "Match what the company will actually do to ISIC4 codes, and check each code's track and conditions.",
+                  "Match what the company will actually do to ISIC4 codes, and check each code’s track and conditions.",
               },
               {
                 title: "Prepare the documents",
                 detail: "Certify the company documents for use in Saudi Arabia and gather the beneficial-owner papers.",
               },
               {
-                title: "Apply on MISA's e-services portal",
-                detail: "Submit the application and sign MISA's declarations. MISA can ask for more information.",
+                title: "Apply on MISA’s e-services portal",
+                detail: "Submit the application and sign MISA’s declarations. MISA can ask for more information.",
               },
               {
                 title: "Pay the registration fee",
@@ -365,7 +365,7 @@ const all: Guide[] = [
             type: "checklist",
             items: [
               {
-                text: "Annual update: mandatory, through MISA's portal, with a fee MISA sets. If the fee is not paid in time, the registration is void.",
+                text: "Annual update: mandatory, through MISA’s portal, with a fee MISA sets. If the fee is not paid in time, the registration is void.",
               },
               {
                 text: "A lapsed registration can be reactivated within a set window. After that, you register again from the start.",
@@ -392,7 +392,7 @@ const all: Guide[] = [
             type: "list",
             items: [
               "\u201cGet a MISA licence\u201d, with a list of licence types. Since 2025 you register by activity instead.",
-              "One minimum capital for everyone. MISA's guide sets minimum capital only for the activities it lists, trading for example; sector regulators and the joint-stock company form have their own.",
+              "One minimum capital for everyone. MISA’s guide sets minimum capital only for the activities it lists, trading for example; sector regulators and the joint-stock company form have their own.",
               "The old negative list presented as current. The new list of excluded activities is issued by a ministerial committee and has not yet appeared in the Investor Guide.",
               "GCC companies sent to MISA. Without foreign owners, they register through the Ministry of Commerce.",
             ],
@@ -407,7 +407,7 @@ const all: Guide[] = [
       },
       {
         q: "Can a foreign individual register with MISA?",
-        a: "Yes, as a Premium Residency holder or as an entrepreneur with a support letter. MISA's published list shows no route for other foreign individuals, who usually invest through a company they own.",
+        a: "Yes, as a Premium Residency holder or as an entrepreneur with a support letter. MISA’s published list shows no route for other foreign individuals, who usually invest through a company they own.",
       },
       {
         q: "Do GCC nationals need MISA registration?",
@@ -415,11 +415,11 @@ const all: Guide[] = [
       },
       {
         q: "Does the MISA registration expire?",
-        a: "It must be updated every year through MISA's portal. If the fee is not paid within 15 business days of MISA's notice, the registration is void. If the update is missed, it can be reactivated within a window set by the Implementing Regulations; after that, you register again.",
+        a: "It must be updated every year through MISA’s portal. If the fee is not paid within 15 business days of MISA’s notice, the registration is void. If the update is missed, it can be reactivated within a window set by the Implementing Regulations; after that, you register again.",
       },
       {
         q: "Do documents for MISA need translating?",
-        a: "MISA's FAQ says no. The company documents still need certifying for use in Saudi Arabia, MISA's property-ownership registration asks for translations, and other authorities may ask for Arabic.",
+        a: "MISA’s FAQ says no. The company documents still need certifying for use in Saudi Arabia, MISA’s property-ownership registration asks for translations, and other authorities may ask for Arabic.",
       },
     ],
     sources: [misaGuide, investmentLaw, investmentRegs, misaLaws, misaFaq, scbcService],
@@ -442,12 +442,12 @@ const all: Guide[] = [
       primaryKeyword: "100% foreign ownership in Saudi Arabia",
     },
     answer:
-      "Yes, in most activities. Under the 2025 Investment Law a foreign investor can enter any activity open to investment once registered with MISA. Some activities need a Saudi partner, minimum capital or proven international presence, and excluded activities need MISA's approval. What decides your case is the exact activity you register.",
+      "Yes, in most activities. Under the 2025 Investment Law a foreign investor can enter any activity open to investment once registered with MISA. Some activities need a Saudi partner, minimum capital or proven international presence, and excluded activities need MISA’s approval. What decides your case is the exact activity you register.",
     keyPoints: [
       "Full foreign ownership is the rule for activities open to investment, after [MISA investment registration](/guides/misa-investment-registration).",
-      "MISA's Investor Guide sets conditions for some activities: trading, communications, professional services, engineering consulting, legal services and recruitment.",
+      "MISA’s Investor Guide sets conditions for some activities: trading, communications, professional services, engineering consulting, legal services and recruitment.",
       "100% foreign trading needs presence in at least three regional or global markets, minimum capital and five-year commitments.",
-      "Excluded activities need MISA's approval. The list is issued by a ministerial committee and has not yet been published in the Investor Guide.",
+      "Excluded activities need MISA’s approval. The list is issued by a ministerial committee and has not yet been published in the Investor Guide.",
       "MISA treats GCC investors with no foreign owners as local.",
     ],
     reviewed: "2026-12-18",
@@ -463,7 +463,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "MISA's own answer is short: \u201cSome activities require a local partner, while other activities can be carried out without one.\u201d Which group you fall in depends on the activity codes you register.",
+            text: "MISA’s own answer is short: \u201cSome activities require a local partner, while other activities can be carried out without one.\u201d Which group you fall in depends on the activity codes you register.",
           },
           {
             type: "p",
@@ -477,11 +477,11 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "MISA's Investor Guide lists the activities that carry a minimum Saudi share, minimum capital or other requirements. In summary:",
+            text: "MISA’s Investor Guide lists the activities that carry a minimum Saudi share, minimum capital or other requirements. In summary:",
           },
           {
             type: "table",
-            caption: "Activities with conditions, from table 5.1.1 of MISA's Investor Guide (November 2026)",
+            caption: "Activities with conditions, from table 5.1.1 of MISA’s Investor Guide (November 2026)",
             head: ["Activity", "Minimum Saudi share", "Other conditions"],
             rows: [
               ["Trading, with a Saudi partner", "25%", "Minimum capital of SAR 26,666,667"],
@@ -500,12 +500,12 @@ const all: Guide[] = [
               [
                 "Engineering consulting, 100% foreign",
                 "None",
-                "Presence in 4 countries and at least 10 years' experience",
+                "Presence in 4 countries and at least 10 years’ experience",
               ],
               [
                 "Legal services, 100% foreign",
                 "None set",
-                "Licences in at least 4 countries, at least 10 years' standing, and a licensed Saudi professional with at least 7 years' practice",
+                "Licences in at least 4 countries, at least 10 years’ standing, and a licensed Saudi professional with at least 7 years’ practice",
               ],
               [
                 "Recruitment and domestic worker services",
@@ -531,7 +531,7 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "The 2025 law replaced the old \u201cnegative list\u201d with a list of excluded activities: activities where foreign investment is prohibited or restricted. A foreign investor needs MISA's approval to enter one, and to change ownership in a restricted one.",
+            text: "The 2025 law replaced the old \u201cnegative list\u201d with a list of excluded activities: activities where foreign investment is prohibited or restricted. A foreign investor needs MISA’s approval to enter one, and to change ownership in a restricted one.",
           },
           {
             type: "p",
@@ -554,7 +554,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Adding a foreign partner to an existing Saudi company also needs MISA's approval. MISA treats a GCC investor with no foreign owners as local, and it registers through the Ministry of Commerce.",
+            text: "Adding a foreign partner to an existing Saudi company also needs MISA’s approval. MISA treats a GCC investor with no foreign owners as local, and it registers through the Ministry of Commerce.",
           },
           {
             type: "p",
@@ -629,11 +629,11 @@ const all: Guide[] = [
       primaryKeyword: "commercial registration in Saudi Arabia",
     },
     answer:
-      "The commercial registration (CR) is the company's entry in the Ministry of Commerce's register, and the CR number is now its unified national number, starting with 7. Since the Commercial Register Law took effect on 3 April 2025, a CR no longer expires and is not renewed. The company confirms its data every year instead, and missing that leads to suspension.",
+      "The commercial registration (CR) is the company’s entry in the Ministry of Commerce’s register, and the CR number is now its unified national number, starting with 7. Since the Commercial Register Law took effect on 3 April 2025, a CR no longer expires and is not renewed. The company confirms its data every year instead, and missing that leads to suspension.",
     keyPoints: [
       "The Commercial Register Law and the Trade Names Law came into force on 3 April 2025.",
       "No expiry and no renewal: the company confirms its registered data every year, starting one year after registration.",
-      "Not confirmed within 90 days of the due date: after 14 days' notice the CR is suspended, with every licence issued under it.",
+      "Not confirmed within 90 days of the due date: after 14 days’ notice the CR is suspended, with every licence issued under it.",
       "One CR covers all activities across the Kingdom. Branch CRs are no longer issued.",
       "The CR number is the unified national number starting with 7, and the certificate is one page with a QR code.",
       "Changes to registered data must be updated within 15 days.",
@@ -647,11 +647,11 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "The commercial register is the Ministry of Commerce's register of businesses. A company formed under the Companies Law gains its legal personality when it is entered in the register: the CR is the moment your Saudi company exists.",
+            text: "The commercial register is the Ministry of Commerce’s register of businesses. A company formed under the Companies Law gains its legal personality when it is entered in the register: the CR is the moment your Saudi company exists.",
           },
           {
             type: "p",
-            text: "For a foreign investor the CR comes after [MISA investment registration](/guides/misa-investment-registration). For a GCC national with no foreign partners it is the first registration. Banks use the CR number as the company's single identifier, and every later step, from tax to hiring, starts from it.",
+            text: "For a foreign investor the CR comes after [MISA investment registration](/guides/misa-investment-registration). For a GCC national with no foreign partners it is the first registration. Banks use the CR number as the company’s single identifier, and every later step, from tax to hiring, starts from it.",
           },
         ],
       },
@@ -690,9 +690,9 @@ const all: Guide[] = [
             items: [
               "The first confirmation falls due one year after the CR registration date, then every year.",
               "The company confirms its registered data online. For companies the service runs on the Saudi Center for Competitiveness and Business platform, and for a foreign-owned company the Ministry of Commerce asks for a valid investment registration (it still calls it a licence) with at least 30 days remaining.",
-              "If the confirmation is not filed within 90 days of the due date, the CR is suspended after 14 days' notice, and so is every licence issued under it.",
+              "If the confirmation is not filed within 90 days of the due date, the CR is suspended after 14 days’ notice, and so is every licence issued under it.",
               "The suspension lasts one year. It is lifted only by filing the confirmation and paying the fee and the fine.",
-              "If the year passes, a company or a foreign company's branch loses the right to lift the suspension, and the Ministry may require it to dissolve or ask a court to dissolve it. A sole trader's CR is struck off.",
+              "If the year passes, a company or a foreign company’s branch loses the right to lift the suspension, and the Ministry may require it to dissolve or ask a court to dissolve it. A sole trader’s CR is struck off.",
             ],
           },
           {
@@ -708,7 +708,7 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "One CR now covers all of a company's activities everywhere in Saudi Arabia, and sub-registers (branch CRs) are no longer issued. The CR no longer names a city: the company's [National Address](/saudi/activation) is its only location reference.",
+            text: "One CR now covers all of a company’s activities everywhere in Saudi Arabia, and sub-registers (branch CRs) are no longer issued. The CR no longer names a city: the company’s [National Address](/saudi/activation) is its only location reference.",
           },
           {
             type: "p",
@@ -770,15 +770,15 @@ const all: Guide[] = [
       },
       {
         q: "What happens if I miss the annual CR confirmation?",
-        a: "If it is not filed within 90 days of the due date, the CR is suspended after 14 days' notice, with every licence issued under it. The suspension lasts a year and is lifted by filing the confirmation and paying the fee and a fine.",
+        a: "If it is not filed within 90 days of the due date, the CR is suspended after 14 days’ notice, with every licence issued under it. The suspension lasts a year and is lifted by filing the confirmation and paying the fee and a fine.",
       },
       {
         q: "Do I need a separate CR for each branch or city?",
-        a: "No. One CR covers all of a company's activities across Saudi Arabia, and branch CRs are no longer issued.",
+        a: "No. One CR covers all of a company’s activities across Saudi Arabia, and branch CRs are no longer issued.",
       },
       {
         q: "What is the unified number?",
-        a: "The CR number is now the company's unified national number, which starts with 7. Banks use it as the company's single identifier.",
+        a: "The CR number is now the company’s unified national number, which starts with 7. Banks use it as the company’s single identifier.",
       },
       {
         q: "Can a Saudi trade name be in English?",
@@ -819,9 +819,9 @@ const all: Guide[] = [
       "A foreign company usually enters Saudi Arabia as a limited liability company (LLC) or as a branch. An LLC is a separate Saudi company, and its owners are liable only up to their capital. A branch is part of the foreign company, so the parent answers for what the branch does. Both need MISA investment registration and a CR.",
     keyPoints: [
       "An LLC has its own legal personality. Partners are liable only up to their share of the capital.",
-      "One owner is enough. The Companies Law sets no maximum number of partners and no minimum capital for an LLC; MISA's activity conditions can still set capital.",
+      "One owner is enough. The Companies Law sets no maximum number of partners and no minimum capital for an LLC; MISA’s activity conditions can still set capital.",
       "A branch is not a separate company: it is part of the foreign company, which stands behind what the branch does in Saudi Arabia.",
-      "A branch files financial statements with an auditor's report within six months of its year end.",
+      "A branch files financial statements with an auditor’s report within six months of its year end.",
       "Tax follows ownership: income tax on the foreign-owned share of a Saudi company, zakat on the Saudi and GCC-owned share.",
     ],
     reviewed: "2026-12-18",
@@ -849,8 +849,8 @@ const all: Guide[] = [
               ["Owners", "One or more; no maximum in the Companies Law", "The foreign company"],
               [
                 "Minimum capital",
-                "None in the Companies Law; MISA's activity conditions can set one",
-                "MISA's activity conditions can set one",
+                "None in the Companies Law; MISA’s activity conditions can set one",
+                "MISA’s activity conditions can set one",
               ],
               [
                 "Registrations",
@@ -860,7 +860,7 @@ const all: Guide[] = [
               [
                 "Tax",
                 "Income tax on the foreign-owned share, zakat on the Saudi or GCC-owned share",
-                "Income tax on the foreign company's Saudi business; confirm with a tax adviser",
+                "Income tax on the foreign company’s Saudi business; confirm with a tax adviser",
               ],
             ],
           },
@@ -876,11 +876,11 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "A single-owner LLC is allowed: the owner holds the partners' powers and can appoint managers. An LLC is run by one or more managers, who can be partners or outsiders.",
+            text: "A single-owner LLC is allowed: the owner holds the partners’ powers and can appoint managers. An LLC is run by one or more managers, who can be partners or outsiders.",
           },
           {
             type: "p",
-            text: "Older guides say an LLC needs at least two partners, or at most 50. The current law sets neither limit, and no minimum capital either. MISA's conditions for some activities still do, trading for example: see [foreign ownership rules](/guides/foreign-ownership-saudi-arabia).",
+            text: "Older guides say an LLC needs at least two partners, or at most 50. The current law sets neither limit, and no minimum capital either. MISA’s conditions for some activities still do, trading for example: see [foreign ownership rules](/guides/foreign-ownership-saudi-arabia).",
           },
         ],
       },
@@ -894,7 +894,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "A branch is not a separate company. It is part of the foreign company, and the parent stands behind what the branch does in the Kingdom. A branch files its financial statements with an auditor's report within six months of its financial year end; representative offices are exempt.",
+            text: "A branch is not a separate company. It is part of the foreign company, and the parent stands behind what the branch does in the Kingdom. A branch files its financial statements with an auditor’s report within six months of its financial year end; representative offices are exempt.",
           },
           {
             type: "note",
@@ -924,12 +924,12 @@ const all: Guide[] = [
               ],
               [
                 "Regional headquarters (RHQ)",
-                "A multinational's regional head office, set up as a company or a branch",
+                "A multinational’s regional head office, set up as a company or a branch",
                 "May not directly run revenue-earning commercial operations beyond its RHQ activities; at least 15 full-time staff, 3 of them senior executives, within a year",
               ],
               [
                 "Scientific and technical office",
-                "Supports a foreign company's Saudi agents, distributors and customers",
+                "Supports a foreign company’s Saudi agents, distributors and customers",
                 "Needs a Saudi agent or distributor; may not sign contracts, trade or invest in the Kingdom, directly or indirectly",
               ],
             ],
@@ -944,7 +944,7 @@ const all: Guide[] = [
             type: "list",
             items: [
               "If the Saudi business should carry its own liability, an LLC keeps it there.",
-              "If the Saudi work is the parent's own contract, run by the parent, a branch keeps it in one entity.",
+              "If the Saudi work is the parent’s own contract, run by the parent, a branch keeps it in one entity.",
               "If Saudi or GCC partners will own part of it, an LLC can hold shared ownership; a branch belongs to its parent alone.",
               "If you plan to bring in investors, a simplified joint-stock company may suit better than an LLC.",
               "Whatever the form, the activities decide the conditions. Check them first.",
@@ -964,10 +964,10 @@ const all: Guide[] = [
       },
       {
         q: "Does a Saudi LLC need minimum capital?",
-        a: "The Companies Law sets none. Some activities do under MISA's conditions, trading for example.",
+        a: "The Companies Law sets none. Some activities do under MISA’s conditions, trading for example.",
       },
       {
-        q: "Is the parent company liable for a branch's debts?",
+        q: "Is the parent company liable for a branch’s debts?",
         a: "Yes. A branch is part of the foreign company rather than a separate company, so the parent stands behind what the branch does in Saudi Arabia.",
       },
       {
@@ -995,7 +995,7 @@ const all: Guide[] = [
       primaryKeyword: "document attestation for Saudi Arabia",
     },
     answer:
-      "Saudi Arabia has been part of the Apostille Convention since 7 December 2022. A company document from another member country, such as the UK, the US, India or Pakistan, needs an apostille from that country. Documents from non-members, such as the UAE, Egypt or Qatar, still need legalisation ending at the Saudi embassy. MISA's guide still says \u201cSaudi Embassy\u201d, so confirm before you file.",
+      "Saudi Arabia has been part of the Apostille Convention since 7 December 2022. A company document from another member country, such as the UK, the US, India or Pakistan, needs an apostille from that country. Documents from non-members, such as the UAE, Egypt or Qatar, still need legalisation ending at the Saudi embassy. MISA’s guide still says \u201cSaudi Embassy\u201d, so confirm before you file.",
     keyPoints: [
       "The Apostille Convention has applied to Saudi Arabia since 7 December 2022.",
       "Between member countries, an apostille from the issuing country replaces embassy legalisation.",
@@ -1020,7 +1020,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "The Convention covers public documents: court documents, government documents, notarial acts and official certificates placed on private papers. It excludes documents executed by diplomatic or consular agents, and administrative documents dealing directly with commercial or customs operations. Privately signed papers, such as board resolutions, are not public documents, so they are usually notarised first and the apostille goes on the notary's certificate.",
+            text: "The Convention covers public documents: court documents, government documents, notarial acts and official certificates placed on private papers. It excludes documents executed by diplomatic or consular agents, and administrative documents dealing directly with commercial or customs operations. Privately signed papers, such as board resolutions, are not public documents, so they are usually notarised first and the apostille goes on the notary’s certificate.",
           },
         ],
       },
@@ -1050,12 +1050,12 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Membership changes: the Convention entered into force for China on 7 November 2023, Canada on 11 January 2024, Bangladesh on 30 March 2025 and Viet Nam on 11 September 2026. Check the Hague Conference's [status table](https://www.hcch.net/en/instruments/conventions/status-table/?cid=41) for your country before you start.",
+            text: "Membership changes: the Convention entered into force for China on 7 November 2023, Canada on 11 January 2024, Bangladesh on 30 March 2025 and Viet Nam on 11 September 2026. Check the Hague Conference’s [status table](https://www.hcch.net/en/instruments/conventions/status-table/?cid=41) for your country before you start.",
           },
           {
             type: "note",
-            title: "MISA's wording has not caught up",
-            text: "MISA's Investor Guide (November 2026) still asks for documents \u201ccertified by the Saudi Embassy\u201d and does not mention apostilles. Under the Convention an apostille is the only formality a member country's document needs, and SAMA has told Saudi banks to accept apostilled documents. We confirm with MISA how it treats your documents before you file.",
+            title: "MISA’s wording has not caught up",
+            text: "MISA’s Investor Guide (November 2026) still asks for documents \u201ccertified by the Saudi Embassy\u201d and does not mention apostilles. Under the Convention an apostille is the only formality a member country’s document needs, and SAMA has told Saudi banks to accept apostilled documents. We confirm with MISA how it treats your documents before you file.",
           },
         ],
       },
@@ -1065,23 +1065,23 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "For a foreign company's [MISA investment registration](/guides/misa-investment-registration):",
+            text: "For a foreign company’s [MISA investment registration](/guides/misa-investment-registration):",
           },
           {
             type: "checklist",
             items: [
               {
-                text: "The foreign shareholder's commercial registration, and the parent company's if it is from a different country.",
+                text: "The foreign shareholder’s commercial registration, and the parent company’s if it is from a different country.",
               },
-              { text: "The foreign company's financial statements for the last financial year." },
+              { text: "The foreign company’s financial statements for the last financial year." },
               {
-                text: "For later ownership changes, a partners' resolution authenticated by the Chamber of Commerce, or by the Saudi embassy for companies outside the Kingdom.",
+                text: "For later ownership changes, a partners’ resolution authenticated by the Chamber of Commerce, or by the Saudi embassy for companies outside the Kingdom.",
               },
             ],
           },
           {
             type: "p",
-            text: "The beneficial-owner papers MISA now asks for (an ownership chart, the articles, the owners' registrations, a passport copy for a non-resident individual and proof of the source of funds) go in with the application. Holders of Premium Residency are exempt from the company documents.",
+            text: "The beneficial-owner papers MISA now asks for (an ownership chart, the articles, the owners’ registrations, a passport copy for a non-resident individual and proof of the source of funds) go in with the application. Holders of Premium Residency are exempt from the company documents.",
           },
         ],
       },
@@ -1108,7 +1108,7 @@ const all: Guide[] = [
               {
                 title: "Translate if asked",
                 detail:
-                  "MISA's FAQ says documents submitted to it need no translation; its property-ownership registration and other authorities may ask for one.",
+                  "MISA’s FAQ says documents submitted to it need no translation; its property-ownership registration and other authorities may ask for one.",
               },
             ],
           },
@@ -1126,7 +1126,7 @@ const all: Guide[] = [
               },
               {
                 title: "Translate if asked",
-                detail: "As above: MISA's FAQ says none is needed for registration; other steps may ask.",
+                detail: "As above: MISA’s FAQ says none is needed for registration; other steps may ask.",
               },
             ],
           },
@@ -1138,15 +1138,15 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "The Ministry of Foreign Affairs' e-portal handles document authentication, articles-of-incorporation authentication, electronic powers of attorney, apostille requests and apostille checks. It works through MOFA offices in Saudi Arabia, including desks at the Riyadh and Jeddah chambers of commerce, and through Saudi missions abroad.",
+            text: "The Ministry of Foreign Affairs’ e-portal handles document authentication, articles-of-incorporation authentication, electronic powers of attorney, apostille requests and apostille checks. It works through MOFA offices in Saudi Arabia, including desks at the Riyadh and Jeddah chambers of commerce, and through Saudi missions abroad.",
           },
           {
             type: "p",
-            text: "MOFA also runs a commercial document certification service at MISA's one-stop service centres, for incorporation contracts, commercial registration extracts, financial statements and company powers of attorney.",
+            text: "MOFA also runs a commercial document certification service at MISA’s one-stop service centres, for incorporation contracts, commercial registration extracts, financial statements and company powers of attorney.",
           },
           {
             type: "p",
-            text: "The Hague Conference announced on 22 May 2026 that every apostille issued by Saudi Arabia can be verified on MOFA's online e-Register, which helps when a Saudi document goes abroad.",
+            text: "The Hague Conference announced on 22 May 2026 that every apostille issued by Saudi Arabia can be verified on MOFA’s online e-Register, which helps when a Saudi document goes abroad.",
           },
         ],
       },
@@ -1160,7 +1160,7 @@ const all: Guide[] = [
               "Following a guide that says Saudi Arabia is not in the Apostille Convention. It has been since 2022.",
               "Treating Canada or China as non-members. The Convention has applied to China since November 2023 and to Canada since January 2024.",
               "Assuming the UAE uses apostilles. It is not a member, so UAE documents still need legalisation.",
-              "Preparing papers MISA's list does not ask for, while missing the beneficial-owner documents it now does.",
+              "Preparing papers MISA’s list does not ask for, while missing the beneficial-owner documents it now does.",
             ],
           },
           {
@@ -1181,15 +1181,15 @@ const all: Guide[] = [
       },
       {
         q: "Which documents does MISA need certified?",
-        a: "For a foreign company, its commercial registration (and its parent's, if from another country) and its last financial statements. Premium Residency holders are exempt.",
+        a: "For a foreign company, its commercial registration (and its parent’s, if from another country) and its last financial statements. Premium Residency holders are exempt.",
       },
       {
         q: "Do documents need an Arabic translation?",
-        a: "MISA's FAQ says documents submitted to it need no translation. Its registration for owning property asks for translated documents, and other authorities may ask for Arabic.",
+        a: "MISA’s FAQ says documents submitted to it need no translation. Its registration for owning property asks for translated documents, and other authorities may ask for Arabic.",
       },
       {
         q: "How do I check a Saudi apostille?",
-        a: "On the Ministry of Foreign Affairs' online apostille e-Register, where every apostille issued by Saudi Arabia can be verified.",
+        a: "On the Ministry of Foreign Affairs’ online apostille e-Register, where every apostille issued by Saudi Arabia can be verified.",
       },
     ],
     sources: [hcchStatus, hcchSaudi, apostilleText, hcchRegister, mofaVerify, samaApostille, misaGuide],
@@ -1217,7 +1217,7 @@ const all: Guide[] = [
       "The National Address from SPL is the only location on the CR, and the unified number starting with 7 identifies the company.",
       "Registering the CR creates a tax number; the company then completes zakat and income tax registration with ZATCA.",
       "VAT registration is mandatory above SAR 375,000 of yearly revenue, and e-invoicing applies to every resident VAT taxpayer.",
-      "Qiwa issues work permits, holds employment contracts and shows the company's Nitaqat range.",
+      "Qiwa issues work permits, holds employment contracts and shows the company’s Nitaqat range.",
       "GOSI covers occupational hazards for every worker; pension and unemployment cover Saudi workers.",
       "Every company on the commercial register subscribes to its local Chamber of Commerce.",
     ],
@@ -1283,7 +1283,7 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "Saudi Post (SPL) describes the National Address as a mandatory condition for all parties, used in dealings with the ministries of Interior, Labour and Commerce. Under the 2025 [Commercial Register Law](/guides/commercial-registration-saudi-arabia) it is the only location shown on the CR, and the company's unified number, starting with 7, is its official identifier.",
+            text: "Saudi Post (SPL) describes the National Address as a mandatory condition for all parties, used in dealings with the ministries of Interior, Labour and Commerce. Under the 2025 [Commercial Register Law](/guides/commercial-registration-saudi-arabia) it is the only location shown on the CR, and the company’s unified number, starting with 7, is its official identifier.",
           },
         ],
       },
@@ -1297,7 +1297,7 @@ const all: Guide[] = [
           },
           {
             type: "table",
-            caption: "VAT registration thresholds, from ZATCA's guidelines",
+            caption: "VAT registration thresholds, from ZATCA’s guidelines",
             head: ["Revenue over the past or next 12 months", "VAT registration"],
             rows: [
               ["Above SAR 375,000", "Mandatory"],
@@ -1317,14 +1317,14 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "Opening a new company's file with the Ministry of Human Resources needs the MISA investment registration, the CR and a file-opening request number. From then on, most employment work runs on Qiwa:",
+            text: "Opening a new company’s file with the Ministry of Human Resources needs the MISA investment registration, the CR and a file-opening request number. From then on, most employment work runs on Qiwa:",
           },
           {
             type: "list",
             items: [
-              "Work permits for expatriate staff are issued and renewed on Qiwa. The first permit is due within 90 days of the worker's arrival, and a valid permit is a condition for issuing or renewing the iqama.",
+              "Work permits for expatriate staff are issued and renewed on Qiwa. The first permit is due within 90 days of the worker’s arrival, and a valid permit is a condition for issuing or renewing the iqama.",
               "Employment contracts are created and documented on Qiwa, and count as certified once the employee accepts them.",
-              "Qiwa shows the company's Nitaqat range (Platinum, High Green, Medium Green, Low Green or Red). A company in the Red range cannot issue or renew work permits.",
+              "Qiwa shows the company’s Nitaqat range (Platinum, High Green, Medium Green, Low Green or Red). A company in the Red range cannot issue or renew work permits.",
               "Since 15 April 2026 a Saudi employee counts towards Saudisation only if the contract is documented on Qiwa.",
             ],
           },
@@ -1340,7 +1340,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Government bodies ask for a GOSI certificate before they amend or cancel a commercial registration, issue licences, approve recruitment from abroad, or accept and pay a company's tenders. A company that falls behind with GOSI finds other doors closing.",
+            text: "Government bodies ask for a GOSI certificate before they amend or cancel a commercial registration, issue licences, approve recruitment from abroad, or accept and pay a company’s tenders. A company that falls behind with GOSI finds other doors closing.",
           },
         ],
       },
@@ -1360,7 +1360,7 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "Absher Business is the Ministry of Interior's platform for establishments and their owners. Muqeem handles residency services for expatriate staff with the General Directorate of Passports. MISA routes exit and re-entry visas through Absher for investors and through Muqeem for senior professions. Which platform a task runs on can depend on the company and the employee, so we confirm it case by case.",
+            text: "Absher Business is the Ministry of Interior’s platform for establishments and their owners. Muqeem handles residency services for expatriate staff with the General Directorate of Passports. MISA routes exit and re-entry visas through Absher for investors and through Muqeem for senior professions. Which platform a task runs on can depend on the company and the employee, so we confirm it case by case.",
           },
         ],
       },
@@ -1386,7 +1386,7 @@ const all: Guide[] = [
       },
       {
         q: "What is the difference between Muqeem and Absher Business?",
-        a: "Both are Ministry of Interior platforms. Absher Business serves establishments and their owners; Muqeem, with the General Directorate of Passports, handles residency services for expatriate staff. MISA routes investors' exit and re-entry visas through Absher and senior professions' through Muqeem.",
+        a: "Both are Ministry of Interior platforms. Absher Business serves establishments and their owners; Muqeem, with the General Directorate of Passports, handles residency services for expatriate staff. MISA routes investors’ exit and re-entry visas through Absher and senior professions’ through Muqeem.",
       },
       {
         q: "When does a Saudi company need to register for VAT?",
@@ -1440,7 +1440,7 @@ const all: Guide[] = [
     keyPoints: [
       "Three routes: foreign investor (MISA registration), entrepreneur (MISA registration with a support letter) and GCC national (straight to the Ministry of Commerce).",
       "Since 2025 MISA registers investments instead of licensing them, and a CR no longer expires: it is confirmed every year.",
-      "100% foreign ownership is possible in most activities; some need a Saudi partner, minimum capital or MISA's approval.",
+      "100% foreign ownership is possible in most activities; some need a Saudi partner, minimum capital or MISA’s approval.",
       "Documents issued abroad need an apostille or embassy legalisation, depending on the country.",
       "After the CR comes activation: National Address, ZATCA, Qiwa, GOSI, residency platforms, the Chamber of Commerce and a bank account.",
     ],
@@ -1476,7 +1476,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "If you are a foreign individual with no company abroad and no Premium Residency, read [who registers with MISA](/guides/misa-investment-registration) first: MISA's published list shows no route for you, and the usual answer is to invest through a company you own.",
+            text: "If you are a foreign individual with no company abroad and no Premium Residency, read [who registers with MISA](/guides/misa-investment-registration) first: MISA’s published list shows no route for you, and the usual answer is to invest through a company you own.",
           },
           {
             type: "p",
@@ -1512,18 +1512,18 @@ const all: Guide[] = [
             type: "checklist",
             items: [
               {
-                text: "The foreign shareholder's commercial registration, and the parent company's if it is from another country.",
+                text: "The foreign shareholder’s commercial registration, and the parent company’s if it is from another country.",
               },
-              { text: "The foreign company's financial statements for the last financial year." },
+              { text: "The foreign company’s financial statements for the last financial year." },
               {
-                text: "The beneficial-owner papers: an ownership chart, articles showing ownership, the owners' registrations, a passport copy for a non-resident individual and proof of the source of funds.",
+                text: "The beneficial-owner papers: an ownership chart, articles showing ownership, the owners’ registrations, a passport copy for a non-resident individual and proof of the source of funds.",
               },
               { text: "Whatever the activity itself requires." },
             ],
           },
           {
             type: "p",
-            text: "Documents issued abroad must be certified for use in Saudi Arabia. Saudi Arabia has accepted apostilles since December 2022, so documents from member countries need one; others still go through embassy legalisation. MISA's own guide still says \u201cSaudi Embassy\u201d, so confirm with MISA first. Details in [document attestation](/guides/document-attestation-saudi-arabia).",
+            text: "Documents issued abroad must be certified for use in Saudi Arabia. Saudi Arabia has accepted apostilles since December 2022, so documents from member countries need one; others still go through embassy legalisation. MISA’s own guide still says \u201cSaudi Embassy\u201d, so confirm with MISA first. Details in [document attestation](/guides/document-attestation-saudi-arabia).",
           },
         ],
       },
@@ -1534,7 +1534,7 @@ const all: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "A foreign investor registers with the Ministry of Investment before investing. Since early 2025 this is a registration, not a licence. You apply on MISA's portal, sign its declarations, pay the fee MISA sets, and keep the registration valid with an annual update. Full detail in [MISA investment registration](/guides/misa-investment-registration).",
+            text: "A foreign investor registers with the Ministry of Investment before investing. Since early 2025 this is a registration, not a licence. You apply on MISA’s portal, sign its declarations, pay the fee MISA sets, and keep the registration valid with an annual update. Full detail in [MISA investment registration](/guides/misa-investment-registration).",
           },
         ],
       },
@@ -1592,8 +1592,8 @@ const all: Guide[] = [
           {
             type: "checklist",
             items: [
-              { text: "MISA's annual update of the investment registration.", logos: ["misa"] },
-              { text: "The CR's annual confirmation, and updates to registered data within 15 days of a change." },
+              { text: "MISA’s annual update of the investment registration.", logos: ["misa"] },
+              { text: "The CR’s annual confirmation, and updates to registered data within 15 days of a change." },
               { text: "The beneficial-owner register, confirmed every year." },
               { text: "Zakat, tax and VAT filings with ZATCA.", logos: ["zatca"] },
               {

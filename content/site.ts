@@ -59,22 +59,44 @@ export const serviceMenu: MenuGroup[] = [
         detail: "Legalised documents, Arabic translation",
       },
       { href: "/saudi/more-services#trademarks", label: "Trademark registration", detail: "Filing and renewals" },
-      { href: "/saudi/more-services#residency", label: "Investor and premium residency", detail: "Where a pathway fits" },
+      {
+        href: "/saudi/more-services#residency",
+        label: "Investor and premium residency",
+        detail: "Where a pathway fits",
+      },
     ],
   },
 ];
 
 export const authorities: Authority[] = [
-  { name: "Ministry of Investment", nameAr: "وزارة الاستثمار", short: "MISA", what: "Investment registration", logo: "misa" },
+  {
+    name: "Ministry of Investment",
+    nameAr: "وزارة الاستثمار",
+    short: "MISA",
+    what: "Investment registration",
+    logo: "misa",
+  },
   { name: "Ministry of Commerce", nameAr: "وزارة التجارة", what: "Commercial registration" },
-  { name: "Zakat, Tax and Customs Authority", nameAr: "هيئة الزكاة والضريبة والجمارك", short: "ZATCA", what: "Zakat and tax", logo: "zatca" },
+  {
+    name: "Zakat, Tax and Customs Authority",
+    nameAr: "هيئة الزكاة والضريبة والجمارك",
+    short: "ZATCA",
+    what: "Zakat and tax",
+    logo: "zatca",
+  },
   { name: "Social Insurance", nameAr: "التأمينات الاجتماعية", short: "GOSI", what: "Employee registration" },
   { name: "Chamber of Commerce", nameAr: "الغرفة التجارية", what: "Membership" },
   { name: "Qiwa", nameAr: "قوى", what: "Labour services", logo: "qiwa" },
   { name: "Muqeem", nameAr: "مقيم", what: "Residency and visa services", logo: "muqeem" },
   { name: "National Address", nameAr: "العنوان الوطني", short: "SPL", what: "Company address", logo: "spl" },
   { name: "Balady", nameAr: "بلدي", what: "Municipal licences", logo: "balady" },
-  { name: "Saudi Authority for Intellectual Property", nameAr: "الهيئة السعودية للملكية الفكرية", short: "SAIP", what: "Trademarks", logo: "saip" },
+  {
+    name: "Saudi Authority for Intellectual Property",
+    nameAr: "الهيئة السعودية للملكية الفكرية",
+    short: "SAIP",
+    what: "Trademarks",
+    logo: "saip",
+  },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [

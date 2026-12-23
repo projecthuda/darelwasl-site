@@ -15,8 +15,8 @@ export function Footer({ business, groups }: { business: Business; groups: { tit
               <span>{business.name}</span>
             </Link>
             <p>
-              Company setup, activation and PRO/GRO services in Saudi Arabia, for foreign investors, entrepreneurs and GCC
-              nationals. One adviser on WhatsApp, in English, Arabic or Urdu.
+              Company setup, activation and PRO/GRO services in Saudi Arabia, for foreign investors, entrepreneurs and
+              GCC nationals. One adviser on WhatsApp, in English, Arabic or Urdu.
             </p>
             <address>
               <span>
@@ -49,7 +49,8 @@ export function Footer({ business, groups }: { business: Business; groups: { tit
         <div className="site-footer__legal">
           <p>{business.disclaimer}</p>
           <p>
-            © {new Date().getFullYear()} {business.name}. Independent firm, not affiliated with any government authority.
+            © {new Date().getFullYear()} {business.name}. Independent firm, not affiliated with any government
+            authority.
           </p>
         </div>
       </div>

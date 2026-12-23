@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { Business, ConnectingService, Faq, SetupRoute, Station, Testimonial } from "@/content/types";
 import { independenceLine, logosForText, stepLogos } from "@/lib/logos";
 import { generalMessage, routeMessage, whatsappLink } from "@/lib/whatsapp";
-import { ChatIcon, CheckIcon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
+import type { PictureName } from "@/lib/photos";
+import { ArrowIcon, ChatIcon, CheckIcon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
 import { Logo, LogoCells } from "./Logo";
+import { Photo } from "./Photo";
 
 /** A route's steps, numbered, with the authority's logo where one is on file. */
 export function RouteSteps({ route, stations }: { route: SetupRoute; stations: Record<string, Station> }) {
@@ -14,7 +16,14 @@ export function RouteSteps({ route, stations }: { route: SetupRoute; stations: R
         {route.stations.map((id) => (
           <li key={id}>
             <div>
-              <h3>{stations[id].name.replace("\n", " ")}</h3>
+              <h3>
+                {stations[id].name.replace("\n", " ")}
+                {stations[id].termAr && (
+                  <span className="ar" lang="ar" dir="rtl">
+                    {stations[id].termAr}
+                  </span>
+                )}
+              </h3>
               <p>{stations[id].detail}</p>
               {stepLogos[id] && <LogoCells ids={stepLogos[id]!} label="Authorities and platforms for this step" />}
             </div>
@@ -41,34 +50,63 @@ export function FaqList({ items }: { items: Faq[] }) {
   );
 }
 
-export function ConnectList({
-  items,
-  detailed = false,
-  level = 3,
-}: {
-  items: ConnectingService[];
-  detailed?: boolean;
-  level?: 2 | 3;
-}) {
-  const H = level === 2 ? "h2" : "h3";
+/** Which still life stands for each connecting service. */
+const SERVICE_ART: Record<string, PictureName> = {
+  "attestation-translation": "seal",
+  trademarks: "stone",
+  residency: "key",
+};
+
+/** The connecting services as three pictures, each one a link to its details. */
+export function ServiceTiles({ items }: { items: ConnectingService[] }) {
   return (
-    <ul className="connect">
+    <ul className="tiles">
       {items.map((s) => (
-        <li key={s.id} id={s.id}>
-          <H className="connect__title">{s.title}</H>
-          <div>
+        <li key={s.id}>
+          <Link href={`/saudi/more-services#${s.id}`} className="tile">
+            <Photo
+              name={SERVICE_ART[s.id]}
+              sizes="(min-width: 1376px) 410px, (min-width: 760px) 31vw, 100vw"
+              className="tile__img"
+              focus="50% 25%"
+              decorative
+            />
+            <h3>
+              {s.title}
+              <ArrowIcon />
+            </h3>
             <p>{s.summary}</p>
-            {detailed && (
-              <ul className="inline-points">
-                {s.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-          {detailed ? (
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The same services in full: a picture beside what the work includes. */
+export function ServiceRows({ items }: { items: ConnectingService[] }) {
+  return (
+    <div className="rows">
+      {items.map((s) => (
+        <article key={s.id} id={s.id} className="row">
+          <Photo
+            name={SERVICE_ART[s.id]}
+            sizes="(min-width: 1376px) 600px, (min-width: 900px) 46vw, 100vw"
+            className="row__img"
+          />
+          <div className="row__body">
+            <h2>{s.title}</h2>
+            <p className="lede">{s.summary}</p>
+            <ul className="ticks">
+              {s.points.map((p) => (
+                <li key={p}>
+                  <CheckIcon />
+                  {p}
+                </li>
+              ))}
+            </ul>
             <a
-              className="btn btn--wa btn--sm"
+              className="btn btn--wa"
               href={whatsappLink(`Hello Dar El Wasl, I’d like help with ${s.title.toLowerCase()}.`)}
               target="_blank"
               rel="noopener"
@@ -76,14 +114,10 @@ export function ConnectList({
               <ChatIcon />
               Message us on WhatsApp<span className="visually-hidden"> about {s.title.toLowerCase()}</span>
             </a>
-          ) : (
-            <Link className="connect__more" href={`/saudi/more-services#${s.id}`}>
-              More on {s.title.toLowerCase()}
-            </Link>
-          )}
-        </li>
+          </div>
+        </article>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -91,7 +125,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
   const samples = items.some((t) => t.sample);
   return (
-    <section className="section section--tint" aria-labelledby="quotes-h">
+    <section className="section section--sky" aria-labelledby="quotes-h">
       <div className="wrap">
         <div className="section-head">
           <h2 id="quotes-h">What clients say</h2>
@@ -123,57 +157,52 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   );
 }
 
-/** The close of every page: the one action, and the firm's contact details beside it. */
+/** The close of every page: the open doorway, the one action, and the firm's contact details. */
 export function CtaBand({
   business,
   route,
   heading = "Tell us what you want to open.",
+  image = "enfilade",
   body = "One adviser reads your message and writes back with your route and a checklist of what we need from you, in English, Arabic or Urdu.",
 }: {
   business: Business;
   route?: SetupRoute;
   heading?: string;
   body?: string;
+  image?: PictureName;
 }) {
   const href = whatsappLink(route ? routeMessage(route) : generalMessage);
   return (
     <section className="close" aria-labelledby="cta-h">
-      <div className="wrap close__grid">
-        <div className="close__body">
-          <h2 id="cta-h">{heading}</h2>
-          <p>{body}</p>
-          <a className="btn btn--wa btn--lg" href={href} target="_blank" rel="noopener">
-            <ChatIcon />
-            {route ? "Send this route on WhatsApp" : "Message us on WhatsApp"}
-          </a>
-        </div>
-        <dl className="close__contact">
-          <div>
-            <dt>
-              <PhoneIcon />
-              WhatsApp and phone
-            </dt>
-            <dd>
-              <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
-            </dd>
-          </div>
-          <div>
-            <dt>
-              <MailIcon />
-              Email
-            </dt>
-            <dd>
-              <a href={`mailto:${business.email}`}>{business.email}</a>
-            </dd>
-          </div>
-          <div>
-            <dt>
-              <PinIcon />
-              Office
-            </dt>
-            <dd>{business.city}, Saudi Arabia</dd>
-          </div>
-        </dl>
+      <Photo
+        name={image}
+        phone={image === "enfilade" ? "enfilade-m" : undefined}
+        sizes="(min-width: 1000px) 56vw, 100vw"
+        className="close__img"
+        focus={image === "enfilade" ? "62% 60%" : undefined}
+        decorative
+      />
+      <div className="close__panel">
+        <h2 id="cta-h">{heading}</h2>
+        <p className="lede">{body}</p>
+        <a className="btn btn--wa btn--lg" href={href} target="_blank" rel="noopener">
+          <ChatIcon />
+          {route ? "Send this route on WhatsApp" : "Message us on WhatsApp"}
+        </a>
+        <ul className="close__contact">
+          <li>
+            <PhoneIcon />
+            <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
+          </li>
+          <li>
+            <MailIcon />
+            <a href={`mailto:${business.email}`}>{business.email}</a>
+          </li>
+          <li>
+            <PinIcon />
+            {business.city}, Saudi Arabia
+          </li>
+        </ul>
       </div>
     </section>
   );

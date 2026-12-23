@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Checklist, CtaBand } from "@/components/Sections";
@@ -34,44 +35,46 @@ export default async function ActivationPage() {
           breadcrumbGraph(trail),
         ]}
       />
-      <PageHero trail={trail} title={a.lead} lede={a.intro} />
+      <PageHero trail={trail} title={a.lead} lede={a.intro} image="cards" focus="44% 50%" />
 
       <section className="section">
-        <div className="wrap twocol">
-          <div>
+        <div className="wrap faq-grid">
+          <div className="stack">
             <h2>Typical activation checklist</h2>
-            <p className="muted mt-16">
-              Case by case. Details vary by activity and entity type. What each platform does:{" "}
-              <Link href="/guides/saudi-government-portals">the Saudi government portals, explained</Link>.
-            </p>
-            <div className="mt-32">
-              <Checklist items={a.checklist} label="Activation checklist" />
-            </div>
+            <p className="muted">Case by case. Details vary by activity and entity type.</p>
+            <Link className="more" href="/guides/saudi-government-portals">
+              The government portals, explained
+              <ArrowIcon />
+            </Link>
           </div>
-          <div className="stack-lg">
-            <div>
-              <h2>Common causes of delay</h2>
-              <ul className="bullets mt-24">
-                {a.delays.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2>What you get</h2>
-              <ul className="bullets mt-16">
-                {a.youGet.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
+          <Checklist items={a.checklist} label="Activation checklist" />
+        </div>
+      </section>
+
+      <section className="section section--sky">
+        <div className="wrap twocol">
+          <div className="stack">
+            <h2>Common causes of delay</h2>
+            <ul className="bullets">
+              {a.delays.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="stack">
+            <h2>What you get</h2>
+            <ul className="bullets">
+              {a.youGet.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       <CtaBand
         business={business}
-        heading="Licence issued but not trading yet? We'll sequence the rest."
+        heading="Licence issued but not trading yet? We’ll sequence the rest."
         body="Tell us where your company stands: licence issued, CR done, or partly set up. We reply with the steps left and what we need from you."
       />
     </>

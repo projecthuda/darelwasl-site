@@ -19,7 +19,7 @@ export function routeMessage(route: SetupRoute) {
 }
 
 export const generalMessage = [
-  "Hello Dar El Wasl, I'd like to set up a company in Saudi Arabia.",
+  "Hello Dar El Wasl, I’d like to set up a company in Saudi Arabia.",
   "",
   "My activities: ",
   "Ownership: ",

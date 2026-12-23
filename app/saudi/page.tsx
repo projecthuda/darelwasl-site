@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Logo } from "@/components/Logo";
@@ -45,9 +46,11 @@ export default async function SaudiHub() {
         trail={trail}
         title="Business setup in Saudi Arabia: three routes"
         lede="Every setup starts with a first call and a written requirements checklist. The route after that depends on who owns the company. All three lead to commercial registration, then activation and opening for business."
+        image="doors"
+        focus="52% 60%"
       />
 
-      <section className="section section--tint">
+      <section className="section section--sky">
         <div className="wrap">
           <div className="section-head">
             <h2>Every step, route by route</h2>
@@ -72,14 +75,24 @@ export default async function SaudiHub() {
           <ul className="authorities">
             {authorities.map((a) => (
               <li key={a.name}>
-                <div className="authorities__mark">{a.logo && <Logo id={a.logo} />}</div>
+                {a.logo ? (
+                  <div className="authorities__mark">
+                    <Logo id={a.logo} />
+                  </div>
+                ) : (
+                  <div className="authorities__mark authorities__mark--text" lang="ar" dir="rtl">
+                    {a.nameAr}
+                  </div>
+                )}
                 <p className="authorities__en">
                   {a.name}
                   {a.short ? ` (${a.short})` : ""}
                 </p>
-                <p className="authorities__ar" lang="ar" dir="rtl">
-                  {a.nameAr}
-                </p>
+                {a.logo && (
+                  <p className="authorities__ar" lang="ar" dir="rtl">
+                    {a.nameAr}
+                  </p>
+                )}
                 <p className="authorities__what">{a.what}</p>
               </li>
             ))}
@@ -88,7 +101,7 @@ export default async function SaudiHub() {
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--sky">
         <div className="wrap twocol">
           <div className="stack">
             <h2>Before the first call</h2>
@@ -96,9 +109,10 @@ export default async function SaudiHub() {
               Clean inputs keep a setup moving. Have these ready and the first call turns straight into your written
               checklist.
             </p>
-            <p>
-              <Link href="/guides/document-attestation-saudi-arabia">Apostille or embassy: document attestation</Link>
-            </p>
+            <Link className="more" href="/guides/document-attestation-saudi-arabia">
+              Apostille or embassy: document attestation
+              <ArrowIcon />
+            </Link>
           </div>
           <Checklist items={intake} label="What to have ready" />
         </div>
@@ -111,10 +125,16 @@ export default async function SaudiHub() {
             <p className="lede">{activation.intro}</p>
             <ul className="link-list">
               <li>
-                <Link href="/saudi/activation">Activation in detail</Link>
+                <Link href="/saudi/activation">
+                  Activation in detail
+                  <ArrowIcon />
+                </Link>
               </li>
               <li>
-                <Link href="/guides/saudi-government-portals">The government portals, explained</Link>
+                <Link href="/guides/saudi-government-portals">
+                  The government portals, explained
+                  <ArrowIcon />
+                </Link>
               </li>
             </ul>
           </div>

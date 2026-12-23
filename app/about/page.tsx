@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/Sections";
 import { getBusiness, getHowWeWork } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
@@ -23,8 +24,14 @@ const whatWeDo = [
 const principles = [
   { title: "Clarity and sequencing", detail: "The correct order reduces delays and rework." },
   { title: "Written and reviewable", detail: "Requirements you can check, and clear next steps." },
-  { title: "Honest timelines", detail: "Timelines and deliverables are confirmed once we review your inputs and scope." },
-  { title: "Specialists when needed", detail: "We bring in a licensed specialist when your case needs a specialist opinion." },
+  {
+    title: "Honest timelines",
+    detail: "Timelines and deliverables are confirmed once we review your inputs and scope.",
+  },
+  {
+    title: "Specialists when needed",
+    detail: "We bring in a licensed specialist when your case needs a specialist opinion.",
+  },
 ];
 
 export default async function AboutPage() {
@@ -37,8 +44,8 @@ export default async function AboutPage() {
     <>
       <JsonLd graph={[breadcrumbGraph(trail)]} />
       <PageHero
-        photo="kingdom-sunset"
-        focus="60% 55%"
+        image="stone"
+        focus="50% 50%"
         trail={trail}
         title="We turn Saudi setup into a clear plan"
         lede="Dar El Wasl is based in Riyadh and works across Saudi Arabia. We take the inputs, set the sequence, and hand you something you can act on, in English, Arabic or Urdu."
@@ -55,7 +62,17 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--tint">
+      <figure className="shot">
+        <Photo name="kingdom-sunset" sizes="100vw" focus="60% 62%" />
+        <figcaption>
+          {photos["kingdom-sunset"].place}.{" "}
+          <a href="#photo-credits">
+            Photo: {photos["kingdom-sunset"].credit.author}, {photos["kingdom-sunset"].credit.licence}
+          </a>
+        </figcaption>
+      </figure>
+
+      <section className="section section--sky">
         <div className="wrap">
           <div className="section-head">
             <h2>How an engagement runs</h2>
@@ -89,46 +106,48 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--tint" id="photo-credits" aria-labelledby="credits-h">
-        <div className="wrap wrap--narrow">
-          <h2 id="credits-h">Photo credits</h2>
-          <p className="muted mt-16">
-            Photographs of Riyadh used on this site, from Wikimedia Commons. Our thanks to the photographers.
-          </p>
-          <ul className="credits mt-24">
-            {Object.values(photos).map(({ credit }) => (
-              <li key={credit.source}>
-                <strong>
-                  <a href={credit.source} rel="noopener">
-                    {credit.title}
+      <section className="section section--sky">
+        <div className="wrap twocol">
+          <div id="photo-credits">
+            <h2 className="credits-head">Photo credits</h2>
+            <p className="muted mt-16">
+              Photographs of Riyadh used on this site, from Wikimedia Commons. Our thanks to the photographers. The
+              pictures of our checklist, folders, seal, keys and doorways are 3D renderings made for Dar El Wasl.
+            </p>
+            <ul className="credits mt-24">
+              {Object.values(photos).map(({ credit }) => (
+                <li key={credit.source}>
+                  <strong>
+                    <a href={credit.source} rel="noopener">
+                      {credit.title}
+                    </a>
+                  </strong>{" "}
+                  by {credit.author}, licensed{" "}
+                  <a href={credit.licenceUrl} rel="license noopener">
+                    {credit.licence}
                   </a>
-                </strong>{" "}
-                by {credit.author}, licensed{" "}
-                <a href={credit.licenceUrl} rel="license noopener">
-                  {credit.licence}
-                </a>
-                . {credit.changes}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" id="logo-credits" aria-labelledby="logo-credits-h">
-        <div className="wrap wrap--narrow">
-          <h2 id="logo-credits-h">Logos on this site</h2>
-          <p className="muted mt-16">{independenceLine} Each is shown as its owner publishes it, trimmed only of empty margin.</p>
-          <ul className="credits mt-24">
-            {Object.values(logos).map((l) => (
-              <li key={l.id}>
-                <strong>{l.name}</strong>, from{" "}
-                <a href={l.source} rel="noopener">
-                  {l.publisher}
-                </a>
-                .
-              </li>
-            ))}
-          </ul>
+                  . {credit.changes}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div id="logo-credits">
+            <h2 className="credits-head">Logos on this site</h2>
+            <p className="muted mt-16">
+              {independenceLine} Each is shown as its owner publishes it, trimmed only of empty margin.
+            </p>
+            <ul className="credits mt-24">
+              {Object.values(logos).map((l) => (
+                <li key={l.id}>
+                  <strong>{l.name}</strong>, from{" "}
+                  <a href={l.source} rel="noopener">
+                    {l.publisher}
+                  </a>
+                  .
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -1,9 +1,13 @@
 /**
- * Photography. Masters live in assets/photos (2560px); scripts/images.mjs
- * builds AVIF and WebP at PHOTO_WIDTHS into public/img. Every photo carries
- * its source and licence so the credits page stays accurate.
+ * Pictures. Two kinds: `photos` are photographs of Riyadh, each with its source
+ * and licence; `art` is the firm's own still-life series, rendered for this site
+ * from the scenes in assets/art/scenes (the checklist, the seal, the doorways).
+ * Masters live in assets/photos and assets/art; scripts/images.mjs builds AVIF
+ * and WebP at PHOTO_WIDTHS, plus the master's own width, into public/img.
  */
-export const PHOTO_WIDTHS = [640, 960, 1280, 1920, 2560] as const;
+export const PHOTO_WIDTHS = [480, 720, 960, 1280, 1920] as const;
+
+export const widthsFor = (width: number) => [...PHOTO_WIDTHS.filter((w) => w < width), width];
 
 export type PhotoCredit = {
   title: string;
@@ -18,10 +22,12 @@ export type PhotoInfo = {
   width: number;
   height: number;
   alt: string;
-  /** The caption line under a poster: where the photo was taken. */
+  /** The caption: where the photo was taken. */
   place: string;
   credit: PhotoCredit;
 };
+
+export type ArtInfo = { width: number; height: number; alt: string };
 
 export const photos = {
   "kafd-night": {
@@ -69,4 +75,72 @@ export const photos = {
   },
 } satisfies Record<string, PhotoInfo>;
 
+export const art = {
+  "hero-d": {
+    width: 2400,
+    height: 1500,
+    alt: "A printed company setup checklist on a blue folder, half of its boxes ticked, in diamond-shaped sunlight",
+  },
+  "hero-m": {
+    width: 1290,
+    height: 1290,
+    alt: "A printed company setup checklist on a blue folder, half of its boxes ticked, in diamond-shaped sunlight",
+  },
+  doors: {
+    width: 2400,
+    height: 1350,
+    alt: "Three white-framed doorways in a sunlit Najdi mud-plaster wall under a blue sky",
+  },
+  enfilade: {
+    width: 2400,
+    height: 1500,
+    alt: "A row of open doorways in Najdi walls, one behind another, leading to blue sky",
+  },
+  "enfilade-m": {
+    width: 1200,
+    height: 1500,
+    alt: "A row of open doorways in Najdi walls, one behind another, leading to blue sky",
+  },
+  cards: {
+    width: 1800,
+    height: 1500,
+    alt: "Printed cards for National Address, zakat and tax, social insurance, Chamber of Commerce and government portals, each ticked",
+  },
+  folders: {
+    width: 1800,
+    height: 1500,
+    alt: "A drawer of folders with tabs for commercial registration, National Address, zakat and tax, social insurance and visas",
+  },
+  seal: {
+    width: 1500,
+    height: 1500,
+    alt: "A hand press beside a sheet of paper embossed with the Dar El Wasl mark",
+  },
+  stone: { width: 1500, height: 1500, alt: "The Dar El Wasl mark standing in sunlit limestone" },
+  key: { width: 1500, height: 1500, alt: "Two house keys on a ring with a navy Dar El Wasl fob" },
+  books: {
+    width: 1800,
+    height: 1500,
+    alt: "Five printed Dar El Wasl guides on company setup, ownership, legal form, attestation and MISA registration",
+  },
+} satisfies Record<string, ArtInfo>;
+
 export type PhotoName = keyof typeof photos;
+export type ArtName = keyof typeof art;
+export type PictureName = PhotoName | ArtName;
+
+export const isPhoto = (name: PictureName): name is PhotoName => name in photos;
+export const picture = (name: PictureName): ArtInfo => (isPhoto(name) ? photos[name] : art[name]);
+
+/** The picture that opens each guide and stands for it in lists. */
+const GUIDE_PICTURE: Record<string, { name: PictureName; focus?: string }> = {
+  "company-setup-saudi-arabia": { name: "doors", focus: "50% 60%" },
+  "foreign-ownership-saudi-arabia": { name: "kafd-night", focus: "62% 40%" },
+  "llc-vs-branch-saudi-arabia": { name: "books", focus: "0% 40%" },
+  "document-attestation-saudi-arabia": { name: "seal", focus: "50% 60%" },
+  "misa-investment-registration": { name: "hero-m", focus: "40% 40%" },
+  "commercial-registration-saudi-arabia": { name: "folders", focus: "0% 45%" },
+  "saudi-government-portals": { name: "cards", focus: "46% 50%" },
+};
+
+export const guidePicture = (slug: string) => GUIDE_PICTURE[slug] ?? { name: "books" as const };

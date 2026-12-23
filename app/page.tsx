@@ -1,23 +1,24 @@
 import Link from "next/link";
 import { FirstMessage } from "@/components/FirstMessage";
+import { ArrowIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBand, LogoTiles } from "@/components/Logo";
-import { Poster } from "@/components/Poster";
-import { RouteCompare } from "@/components/RouteCompare";
-import { Checklist, ConnectList, CtaBand, FaqList, Testimonials } from "@/components/Sections";
+import { Photo } from "@/components/Photo";
+import { RouteSheets } from "@/components/RouteSheets";
+import { Checklist, CtaBand, FaqList, ServiceTiles, Testimonials } from "@/components/Sections";
+import { Thread } from "@/components/Thread";
 import {
   getActivation,
   getBusiness,
   getConnectingServices,
   getFaqs,
-  getIntake,
+  getGuides,
+  getHowWeWork,
   getProGro,
   getRoutes,
-  getHowWeWork,
   getStations,
   getTestimonials,
 } from "@/lib/content";
-import { asset } from "@/lib/deploy";
 import { independenceLine } from "@/lib/logos";
 import { faqGraph, pageMetadata } from "@/lib/seo";
 
@@ -30,7 +31,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function Home() {
-  const [business, routes, stations, activation, proGro, connecting, faqs, testimonials, intake, howWeWork] =
+  const [business, routes, stations, activation, proGro, connecting, faqs, testimonials, howWeWork, guides] =
     await Promise.all([
       getBusiness(),
       getRoutes(),
@@ -40,76 +41,41 @@ export default async function Home() {
       getConnectingServices(),
       getFaqs(),
       getTestimonials(),
-      getIntake(),
       getHowWeWork(),
+      getGuides(),
     ]);
 
   return (
     <>
       <JsonLd graph={[faqGraph(faqs.slice(0, 6), "/")]} />
 
-      <section className="first" aria-labelledby="hero-h">
-        <div className="wrap">
+      <section className="hero" aria-labelledby="hero-h">
+        <Photo name="hero-d" phone="hero-m" sizes="(min-width: 1600px) 1300px, 78vw" priority className="hero__art" />
+        <div className="wrap hero__body">
           <h1 id="hero-h">Company setup in Saudi Arabia, with one adviser on WhatsApp.</h1>
+          <FirstMessage />
         </div>
-        <FirstMessage />
       </section>
-
-      <div className="hero-photo hero-photo--tint">
-        <div className="wrap">
-          <Poster name="kafd-metro" focus="50% 42%" priority />
-        </div>
-      </div>
 
       <LogoBand />
 
-      <section className="section" aria-labelledby="reply-h">
-        <div className="wrap reply">
-          <div className="reply__intro">
+      <section className="section section--sky" aria-labelledby="reply-h">
+        <div className="wrap">
+          <div className="section-head">
             <h2 id="reply-h">A person reads it and writes back with your checklist.</h2>
             <p className="lede">
               You deal with one adviser, on WhatsApp, from the first message to the day you open for business. Before
               you spend anything, we confirm whether your activity allows 100% foreign ownership and on what conditions.
             </p>
-            <ol className="steps steps--compact">
-              {howWeWork.map((s) => (
-                <li key={s.title}>
-                  <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
-          <figure className="reply__example">
-            <div className="letter">
-              <p className="letter__from">
-                <img src={asset("/mark-light.svg")} alt="" width={28} height={25} />
-                {business.name}
-              </p>
-              <div className="letter__body">
-                <p>Hello, and thank you for your message.</p>
-                <p>
-                  A foreign-owned business takes the foreign investor route: investment registration with MISA first,
-                  then your commercial registration. Some activities have extra conditions, so we check yours on the
-                  first call.
-                </p>
-                <p>To prepare your checklist, please send:</p>
-                <ul>
-                  {intake.slice(0, 4).map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-                <p>When suits you for a 15 to 30 minute call?</p>
-              </div>
-            </div>
-            <figcaption>An example of a first reply. Yours depends on your activity and ownership.</figcaption>
-          </figure>
+          <Thread steps={howWeWork} />
+          <p className="small-note thread-note">
+            An example conversation. Yours depends on your activity and ownership.
+          </p>
         </div>
       </section>
 
-      <section className="section section--tint" id="routes" aria-labelledby="routes-h">
+      <section className="section section--routes" id="routes" aria-labelledby="routes-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="routes-h">Three routes to a Saudi company.</h2>
@@ -118,60 +84,60 @@ export default async function Home() {
               yours against your activities on the first call.
             </p>
           </div>
-          <RouteCompare routes={routes} stations={stations} />
+        </div>
+        <Photo name="doors" sizes="100vw" className="routes__img" focus="50% 70%" />
+        <div className="wrap routes__sheets">
+          <RouteSheets routes={routes} stations={stations} />
+          <p className="small-note">
+            Shaded steps belong to that route only. <Link href="/saudi">Compare every step side by side</Link>.
+          </p>
         </div>
       </section>
 
       <section className="section" aria-labelledby="activation-h">
-        <div className="wrap twocol">
-          <div className="stack sticky-col">
+        <div className="wrap split">
+          <Photo
+            name="cards"
+            sizes="(min-width: 1376px) 600px, (min-width: 1000px) 46vw, 100vw"
+            className="split__img split__img--wide"
+          />
+          <div className="split__body">
             <h2 id="activation-h">{activation.lead}</h2>
             <p className="lede">{activation.intro}</p>
-            <p>
-              <Link href="/saudi/activation">How activation works</Link>
-            </p>
-          </div>
-          <div className="stack-lg">
             <Checklist items={activation.checklist} label="Activation checklist" />
-            <div>
-              <h3 className="subhead">Common causes of delay</h3>
-              <ul className="bullets">
-                {activation.delays.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
+            <Link className="more" href="/saudi/activation">
+              How activation works
+              <ArrowIcon />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="section section--navy" aria-labelledby="pro-h">
-        <div className="wrap twocol">
-          <div className="stack">
-            <h2 id="pro-h">{proGro.lead}</h2>
-            <p className="lede">{proGro.intro}</p>
-            <p>
-              <Link href="/saudi/pro-services">PRO/GRO services in detail</Link>
-            </p>
-          </div>
-          <div className="stack-lg">
-            <ul className="areas">
-              {proGro.areas.map((a) => (
-                <li key={a.title}>
-                  <h3>{a.title}</h3>
-                  <p>{a.detail}</p>
-                </li>
-              ))}
-            </ul>
-            <div>
-              <h3 className="subhead">Portals and authorities we deal with for you</h3>
-              <LogoTiles
-                ids={["qiwa", "muqeem", "absher-business", "jawazat", "balady", "hrsd"]}
-                label="Government platforms"
-              />
-              <p className="small-note">{independenceLine}</p>
-            </div>
-          </div>
+      <section className="section section--night pro" aria-labelledby="pro-h">
+        <Photo name="folders" sizes="(min-width: 1000px) 54vw, 100vw" className="pro__art" focus="0% 40%" />
+        <div className="wrap pro__body">
+          <h2 id="pro-h">{proGro.lead}</h2>
+          <p className="lede">{proGro.intro}</p>
+          <ul className="areas">
+            {proGro.areas.map((a) => (
+              <li key={a.title}>
+                <h3>{a.title}</h3>
+                <p>{a.detail}</p>
+              </li>
+            ))}
+          </ul>
+          <Link className="more" href="/saudi/pro-services">
+            PRO/GRO services in detail
+            <ArrowIcon />
+          </Link>
+        </div>
+        <div className="wrap pro__logos">
+          <h3>Portals and authorities we deal with for you</h3>
+          <LogoTiles
+            ids={["qiwa", "muqeem", "absher-business", "jawazat", "balady", "hrsd"]}
+            label="Government platforms"
+          />
+          <p className="small-note">{independenceLine}</p>
         </div>
       </section>
 
@@ -181,14 +147,37 @@ export default async function Home() {
             <h2 id="more-h">Other services along the way.</h2>
             <p className="lede">Documents, brand protection and residency, handled alongside your company setup.</p>
           </div>
-          <ConnectList items={connecting} />
+          <ServiceTiles items={connecting} />
         </div>
       </section>
 
       <Testimonials items={testimonials} />
 
-      {/* With reviews on the tint between them, the questions sit on white; without them, on the tint. */}
-      <section className={testimonials.length ? "section" : "section section--tint"} aria-labelledby="faq-h">
+      <section className="section section--night guides-band" aria-labelledby="guides-h">
+        <Photo name="books" sizes="(min-width: 1000px) 54vw, 100vw" className="guides-band__art" focus="50% 50%" />
+        <div className="wrap guides-band__body">
+          <h2 id="guides-h">Read up before you write to us.</h2>
+          <p className="lede">
+            Plain-English guides to how each part of a Saudi setup works today, checked against the official sources.
+          </p>
+          <ul className="lines">
+            {guides.slice(0, 5).map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`}>
+                  {g.title}
+                  <ArrowIcon />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link className="more" href="/guides">
+            All guides
+            <ArrowIcon />
+          </Link>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="faq-h">
         <div className="wrap faq-grid">
           <div className="stack">
             <h2 id="faq-h">Questions people ask first</h2>

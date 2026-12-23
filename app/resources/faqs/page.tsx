@@ -20,13 +20,20 @@ export default async function FaqPage() {
   return (
     <>
       <JsonLd graph={[faqGraph(faqs, "/resources/faqs"), breadcrumbGraph(trail)]} />
-      <PageHero trail={trail} title="Questions about setting up in Saudi Arabia" lede="Short, direct answers. For your own case, send us your activities and ownership." />
+      <PageHero
+        trail={trail}
+        title="Questions about setting up in Saudi Arabia"
+        lede="Short, direct answers. For your own case, send us your activities and ownership."
+        image="key"
+        focus="60% 50%"
+        compact
+      />
       <section className="section">
         <div className="wrap wrap--narrow">
           <FaqList items={faqs} />
         </div>
       </section>
-      <CtaBand business={business} heading="Didn't find your question? Ask it on WhatsApp." />
+      <CtaBand business={business} heading="Didn’t find your question? Ask it on WhatsApp." />
     </>
   );
 }

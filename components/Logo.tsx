@@ -19,7 +19,7 @@ export function Logo({ id, lazy = true }: { id: LogoId; lazy?: boolean }) {
   );
 }
 
-/** The band under the home hero: the authorities and portals a new company deals with, in ruled cells. */
+/** The band under the home hero: the authorities and portals a new company deals with. */
 export function LogoBand() {
   return (
     <section className="logo-band" aria-labelledby="logo-band-h">
@@ -40,7 +40,7 @@ export function LogoBand() {
   );
 }
 
-/** Logos in equal ruled cells, under a step or checklist row. */
+/** Logos in a row, under a step or checklist line. */
 export function LogoCells({ ids, label }: { ids: LogoId[]; label?: string }) {
   return (
     <ul className="logo-cells" aria-label={label}>
@@ -53,7 +53,7 @@ export function LogoCells({ ids, label }: { ids: LogoId[]; label?: string }) {
   );
 }
 
-/** A row of platform logos, each on its own white tile (works on the night band too). */
+/** Platform logos on one white panel, for the night fields. */
 export function LogoTiles({ ids, label }: { ids: LogoId[]; label?: string }) {
   return (
     <ul className="logo-tiles" aria-label={label}>

@@ -11,7 +11,7 @@ import type { Testimonial } from "./types";
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "I was setting up from abroad and didn't know where MISA ended and the Ministry of Commerce began. They sent a written list of what they needed, and I always knew which step we were on.",
+      "I was setting up from abroad and didn’t know where MISA ended and the Ministry of Commerce began. They sent a written list of what they needed, and I always knew which step we were on.",
     name: "Sample review",
     role: "foreign investor",
     source: "Placeholder text",

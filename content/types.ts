@@ -30,6 +30,8 @@ export interface Station {
   id: string;
   /** The step's name. A \n marks where a short label may break onto two lines. */
   name: string;
+  /** The Arabic term on the official paperwork, where the step has one. */
+  termAr?: string;
   /** A few words under the name in the route comparison table. */
   summary: string;
   /** One sentence: what happens at this step. */

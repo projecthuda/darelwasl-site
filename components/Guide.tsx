@@ -51,7 +51,7 @@ function Block({ block }: { block: GuideBlock }) {
     }
     case "steps":
       return (
-        <ol className="steps steps--compact">
+        <ol className="steps">
           {block.items.map((s) => (
             <li key={s.title}>
               <div>
@@ -221,17 +221,21 @@ export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNod
       </article>
 
       <aside className="guide-aside" aria-label="Guide tools">
+        {/* Marks the section being read. Kept out of globals.css, whose parser does not know the selector yet. */}
+        <style href="toc-current" precedence="default">{`.toc__list a:target-current{color:var(--blue)}`}</style>
         <nav className="toc toc--side" aria-label="On this page">
           <p className="toc__h">On this page</p>
           <Contents sections={guide.sections} extra={extra} />
         </nav>
         <div className="guide-ask">
-          <p className="guide-ask__h">Need this for your own company?</p>
-          <p>Send your activities and ownership. One adviser replies with your route and a written checklist.</p>
-          <a className="btn btn--wa" href={ask} target="_blank" rel="noopener">
-            <ChatIcon />
-            Ask on WhatsApp
-          </a>
+          <div className="guide-ask__body">
+            <p className="guide-ask__h">Need this for your own company?</p>
+            <p>Send your activities and ownership. One adviser replies with your route and a written checklist.</p>
+            <a className="btn btn--wa" href={ask} target="_blank" rel="noopener">
+              <ChatIcon />
+              Ask on WhatsApp
+            </a>
+          </div>
         </div>
       </aside>
     </div>
