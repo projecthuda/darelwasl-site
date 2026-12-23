@@ -3135,7 +3135,7 @@ a:hover h3 > .icon-arrow {
 }
 
 .guide-row .photo {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 6 / 5;
   border-radius: var(--r-3);
 }
 
@@ -3148,7 +3148,7 @@ a:hover h3 > .icon-arrow {
 
 .related {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 264px), 1fr));
   gap: var(--s-6) clamp(20px, 2.4vw, 36px);
   margin-block-start: var(--s-7);
 }
@@ -3160,7 +3160,7 @@ a:hover h3 > .icon-arrow {
 }
 
 .related .photo {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 6 / 5;
   border-radius: var(--r-3);
 }
 

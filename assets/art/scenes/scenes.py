@@ -140,7 +140,7 @@ elif name in ("doors", "enfilade", "enfilade-m"):
         slab("off", (0.5, 9, 7.2), (-10.6, -4.2, 3.6), wall, bevel=0.03)
         handmade(slab("step", (18, 1.1, 0.16), (0, -0.75, 0.08), floor, bevel=0.03), 0.03, 0.05)
         camera((-1.6, -12.2, 1.7), (0.15, 0, 2.5), lens=40)
-        render(name, 2400, 1350, smp, pct)
+        render(name, 2400, 1350, min(smp, 36), pct)
     else:
         for i, y in enumerate((0, 3.4, 6.8, 10.2)):
             d = (0.0, 1.5, 3.05)
@@ -152,7 +152,7 @@ elif name in ("doors", "enfilade", "enfilade-m"):
         slab("off", (0.5, 6, 4.6), (-5.2, -4.4, 2.3), wall, bevel=0.03)
         if name == "enfilade":
             camera((1.0, -10.6, 1.6), (-0.95, 0, 2.55), lens=37)
-            render(name, 2400, 1500, smp, pct)
+            render(name, 2400, 1500, min(smp, 36), pct)
         else:
             camera((0.55, -7.2, 1.6), (0, 3, 2.0), lens=40)
             render(name, 1200, 1500, smp, pct)
@@ -285,16 +285,16 @@ elif name == "cards":
     M = std()
     plane("ground", 60, 60, m=M["sky"])
     # back row flat; each nearer card rests its far edge on the ones behind
-    pos = [(-1.55, 0.95, 9, None), (0.5, 1.2, -5, None), (-0.85, -0.05, -7, (0.031, 0.9)), (1.35, 0.1, 6, (0.031, 0.98)), (0.05, -1.2, 3, (0.031, 0.98))]
+    pos = [(-1.16, 1.17, 4, None), (0.86, 1.2, -5, None), (-0.68, -0.1, -7, (0.031, 1.2)), (1.24, 0.08, 6, (0.031, 0.98)), (0.12, -1.2, 3, (0.031, 0.98))]
     for i, (x, y, rz, over) in enumerate(pos):
         c, rot, nrm = lay((1.75, 1.12, 0.03), (x, y), rz, over)
         slab(f"c{i}", (1.75, 1.12, 0.03), c, M["paper"], bevel=0.008, rot=rot)
         plane(f"cf{i}", 1.735, 1.105, c + nrm * 0.0155, [math.radians(v) for v in rot], m=pic(f"card{i}"))
-    mark(0.5, 0.11, M["steel"], loc=(2.05, -1.05, 0.06), rot=(0, 0, 20), bevel=0.014)
+    mark(0.5, 0.11, M["steel"], loc=(1.6, -1.12, 0.06), rot=(0, 0, 20), bevel=0.014)
     area((3.5, 3.5, 3), (1, -1, 0), 3, 50)
     sun(L, 6.2, angle=1.1, color=SUN)
     screen(L, cell=3.3, hole=0.44, roll=52, offset=(0.80, 0.55), stretch=1.1)
-    camera((0.3, -5.4, 5.6), (0.15, -0.02, 0), lens=60, fstop=7, focus=(0, -0.3, 0.1))
+    camera((0.3, -5.4, 5.6), (0.17, 0.0, 0), lens=53, fstop=7, focus=(0, -0.3, 0.1))
     render(name, 1800, 1500, smp, pct)
 
 elif name == "books":

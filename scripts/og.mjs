@@ -23,13 +23,10 @@ const master = (name) => {
   return data(file, "image/jpeg");
 };
 
-// The card is narrower than the page top: these are placed so that no printed word is cut at its edge.
-const CROP = {
-  books: "0% 40%",
-  folders: "0% 40%",
-  "guide-legal-form": "50% 50%",
-  "guide-misa": "0% 50%",
-};
+// Night pictures (onNight in lib/photos.ts) are shown whole and fade into the card, as on the site.
+const NIGHT = ["books", "folders", "guide-legal-form", "guide-misa"];
+// Five cards side by side need a wider panel, so no printed word is cut.
+const PANEL = { cards: 600 };
 
 const pages = fs
   .readdirSync(out, { recursive: true })
@@ -51,15 +48,17 @@ for (const { file, url } of pages) {
     };
   });
   const wide = name === "hero-d";
-  const size = title.length > 58 ? 54 : title.length > 40 ? 62 : 74;
+  const night = NIGHT.includes(name);
+  const panel = wide ? 1000 : night ? 560 : (PANEL[name] ?? 500);
+  const size = PANEL[name] ? 54 : title.length > 58 ? 54 : title.length > 40 ? 62 : 74;
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await p.setContent(`<!doctype html><style>
 @font-face{font-family:"Readex Pro";src:url(${font}) format("woff2");font-weight:160 700}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;font-family:"Readex Pro";color:#fff;background:#00123c}
-.img{position:absolute;inset:0 0 0 auto;width:${wide ? 1000 : 500}px;background:url(${master(name)}) ${wide ? "100% 40%" : (CROP[name] ?? focus)} / cover}
-.img{${wide ? "mask-image:linear-gradient(to right,transparent 4%,#000 40%)" : ""}}
-.in{position:absolute;inset:0 auto 0 0;width:${wide ? 590 : 690}px;padding:60px 48px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.img{position:absolute;inset:${night ? "auto 0 0 auto" : "0 0 0 auto"};width:${panel}px;${night ? "aspect-ratio:6/5;" : ""}background:url(${master(name)}) ${wide ? "100% 40%" : focus} / cover}
+.img{${wide ? "mask-image:linear-gradient(to right,transparent 4%,#000 40%)" : night ? "mask-image:linear-gradient(to right,transparent,#000 6%),linear-gradient(to bottom,transparent,#000 14%);mask-composite:intersect" : ""}}
+.in{position:absolute;inset:0 auto 0 0;width:${wide ? 590 : night ? 660 : 1190 - panel}px;padding:60px 48px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:16px;font-weight:500;font-size:30px;letter-spacing:-.02em}
 .mk{width:50px;height:auto}
 h1{font-size:${size}px;font-weight:300;line-height:1.07;letter-spacing:-.038em;text-wrap:balance}

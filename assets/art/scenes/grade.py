@@ -13,7 +13,8 @@ for n in sys.argv[1:]:
     a=np.where(a>.86,.86+(1-np.exp(-(a-.86)/.14))*.14/(1-np.exp(-1)),a)
     if n in ('folders','books','hero-d','hero-m','cover2','cover4'):
         # the unlit ground is exactly the site's night, so the picture has no edge on the page
-        c=a[:80,:80].reshape(-1,3); c=np.median(c,axis=0)
+        x=600 if n=='cover2' else 0  # a patch of ground in full shade (the corner of cover2 is sunlit)
+        c=np.median(a[:60,x:x+80].reshape(-1,3),axis=0)
         lum=a.max(axis=2,keepdims=True); k=np.clip(1-(lum-c.max())/.10,0,1)
         a=np.clip(a+(NIGHT-c)*k,0,1)
     rng=np.random.default_rng(1)

@@ -35,7 +35,7 @@ export default async function ActivationPage() {
           breadcrumbGraph(trail),
         ]}
       />
-      <PageHero trail={trail} title={a.lead} lede={a.intro} image="cards" focus="44% 50%" />
+      <PageHero trail={trail} title={a.lead} lede={a.intro} image="cards" focus="50% 50%" />
 
       <section className="section">
         <div className="wrap faq-grid">

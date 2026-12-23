@@ -289,7 +289,7 @@ Each guide is a printed booklet with its own cover (`cover0` to `cover6`): the c
 The open doorway beside a night panel with one question, one button and the firm's contact details.
 
 ### Share cards
-One per page (`scripts/og.mjs`): the page's heading on night beside its picture. No authority logos.
+One per page (`scripts/og.mjs`): the page's heading on night beside its picture. No authority logos. Night pictures fade into the card and printed words are never cut, as on the site.
 
 ## Artwork
 
