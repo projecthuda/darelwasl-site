@@ -81,6 +81,7 @@ export default async function Home() {
         </div>
         <Photo
           name="jeddah-coast"
+          phone="jeddah-coast-strip"
           sizes="(min-width: 1000px) 82vw, 100vw"
           priority
           className="hero__photo"

@@ -5,6 +5,7 @@ import { createRequire, registerHooks } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 const { chromium } = createRequire(import.meta.url)("playwright"); // uses the machine-wide Playwright
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -43,6 +44,14 @@ const date = new Date(oldest + "T00:00:00Z").toLocaleDateString("en-GB", {
   timeZone: "UTC",
 });
 
+// The cover picture at print size, so the file stays small enough for a phone.
+const cover = (
+  await sharp(path.join(root, "assets/photos/jeddah-coast.jpg"))
+    .resize({ width: 1240 })
+    .jpeg({ quality: 74, mozjpeg: true })
+    .toBuffer()
+).toString("base64");
+
 const block = (b) => {
   switch (b.type) {
     case "p":
@@ -72,7 +81,10 @@ const body = (g) =>
   g.sections
     .map(
       (x) =>
-        `<section class="sec" id="${g.slug}-${x.id}"><h2>${x.step ? `<b>${x.step}</b>` : ""}<span>${esc(x.title)}</span></h2>${x.blocks.map(block).join("")}</section>`,
+        `<section class="sec" id="${g.slug}-${x.id}"><h2>${x.step ? `<b>${x.step}</b>` : ""}<span>${esc(x.title)}</span></h2>${x.blocks
+          .filter((b) => !b.text?.startsWith("More detail:"))
+          .map(block)
+          .join("")}</section>`,
     )
     .join("");
 const sources = [...new Map([guide, ...chapters].flatMap((g) => g.sources).map((x) => [x.url, x])).values()];
@@ -89,7 +101,7 @@ h2{font-size:20pt}h3{font-size:11.6pt;letter-spacing:-.01em;line-height:1.35}
 p{text-wrap:pretty;orphans:3;widows:3}
 ul,ol{padding:0;list-style:none}
 .cover{page:cover;height:297mm;display:flex;flex-direction:column;background:#00123c;color:#fff;break-after:page}
-.cover__pic{height:142mm;background:url(${data("assets/photos/jeddah-coast.jpg", "image/jpeg")}) 74% 50%/cover}
+.cover__pic{height:142mm;background:url(data:image/jpeg;base64,${cover}) 74% 50%/cover}
 .cover__in{flex:1;display:flex;flex-direction:column;padding:17mm 20mm 16mm}
 .brand{display:flex;align-items:center;gap:3.4mm;font-size:14pt;font-weight:600;letter-spacing:-.02em}
 .mk{width:11mm;height:auto}

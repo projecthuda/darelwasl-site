@@ -19,16 +19,18 @@ for (const dir of ["assets/photos", "assets/art"]) {
     if (only.length && !only.includes(name)) continue;
     const master = sharp(path.join(src, file));
     const { width } = await master.metadata();
+    // The views from space are all fine detail: large files that look the same at a lower setting.
+    const [avif, webp] = dir === "assets/photos" ? [46, 66] : [62, 82];
     await Promise.all(
       [...WIDTHS.filter((w) => w < width), width].map(async (w) => {
         const resized = master.clone().resize({ width: w });
         await resized
           .clone()
-          .avif({ quality: w > 1300 ? 60 : 62, effort: 4 })
+          .avif({ quality: avif - (w > 1300 ? 2 : 0), effort: 5 })
           .toFile(path.join(out, `${name}-${w}.avif`));
         await resized
           .clone()
-          .webp({ quality: w > 1300 ? 80 : 82 })
+          .webp({ quality: webp - (w > 1300 ? 2 : 0) })
           .toFile(path.join(out, `${name}-${w}.webp`));
       }),
     );

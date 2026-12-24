@@ -1181,7 +1181,11 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "E-invoicing (Fatoorah) has applied to every resident VAT taxpayer since 4 December 2021. The second phase, connecting invoicing systems to ZATCA, has been rolled out in groups since 1 January 2023. See our guides to [VAT registration](/guides/vat-registration-saudi-arabia) and [company tax and zakat](/guides/corporate-tax-zakat-saudi-arabia).",
+            text: "E-invoicing (Fatoorah) has applied to every resident VAT taxpayer since 4 December 2021. The second phase, connecting invoicing systems to ZATCA, has been rolled out in groups since 1 January 2023.",
+          },
+          {
+            type: "p",
+            text: "More detail: [VAT registration](/guides/vat-registration-saudi-arabia) and [company tax and zakat](/guides/corporate-tax-zakat-saudi-arabia).",
           },
         ],
       },
@@ -1218,7 +1222,11 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Government bodies ask for a GOSI certificate before they amend or cancel a commercial registration, issue licences, approve recruitment from abroad, or accept and pay a company’s tenders. A company that falls behind with GOSI finds other doors closing. Rates and dates are in our [GOSI guide](/guides/gosi-registration-saudi-arabia).",
+            text: "Government bodies ask for a GOSI certificate before they amend or cancel a commercial registration, issue licences, approve recruitment from abroad, or accept and pay a company’s tenders. A company that falls behind with GOSI finds other doors closing.",
+          },
+          {
+            type: "p",
+            text: "More detail: [rates and dates for GOSI](/guides/gosi-registration-saudi-arabia).",
           },
         ],
       },

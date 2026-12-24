@@ -3,5 +3,5 @@ export const guidePdf = {
   file: "/downloads/saudi-company-setup-guide.pdf",
   title: "How to set up a company in Saudi Arabia as a foreigner",
   pages: 26,
-  size: "1.4 MB",
+  size: "1.3 MB",
 };

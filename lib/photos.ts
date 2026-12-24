@@ -55,6 +55,13 @@ export const photos = {
     place: "Jeddah, its port and the reefs of the Red Sea, seen from the International Space Station",
     credit: { ...day, changes: "Turned so that north is up, cropped and colour graded." },
   },
+  "jeddah-coast-strip": {
+    width: 1768,
+    height: 706,
+    alt: "Jeddah from above: the Red Sea and its reefs, the port, and the city behind it",
+    place: "Jeddah, its port and the reefs of the Red Sea, seen from the International Space Station",
+    credit: { ...day, changes: "Turned so that north is up, cropped and colour graded." },
+  },
   "jeddah-port": {
     width: 1365,
     height: 924,

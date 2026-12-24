@@ -13,6 +13,8 @@ DAY, NEAR, FAR = "iss010e20261", "iss064e021924", "iss068e076629"  # NASA's numb
 SET = {
     # Turned so that north is up and the sea lies on the left, beside the headline.
     "jeddah-coast": dict(src=DAY, crop=(0.06, 0.12, 0.70, 1.0), rotate=1, balance=True, mix=0.34, keep=0.94, gain=1.06),
+    # The same view as a strip for phones, where the whole picture would be a heavy download.
+    "jeddah-coast-strip": dict(src=DAY, crop=(0.125, 0.12, 0.358, 1.0), rotate=1, balance=True, mix=0.34, keep=0.94, gain=1.06),
     "jeddah-port": dict(src=DAY, crop=(0.27, 0.46, 0.72, 0.92), balance=True, mix=0.34, keep=0.94, gain=1.06),
     "jeddah-city": dict(src=DAY, crop=(0.0, 0.05, 0.44, 0.48), balance=True, mix=0.55, keep=0.86, gain=1.06),
     "jeddah-industry": dict(src=DAY, crop=(0.54, 0.29, 0.99, 0.80), balance=True, mix=0.55, keep=0.86, gain=1.06),

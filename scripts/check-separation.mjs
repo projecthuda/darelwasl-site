@@ -8,8 +8,8 @@ const { chromium } = createRequire(import.meta.url)("playwright"); // uses the m
 const base = process.argv[2] || "http://localhost:4321";
 // Every page in the sitemap, and the page for a wrong address.
 const P = [
-  ...[...(await (await fetch(base + "/sitemap.xml")).text()).matchAll(/<loc>([^<]+)/g)].map(
-    (m) => new URL(m[1]).pathname.replace(/(.)\/$/, "$1"),
+  ...[...(await (await fetch(base + "/sitemap.xml")).text()).matchAll(/<loc>([^<]+)/g)].map((m) =>
+    new URL(m[1]).pathname.replace(/(.)\/$/, "$1"),
   ),
   "/404",
 ];
