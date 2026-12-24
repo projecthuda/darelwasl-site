@@ -53,36 +53,35 @@ export function FaqList({ items }: { items: Faq[] }) {
   );
 }
 
+/** Clients in their own words. They knew the firm by its earlier name, so the section says so once. */
 export function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
-  const samples = items.some((t) => t.sample);
   return (
     <section className="section section--sky" aria-labelledby="quotes-h">
       <div className="wrap">
         <div className="section-head">
           <h2 id="quotes-h">What clients say</h2>
-          {samples && (
-            <p className="sample-note">
-              Sample reviews, shown in this preview only. Real client reviews replace them before the site goes live.
-            </p>
-          )}
+          <p className="lede">They knew us as Dar El Wasl, our name before Wasl Arabia.</p>
         </div>
         <div className="quotes">
-          {items.map((t) => (
-            <figure key={t.quote} className="quote">
-              <blockquote>
-                <p>{t.quote}</p>
-              </blockquote>
-              <figcaption>
-                <span>
+          {items.map((t) => {
+            const [before, after] = t.quote.split(t.key);
+            return (
+              <figure key={t.name} className="quote">
+                <blockquote>
+                  <p>
+                    {before}
+                    <strong>{t.key}</strong>
+                    {after}
+                  </p>
+                </blockquote>
+                <figcaption>
                   <strong>{t.name}</strong>
-                  {t.role ? `, ${t.role}` : ""}
-                  <br />
-                  {t.source}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
+                  <span>{t.country}</span>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>

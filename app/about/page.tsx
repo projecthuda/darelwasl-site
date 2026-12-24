@@ -3,8 +3,8 @@ import { ContactList, Team } from "@/components/Company";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { CtaBand } from "@/components/Sections";
-import { getBusiness, getClients, getHowWeWork, getOffice, getTeam } from "@/lib/content";
+import { CtaBand, Testimonials } from "@/components/Sections";
+import { getBusiness, getClients, getHowWeWork, getOffice, getTeam, getTestimonials } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { photos } from "@/lib/photos";
 
@@ -38,12 +38,13 @@ const principles = [
 ];
 
 export default async function AboutPage() {
-  const [steps, business, office, team, clients] = await Promise.all([
+  const [steps, business, office, team, clients, testimonials] = await Promise.all([
     getHowWeWork(),
     getBusiness(),
     getOffice(),
     getTeam(),
     getClients(),
+    getTestimonials(),
   ]);
   const trail = [
     { name: "Home", path: "/" },
@@ -142,6 +143,8 @@ export default async function AboutPage() {
           </ul>
         </div>
       </section>
+
+      <Testimonials items={testimonials} />
 
       <CtaBand />
     </>

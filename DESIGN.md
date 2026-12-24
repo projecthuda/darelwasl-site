@@ -245,7 +245,7 @@ Readex Pro (variable, self-hosted, covers Arabic) is the only face. Headings are
 ### Hierarchy
 - **Display** (home H1) 40 to 70px, 1.06, -0.034em.
 - **Page title** 34 to 56px; compact page tops (guides, FAQ, estimate) stop at 48px.
-- **Headline** (H2) 28 to 44px, at most 20ch in section heads. **Subheadline** 24 to 34px: guide sections, picture rows, the lead review.
+- **Headline** (H2) 28 to 44px, at most 20ch in section heads. **Subheadline** 24 to 34px: guide sections, picture rows.
 - **Title** 20 to 24px: cards, list heads.
 - **Message** 20 to 24px, line height 1.62 so the blanks have room.
 - **Lede** 17 to 20px, 34em at most. **Body** 17px; guides 18px at 700px. **Text** 16px in cards and tables, **label** 15px, **small** 14px at 44em at most, **caption** 13px for photo credits and the phone table head only.

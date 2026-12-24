@@ -29,7 +29,7 @@ node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
 | Service pages: activation, PRO/GRO, attestation, trademarks, residency | `content/service-pages.ts` |
 | How an engagement runs, and what to send us | `content/services.ts` |
 | FAQ | `content/faqs.ts` |
-| Client testimonials (hidden until the list has real quotes) | `content/testimonials.ts` |
+| Client reviews, in the clients’ own words (home and About) | `content/testimonials.ts` |
 
 After editing content, change `CONTENT_UPDATED` in `lib/content.ts` so the sitemap shows the new date.
 

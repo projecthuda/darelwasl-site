@@ -12,7 +12,7 @@ related_targets: []
 - Audience: foreign investors, entrepreneurs and GCC nationals weighing a Saudi company setup, many reading English as a second language, most on phones.
 - Job: get a WhatsApp message that names who the visitor is, what the business will do and how ready they are.
 - Belief to earn (owner): an established, professional firm whose service is simple and personal: one adviser on WhatsApp, a written checklist, no runaround.
-- Proof: the checklist itself (as an object, as the document in the example conversation, as the three route sheets), the official logos of the authorities involved, guides with sources. Client reviews come later from the owner; samples show in preview builds only.
+- Proof: the checklist itself (as an object, as the document in the example conversation, as the three route sheets), the official logos of the authorities involved, guides with sources. Four client reviews from the owner, in the clients’ own words.
 - Feels wrong (owner): drawn or toy-like diagrams, anything AI-generated or templated, an all-white page, and the round before this one ("Conceptually it is not that bad but visually it is 2/10").
 - Constraints: no prices or durations (the 15 to 30 minute consultation is the documented exception); no speed claims; logos unaltered, credited, always with the independence line, never "partner"; no text set on photographs or renderings; no imitation of official certificates in the artwork; general-information disclaimer; English now, RTL later.
 

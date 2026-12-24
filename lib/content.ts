@@ -8,7 +8,6 @@ import { clientCount, clients } from "@/content/clients";
 import { office, team } from "@/content/company";
 import { chargedByOthers, included, plans } from "@/content/included";
 import { routes, stations } from "@/content/routes";
-import { IS_PREVIEW } from "./deploy";
 import { servicePages } from "@/content/service-pages";
 import { activation, howWeWork, intake } from "@/content/services";
 import { faqs } from "@/content/faqs";
@@ -63,8 +62,7 @@ export const getFaqs = async () => faqs;
 export const getGuides = async () => guides;
 export const getGuideGroups = async () => guideGroups;
 export const getGuide = async (slug: string) => guides.find((g) => g.slug === slug);
-/** Sample quotes are placeholders: preview builds only, never the live site. */
-export const getTestimonials = async () => testimonials.filter((t) => !t.sample || IS_PREVIEW);
+export const getTestimonials = async () => testimonials;
 
 export function stopsFor(route: SetupRoute, all: Record<string, Station>): Station[] {
   return route.stations.map((id) => all[id]);

@@ -78,15 +78,12 @@ export interface Faq {
 }
 
 export interface Testimonial {
+  /** The client's own words, unedited. */
   quote: string;
+  /** One sentence of the quote, exactly as it stands there. It is set in stronger ink for people who skim. */
+  key: string;
   name: string;
-  role?: string;
-  /** Where the quote comes from, e.g. "Google review". */
-  source: string;
-  /** The route the client took, drawn as a roundel beside the name. */
-  line?: Exclude<LineColor, "purple">;
-  /** A placeholder written for the preview. Never shown on the live site. */
-  sample?: boolean;
+  country: string;
 }
 
 export interface NavItem {
