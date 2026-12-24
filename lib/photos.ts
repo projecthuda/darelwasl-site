@@ -1,6 +1,6 @@
 /**
- * Pictures. Two kinds: `photos` are photographs of Riyadh, each with its source
- * and licence; `art` is the firm's own still-life series, rendered for this site
+ * Pictures. Two kinds: `photos` are photographs of Jeddah, crops of three pictures
+ * taken from the International Space Station, each with its source and licence; `art` is the firm's own still-life series, rendered for this site
  * from the scenes in assets/art/scenes (the checklist, the seal, the doorways).
  * Masters live in assets/photos and assets/art; scripts/images.mjs builds AVIF
  * and WebP at PHOTO_WIDTHS, plus the master's own width, into public/img.
@@ -29,105 +29,80 @@ export type PhotoInfo = {
 
 export type ArtInfo = { width: number; height: number; alt: string };
 
+const nasa = {
+  author: "NASA",
+  licence: "public domain",
+  licenceUrl: "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+};
+const day = { ...nasa, title: "ISS010-E-20261, 19 March 2005", source: "https://images.nasa.gov/details/iss010e20261" };
+const night = {
+  ...nasa,
+  title: "ISS064-E-021924, 9 January 2021",
+  source: "https://images.nasa.gov/details/iss064e021924",
+};
+const roads = {
+  ...nasa,
+  title: "ISS068-E-076629, 26 March 2023",
+  source: "https://images.nasa.gov/details/iss068e076629",
+};
+const cropped = "Cropped, resized and colour graded.";
+
 export const photos = {
-  "kafd-night": {
+  "jeddah-coast": {
+    width: 1768,
+    height: 1941,
+    alt: "Jeddah from above: the Red Sea and its reefs, the port, and the city behind it",
+    place: "Jeddah, its port and the reefs of the Red Sea, seen from the International Space Station",
+    credit: { ...day, changes: "Turned so that north is up, cropped and colour graded." },
+  },
+  "jeddah-port": {
+    width: 1365,
+    height: 924,
+    alt: "The port of Jeddah from above, with its docks, warehouses and the reefs in front",
+    place: "The port of Jeddah, seen from the International Space Station",
+    credit: { ...day, changes: cropped },
+  },
+  "jeddah-lagoon": {
+    width: 1273,
+    height: 863,
+    alt: "The lagoon north of Jeddah’s port from above, with islands and city streets around it",
+    place: "The lagoon north of the port, Jeddah, seen from the International Space Station",
+    credit: { ...day, changes: cropped },
+  },
+  "jeddah-city": {
+    width: 1334,
+    height: 863,
+    alt: "City blocks and main roads of Jeddah from above",
+    place: "City blocks in Jeddah, seen from the International Space Station",
+    credit: { ...day, changes: cropped },
+  },
+  "jeddah-industry": {
+    width: 1364,
+    height: 1024,
+    alt: "Factories and warehouses in the south of Jeddah from above, where the city meets the desert",
+    place: "Factories and warehouses in the south of Jeddah, seen from the International Space Station",
+    credit: { ...day, changes: cropped },
+  },
+  "jeddah-night": {
+    width: 2395,
+    height: 1633,
+    alt: "The lights of Jeddah along the dark Red Sea coast at night",
+    place: "Jeddah at night, seen from the International Space Station",
+    credit: { ...roads, changes: cropped },
+  },
+  "jeddah-makkah-night": {
     width: 2560,
-    height: 1651,
-    alt: "Towers of the King Abdullah Financial District lit up at night in Riyadh",
-    place: "King Abdullah Financial District, Riyadh, at night",
-    credit: {
-      title: "KAFD 6",
-      author: "Kolaiel",
-      licence: "CC0 1.0",
-      licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-      source: "https://commons.wikimedia.org/wiki/File:KAFD_6.jpg",
-      changes: "Resized, cropped and colour graded; bank signs retouched out.",
-    },
+    height: 1559,
+    alt: "Jeddah and Makkah at night, joined by lit roads through the dark desert",
+    place: "Jeddah, on the left, and Makkah at night, seen from the International Space Station",
+    credit: { ...roads, changes: cropped },
   },
-  "kingdom-sunset": {
+  "jeddah-streets-night": {
     width: 2560,
-    height: 1707,
-    alt: "Riyadh at sunset, with Kingdom Centre in front of the financial district",
-    place: "Riyadh at sunset, with Kingdom Centre and the financial district behind it",
-    credit: {
-      title: "Riyadh Skyline showing the King Abdullah Financial District (KAFD) and the famous Kingdom Tower",
-      author: "B.alotaby",
-      licence: "CC BY-SA 4.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline_showing_the_King_Abdullah_Financial_District_(KAFD)_and_the_famous_Kingdom_Tower_.jpg",
-      changes: "Resized, cropped and colour graded. The adapted image is shared under the same licence.",
-    },
-  },
-  "kafd-dusk": {
-    width: 1863,
-    height: 947,
-    alt: "The King Abdullah Financial District under construction at dusk, cranes over the towers and lit houses in front",
-    place: "The King Abdullah Financial District going up, Riyadh, 2015",
-    credit: {
-      title: "KAFD seen from North east side of Riyadh City",
-      author: "B.alotaby",
-      licence: "CC BY-SA 4.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      source: "https://commons.wikimedia.org/wiki/File:KAFD_seen_from_North_east_side_of_Riyadh_City.jpg",
-      changes: "Resized, cropped and colour graded. The adapted image is shared under the same licence.",
-    },
-  },
-  "riyadh-dusk": {
-    width: 1920,
-    height: 901,
-    alt: "The Riyadh skyline at dusk, with Kingdom Centre and Al Faisaliah Tower lit up",
-    place: "Riyadh at dusk, from Kingdom Centre to Al Faisaliah Tower",
-    credit: {
-      title: "Riyadh Skyline",
-      author: "B.alotaby",
-      licence: "CC BY-SA 4.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      source: "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg",
-      changes: "Resized, cropped and colour graded. The adapted image is shared under the same licence.",
-    },
-  },
-  "kafd-plaza": {
-    width: 1920,
-    height: 1355,
-    alt: "Palms and towers around a sunlit plaza in the King Abdullah Financial District, Riyadh",
-    place: "A plaza in the King Abdullah Financial District, Riyadh",
-    credit: {
-      title: "KAFD 34",
-      author: "Kolaiel",
-      licence: "CC0 1.0",
-      licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-      source: "https://commons.wikimedia.org/wiki/File:KAFD_34.jpg",
-      changes: "Resized, cropped and colour graded.",
-    },
-  },
-  "kafd-facade": {
-    width: 1920,
-    height: 1440,
-    alt: "An office building with a folded metal screen in the King Abdullah Financial District, Riyadh",
-    place: "An office building in the King Abdullah Financial District, Riyadh",
-    credit: {
-      title: "KAFD 31",
-      author: "Kolaiel",
-      licence: "CC0 1.0",
-      licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-      source: "https://commons.wikimedia.org/wiki/File:KAFD_31.jpg",
-      changes: "Resized and colour graded.",
-    },
-  },
-  "kafd-metro": {
-    width: 2560,
-    height: 1920,
-    alt: "The white ribbed canopy of the KAFD metro station in Riyadh",
-    place: "KAFD metro station, Riyadh",
-    credit: {
-      title: "KAFD 51",
-      author: "Kolaiel",
-      licence: "CC0 1.0",
-      licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-      source: "https://commons.wikimedia.org/wiki/File:KAFD_51.jpg",
-      changes: "Resized and colour graded; bank signs retouched out.",
-    },
+    height: 1658,
+    alt: "The street grid of Jeddah lit up at night, with the airport at the left",
+    place: "The streets of Jeddah at night, seen from the International Space Station",
+    credit: { ...night, changes: cropped },
   },
 } satisfies Record<string, PhotoInfo>;
 
@@ -138,7 +113,7 @@ export const art = {
   books: {
     width: 1800,
     height: 1500,
-    alt: "Five printed Dar El Wasl guides on company setup, ownership, legal form, attestation and MISA registration",
+    alt: "Five printed Wasl Arabia guides on company setup, ownership, legal form, attestation and MISA registration",
   },
   "guide-setup": { ...cover, alt: "The printed guide How to set up a company in Saudi Arabia, on a setup checklist" },
   "guide-ownership": { ...cover, alt: "The printed guide Can a foreigner own 100% of a company?, on blue card" },
@@ -156,9 +131,21 @@ export const art = {
   "guide-premium-residency": { ...cover, alt: "The printed guide Premium Residency, beside a letter" },
   "guide-trademark": {
     ...cover,
-    alt: "The printed guide Trademark registration, beside the Dar El Wasl mark in steel",
+    alt: "The printed guide Trademark registration, beside the Wasl Arabia mark in steel",
   },
   "guide-rhq": { ...cover, alt: "The printed guide Regional headquarters, on a setup checklist" },
+  "guide-vat": { ...cover, alt: "The printed guide VAT registration, beside a letter" },
+  "guide-tax": { ...cover, alt: "The printed guide Company tax and zakat, on a setup checklist" },
+  "guide-bank": { ...cover, alt: "The printed guide Company bank account, beside a letter" },
+  "guide-gosi": { ...cover, alt: "The printed guide GOSI: social insurance, beside a letter" },
+  "guide-qiwa": { ...cover, alt: "The printed guide Qiwa for employers, beside the Wasl Arabia mark in steel" },
+  "guide-saudization": { ...cover, alt: "The printed guide Saudization and Nitaqat, on a setup checklist" },
+  "guide-work-visa": { ...cover, alt: "The printed guide Work visas, beside a letter" },
+  "guide-iqama": { ...cover, alt: "The printed guide The iqama, for employers, beside a letter" },
+  "guide-renewals": { ...cover, alt: "The printed guide Renewals, month by month, on a setup checklist" },
+  "guide-municipal": { ...cover, alt: "The printed guide The Balady licence, beside a letter" },
+  "guide-closing": { ...cover, alt: "The printed guide Closing a company, beside a letter" },
+  "guide-uae": { ...cover, alt: "The printed guide From the UAE to Saudi Arabia, on a setup checklist" },
 } satisfies Record<string, ArtInfo>;
 
 export type PhotoName = keyof typeof photos;
@@ -183,6 +170,28 @@ const GUIDE_PICTURE: Record<string, { name: PictureName; focus?: string }> = {
   "premium-residency-saudi-arabia": { name: "guide-premium-residency", focus: "25% 50%" },
   "trademark-registration-saudi-arabia": { name: "guide-trademark" },
   "regional-headquarters-saudi-arabia": { name: "guide-rhq", focus: "75% 50%" },
+  "vat-registration-saudi-arabia": { name: "guide-vat", focus: "25% 50%" },
+  "corporate-tax-zakat-saudi-arabia": { name: "guide-tax", focus: "75% 50%" },
+  "business-bank-account-saudi-arabia": { name: "guide-bank", focus: "35% 50%" },
+  "gosi-registration-saudi-arabia": { name: "guide-gosi", focus: "75% 50%" },
+  "qiwa-saudi-arabia": { name: "guide-qiwa", focus: "50% 50%" },
+  "saudization-nitaqat-saudi-arabia": { name: "guide-saudization", focus: "65% 50%" },
+  "work-visa-saudi-arabia": { name: "guide-work-visa", focus: "25% 50%" },
+  "iqama-renewal-employers-saudi-arabia": { name: "guide-iqama", focus: "35% 50%" },
+  "company-renewal-calendar-saudi-arabia": { name: "guide-renewals", focus: "25% 50%" },
+  "balady-licence-saudi-arabia": { name: "guide-municipal", focus: "75% 50%" },
+  "closing-company-saudi-arabia": { name: "guide-closing", focus: "75% 50%" },
+  "start-business-saudi-arabia-from-uae": { name: "guide-uae", focus: "25% 50%" },
+  "company-setup-jeddah": { name: "jeddah-port", focus: "45% 60%" },
 };
 
 export const guidePicture = (slug: string) => GUIDE_PICTURE[slug] ?? { name: "books" as const };
+
+/** The picture at the top of each service page, and which part of it to keep. */
+export const SERVICE_IMAGE: Record<string, [PictureName, string?]> = {
+  activation: ["jeddah-night", "50% 55%"],
+  "pro-services": ["jeddah-city", "40% 60%"],
+  "attestation-translation": ["guide-attestation", "25% 50%"],
+  "trademark-registration": ["guide-trademark"],
+  "investor-residency": ["guide-premium-residency", "25% 50%"],
+};

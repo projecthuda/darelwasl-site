@@ -3,57 +3,63 @@ import { notFound } from "next/navigation";
 import { ArrowIcon, ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { Photo } from "@/components/Photo";
 import { ROUTE_IMAGE } from "@/components/RouteCards";
+import { partSections, PartSources, toned, tones } from "@/components/Parts";
 import { Checklist, CtaBand, FaqList, RouteSteps } from "@/components/Sections";
-import { getBusiness, getFaqs, getGuides, getRoute, getRoutes, getStations } from "@/lib/content";
+import { ServicePageView } from "@/components/Service";
+import { getBusiness, getGuides, getRoute, getRoutes, getService, getServices, getStations } from "@/lib/content";
+import type { SetupRoute } from "@/content/types";
 import { asset } from "@/lib/deploy";
 import { routeName } from "@/lib/names";
-import { breadcrumbGraph, pageMetadata, routeServiceGraph } from "@/lib/seo";
+import { breadcrumbGraph, faqGraph, pageMetadata, routeServiceGraph } from "@/lib/seo";
 import { routeMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const routes = await getRoutes();
-  return routes.map((r) => ({ slug: r.slug }));
+  const [routes, services] = await Promise.all([getRoutes(), getServices()]);
+  return [...routes, ...services].map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const route = await getRoute(slug);
-  if (!route) return {};
-  return pageMetadata({ title: route.seo.title, description: route.seo.description, path: `/saudi/${route.slug}` });
+  const page = (await getRoute(slug)) ?? (await getService(slug));
+  if (!page) return {};
+  return pageMetadata({ title: page.seo.title, description: page.seo.description, path: `/saudi/${slug}` });
 }
 
-export default async function RoutePage({ params }: { params: Promise<{ slug: string }> }) {
+/** A setup route, or one of the services around it. Both live directly under /saudi. */
+export default async function SaudiPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [route, routes, stations, business, faqs, guides] = await Promise.all([
-    getRoute(slug),
+  const service = await getService(slug);
+  if (service) return <ServicePageView service={service} />;
+  const route = await getRoute(slug);
+  if (!route) notFound();
+  return <RouteView route={route} />;
+}
+
+async function RouteView({ route }: { route: SetupRoute }) {
+  const [routes, stations, business, guides] = await Promise.all([
     getRoutes(),
     getStations(),
     getBusiness(),
-    getFaqs(),
     getGuides(),
   ]);
-  if (!route) notFound();
+  const path = `/saudi/${route.slug}`;
   const routeGuides = route.guides.flatMap((g) => guides.filter((x) => x.slug === g));
 
   const trail = [
     { name: "Home", path: "/" },
     { name: "Setup routes", path: "/saudi" },
-    { name: route.line, path: `/saudi/${route.slug}` },
+    { name: route.line, path },
   ];
   const others = routes.filter((r) => r.slug !== route.slug);
-  const routeFaqs = faqs.filter((f) =>
-    ["Can a foreigner own 100%", "Can you help if I’m outside", "Do you publish prices", "What is activation"].some(
-      (q) => f.q.startsWith(q),
-    ),
-  );
+  // White after the route sheet, then the parts, the reading list and the questions.
+  const tone = tones(toned(route.parts) + 3);
 
   return (
     <>
-      <JsonLd graph={[routeServiceGraph(route), breadcrumbGraph(trail)]} />
+      <JsonLd graph={[routeServiceGraph(route), faqGraph(route.faqs, path), breadcrumbGraph(trail)]} />
       <PageHero
         trail={trail}
         title={route.title}
@@ -105,7 +111,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
-      <section className="section">
+      <section className={`section${tone()}`}>
         <div className="wrap twocol">
           <div className="stack">
             <h2>What you get</h2>
@@ -125,10 +131,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
-      {routeGuides.length > 0 && (
-        <section className="section section--sky" aria-labelledby="route-guides-h">
-          <div className="wrap twocol">
-            <h2 id="route-guides-h">Guides for this route</h2>
+      {partSections(route.parts, tone)}
+
+      <section className={`section${tone()}`}>
+        <div className="wrap twocol">
+          <div className="stack">
+            <h2>Guides for this route</h2>
             <ul className="link-list">
               {routeGuides.map((g) => (
                 <li key={g.slug}>
@@ -140,10 +148,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               ))}
             </ul>
           </div>
-        </section>
-      )}
+          <PartSources reviewed={route.reviewed} sources={route.sources} />
+        </div>
+      </section>
 
-      <section className="section">
+      <section className={`section${tone()}`}>
         <div className="wrap faq-grid">
           <div className="stack">
             <h2>Common questions on this route</h2>
@@ -153,7 +162,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               <Link href={`/saudi/${others[1].slug}`}>{routeName(others[1])} setup</Link>.
             </p>
           </div>
-          <FaqList items={routeFaqs} />
+          <FaqList items={route.faqs} />
         </div>
       </section>
 

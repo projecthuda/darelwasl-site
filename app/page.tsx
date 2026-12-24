@@ -25,9 +25,9 @@ import { faqGraph, pageMetadata } from "@/lib/seo";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata({
-  title: "Business Setup Consultants in Saudi Arabia | Dar El Wasl",
+  title: "Business Setup in Jeddah, Saudi Arabia | Wasl Arabia",
   description:
-    "Business setup consultants in Riyadh: MISA registration, commercial registration, licences, activation and PRO/GRO for foreign and GCC owners.",
+    "Business setup consultants in Jeddah, Saudi Arabia: MISA registration, commercial registration, licences, activation and PRO/GRO for foreign and GCC owners.",
   path: "/",
   absoluteTitle: true,
 });
@@ -35,9 +35,10 @@ export const metadata = pageMetadata({
 /** The guides people search for most, linked from the home page. */
 const HOME_GUIDES = [
   "company-setup-saudi-arabia",
+  "company-setup-jeddah",
   "foreign-ownership-saudi-arabia",
+  "business-bank-account-saudi-arabia",
   "investor-visa-saudi-arabia",
-  "premium-residency-saudi-arabia",
 ];
 
 /** A picture that takes half the page on a wide screen and the text column on a narrow one. */
@@ -62,7 +63,7 @@ export default async function Home() {
 
       <section className="hero hero--home" aria-labelledby="hero-h">
         <div className="hero__text">
-          <h1 id="hero-h">Business setup consultants in Saudi Arabia</h1>
+          <h1 id="hero-h">Business setup consultants in Jeddah</h1>
           <p className="lede">
             Company registration, licences and government paperwork, handled for you by one adviser on WhatsApp.
           </p>
@@ -79,11 +80,11 @@ export default async function Home() {
           </div>
         </div>
         <Photo
-          name="riyadh-dusk"
+          name="jeddah-coast"
           sizes="(min-width: 1000px) 82vw, 100vw"
           priority
           className="hero__photo"
-          focus="71% 50%"
+          focus="30% 16%"
         />
       </section>
 
@@ -159,7 +160,7 @@ export default async function Home() {
               government tasks for as long as you want.
             </p>
           </div>
-          <Photo name="kafd-night" sizes={HALF} className="split__img split__img--wide" focus="62% 40%" decorative />
+          <Photo name="jeddah-night" sizes={HALF} className="split__img split__img--wide" focus="62% 40%" decorative />
           <div className="split__body">
             <ul className="link-list link-list--detail">
               {afterSetup.map((s) => (

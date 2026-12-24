@@ -1,20 +1,21 @@
 import type { Authority, Business, MenuGroup, NavItem } from "./types";
 
 export const business: Business = {
-  name: "Dar El Wasl",
-  alternateNames: ["Dar Alwasl", "Dar Al Wasl", "دار الوصل"],
+  name: "Wasl Arabia",
+  /** The earlier name, still in the domain and the email address. For search engines only. */
+  alternateNames: ["Dar El Wasl"],
   description:
-    "Business setup in Saudi Arabia for foreign investors, entrepreneurs and GCC nationals, with activation and ongoing PRO/GRO services.",
+    "Business setup in Jeddah, Saudi Arabia, for foreign investors, entrepreneurs and GCC nationals, with activation and ongoing PRO/GRO services.",
   url: "https://darelwasl.com",
   phoneE164: "+966579373003",
   phoneDisplay: "+966 57 937 3003",
   whatsappNumber: "966579373003",
   email: "admin@darelwasl.com",
-  city: "Riyadh",
-  region: "Riyadh Province",
+  city: "Jeddah",
+  region: "Makkah Province",
   countryCode: "SA",
   countryName: "Saudi Arabia",
-  areaServed: "Saudi Arabia",
+  areaServed: "Jeddah",
   languages: [
     { code: "en", name: "English" },
     { code: "ar", name: "Arabic" },
@@ -31,7 +32,7 @@ export const mainNav: NavItem[] = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** The menus in the header. The licences menu is filled from content/activities.ts in lib/content.ts. */
+/** The menus in the header. The licences and services menus are filled from their own content files in lib/content.ts. */
 export const setupMenu: MenuGroup = {
   title: "Company setup",
   items: [
@@ -41,25 +42,6 @@ export const setupMenu: MenuGroup = {
     { href: "/saudi", label: "Compare the routes", detail: "Every step, side by side" },
     { href: "/saudi/whats-included", label: "What’s included", detail: "Setup, activation and ongoing support" },
     { href: "/cost-estimate", label: "Cost estimate", detail: "Answer a few questions, get a reply" },
-  ],
-};
-
-export const servicesMenu: MenuGroup = {
-  title: "Services",
-  items: [
-    { href: "/saudi/activation", label: "Activation", detail: "Address, ZATCA, GOSI, Chamber, portals" },
-    { href: "/saudi/pro-services", label: "PRO/GRO services", detail: "Renewals, visas, government tasks" },
-    {
-      href: "/saudi/more-services#attestation-translation",
-      label: "Attestation and translation",
-      detail: "Legalised documents, Arabic translation",
-    },
-    { href: "/saudi/more-services#trademarks", label: "Trademark registration", detail: "Filing and renewals" },
-    {
-      href: "/saudi/more-services#residency",
-      label: "Investor and premium residency",
-      detail: "Where a pathway fits",
-    },
   ],
 };
 
@@ -108,15 +90,10 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   },
   {
     title: "Services",
-    items: [
-      { href: "/saudi/licences", label: "Licences and industries" },
-      { href: "/saudi/activation", label: "Activation" },
-      { href: "/saudi/pro-services", label: "PRO/GRO services" },
-      { href: "/saudi/more-services", label: "Attestation, trademarks, residency" },
-    ],
+    items: [{ href: "/saudi/licences", label: "Licences and industries" }],
   },
   {
-    title: "Dar El Wasl",
+    title: "Wasl Arabia",
     items: [
       { href: "/about", label: "About" },
       { href: "/guides", label: "Guides and PDF" },

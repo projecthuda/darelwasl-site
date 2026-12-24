@@ -5,6 +5,7 @@
 /resources/blog                        /guides           301
 /resources/saudi-business-setup-guide  /guides/company-setup-saudi-arabia  301
 /resources/uk-company-formation-guide  /saudi            301
+/saudi/more-services                   /saudi/whats-included  301
 /terms                                 /privacy          301
 /cookies                               /privacy          301
 # Arabic and Urdu pages come later; send visitors to the English page for now.

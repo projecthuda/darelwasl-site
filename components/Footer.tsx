@@ -15,8 +15,8 @@ export function Footer({ business, groups }: { business: Business; groups: { tit
               <span>{business.name}</span>
             </Link>
             <p>
-              Business setup consultants in Riyadh: company setup, licences, activation and PRO/GRO services across
-              Saudi Arabia, in English, Arabic or Urdu.
+              Business setup consultants in Jeddah: company setup, licences, activation and PRO/GRO services, in
+              English, Arabic or Urdu.
             </p>
             <address>
               <span>

@@ -32,6 +32,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "Where in Saudi Arabia do you work?",
-    a: "Across the Kingdom. We are based in Riyadh and coordinate any on-the-ground steps case by case.",
+    a: "In Jeddah. Our office and our clients are here. One commercial registration covers the whole Kingdom, so a company set up in Jeddah can trade in every Saudi city.",
   },
 ];

@@ -60,7 +60,7 @@ export const included: IncludedGroup[] = [
   },
 ];
 
-/** Costs that go to someone other than Dar El Wasl. */
+/** Costs that go to someone other than Wasl Arabia. */
 export const chargedByOthers = [
   { title: "Government fees", detail: "Charged by the authority for each registration, licence and renewal." },
   { title: "Attestation and translation", detail: "Charged by ministries, embassies and licensed translators." },

@@ -27,7 +27,7 @@ export default async function LicencesPage() {
         trail={trail}
         title="Business licences in Saudi Arabia, by activity"
         lede="What you need depends on what you do. Pick your activity to see who can own the company, who has to approve it and what to have ready."
-        image="kafd-plaza"
+        image="jeddah-industry"
         focus="34% 50%"
       />
       <section className="section section--sky">
@@ -52,7 +52,7 @@ export default async function LicencesPage() {
         </div>
       </section>
       <CtaBand
-        image="kafd-facade"
+        image="jeddah-port"
         heading="Activity not on the list?"
         body="Tell us what you want to do in one or two lines. We match it to the official activity list and tell you what it needs."
       />

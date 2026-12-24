@@ -59,25 +59,17 @@ export interface SetupRoute {
   whatsappIntro: string;
   /** Slugs of the guides that explain this route's steps. */
   guides: string[];
-}
-
-export interface ServiceArea {
-  title: string;
-  detail: string;
+  /** What only this route needs explaining: conditions, a comparison, what to settle first. */
+  parts: PagePart[];
+  /** Questions about this route. The general ones are on the FAQ page. */
+  faqs: Faq[];
+  reviewed: string;
+  sources: GuideSource[];
 }
 
 export interface Step {
   title: string;
   detail: string;
-}
-
-export interface ConnectingService {
-  id: string;
-  title: string;
-  summary: string;
-  points: string[];
-  /** Slugs of the guides that explain this service. */
-  guides?: string[];
 }
 
 export interface Faq {
@@ -260,4 +252,42 @@ export interface Guide {
   /** Official logos of the authorities the guide covers (always shown with the independence line). */
   authorities?: import("@/lib/logos").LogoId[];
   related: string[];
+}
+
+/** One part of a service or route page. Each part is its own section, on its own background. */
+export type PagePart =
+  /** What the work covers: a heading and a sentence or two each. */
+  | { type: "grid"; title: string; lede?: string; items: { title: string; detail: string }[] }
+  /** Ruled lines: the name on one side, what it means on the other. */
+  | { type: "lines"; title: string; lede?: string; items: { title: string; detail: string }[] }
+  | { type: "steps"; title: string; note?: string; items: { title: string; detail: string }[] }
+  /** Two lists side by side. `open` draws boxes for things the reader still has to bring. */
+  | { type: "pair"; lists: [PartList, PartList] }
+  | { type: "text"; title: string; text: string[] }
+  | { type: "table"; title: string; lede?: string; caption: string; head: string[]; rows: string[][]; note?: string }
+  | { type: "logos"; title: string; ids: import("@/lib/logos").LogoId[] };
+
+export type PartList = { title: string; items: string[]; open?: boolean };
+
+export interface ServicePage {
+  slug: string;
+  /** The name in menus, breadcrumbs and links. */
+  name: string;
+  /** A few words under the name in the menu and on the home page. */
+  detail: string;
+  /** Page H1. */
+  title: string;
+  /** What we do and for whom, in the first two sentences. */
+  lede: string;
+  seo: { title: string; description: string };
+  /** For search engines: the kind of service. */
+  kind: string;
+  /** The first line of the WhatsApp message. */
+  ask: string;
+  parts: PagePart[];
+  faqs: Faq[];
+  guides: string[];
+  cta: { heading: string; body: string };
+  reviewed: string;
+  sources: GuideSource[];
 }

@@ -1409,7 +1409,7 @@ export const premiumResidency: Guide = {
         },
         {
           type: "p",
-          text: "We can check which type fits you and prepare the company papers alongside it. See [investor and premium residency](/saudi/more-services#residency).",
+          text: "We can check which type fits you and prepare the company papers alongside it. See [investor and premium residency](/saudi/investor-residency).",
         },
       ],
     },

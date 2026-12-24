@@ -1,4 +1,4 @@
-"""Gives the real photographs of Riyadh one grade: cool blue shade, limestone light, less noise.
+"""Gives the real photographs of Jeddah one grade: cool blue shade, limestone light, less noise.
 Reads ungraded masters from the folder given first and writes assets/photos/<name>.jpg.
   python3 scripts/grade-photos.py <folder> [name ...]"""
 import subprocess, sys, tempfile, os
@@ -7,25 +7,36 @@ from PIL import Image
 
 OUT = os.path.join(os.path.dirname(__file__), "../assets/photos")
 NIGHT, SHADE, STONE = (np.array(c, np.float32) / 255 for c in ((0, 18, 60), (38, 72, 150), (246, 232, 208)))
+DAY, NEAR, FAR = "iss010e20261", "iss064e021924", "iss068e076629"  # NASA's numbers for the three photographs
+# src: the master; crop: left, top, right, bottom as fractions; rotate: quarter turns clockwise, after the crop
 # mix: how far the colour moves to the site's two hues; keep: how much of the photo's own colour stays
 SET = {
-    "kafd-night": dict(mix=0.42, keep=0.62, denoise=7, gain=1.14, floor=NIGHT, crop=(0.0, 0.0, 1.0, 0.86)),
-    "kafd-metro": dict(mix=0.10, keep=1.05, denoise=0, gain=1.0, floor=None),
-    "kafd-plaza": dict(mix=0.10, keep=1.02, denoise=0, gain=1.02, floor=None, crop=(0.0, 0.0, 1.0, 0.94)),
-    "kafd-facade": dict(mix=0.10, keep=1.02, denoise=0, gain=1.02, floor=None),
-    # The lower edge is cut off: it is filled by a clinic's lit sign.
-    "riyadh-dusk": dict(mix=0.12, keep=1.0, denoise=2, gain=1.08, floor=None, crop=(0.0, 0.0, 1.0, 0.835)),
-    # The photographer's signature sits in the lower corner; the crop leaves it out.
-    "kafd-dusk": dict(mix=0.16, keep=0.92, denoise=6, gain=1.10, floor=None, crop=(0.03, 0.12, 1.0, 0.86)),
-    "kingdom-sunset": dict(mix=0.26, keep=0.80, denoise=2, gain=1.06, floor=None),
+    # Turned so that north is up and the sea lies on the left, beside the headline.
+    "jeddah-coast": dict(src=DAY, crop=(0.06, 0.12, 0.70, 1.0), rotate=1, balance=True, mix=0.34, keep=0.94, gain=1.06),
+    "jeddah-port": dict(src=DAY, crop=(0.27, 0.46, 0.72, 0.92), balance=True, mix=0.34, keep=0.94, gain=1.06),
+    "jeddah-city": dict(src=DAY, crop=(0.0, 0.05, 0.44, 0.48), balance=True, mix=0.55, keep=0.86, gain=1.06),
+    "jeddah-industry": dict(src=DAY, crop=(0.54, 0.29, 0.99, 0.80), balance=True, mix=0.55, keep=0.86, gain=1.06),
+    "jeddah-lagoon": dict(src=DAY, crop=(0.0, 0.50, 0.42, 0.93), balance=True, mix=0.34, keep=0.94, gain=1.06),
+    "jeddah-night": dict(src=FAR, crop=(0.19, 0.42, 0.62, 0.86), mix=0.16, keep=0.9, denoise=5, gain=1.12, floor=NIGHT),
+    "jeddah-makkah-night": dict(src=FAR, crop=(0.05, 0.08, 0.97, 0.92), mix=0.16, keep=0.9, denoise=5, gain=1.12, floor=NIGHT),
+    "jeddah-streets-night": dict(src=NEAR, crop=(0.0, 0.18, 0.70, 0.86), mix=0.16, keep=0.95, denoise=8, gain=1.7, floor=NIGHT),
 }
 
 
-def grade(src, name, mix, keep, denoise, gain, floor, crop=None):
-    im = Image.open(os.path.join(src, name + ".jpg")).convert("RGB")
+def grade(folder, name, src, mix, keep, denoise=0, gain=1.0, floor=None, crop=None, rotate=0, balance=False):
+    im = Image.open(os.path.join(folder, src + ".jpg")).convert("RGB")
+    if balance:
+        # The haze between the station and the ground: each colour gets its own black and white point back.
+        a = np.asarray(im).astype(np.float32)
+        lo, hi = np.percentile(a.reshape(-1, 3)[::97], [0.4, 99.3], axis=0)
+        im = Image.fromarray((np.clip((a - lo) / (hi - lo), 0, 1) * 255).astype(np.uint8))
     if crop:
         w, h = im.size
         im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
+    if rotate:
+        im = im.rotate(-90 * rotate, expand=True)
+    if max(im.size) > 2560:
+        im.thumbnail((2560, 2560), Image.LANCZOS)
     if denoise:
         with tempfile.TemporaryDirectory() as d:
             im.save(d + "/a.png")

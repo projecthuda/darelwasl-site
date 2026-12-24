@@ -1,5 +1,5 @@
 /**
- * Official logos of the Saudi authorities and platforms Dar El Wasl files with.
+ * Official logos of the Saudi authorities and platforms Wasl Arabia files with.
  * Shown only to identify them, always next to the independence line. Each file
  * comes from the authority's own website (retrieved 17 December 2026); the only
  * changes are a viewBox tightened to the drawing (SVG) or transparent margins
@@ -156,7 +156,7 @@ export function isWide(l: LogoAsset): boolean {
 }
 
 export const independenceLine =
-  "Logos identify the authorities and platforms involved. Dar El Wasl is an independent consultancy, not affiliated with or endorsed by any of them.";
+  "Logos identify the authorities and platforms involved. Wasl Arabia is an independent consultancy, not affiliated with or endorsed by any of them.";
 
 /** Logos for a step of a route, where the authority's own logo is on file. */
 export const stepLogos: Partial<Record<string, LogoId[]>> = {

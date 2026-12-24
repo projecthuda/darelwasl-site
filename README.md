@@ -1,6 +1,6 @@
-# darelwasl.com
+# Wasl Arabia (darelwasl.com)
 
-The Dar El Wasl website: business setup in Saudi Arabia, with one adviser on WhatsApp.
+The Wasl Arabia website: business setup in Jeddah, Saudi Arabia, with one adviser on WhatsApp.
 
 - **Stack:** Next.js (App Router, TypeScript), exported as a static site to `out/`. No server is needed to host it.
 - **Content:** typed files in `content/`, read only through `lib/content.ts`.
@@ -25,8 +25,9 @@ node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
 | Licence and industry pages | `content/activities.ts` |
 | What each service includes, and what others charge | `content/included.ts` |
 | Questions in the cost estimate | `lib/estimate.ts` |
-| The three routes and their steps, with the Arabic terms | `content/routes.ts` |
-| Activation, PRO/GRO, extra services, promises | `content/services.ts` |
+| The three routes: steps with the Arabic terms, conditions, questions | `content/routes.ts` |
+| Service pages: activation, PRO/GRO, attestation, trademarks, residency | `content/service-pages.ts` |
+| How an engagement runs, and what to send us | `content/services.ts` |
 | FAQ | `content/faqs.ts` |
 | Client testimonials (hidden until the list has real quotes) | `content/testimonials.ts` |
 
@@ -86,7 +87,7 @@ The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), 
 
 ## Pictures
 
-Masters live in `assets/photos` (seven real views of Riyadh, credited on `/credits`) and `assets/art` (the covers of our own printed guides, rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
+Masters live in `assets/photos` (eight views of Jeddah, cut from three NASA photographs in the public domain, credited on `/credits`) and `assets/art` (the covers of our own printed guides, rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
 
 ```bash
 node scripts/images.mjs [name ...]     # cuts the responsive AVIF and WebP sizes in public/img

@@ -28,7 +28,7 @@ export function FirstMessage() {
       method="get"
       target="_blank"
       onSubmit={onSubmit}
-      aria-label="Your first message to Dar El Wasl"
+      aria-label="Your first message to Wasl Arabia"
     >
       <p className="composer__text">
         Hello,{" "}
@@ -62,7 +62,7 @@ export function FirstMessage() {
             enterKeyHint="send"
           />
         </label>{" "}
-        business in Saudi Arabia.{" "}
+        business in Jeddah.{" "}
         <label className="blank" data-empty={draft.stage === "" || undefined}>
           <span className="visually-hidden">Where you are now</span>
           <span className="blank__val" aria-hidden="true">

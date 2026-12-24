@@ -9,10 +9,10 @@ import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { photos } from "@/lib/photos";
 
 export const metadata = pageMetadata({
-  title: "About Dar El Wasl | Business Setup in Riyadh",
+  title: "About Wasl Arabia | Business Setup in Jeddah",
   absoluteTitle: true,
   description:
-    "Dar El Wasl is a Riyadh-based business setup firm. We turn Saudi company setup into a written plan and a clear sequence, in English, Arabic or Urdu.",
+    "Wasl Arabia is a business setup firm in Jeddah. We turn Saudi company setup into a written plan and a clear sequence, in English, Arabic or Urdu.",
   path: "/about",
 });
 
@@ -53,11 +53,11 @@ export default async function AboutPage() {
     <>
       <JsonLd graph={[breadcrumbGraph(trail)]} />
       <PageHero
-        image="riyadh-dusk"
+        image="jeddah-makkah-night"
         focus="74% 50%"
         trail={trail}
-        title="Business setup consultants in Riyadh"
-        lede="Dar El Wasl turns a Saudi company setup into a written plan, files every step of it, and stays on for the renewals. We work in English, Arabic and Urdu."
+        title="Business setup consultants in Jeddah"
+        lede="Wasl Arabia turns a Saudi company setup into a written plan, files every step of it, and stays on for the renewals. We work in English, Arabic and Urdu."
       />
 
       <ClientStrip {...clients} />
@@ -87,18 +87,19 @@ export default async function AboutPage() {
       <section className={`section${team.length > 0 ? " section--stone" : ""}`} id="office" aria-labelledby="office-h">
         <div className="wrap split">
           <div className="split__head">
-            <h2 id="office-h">Based in Riyadh</h2>
+            <h2 id="office-h">Based in Jeddah</h2>
             <p className="lede">
-              Close to the ministries that approve your company, and working across the Kingdom. If you are abroad, most
-              of the setup can be prepared before you travel.
+              Our office and our clients are in Jeddah. One commercial registration covers the whole Kingdom, so a
+              company set up here can trade everywhere. If you are abroad, most of the setup can be prepared before you
+              travel.
             </p>
           </div>
           <figure className="split__fig">
-            <Photo name="kafd-facade" sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw" />
+            <Photo name="jeddah-coast" sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw" />
             <figcaption>
-              {photos["kafd-facade"].place}.{" "}
+              {photos["jeddah-coast"].place}.{" "}
               <a href="/credits#photo-credits">
-                Photo: {photos["kafd-facade"].credit.author}, {photos["kafd-facade"].credit.licence}
+                Photo: {photos["jeddah-coast"].credit.author}, {photos["jeddah-coast"].credit.licence}
               </a>
             </figcaption>
           </figure>

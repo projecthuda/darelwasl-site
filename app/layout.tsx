@@ -12,12 +12,12 @@ import { fontFaceCss, LATIN_FONT } from "./fonts";
 export const metadata: Metadata = {
   metadataBase: new URL("https://darelwasl.com"),
   title: {
-    default: "Business Setup in Saudi Arabia | Dar El Wasl",
-    template: "%s | Dar El Wasl",
+    default: "Business Setup in Jeddah, Saudi Arabia | Wasl Arabia",
+    template: "%s | Wasl Arabia",
   },
   description:
-    "Business setup in Saudi Arabia for foreign investors, entrepreneurs and GCC nationals, with activation and PRO/GRO services.",
-  applicationName: "Dar El Wasl",
+    "Business setup in Jeddah, Saudi Arabia, for foreign investors, entrepreneurs and GCC nationals, with activation and PRO/GRO services.",
+  applicationName: "Wasl Arabia",
   formatDetection: { telephone: false },
   robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true, "max-image-preview": "large" },
 };

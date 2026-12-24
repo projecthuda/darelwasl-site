@@ -8,13 +8,13 @@ export function Chat() {
       <p className="chat__head">
         <img src={asset("/mark-light.svg")} alt="" width={30} height={27} />
         <span>
-          <strong>Dar El Wasl</strong>
+          <strong>Wasl Arabia</strong>
           Your adviser
         </span>
       </p>
       <div className="chat__msgs">
         <div className="bubble bubble--out">
-          <p>Hello, we’re a foreign company and want to open a trading business in Riyadh.</p>
+          <p>Hello, we’re a foreign company and want to open a trading business in Jeddah.</p>
         </div>
         <div className="bubble bubble--in">
           <p>

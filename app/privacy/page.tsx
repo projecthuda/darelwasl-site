@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy",
-  description: "How Dar El Wasl handles your information when you use this website or contact us.",
+  description: "How Wasl Arabia handles your information when you use this website or contact us.",
   path: "/privacy",
 });
 

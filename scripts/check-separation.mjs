@@ -6,32 +6,11 @@ import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright"); // uses the machine-wide Playwright
 const base = process.argv[2] || "http://localhost:4321";
+// Every page in the sitemap, and the page for a wrong address.
 const P = [
-  "/",
-  "/saudi",
-  "/saudi/foreign-investors",
-  "/saudi/entrepreneur",
-  "/saudi/gcc",
-  "/saudi/activation",
-  "/saudi/pro-services",
-  "/saudi/more-services",
-  "/saudi/whats-included",
-  "/saudi/licences",
-  "/saudi/licences/trading",
-  "/saudi/licences/healthcare",
-  "/cost-estimate",
-  "/about",
-  "/contact",
-  "/guides",
-  "/guides/llc-vs-branch-saudi-arabia",
-  "/guides/misa-investment-registration",
-  "/guides/company-setup-saudi-arabia",
-  "/guides/saudi-government-portals",
-  "/guides/premium-residency-saudi-arabia",
-  "/guides/trademark-registration-saudi-arabia",
-  "/resources/faqs",
-  "/privacy",
-  "/credits",
+  ...[...(await (await fetch(base + "/sitemap.xml")).text()).matchAll(/<loc>([^<]+)/g)].map(
+    (m) => new URL(m[1]).pathname.replace(/(.)\/$/, "$1"),
+  ),
   "/404",
 ];
 const W = (process.argv[3] || "360,390,600,820,1000,1280,1440,1920").split(",").map(Number);

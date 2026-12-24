@@ -1,5 +1,5 @@
-/* Dar El Wasl. The written checklist, in Riyadh light.
-   The pictures are photographs of Riyadh, graded alike; only the guides and the checklist are our own printed
+/* Wasl Arabia. The written checklist, in Jeddah light.
+   The pictures are photographs of Jeddah, graded alike; only the guides and the checklist are our own printed
    pages. The colours come from the city: night blue, sky blue, white paper and limestone. Type is Readex Pro, headings
    in semibold. WhatsApp green marks sending and nothing else. Documents on the page (the message, the route sheets,
    the checklists) are laid out like the printed checklist the client receives.
@@ -934,7 +934,7 @@ a:hover h3 > .icon-arrow {
   letter-spacing: -0.026em;
 }
 
-/* Home: the words on night, Riyadh beside them out to the edge of the window. Nothing lies on the photograph. */
+/* Home: the words on night, Jeddah beside them out to the edge of the window. Nothing lies on the photograph. */
 .hero--home {
   display: grid;
 }
@@ -1576,21 +1576,6 @@ a:hover h3 > .icon-arrow {
   padding: 8px 12px;
   border-radius: var(--r-2);
   background: rgb(255 255 255 / 0.66);
-}
-
-.ticks li {
-  display: flex;
-  gap: 12px;
-  padding-block: 5px;
-}
-
-.ticks .icon-check {
-  margin-block-start: 0.2em;
-  color: var(--blue);
-}
-
-.section--night .ticks .icon-check {
-  color: var(--day);
 }
 
 /* The one authored motion: messages arrive and boxes get ticked as the reader reaches them. */
@@ -2555,41 +2540,34 @@ a:hover h3 > .icon-arrow {
   color: var(--day);
 }
 
-/* ---------- The connecting services ---------- */
+/* ---------- Terms and what they mean, on ruled lines ---------- */
 
-.rows {
-  --rows: clamp(56px, 6vw, 88px);
+.defs > div {
   display: grid;
-  gap: var(--rows);
-}
-
-.row {
-  display: grid;
-  gap: var(--s-5) clamp(40px, 6vw, 96px);
-}
-
-.row + .row {
-  padding-block-start: var(--rows);
+  gap: var(--s-2) clamp(40px, 6vw, 96px);
+  padding-block: var(--s-5);
   border-block-start: 1px solid var(--rule-2);
 }
 
-.row__body > * + * {
-  margin-block-start: var(--s-5);
+.defs > div:last-child {
+  border-block-end: 1px solid var(--rule-2);
 }
 
-.row__guides {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-3) var(--s-6);
+.defs dt {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
 }
 
-.row h2 {
-  font-size: var(--t-h2s);
+.defs dd {
+  color: var(--ink-2);
 }
 
 @media (min-width: 900px) {
-  .row {
+  .defs > div {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-block: var(--s-6);
   }
 }
 
@@ -3683,6 +3661,7 @@ a:hover h3 > .icon-arrow {
 }
 
 .gtable-wrap {
+  background: var(--paper);
   overflow-x: auto;
   border-radius: var(--r-3);
   border: 1px solid var(--rule-2);
@@ -3768,6 +3747,16 @@ a:hover h3 > .icon-arrow {
     padding-block-start: 0.1em;
     font-size: 0.875rem;
     color: var(--ink-3);
+  }
+
+  /* With one answer a row, the caption already says what it is. */
+  .gtable td:only-of-type {
+    display: block;
+    margin-block-start: 8px;
+  }
+
+  .gtable td:only-of-type::before {
+    content: none;
   }
 }
 

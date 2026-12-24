@@ -36,7 +36,10 @@ import {
   hrsdNitaqatProgram,
   absher,
 } from "./guide-sources";
+import { closing, jeddah, municipal, renewals, uae } from "./guides-company";
+import { bank, tax, vat } from "./guides-money";
 import { india, investorVisa, pakistan, premiumResidency, rhq, trademark } from "./guides-more";
+import { gosi, iqama, qiwa, saudization, workVisa } from "./guides-staff";
 import type { Guide } from "./types";
 
 /**
@@ -52,6 +55,19 @@ const all: Guide[] = [
   premiumResidency,
   trademark,
   rhq,
+  vat,
+  tax,
+  bank,
+  gosi,
+  qiwa,
+  saudization,
+  workVisa,
+  iqama,
+  renewals,
+  municipal,
+  closing,
+  jeddah,
+  uae,
   {
     slug: "misa-investment-registration",
     title: "MISA investment registration: what replaced the MISA licence",
@@ -375,7 +391,7 @@ const all: Guide[] = [
           { type: "h3", text: "What 100% foreign trading commits you to" },
           {
             type: "p",
-            text: "A fully foreign-owned trading company takes on obligations for its first five years. The Guide lists training Saudi employees every year, meeting the Saudisation rates of the Ministry of Human Resources, a plan to bring Saudis into senior management, and a minimum investment over the five years, which is lower if the company also manufactures locally, spends on research in the Kingdom or runs a local logistics and after-sales centre.",
+            text: "A fully foreign-owned trading company takes on obligations for its first five years. The Guide lists training Saudi employees every year, meeting the Saudization rates of the Ministry of Human Resources, a plan to bring Saudis into senior management, and a minimum investment over the five years, which is lower if the company also manufactures locally, spends on research in the Kingdom or runs a local logistics and after-sales centre.",
           },
         ],
       },
@@ -1023,7 +1039,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Attestation and certified translation are also a [service of their own](/saudi/more-services), for documents you need outside a company setup.",
+            text: "Attestation and certified translation are also a [service of their own](/saudi/attestation-translation), for documents you need outside a company setup.",
           },
         ],
       },
@@ -1165,7 +1181,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "E-invoicing (Fatoorah) has applied to every resident VAT taxpayer since 4 December 2021. The second phase, connecting invoicing systems to ZATCA, has been rolled out in groups since 1 January 2023.",
+            text: "E-invoicing (Fatoorah) has applied to every resident VAT taxpayer since 4 December 2021. The second phase, connecting invoicing systems to ZATCA, has been rolled out in groups since 1 January 2023. See our guides to [VAT registration](/guides/vat-registration-saudi-arabia) and [company tax and zakat](/guides/corporate-tax-zakat-saudi-arabia).",
           },
         ],
       },
@@ -1183,8 +1199,12 @@ const all: Guide[] = [
               "Work permits for expatriate staff are issued and renewed on Qiwa. The first permit is due within 90 days of the worker’s arrival, and a valid permit is a condition for issuing or renewing the iqama.",
               "Employment contracts are created and documented on Qiwa, and count as certified once the employee accepts them.",
               "Qiwa shows the company’s Nitaqat range (Platinum, High Green, Medium Green, Low Green or Red). A company in the Red range cannot issue or renew work permits.",
-              "Since 15 April 2026 a Saudi employee counts towards Saudisation only if the contract is documented on Qiwa.",
+              "Since 15 April 2026 a Saudi employee counts towards Saudization only if the contract is documented on Qiwa.",
             ],
+          },
+          {
+            type: "p",
+            text: "More detail: [Qiwa for a new company](/guides/qiwa-saudi-arabia), [Saudization and Nitaqat](/guides/saudization-nitaqat-saudi-arabia) and [work visas](/guides/work-visa-saudi-arabia).",
           },
         ],
       },
@@ -1198,7 +1218,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Government bodies ask for a GOSI certificate before they amend or cancel a commercial registration, issue licences, approve recruitment from abroad, or accept and pay a company’s tenders. A company that falls behind with GOSI finds other doors closing.",
+            text: "Government bodies ask for a GOSI certificate before they amend or cancel a commercial registration, issue licences, approve recruitment from abroad, or accept and pay a company’s tenders. A company that falls behind with GOSI finds other doors closing. Rates and dates are in our [GOSI guide](/guides/gosi-registration-saudi-arabia).",
           },
         ],
       },
@@ -1232,7 +1252,7 @@ const all: Guide[] = [
           },
           {
             type: "p",
-            text: "Keeping all of these current, from permits to the annual confirmations, is the everyday work of [PRO/GRO support](/saudi/pro-services).",
+            text: "Keeping all of these current, from permits to the annual confirmations, is the everyday work of [PRO/GRO support](/saudi/pro-services). Every date is in the [renewal calendar](/guides/company-renewal-calendar-saudi-arabia).",
           },
         ],
       },
@@ -1240,7 +1260,7 @@ const all: Guide[] = [
     faqs: [
       {
         q: "What is Qiwa used for?",
-        a: "Qiwa is the Ministry of Human Resources platform where companies issue and renew work permits, document employment contracts and see their Nitaqat (Saudisation) range.",
+        a: "Qiwa is the Ministry of Human Resources platform where companies issue and renew work permits, document employment contracts and see their Nitaqat (Saudization) range.",
       },
       {
         q: "What is the difference between Muqeem and Absher Business?",
@@ -1522,12 +1542,35 @@ const groups = [
       "document-attestation-saudi-arabia",
       "misa-investment-registration",
       "commercial-registration-saudi-arabia",
+      "balady-licence-saudi-arabia",
+      "business-bank-account-saudi-arabia",
       "saudi-government-portals",
+    ],
+  },
+  {
+    title: "Tax and running the company",
+    slugs: [
+      "company-renewal-calendar-saudi-arabia",
+      "vat-registration-saudi-arabia",
+      "corporate-tax-zakat-saudi-arabia",
+      "closing-company-saudi-arabia",
+    ],
+  },
+  {
+    title: "Staff",
+    slugs: [
+      "saudization-nitaqat-saudi-arabia",
+      "work-visa-saudi-arabia",
+      "iqama-renewal-employers-saudi-arabia",
+      "qiwa-saudi-arabia",
+      "gosi-registration-saudi-arabia",
     ],
   },
   {
     title: "For your situation",
     slugs: [
+      "company-setup-jeddah",
+      "start-business-saudi-arabia-from-uae",
       "start-business-saudi-arabia-from-india",
       "start-business-saudi-arabia-from-pakistan",
       "investor-visa-saudi-arabia",

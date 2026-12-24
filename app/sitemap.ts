@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { activities } from "@/content/activities";
 import { business } from "@/content/site";
 import { routes } from "@/content/routes";
+import { servicePages } from "@/content/service-pages";
 import { guides } from "@/content/guides";
 import { CONTENT_UPDATED } from "@/lib/content";
 
@@ -11,14 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths: { path: string; priority: number; modified?: string }[] = [
     { path: "/", priority: 1 },
     { path: "/saudi", priority: 0.9 },
-    ...routes.map((r) => ({ path: `/saudi/${r.slug}`, priority: 0.9 })),
+    ...routes.map((r) => ({ path: `/saudi/${r.slug}`, priority: 0.9, modified: r.reviewed })),
     { path: "/saudi/licences", priority: 0.9 },
     ...activities.map((a) => ({ path: `/saudi/licences/${a.slug}`, priority: 0.8, modified: a.reviewed })),
     { path: "/cost-estimate", priority: 0.8 },
     { path: "/saudi/whats-included", priority: 0.7 },
-    { path: "/saudi/activation", priority: 0.8 },
-    { path: "/saudi/pro-services", priority: 0.8 },
-    { path: "/saudi/more-services", priority: 0.7 },
+    ...servicePages.map((s) => ({ path: `/saudi/${s.slug}`, priority: 0.8, modified: s.reviewed })),
     { path: "/guides", priority: 0.7 },
     ...guides.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, modified: g.reviewed })),
     { path: "/resources/faqs", priority: 0.6 },

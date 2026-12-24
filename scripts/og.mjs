@@ -24,9 +24,9 @@ const master = (name) => {
 };
 
 // These end in plain night at every edge, so they stand whole on the card beside the heading.
-const NIGHT = ["books", "guide-legal-form", "guide-misa"];
-// Pages without a picture of their own take turns with the views of Riyadh.
-const SPARE = ["riyadh-dusk", "kafd-dusk", "kafd-plaza", "kafd-metro", "kafd-facade", "kingdom-sunset"];
+const NIGHT = ["books", "guide-legal-form", "guide-misa", "guide-bank", "guide-saudization", "guide-iqama"];
+// Pages without a picture of their own take turns with the views of Jeddah.
+const SPARE = ["jeddah-coast", "jeddah-port", "jeddah-lagoon", "jeddah-city", "jeddah-industry", "jeddah-night"];
 let turn = 0;
 // Every other picture sits in the site's 6/5 frame, so no printed word is cut.
 
@@ -63,7 +63,7 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Readex Pro";color:#f
 .top{display:flex;align-items:center;gap:16px;font-weight:500;font-size:30px;letter-spacing:-.02em}
 .mk{width:50px;height:auto}
 h1{font-size:${size}px;font-weight:600;line-height:1.12;letter-spacing:-.028em;text-wrap:balance}
-</style><div class="img"></div><div class="in"><div class="top">${mark}Dar El Wasl</div><h1></h1></div>`);
+</style><div class="img"></div><div class="in"><div class="top">${mark}Wasl Arabia</div><h1></h1></div>`);
   await p.evaluate((t) => (document.querySelector("h1").textContent = t), title);
   await p.evaluate(() => document.fonts.ready);
   const to = path.join(dest, (url === "/" ? "home" : url.slice(1).replaceAll("/", "-")) + ".jpg");

@@ -1,4 +1,4 @@
-"""Shared kit for the Dar El Wasl still lifes: materials, sun, diamond screen, paper, mark, render."""
+"""Shared kit for the Wasl Arabia still lifes: materials, sun, diamond screen, paper, mark, render."""
 import bpy, math, os, random
 from mathutils import Vector
 

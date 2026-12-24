@@ -62,7 +62,7 @@ export function organizationGraph() {
       name: business.name,
       alternateName: business.alternateNames,
       url: business.url,
-      logo: `${business.url}/logo-full.svg`,
+      logo: `${business.url}/logo.png`,
       image: `${business.url}${shareCard("/")}`,
       description: business.description,
       telephone: business.phoneE164,
@@ -73,7 +73,7 @@ export function organizationGraph() {
         addressRegion: business.region,
         addressCountry: business.countryCode,
       },
-      areaServed: { "@type": "Country", name: business.countryName },
+      areaServed: { "@type": "City", name: business.areaServed },
       knowsLanguage: business.languages.map((l) => l.code),
       contactPoint: [
         {
@@ -129,7 +129,7 @@ export function serviceGraph({
     serviceType,
     url: `${business.url}${path}`,
     provider: { "@id": ORG_ID },
-    areaServed: { "@type": "Country", name: business.countryName },
+    areaServed: { "@type": "City", name: business.areaServed },
     availableChannel: {
       "@type": "ServiceChannel",
       servicePhone: { "@type": "ContactPoint", telephone: business.phoneE164 },

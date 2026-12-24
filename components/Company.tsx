@@ -42,7 +42,7 @@ export function ContactList({ business, office }: { business: Business; office: 
               )}
             </>
           ) : (
-            `${business.city}, ${business.countryName}. We work across the Kingdom.`
+            `${business.city}, ${business.countryName}`
           )}
         </dd>
       </div>

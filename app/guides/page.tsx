@@ -12,7 +12,7 @@ import { guidePicture } from "@/lib/photos";
 import { breadcrumbGraph, guideListGraph, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Saudi Company Setup Guides for Foreigners | Dar El Wasl",
+  title: "Saudi Company Setup Guides for Foreigners | Wasl Arabia",
   description:
     "Plain-English guides to company setup in Saudi Arabia: MISA, foreign ownership, CR, investor visa, Premium Residency, trademarks, India and Pakistan.",
   path: "/guides",

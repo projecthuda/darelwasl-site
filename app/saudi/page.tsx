@@ -46,7 +46,7 @@ export default async function SaudiHub() {
         trail={trail}
         title="Business setup in Saudi Arabia: three routes"
         lede="Every setup starts with a first call and a written requirements checklist. The route after that depends on who owns the company. All three lead to commercial registration, then activation and opening for business."
-        image="kafd-dusk"
+        image="jeddah-port"
         focus="52% 60%"
       />
 

@@ -4,11 +4,11 @@ import { IncludedTable } from "@/components/Included";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
-import { getConnectingServices, getIncluded, getProGro } from "@/lib/content";
+import { getIncluded, getServices } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 
 const description =
-  "What Dar El Wasl’s company setup, activation and PRO/GRO services in Saudi Arabia include, line by line, what others charge, and what we need from you.";
+  "What Wasl Arabia’s company setup, activation and PRO/GRO services in Saudi Arabia include, line by line, what others charge, and what we need from you.";
 
 export const metadata = pageMetadata({
   title: "What Our Saudi Company Setup Service Includes",
@@ -17,11 +17,9 @@ export const metadata = pageMetadata({
 });
 
 export default async function IncludedPage() {
-  const [{ plans, groups, chargedByOthers }, extras, proGro] = await Promise.all([
-    getIncluded(),
-    getConnectingServices(),
-    getProGro(),
-  ]);
+  const [{ plans, groups, chargedByOthers }, services] = await Promise.all([getIncluded(), getServices()]);
+  // Activation and PRO/GRO are columns of the table above.
+  const extras = services.filter((x) => x.slug !== "activation" && x.slug !== "pro-services");
   const trail = [
     { name: "Home", path: "/" },
     { name: "Setup routes", path: "/saudi" },
@@ -40,7 +38,8 @@ export default async function IncludedPage() {
           <IncludedTable plans={plans} groups={groups} />
           <p className="small-note">
             Already registered? <Link href="/saudi/activation">Activation</Link> and{" "}
-            <Link href="/saudi/pro-services">PRO/GRO services</Link> can each be taken on their own. {proGro.note}
+            <Link href="/saudi/pro-services">PRO/GRO services</Link> can each be taken on their own. The scope depends
+            on your activity, your size and the portals you use.
           </p>
         </div>
       </section>
@@ -50,9 +49,9 @@ export default async function IncludedPage() {
             <h2>Added when you need them</h2>
             <ul className="link-list">
               {extras.map((s) => (
-                <li key={s.id}>
-                  <Link href={`/saudi/more-services#${s.id}`}>
-                    {s.title}
+                <li key={s.slug}>
+                  <Link href={`/saudi/${s.slug}`}>
+                    {s.name}
                     <ArrowIcon />
                   </Link>
                 </li>

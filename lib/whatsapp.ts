@@ -19,7 +19,7 @@ export function routeMessage(route: SetupRoute) {
 }
 
 export const generalMessage = [
-  "Hello Dar El Wasl, I’d like to set up a company in Saudi Arabia.",
+  "Hello Wasl Arabia, I’d like to set up a company in Jeddah.",
   "",
   "My activities: ",
   "Ownership: ",
@@ -29,7 +29,7 @@ export const generalMessage = [
 /** A message that names the activity whose page the visitor is reading. */
 export const activityMessage = (a: Activity) =>
   [
-    `Hello Dar El Wasl, I’d like to set up ${a.what} in Saudi Arabia.`,
+    `Hello Wasl Arabia, I’d like to set up ${a.what} in Jeddah.`,
     "",
     "What it will do: ",
     "Ownership: ",

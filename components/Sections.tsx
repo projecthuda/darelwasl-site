@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ConnectingService, Faq, Guide, SetupRoute, Station, Testimonial } from "@/content/types";
+import type { Faq, SetupRoute, Station, Testimonial } from "@/content/types";
 import { independenceLine, logosForText, stepLogos } from "@/lib/logos";
 import { generalMessage, routeMessage, whatsappLink } from "@/lib/whatsapp";
 import type { PictureName } from "@/lib/photos";
@@ -53,51 +53,6 @@ export function FaqList({ items }: { items: Faq[] }) {
   );
 }
 
-/** The same services in full: the name beside what the work includes. */
-export function ServiceRows({ items, guides }: { items: ConnectingService[]; guides: Guide[] }) {
-  return (
-    <div className="rows">
-      {items.map((s) => (
-        <article key={s.id} id={s.id} className="row">
-          <h2>{s.title}</h2>
-          <div className="row__body">
-            <p className="lede">{s.summary}</p>
-            <ul className="ticks">
-              {s.points.map((p) => (
-                <li key={p}>
-                  <CheckIcon />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            {s.guides && (
-              <p className="row__guides">
-                {s.guides
-                  .flatMap((slug) => guides.filter((g) => g.slug === slug))
-                  .map((g) => (
-                    <Link key={g.slug} className="more" href={`/guides/${g.slug}`}>
-                      Guide: {g.short}
-                      <ArrowIcon />
-                    </Link>
-                  ))}
-              </p>
-            )}
-            <a
-              className="btn btn--wa"
-              href={whatsappLink(`Hello Dar El Wasl, I’d like help with ${s.title.toLowerCase()}.`)}
-              target="_blank"
-              rel="noopener"
-            >
-              <ChatIcon />
-              Message us on WhatsApp<span className="visually-hidden"> about {s.title.toLowerCase()}</span>
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
-
 export function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
   const samples = items.some((t) => t.sample);
@@ -134,11 +89,11 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   );
 }
 
-/** The close of every page: the one action beside a photograph of Riyadh. The contact details follow in the footer. */
+/** The close of every page: the one action beside a photograph of Jeddah. The contact details follow in the footer. */
 export function CtaBand({
   route,
   heading = "Tell us what you want to open.",
-  image = "kafd-plaza",
+  image = "jeddah-lagoon",
   body = "One adviser reads your message and writes back with your route and a checklist of what we need from you, in English, Arabic or Urdu.",
 }: {
   route?: SetupRoute;
@@ -162,7 +117,7 @@ export function CtaBand({
           name={image}
           sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
           className="close__img"
-          focus={image === "kafd-plaza" ? "36% 50%" : undefined}
+          focus={image === "jeddah-lagoon" ? "50% 60%" : undefined}
           decorative
         />
       </div>

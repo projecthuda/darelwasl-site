@@ -10,10 +10,10 @@ import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata({
-  title: "Contact Dar El Wasl | Business Setup in Saudi Arabia",
+  title: "Contact Wasl Arabia | Business Setup in Jeddah",
   absoluteTitle: true,
   description:
-    "Message Dar El Wasl on WhatsApp at +966 57 937 3003 or email admin@darelwasl.com. Based in Riyadh, working across Saudi Arabia.",
+    "Message Wasl Arabia on WhatsApp at +966 57 937 3003 or email admin@darelwasl.com. Our office is in Jeddah, Saudi Arabia.",
   path: "/contact",
 });
 
@@ -31,7 +31,7 @@ export default async function ContactPage() {
             "@type": "ContactPage",
             "@id": `${business.url}/contact#page`,
             url: `${business.url}/contact`,
-            name: "Contact Dar El Wasl",
+            name: "Contact Wasl Arabia",
             about: { "@id": `${business.url}/#organization` },
           },
           breadcrumbGraph(trail),
@@ -52,16 +52,16 @@ export default async function ContactPage() {
           </div>
           <figure className="phero__fig">
             <Photo
-              name="kafd-plaza"
+              name="jeddah-lagoon"
               sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
-              focus="34% 50%"
+              focus="50% 60%"
               priority
               className="phero__img"
             />
             <figcaption>
-              {photos["kafd-plaza"].place}.{" "}
+              {photos["jeddah-lagoon"].place}.{" "}
               <Link href="/credits#photo-credits">
-                Photo: {photos["kafd-plaza"].credit.author}, {photos["kafd-plaza"].credit.licence}
+                Photo: {photos["jeddah-lagoon"].credit.author}, {photos["jeddah-lagoon"].credit.licence}
               </Link>
             </figcaption>
           </figure>

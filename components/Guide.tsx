@@ -31,7 +31,7 @@ export function Inline({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-function Block({ block }: { block: GuideBlock }) {
+export function Block({ block }: { block: GuideBlock }) {
   switch (block.type) {
     case "p":
       return (
@@ -154,7 +154,7 @@ export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNod
     { id: "sources", title: "Sources" },
   ];
   const ask = whatsappLink(
-    `Hello Dar El Wasl, I read your guide on ${guide.short.toLowerCase()} and have a question about my case.`,
+    `Hello Wasl Arabia, I read your guide on ${guide.short.toLowerCase()} and have a question about my case.`,
   );
   return (
     <div className="wrap guide-layout">

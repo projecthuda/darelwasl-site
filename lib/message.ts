@@ -46,5 +46,5 @@ export const useDraft = () =>
 export function sentence({ who, kind, stage }: Draft) {
   const whoText = WHO.find((w) => w.id === who)!.text;
   const k = kind.trim().replace(/\s+/g, " ");
-  return `Hello, ${whoText} and want to set up ${k ? `a ${k} business` : "a business"} in Saudi Arabia.${stage && ` ${stage}`}`;
+  return `Hello, ${whoText} and want to set up ${k ? `a ${k} business` : "a business"} in Jeddah.${stage && ` ${stage}`}`;
 }

@@ -1,6 +1,6 @@
 ---
-name: Dar El Wasl
-description: The written checklist, in Riyadh light. Real photographs of Riyadh set the colours; the only rendered pictures are the covers of the firm's own guides; semibold headings, client logos and paper-like documents carry the pages.
+name: Wasl Arabia
+description: The written checklist, in Jeddah light. Real photographs of Jeddah set the colours; the only rendered pictures are the covers of the firm's own guides; semibold headings, client logos and paper-like documents carry the pages.
 colors:
   night: "#00123c"
   night-2: "#12255c"
@@ -199,15 +199,15 @@ components:
     padding: "24px"
 ---
 
-# Design System: Dar El Wasl
+# Design System: Wasl Arabia
 
 ## Overview
 
-**Creative North Star: "The written checklist, in Riyadh light."** What a client buys is a piece of paper that says what happens next, from a firm in Riyadh. The site shows both: the city in real photographs, the paper as objects in hard sun. The page then behaves like the paper: ruled lists, ticked boxes, plain sentences.
+**Creative North Star: "The written checklist, in Jeddah light."** What a client buys is a piece of paper that says what happens next, from a firm in Jeddah. The site shows both: the city in real photographs, the paper as objects in hard sun. The page then behaves like the paper: ruled lists, ticked boxes, plain sentences.
 
 The register is an established corporate-services firm that is simple to deal with. The owner named the level: Corprights, Ibtdara, Arab Dreams, Analytix. What we take from them is structure, never their words or pictures: contact details on top, the city on the first screen, client logos under it, an index of licences and industries, a cost estimate by enquiry, a table of what is included, a guide to download. What we leave out: pop-ups, walls of text, calling an authority a partner.
 
-**Key characteristics:** semibold headings; Riyadh on the first screen; clients straight after it; full-width fields of night, sky, stone and white, never two alike in a row; documents that look like the firm's own paper; WhatsApp green for sending only.
+**Key characteristics:** semibold headings; Jeddah on the first screen; clients straight after it; full-width fields of night, sky, stone and white, never two alike in a row; documents that look like the firm's own paper; WhatsApp green for sending only.
 
 It refuses: stock handshakes, pop-ups, grids of icon cards, drawn diagrams, an all-white page, eyebrows above headings, text on pictures, anything lying on top of anything else.
 
@@ -285,13 +285,13 @@ Green pill, 48px high (58px large, 44px small), glyph and label. Full width insi
 Night bar: phone, email, city, the three languages we reply in (never dressed up as a language switch). It scrolls away; the white header stays. Three menus (Company setup, Licences, Services) open under their own button as lists of names with one line each, then Guides, About, Contact, the estimate and WhatsApp. On phones: phone and email on top, menus as accordions, the two actions at the end.
 
 ### First screen
-Night, the H1 with the words people search for, one paragraph, two buttons. Riyadh fills the other half. On phones the photograph follows the buttons.
+Night, the H1 with the words people search for, one paragraph, two buttons. Jeddah fills the other half. On phones the photograph follows the buttons.
 
 ### Client strip
 One ruled frame: the count on sky, then each logo in its own white cell, in its own colours, at an even optical size (`scale` in `content/clients.ts`). The count is the owner's figure. Only clients the owner has supplied.
 
 ### Route cards
-Three photographs of Riyadh, one per route, each over its name, who it is for and what gets registered. On phones the photograph stands at the side.
+Three photographs of Jeddah, one per route, each over its name, who it is for and what gets registered. On phones the photograph stands at the side.
 
 ### Index of licences and industries
 Two ruled lists under heavy ink rules. Every line leads to its own page: ownership, approvals (with the authority's logo where one is on file), what to have ready, what holds it up, questions, sources and the date they were checked.
@@ -324,7 +324,7 @@ Night head, ticks in blue boxes, dashes for steps a route does not have. On phon
 Each guide is a printed booklet with its own cover (`cover0` to `cover12`): the cover opens the page and stands for the guide in related links, share cards and, from 820px, the list. On phones the list is text only, with the PDF download in the first screen. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
 
 ### Close
-On stone: one question and one button beside a photograph of Riyadh in its frame.
+On stone: one question and one button beside a photograph of Jeddah in its frame.
 
 ### Share cards
 One per page (`scripts/og.mjs`): the page's heading on night beside its picture. No authority logos. Night pictures stand whole on the card, the others in the site's 6/5 frame, so printed words are never cut.
@@ -335,7 +335,7 @@ One per page (`scripts/og.mjs`): the page's heading on night beside its picture.
 
 **Guide covers.** The printed guides are the only renderings (`assets/art/scenes`, masters in `assets/art`): white paper, coloured card, one hard sun, a few soft diamonds of light. Only the firm's own paper appears: never a government certificate, seal or emblem, never a person. A picture with words in it is shown whole.
 
-**The photographs.** Seven real views of Riyadh (Wikimedia Commons, credited on `/credits`) for the first screen, the routes, the service pages, About, Contact and the close, given one grade by `scripts/grade-photos.py`: navy shade, limestone light. Company signs are retouched or cropped out. Photographs of the firm's own people and office replace them as soon as the owner supplies some.
+**The photographs.** Eight real views of Jeddah, cut from three NASA photographs taken from the International Space Station (public domain, credited on `/credits`, no NASA logo and no implied endorsement), for the first screen, the routes, the service pages, About, Contact and the close, given one grade by `scripts/grade-photos.py`: navy shade, limestone light. Photographs of the firm's own people and office replace them as soon as the owner supplies some.
 
 **Client logos.** Cut from the files the owner sent (originals in `assets/clients`), background removed, shapes and colours untouched.
 
@@ -349,7 +349,7 @@ One idea: messages arrive and boxes tick as they scroll into view (scroll-driven
 
 ### Do
 - Tick a box only for what the firm delivers or confirms; use an open box for what the client still has to bring, and a diamond bullet for rules.
-- Use real photographs of Riyadh, in their frame with room around them. If a picture would only decorate, show facts or nothing.
+- Use real photographs of Jeddah, in their frame with room around them. If a picture would only decorate, show facts or nothing.
 - Keep headings semibold and short enough for three lines on a phone.
 - Write in the client's words; put the Arabic term beside official documents.
 - Keep the independence line with every group of logos.

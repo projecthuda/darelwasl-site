@@ -4,11 +4,11 @@ import type { PictureName } from "@/lib/photos";
 import { ArrowIcon } from "./Icons";
 import { Photo } from "./Photo";
 
-/** Riyadh, one photograph per route. The route's own page opens with the same one. */
+/** Jeddah, one photograph per route. The route's own page opens with the same one. */
 export const ROUTE_IMAGE: Record<SetupRoute["slug"], [PictureName, string]> = {
-  "foreign-investors": ["kafd-facade", "40% 50%"],
-  entrepreneur: ["kafd-metro", "40% 50%"],
-  gcc: ["kingdom-sunset", "62% 60%"],
+  "foreign-investors": ["jeddah-port", "35% 60%"],
+  entrepreneur: ["jeddah-streets-night", "38% 45%"],
+  gcc: ["jeddah-industry", "55% 55%"],
 };
 
 /** The three routes as three photographs, each with who it is for. */

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useId } from "react";
 import { business } from "@/content/site";
 import {
-  CITY,
   answered,
   estimateMessage,
   FORM,
@@ -20,7 +19,7 @@ import {
 import { whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon, ChevronIcon } from "./Icons";
 
-type Key = "owner" | "activity" | "form" | "city" | "visas" | "start";
+type Key = "owner" | "activity" | "form" | "visas" | "start";
 
 /** A question answered from a menu. */
 function Pick({
@@ -143,8 +142,8 @@ export function EstimateShort({ activities }: { activities: string[] }) {
         required
       />
       <OtherActivity />
-      <Pick label="Where will it be?" name="city" options={CITY} hint="Choose a city" />
       <Pick label="Visas in the first year" name="visas" options={VISAS} hint="Choose a number" />
+      <Pick label="When do you want to start?" name="start" options={START} hint="Choose a time" />
       <div className="est__send">
         <button className="btn btn--wa btn--lg" type="submit" aria-describedby={`${id}-n`}>
           <ChatIcon />
@@ -176,8 +175,8 @@ export function EstimateForm({ activities }: { activities: string[] }) {
           required
         />
         <OtherActivity />
-        <Choose legend="Where will it be based?" name="city" options={CITY} />
         <Choose legend="How many work visas in the first year?" name="visas" options={VISAS} />
+        <Choose legend="When do you want to start?" name="start" options={START} />
         <details className="est__more">
           <summary>Add more detail (optional)</summary>
           <div>
@@ -193,7 +192,6 @@ export function EstimateForm({ activities }: { activities: string[] }) {
                 ))}
               </div>
             </fieldset>
-            <Choose legend="When do you want to start?" name="start" options={START} />
             <div className="field">
               <label htmlFor={`${id}-name`}>Your name (optional)</label>
               <input
