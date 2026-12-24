@@ -39,7 +39,7 @@ export default async function MoreServicesPage() {
         trail={trail}
         title="Connecting services for your Saudi company"
         lede="Services you can add during setup or at any point after you open: document attestation and translation, trademark registration, and investor or premium residency."
-        image="kafd-metro"
+        image="kingdom-sunset"
         focus="40% 50%"
       />
       <section className="section">

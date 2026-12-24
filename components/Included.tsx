@@ -1,4 +1,5 @@
 import type { IncludedGroup } from "@/content/types";
+import { PlanEstimate } from "./Estimate";
 import { CheckIcon } from "./Icons";
 
 /** What each way of working with us includes, line by line. */
@@ -6,7 +7,7 @@ export function IncludedTable({
   plans,
   groups,
 }: {
-  plans: readonly { name: string; what: string }[];
+  plans: readonly { name: string; short: string; what: string; help: readonly string[] }[];
   groups: IncludedGroup[];
 }) {
   return (
@@ -20,7 +21,10 @@ export function IncludedTable({
             </th>
             {plans.map((p) => (
               <th key={p.name} scope="col">
-                <span className="cmp__route">{p.name}</span>
+                <span className="cmp__route wide">{p.name}</span>
+                <span className="cmp__route narrow" aria-hidden="true">
+                  {p.short}
+                </span>
                 <span className="cmp__who">{p.what}</span>
               </th>
             ))}
@@ -56,6 +60,18 @@ export function IncludedTable({
             ))}
           </tbody>
         ))}
+        <tfoot>
+          <tr>
+            <th scope="row">
+              <span className="cmp__step">What it costs for your case</span>
+            </th>
+            {plans.map((p) => (
+              <td key={p.name}>
+                <PlanEstimate help={p.help} name={p.name} />
+              </td>
+            ))}
+          </tr>
+        </tfoot>
       </table>
     </div>
   );

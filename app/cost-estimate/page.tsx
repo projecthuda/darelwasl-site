@@ -67,10 +67,7 @@ export default async function CostEstimatePage() {
       <PageHero
         trail={trail}
         title="What does it cost to set up a company in Saudi Arabia?"
-        lede="It depends on your owners, your activity and how many people you hire. Answer what you can below and send it on WhatsApp. An adviser reads it and replies with an estimate for your case."
-        image="kafd-night"
-        focus="62% 40%"
-        compact
+        lede="It depends on your owners, your activity and how many people you hire. Answer the questions below and an adviser replies on WhatsApp with an estimate for your case."
       />
       <section className="section section--sky" aria-label="Your estimate">
         <div className="wrap">
@@ -82,8 +79,7 @@ export default async function CostEstimatePage() {
           <div className="stack">
             <h2>What decides the cost</h2>
             <p className="muted">
-              We don’t publish a price list, because two companies with the same activity can need different steps. Your
-              written scope and estimate follow the first call.
+              We don’t publish a price list, because two companies with the same activity can need different steps.
             </p>
           </div>
           <dl className="factors">

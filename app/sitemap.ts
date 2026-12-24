@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.5 },
     { path: "/contact", priority: 0.6 },
     { path: "/privacy", priority: 0.2 },
+    { path: "/credits", priority: 0.1 },
   ];
   return paths.map(({ path, priority, modified }) => ({
     url: path === "/" ? business.url : `${business.url}${path}`,

@@ -53,26 +53,14 @@ export function FaqList({ items }: { items: Faq[] }) {
   );
 }
 
-/** Which still life stands for each connecting service. */
-const SERVICE_ART: Record<string, PictureName> = {
-  "attestation-translation": "seal",
-  trademarks: "stone",
-  residency: "key",
-};
-
-/** The same services in full: a picture beside what the work includes. */
+/** The same services in full: the name beside what the work includes. */
 export function ServiceRows({ items, guides }: { items: ConnectingService[]; guides: Guide[] }) {
   return (
     <div className="rows">
       {items.map((s) => (
         <article key={s.id} id={s.id} className="row">
-          <Photo
-            name={SERVICE_ART[s.id]}
-            sizes="(min-width: 1376px) 600px, (min-width: 900px) 46vw, 100vw"
-            className="row__img"
-          />
+          <h2>{s.title}</h2>
           <div className="row__body">
-            <h2>{s.title}</h2>
             <p className="lede">{s.summary}</p>
             <ul className="ticks">
               {s.points.map((p) => (
@@ -146,11 +134,11 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   );
 }
 
-/** The close of every page: the one action beside the open doorway. The contact details follow in the footer. */
+/** The close of every page: the one action beside a photograph of Riyadh. The contact details follow in the footer. */
 export function CtaBand({
   route,
   heading = "Tell us what you want to open.",
-  image = "enfilade",
+  image = "kafd-plaza",
   body = "One adviser reads your message and writes back with your route and a checklist of what we need from you, in English, Arabic or Urdu.",
 }: {
   route?: SetupRoute;
@@ -172,11 +160,9 @@ export function CtaBand({
         </div>
         <Photo
           name={image}
-          phone={image === "enfilade" ? "enfilade-m" : undefined}
           sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
-          phoneSizes="92vw"
           className="close__img"
-          focus={image === "enfilade" ? "62% 60%" : undefined}
+          focus={image === "kafd-plaza" ? "36% 50%" : undefined}
           decorative
         />
       </div>

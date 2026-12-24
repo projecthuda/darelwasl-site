@@ -1294,7 +1294,7 @@ const all: Guide[] = [
       primaryKeyword: "company setup in Saudi Arabia",
     },
     answer:
-      "A foreign company or founder sets up in Saudi Arabia in four stages: choose the route and activities, register the investment with MISA, form the company and get its commercial registration (CR), then activate it on the government platforms. GCC nationals with no foreign partners skip MISA. Who owns the company and what it will do decide the details.",
+      "A foreign company or founder sets up in Saudi Arabia in this order: choose the route and activities, register the investment with MISA, form the company and get its commercial registration (CR), then activate it on the government platforms. GCC nationals with no foreign partners skip MISA. Who owns the company and what it will do decide the details.",
     keyPoints: [
       "Three routes: foreign investor (MISA registration), entrepreneur (MISA registration with a support letter) and GCC national (straight to the Ministry of Commerce).",
       "Since 2025 MISA registers investments instead of licensing them, and a CR no longer expires: it is confirmed every year.",

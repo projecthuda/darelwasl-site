@@ -100,6 +100,12 @@ export const activities: Activity[] = [
     },
     answer:
       "A foreign company can trade in Saudi Arabia with a Saudi partner or on its own. Both ways carry a minimum capital, and full foreign ownership also asks for a presence in three markets and a large investment over five years.",
+    glance: [
+      { label: "Foreign ownership", value: "Up to 100%, with conditions" },
+      { label: "Saudi partner", value: "At least 25%, if you have one" },
+      { label: "Minimum capital", value: "SAR 26,666,667 with a Saudi partner, SAR 30,000,000 without" },
+      { label: "Product approvals", value: "SFDA and SABER, by product" },
+    ],
     covers: [
       "Wholesale and retail of any goods you sell without changing them",
       "Importing goods to resell in the Kingdom",
@@ -206,6 +212,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Most service businesses are open to foreign owners: MISA’s current investor guide lists no Saudi partner and no minimum capital for ordinary services. There is no single service licence. What you need depends on the exact activity.",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Minimum capital", value: "None listed in MISA’s guide" },
+      { label: "Sector approval", value: "Depends on the service" },
+      { label: "Exceptions", value: "Communications and professional work" },
+    ],
     covers: [
       "Marketing, advertising and social media management",
       "IT support and software services",
@@ -303,6 +315,12 @@ export const activities: Activity[] = [
     },
     answer:
       "A factory needs an industrial licence from the Ministry of Industry and Mineral Resources on top of its company registration. The licence comes in three stages, and the first one does not allow production.",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Minimum capital", value: "None listed in MISA’s guide" },
+      { label: "Main approval", value: "Ministry of Industry and Mineral Resources" },
+      { label: "Licence stages", value: "Establishment, construction, production" },
+    ],
     covers: [
       "Making new products from materials or components",
       "Food, plastics, chemicals, metal, furniture and machinery plants",
@@ -399,6 +417,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Consulting, engineering, accounting and law are professional activities. They need their own registration with MISA and a licence from their professional body. With a Saudi partner, that partner holds at least 25% and is licensed in the same field.",
+    glance: [
+      { label: "Saudi partner", value: "At least 25%, licensed in the same field" },
+      { label: "100% foreign", value: "Engineering: four countries, ten years" },
+      { label: "Main approval", value: "The profession’s own body" },
+      { label: "MISA registration", value: "Separate from other activities" },
+    ],
     covers: [
       "Management consulting",
       "Architecture and engineering consulting",
@@ -489,6 +513,12 @@ export const activities: Activity[] = [
     },
     answer:
       "A foreign contractor can set up in Saudi Arabia, and MISA’s current guide lists no Saudi partner and no minimum capital for construction. For public work you also need membership of the Saudi Contractors Authority and, where the work requires it, a classification certificate.",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Minimum capital", value: "None listed in MISA’s guide" },
+      { label: "Public work", value: "Saudi Contractors Authority membership" },
+      { label: "Classification", value: "Where the public work requires it" },
+    ],
     covers: [
       "New buildings and civil works",
       "Repairs, additions, alterations and fit-out",
@@ -584,6 +614,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Foreign investors can set up real estate companies in Saudi Arabia. Brokers need a Fal licence, each off-plan project needs a Wafi licence, and since January 2026 a new law decides which property a foreign-owned company may own.",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Minimum capital", value: "None listed in MISA’s guide" },
+      { label: "Brokerage", value: "Fal licence" },
+      { label: "Off-plan sales", value: "Wafi licence for each project" },
+    ],
     covers: [
       "Buying, selling and letting property",
       "Brokerage and marketing",
@@ -681,6 +717,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Road transport in Saudi Arabia needs a licence from the Transport General Authority. MISA’s current guide lists no Saudi partner and no minimum capital for transport, but each licence has its own conditions, such as a minimum number of trucks.",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Minimum capital", value: "None listed in MISA’s guide" },
+      { label: "Main approval", value: "Transport General Authority" },
+      { label: "Heavy freight for hire", value: "At least 10 trucks" },
+    ],
     covers: [
       "Moving goods or passengers by road",
       "Freight forwarding and broking",
@@ -774,6 +816,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Software and platform companies have no special ownership conditions in MISA’s current guide, and startups can use the entrepreneur route. An online shop that sells goods is a different case, because selling goods is normally treated as trading.",
+    glance: [
+      { label: "Software", value: "No Saudi partner listed in MISA’s guide" },
+      { label: "Startups", value: "Entrepreneur route" },
+      { label: "Online shops", value: "Plan for the trading conditions" },
+      { label: "Personal data", value: "Data protection law applies" },
+    ],
     covers: ["Software, apps and SaaS", "Marketplaces and platforms", "Cloud and hosting services", "Online shops"],
     ownership: [
       "Software and platforms: MISA’s guide lists no Saudi partner and no minimum capital. Technology startups with the backing of an approved support body can use the [entrepreneur route](/saudi/entrepreneur).",
@@ -867,6 +915,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Foreign investors can open medical complexes, labs, day-surgery centres and hospitals with a Ministry of Health licence. A single clinic is different: its owner must be a Saudi doctor. Devices, cosmetics and supplements go through the Saudi Food and Drug Authority.",
+    glance: [
+      { label: "A single clinic", value: "Owned by a Saudi doctor" },
+      { label: "Larger facilities", value: "No Saudi-owner condition in the Ministry’s guide" },
+      { label: "Main approval", value: "Ministry of Health" },
+      { label: "Devices, cosmetics", value: "Saudi Food and Drug Authority" },
+    ],
     covers: [
       "Medical complexes, day-surgery centres and hospitals",
       "Laboratories and radiology centres",
@@ -977,6 +1031,12 @@ export const activities: Activity[] = [
     },
     answer:
       "A foreign owner can open a restaurant, café or hotel in Saudi Arabia: MISA’s current guide lists no Saudi partner and no minimum capital for them. The municipal licence comes after Civil Defence approval, and hotels and travel agencies also need the Ministry of Tourism.",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Minimum capital", value: "None listed in MISA’s guide" },
+      { label: "Restaurants, cafés", value: "Civil Defence, then the municipality" },
+      { label: "Hotels, travel agencies", value: "Ministry of Tourism" },
+    ],
     covers: [
       "Restaurants, cafés and cloud kitchens",
       "Hotels and serviced apartments",
@@ -1086,6 +1146,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Foreign investors can open schools and training centres in Saudi Arabia. Schools are licensed by the Ministry of Education, under a new law that starts in January 2027. Training centres are licensed by the Technical and Vocational Training Corporation (TVTC).",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Minimum capital", value: "None listed in MISA’s guide" },
+      { label: "Schools", value: "Ministry of Education" },
+      { label: "Training centres", value: "TVTC" },
+    ],
     covers: ["Private and international schools", "Kindergartens and nurseries", "Training centres and institutes"],
     ownership: [
       "MISA’s current investor guide lists no Saudi partner and no minimum capital for education. A law firm that follows the sector reads the rules the same way for companies that operate schools.",
@@ -1175,6 +1241,12 @@ export const activities: Activity[] = [
     },
     answer:
       "Energy and mining companies need a sector licence on top of their registration: from the electricity regulator for power, the Ministry of Energy for fuels, or the Ministry of Industry and Mineral Resources for mining. MISA’s current guide lists no Saudi partner for these sectors.",
+    glance: [
+      { label: "Saudi partner", value: "None listed in MISA’s guide" },
+      { label: "Exploration, quarries", value: "Capital of at least SAR 100,000" },
+      { label: "Power and solar", value: "Saudi Electricity Regulatory Authority" },
+      { label: "Fuels", value: "Ministry of Energy" },
+    ],
     covers: [
       "Power generation, solar and district cooling",
       "Fuels and petrochemical products",

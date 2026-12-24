@@ -52,6 +52,7 @@ export default async function LicencesPage() {
         </div>
       </section>
       <CtaBand
+        image="kafd-facade"
         heading="Activity not on the list?"
         body="Tell us what you want to do in one or two lines. We match it to the official activity list and tell you what it needs."
       />

@@ -12,8 +12,6 @@ export default function NotFound() {
         ]}
         title="We could not find that page."
         lede="The page may have moved when we rebuilt the site."
-        image="key"
-        focus="50% 50%"
       >
         <Link className="btn btn--ghost btn--lg" href="/">
           Back to the home page

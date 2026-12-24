@@ -8,8 +8,7 @@ export function ClientStrip({ count, items }: { count: string; items: Client[] }
       <div className="wrap">
         <div className="clients__grid">
           <h2 id="clients-h" className="clients__count">
-            <strong>{count}</strong> clients
-            <span>These are some of them</span>
+            <strong>{count}</strong> clients, including
           </h2>
           <ul>
             {items.map((c) => (

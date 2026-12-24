@@ -34,8 +34,6 @@ export default async function IncludedPage() {
         trail={trail}
         title="What’s included, line by line"
         lede="Take company setup on its own, add activation, or hand us the government work after you open as well. Your written scope lists exactly these lines for your case."
-        image="hero-s"
-        focus="50% 50%"
       />
       <section className="section section--sky">
         <div className="wrap">

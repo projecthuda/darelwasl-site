@@ -59,6 +59,20 @@ export const photos = {
       changes: "Resized, cropped and colour graded. The adapted image is shared under the same licence.",
     },
   },
+  "kafd-dusk": {
+    width: 1863,
+    height: 947,
+    alt: "The King Abdullah Financial District under construction at dusk, cranes over the towers and lit houses in front",
+    place: "The King Abdullah Financial District going up, Riyadh, 2015",
+    credit: {
+      title: "KAFD seen from North east side of Riyadh City",
+      author: "B.alotaby",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:KAFD_seen_from_North_east_side_of_Riyadh_City.jpg",
+      changes: "Resized, cropped and colour graded. The adapted image is shared under the same licence.",
+    },
+  },
   "riyadh-dusk": {
     width: 1920,
     height: 901,
@@ -121,44 +135,6 @@ export const photos = {
 const cover = { width: 1200, height: 1000 };
 
 export const art = {
-  /** The same folder whole, with clear ground on every side. */
-  "hero-s": {
-    width: 2100,
-    height: 2100,
-    alt: "A printed company setup checklist on a blue folder, half of its boxes ticked, in diamond-shaped sunlight",
-  },
-  doors: {
-    width: 2400,
-    height: 1350,
-    alt: "Three white-framed doorways in a sunlit Najdi mud-plaster wall under a blue sky",
-  },
-  enfilade: {
-    width: 2400,
-    height: 1500,
-    alt: "A row of open doorways in Najdi walls, one behind another, leading to blue sky",
-  },
-  "enfilade-m": {
-    width: 1200,
-    height: 1500,
-    alt: "A row of open doorways in Najdi walls, one behind another, leading to blue sky",
-  },
-  cards: {
-    width: 1800,
-    height: 1500,
-    alt: "Printed cards for National Address, zakat and tax, social insurance, Chamber of Commerce and government portals, each ticked",
-  },
-  folders: {
-    width: 1800,
-    height: 1500,
-    alt: "A drawer of folders with tabs for commercial registration, National Address, zakat and tax, social insurance and visas",
-  },
-  seal: {
-    width: 1500,
-    height: 1500,
-    alt: "A hand press beside a sheet of paper embossed with the Dar El Wasl mark",
-  },
-  stone: { width: 1500, height: 1500, alt: "The Dar El Wasl mark standing in sunlit limestone" },
-  key: { width: 1500, height: 1500, alt: "Two house keys on a ring with a navy Dar El Wasl fob" },
   books: {
     width: 1800,
     height: 1500,

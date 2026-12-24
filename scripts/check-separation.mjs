@@ -31,6 +31,7 @@ const P = [
   "/guides/trademark-registration-saudi-arabia",
   "/resources/faqs",
   "/privacy",
+  "/credits",
   "/404",
 ];
 const W = (process.argv[3] || "360,390,600,820,1000,1280,1440,1920").split(",").map(Number);

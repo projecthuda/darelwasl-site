@@ -86,7 +86,7 @@ The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), 
 
 ## Pictures
 
-Masters live in `assets/photos` (six real views of Riyadh, credited on the About page) and `assets/art` (the still lifes, modelled and rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
+Masters live in `assets/photos` (seven real views of Riyadh, credited on `/credits`) and `assets/art` (the covers of our own printed guides, rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
 
 ```bash
 node scripts/images.mjs [name ...]     # cuts the responsive AVIF and WebP sizes in public/img

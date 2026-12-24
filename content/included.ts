@@ -2,9 +2,24 @@ import type { IncludedGroup } from "./types";
 
 /** The three ways to take the work: each column includes everything in the one before it. */
 export const plans = [
-  { name: "Company setup", what: "From first call to commercial registration" },
-  { name: "Setup and activation", what: "To the day you can open" },
-  { name: "Setup, activation and PRO/GRO", what: "And everything after it" },
+  {
+    name: "Company setup",
+    short: "Setup",
+    help: ["Company setup"],
+    what: "From first call to commercial registration",
+  },
+  {
+    name: "Setup and activation",
+    short: "Activation",
+    help: ["Company setup", "Activation"],
+    what: "To the day you can open",
+  },
+  {
+    name: "Setup, activation and PRO/GRO",
+    short: "PRO/GRO",
+    help: ["Company setup", "Activation", "PRO/GRO services"],
+    what: "And everything after it",
+  },
 ] as const;
 
 export const included: IncludedGroup[] = [

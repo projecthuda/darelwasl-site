@@ -24,8 +24,6 @@ export default async function FaqPage() {
         trail={trail}
         title="Questions about setting up in Saudi Arabia"
         lede="Short, direct answers. For your own case, send us your activities and ownership."
-        image="key"
-        focus="60% 50%"
         compact
       />
       <section className="section">

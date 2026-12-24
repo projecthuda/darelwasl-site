@@ -54,6 +54,7 @@ export function FirstMessage() {
             type="text"
             value={draft.kind}
             onChange={(e) => setDraft({ kind: e.target.value })}
+            required
             placeholder="what kind of"
             size={Math.max(11, draft.kind.length + 1)}
             maxLength={80}
@@ -62,13 +63,14 @@ export function FirstMessage() {
           />
         </label>{" "}
         business in Saudi Arabia.{" "}
-        <label className="blank">
+        <label className="blank" data-empty={draft.stage === "" || undefined}>
           <span className="visually-hidden">Where you are now</span>
           <span className="blank__val" aria-hidden="true">
-            {draft.stage}
+            {draft.stage || "How far along are you?"}
           </span>
           <ChevronIcon />
           <select value={draft.stage} onChange={(e) => setDraft({ stage: e.target.value as Draft["stage"] })}>
+            <option value="">How far along are you?</option>
             {STAGE.map((s) => (
               <option key={s} value={s}>
                 {s}

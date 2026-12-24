@@ -165,6 +165,8 @@ export interface Activity {
   seo: { title: string; description: string; primaryKeyword: string };
   /** The answer, first. */
   answer: string;
+  /** Four facts for the panel at the top of the page. */
+  glance: { label: string; value: string }[];
   /** What the activity covers. */
   covers: string[];
   /** Foreign ownership and capital: short paragraphs. */

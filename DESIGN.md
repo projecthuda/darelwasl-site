@@ -1,6 +1,6 @@
 ---
 name: Dar El Wasl
-description: The written checklist, in Riyadh light. Real photographs of Riyadh and one series of still lifes (the firm's paper, folders, seal and doorways in hard sun) set the colours; semibold headings, client logos and paper-like documents carry the pages.
+description: The written checklist, in Riyadh light. Real photographs of Riyadh set the colours; the only rendered pictures are the covers of the firm's own guides; semibold headings, client logos and paper-like documents carry the pages.
 colors:
   night: "#00123c"
   night-2: "#12255c"
@@ -216,7 +216,7 @@ It refuses: stock handshakes, pop-ups, grids of icon cards, drawn diagrams, an a
 Colours are taken from the pictures.
 
 ### Primary
-- **Night** `#00123c`: the shade in the renderings. Top bar, first screens, the estimate, guides, table heads, footer. The header itself is white, so the full-colour mark reads between the two.
+- **Night** `#00123c`: the city after dark. Top bar, first screens, the estimate, guides, table heads, footer. The header itself is white, so the full-colour mark reads between the two.
 - **Blue** `#1351bd`: the ticked box, links, step figures, the diamond bullet. **Blue 2** `#0d3f98` is the words filled into the message.
 
 ### Secondary
@@ -235,7 +235,7 @@ Ink on white 16.6. Ink 2 on white 8.3, on sky 6.7. Ink 3 on white 6.0, on Sky 2 
 
 ### Named rules
 - **Green sends.** Green appears only on controls that open WhatsApp, and in the visitor's own message bubble.
-- **Night pictures end in night.** A rendering for the night field settles to exactly `#00123c` at every edge (`grade.py`), so it needs no mask and no border.
+- **Night pictures end in night.** A rendering for the night field settles to exactly `#00123c` at every edge (`grade.py`), so it needs no mask and no border. This applies to the guide covers only.
 - **Neighbours differ.** Two sections in a row never share a colour, and the close never shares the footer's.
 
 ## Typography
@@ -297,51 +297,45 @@ Three photographs of Riyadh, one per route, each over its name, who it is for an
 Two ruled lists under heavy ink rules. Every line leads to its own page: ownership, approvals (with the authority's logo where one is on file), what to have ready, what holds it up, questions, sources and the date they were checked.
 
 ### Cost estimate (signature)
-Four menus in a white card on Home, every question as chips on `/cost-estimate`. Both write one WhatsApp message (`lib/estimate.ts`), shown word for word beside the full form. The team sends the figure; the site never shows one.
+Four menus in a white card on Home; on `/cost-estimate` the same four questions as chips, the rest under "Add more detail (optional)". Owners and activity are required, so no empty message is sent. Both write one WhatsApp message (`lib/estimate.ts`), shown word for word beside the full form. The team sends the figure; the site never shows one.
 
 ### What's included
-The comparison table with three cumulative columns, in groups.
+The comparison table with three cumulative columns, in groups. The column names stay under the site header while the lines pass, conditions show on every screen, and each column ends in a link to the estimate with that package already chosen.
 
 ### Message card
-On Contact: the first WhatsApp message as a sentence with three blanks (`lib/message.ts`).
+On Contact: the first WhatsApp message as a sentence with three blanks (`lib/message.ts`). The business is required; how far along they are is left open until chosen.
 
 ### Example conversation
-Three short messages beside the four steps, ending in the checklist itself. Labelled as an example.
+Three short messages beside the four steps, ending in the checklist itself. Labelled as an example. Left out on phones.
 
 ### Page top
-Night, breadcrumb, H1, lede at the left; the picture at the right in a 6/5 frame (narrower on compact tops), with night below it before the next section starts. Below 1000px the picture follows the text. Real photographs carry a caption and credit underneath; renderings carry none.
+Night, breadcrumb, H1, lede at the left; the picture at the right in a 6/5 frame (narrower on compact tops), with night below it before the next section starts. Below 1000px the picture follows the text. Photographs carry a caption and credit underneath, linking to `/credits`. A licence page has no picture: a white "At a glance" card with four facts takes its place (`glance` in `content/activities.ts`). Pages with a task (cost estimate, what's included) open plain, so the task starts sooner.
 
 ### Official logos
-Set by optical height, never recoloured or boxed. The two longest lockups (ZATCA, SAIP) take a full row on phones so their lettering stays readable. On Home they appear once, in one band. On white directly; on night inside one white panel. The independence line always accompanies them.
+Set by optical height, never recoloured or boxed. Three to a row on phones; the two longest lockups (ZATCA, SAIP) take two places so their lettering stays readable. On Home they appear once, in one band. On white directly; on night inside one white panel. The independence line always accompanies them.
 
 ### Lists
 Ticked checklist (blue box, hairlines, the authority's logo at the end of its line) for what the firm delivers or confirms, the same list with open boxes for what the client brings or has to do, numbered steps, diamond bullets, ruled link rows.
 
 ### Comparison table
-Night head, ticks in blue boxes, dashes for steps a route does not have. On phones the summaries drop out and all three routes stay in view.
+Night head, ticks in blue boxes, dashes for steps a route does not have. On phones the route table drops its summaries and all three columns stay in view.
 
 ### Guides
-Each guide is a printed booklet with its own cover (`cover0` to `cover12`): the cover opens the page and stands for the guide in lists, related links and share cards. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
+Each guide is a printed booklet with its own cover (`cover0` to `cover12`): the cover opens the page and stands for the guide in related links, share cards and, from 820px, the list. On phones the list is text only, with the PDF download in the first screen. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
 
 ### Close
-On stone: one question and one button beside the open doorway in its frame.
+On stone: one question and one button beside a photograph of Riyadh in its frame.
 
 ### Share cards
 One per page (`scripts/og.mjs`): the page's heading on night beside its picture. No authority logos. Night pictures stand whole on the card, the others in the site's 6/5 frame, so printed words are never cut.
 
 ## Artwork
 
-**The series.** Modelled and rendered in Blender for this site (`assets/art/scenes`), masters in `assets/art`, credited as renderings on the About page. Five materials: white paper with a slight tooth, coloured card, polished steel, limestone, mud plaster. One hard warm sun, blue sky fill, diamonds of light that are large, few and soft at the edge; more than about six reads as a chessboard. Only the firm's own paper appears: never a government certificate, seal or emblem, never a person.
+**Photographs first.** Pictures of places are real photographs. The earlier rendered doorways, folders, cards, seal and keys were removed in December 2026: beside real photographs they looked artificial.
 
-**Plaster.** Walls are built like walls: mud plaster with straw, trowel marks and worn edges (`plaster()` and `handmade()` in `kit.py`), timber rain spouts, long shadows. A smooth peach wall reads as plastic.
+**Guide covers.** The printed guides are the only renderings (`assets/art/scenes`, masters in `assets/art`): white paper, coloured card, one hard sun, a few soft diamonds of light. Only the firm's own paper appears: never a government certificate, seal or emblem, never a person. A picture with words in it is shown whole.
 
-**Room.** Cards and booklets lie side by side with ground between them, never fanned over each other. The light stays on the subject and leaves the ground around it plain.
-
-**Resting.** Everything lies on the table or on the sheet below it (`lay()`), with its shadow touching it. A shadow standing clear of its object means it floats.
-
-**Cropping.** A picture with words in it is shown whole; a crop never cuts a label in half. A page does not repeat its top picture directly below.
-
-**The photographs.** Six real views of Riyadh (Wikimedia Commons, credited) for the first screen, the routes, the licence pages, About and Contact, given one grade by `scripts/grade-photos.py`: navy shade, limestone light. Company signs are retouched or cropped out. Photographs of the firm's own people and office replace them as soon as the owner supplies some.
+**The photographs.** Seven real views of Riyadh (Wikimedia Commons, credited on `/credits`) for the first screen, the routes, the service pages, About, Contact and the close, given one grade by `scripts/grade-photos.py`: navy shade, limestone light. Company signs are retouched or cropped out. Photographs of the firm's own people and office replace them as soon as the owner supplies some.
 
 **Client logos.** Cut from the files the owner sent (originals in `assets/clients`), background removed, shapes and colours untouched.
 
@@ -355,14 +349,14 @@ One idea: messages arrive and boxes tick as they scroll into view (scroll-driven
 
 ### Do
 - Tick a box only for what the firm delivers or confirms; use an open box for what the client still has to bring, and a diamond bullet for rules.
-- Give every page a picture from the series or a real photograph, in its frame with room around it.
+- Use real photographs of Riyadh, in their frame with room around them. If a picture would only decorate, show facts or nothing.
 - Keep headings semibold and short enough for three lines on a phone.
 - Write in the client's words; put the Arabic term beside official documents.
 - Keep the independence line with every group of logos.
 
 ### Don't
 - Don't draw diagrams, icons-in-circles or illustrations.
-- Don't put text, a card or a caption on a photograph or rendering.
+- Don't put text, a card or a caption on a photograph.
 - Don't let two sections in a row share a colour, or a picture touch the section before it.
 - Don't use green for anything but sending.
 - Don't open anything on arrival: no pop-ups, no chat bubble that covers the page.

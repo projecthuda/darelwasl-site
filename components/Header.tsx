@@ -8,8 +8,6 @@ import { asset } from "@/lib/deploy";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon, ChevronIcon, MailIcon, MenuIcon, PhoneIcon, PinIcon } from "./Icons";
 
-const LANGUAGE_NAMES: Record<string, string> = { en: "English", ar: "العربية", ur: "اردو" };
-
 /** The contact line above the header. It scrolls away; the header stays. */
 function TopBar({ business }: { business: Business }) {
   return (
@@ -29,12 +27,11 @@ function TopBar({ business }: { business: Business }) {
             {business.city}, {business.countryName}
           </span>
           <span className="topbar__langs">
-            <span>We reply in</span>
-            {business.languages.map((l) => (
-              <span key={l.code} lang={l.code} dir={l.code === "en" ? undefined : "rtl"}>
-                {LANGUAGE_NAMES[l.code] ?? l.name}
-              </span>
-            ))}
+            We reply in{" "}
+            {business.languages
+              .map((l) => l.name)
+              .join(", ")
+              .replace(/, ([^,]+)$/, " and $1")}
           </span>
         </p>
       </div>

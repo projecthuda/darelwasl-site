@@ -24,7 +24,10 @@ const master = (name) => {
 };
 
 // These end in plain night at every edge, so they stand whole on the card beside the heading.
-const NIGHT = ["hero-s", "books", "folders", "guide-legal-form", "guide-misa"];
+const NIGHT = ["books", "guide-legal-form", "guide-misa"];
+// Pages without a picture of their own take turns with the views of Riyadh.
+const SPARE = ["riyadh-dusk", "kafd-dusk", "kafd-plaza", "kafd-metro", "kafd-facade", "kingdom-sunset"];
+let turn = 0;
 // Every other picture sits in the site's 6/5 frame, so no printed word is cut.
 
 const pages = fs
@@ -38,14 +41,15 @@ const reader = await b.newPage({ javaScriptEnabled: false });
 for (const { file, url } of pages) {
   await reader.goto("about:blank");
   await reader.setContent(fs.readFileSync(file, "utf8").replace(/<(script|link)[^>]*>(?:[\s\S]*?<\/script>)?/g, ""));
-  const { title, name, focus } = await reader.evaluate(() => {
+  const { title, focus, ...found } = await reader.evaluate(() => {
     const img = document.querySelector("main .hero__photo img, main .hero__art img, main .phero__img img");
     return {
       title: document.querySelector("h1").textContent,
-      name: img?.getAttribute("src").match(/([\w-]+)-\d+\.webp/)?.[1] ?? "stone",
+      name: img?.getAttribute("src").match(/([\w-]+)-\d+\.webp/)?.[1],
       focus: img?.style.getPropertyValue("--focus") || "50% 50%",
     };
   });
+  const name = found.name ?? SPARE[turn++ % SPARE.length];
   const night = NIGHT.includes(name);
   const size = title.length > 58 ? 44 : title.length > 36 ? 50 : 60;
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

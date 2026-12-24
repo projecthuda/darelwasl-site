@@ -123,7 +123,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/resources/faqs", label: "FAQ" },
       { href: "/contact", label: "Contact" },
       { href: "/privacy", label: "Privacy" },
-      { href: "/about#photo-credits", label: "Picture and logo credits" },
+      { href: "/credits", label: "Picture and logo credits" },
     ],
   },
 ];

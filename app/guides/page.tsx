@@ -34,7 +34,13 @@ export default async function GuidesPage() {
         lede="How each part of a Saudi setup works today, written for founders and companies coming from abroad. Each guide lists the official sources it was checked against."
         image="books"
         focus="0% 50%"
-      />
+        wideOnly
+      >
+        <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
+          <DownloadIcon />
+          Download the PDF ({guidePdf.size.replace(" ", "\u00a0")})
+        </a>
+      </PageHero>
       <section className="section">
         <div className="wrap">
           {groups.map((group) => (

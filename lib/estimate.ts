@@ -84,7 +84,11 @@ const tidy = (x: string) => x.trim().replace(/\s+/g, " ");
 
 export const activityOf = (e: Estimate) => (e.activity === OTHER_ACTIVITY ? tidy(e.activityText) || "" : e.activity);
 
-/** The message WhatsApp opens with. With no answers yet it carries the questions, to be filled in there. */
+/** Whether the visitor has answered anything yet. */
+export const answered = (e: Estimate) =>
+  Boolean(e.owner || activityOf(e) || e.form || e.city || e.visas || e.help.length || e.start || tidy(e.name));
+
+/** The message WhatsApp opens with. Without JavaScript there are no answers yet, so it carries the questions to fill in. */
 export function estimateMessage(e: Estimate) {
   const lines: [string, string][] = [
     ["Owners", e.owner],

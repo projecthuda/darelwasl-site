@@ -50,7 +50,21 @@ export default async function ContactPage() {
             </div>
             <FirstMessage />
           </div>
-          <Photo name="hero-s" sizes="(min-width: 1000px) 50vw, 92vw" priority className="hero__art" />
+          <figure className="phero__fig">
+            <Photo
+              name="kafd-plaza"
+              sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
+              focus="34% 50%"
+              priority
+              className="phero__img"
+            />
+            <figcaption>
+              {photos["kafd-plaza"].place}.{" "}
+              <Link href="/credits#photo-credits">
+                Photo: {photos["kafd-plaza"].credit.author}, {photos["kafd-plaza"].credit.licence}
+              </Link>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -70,17 +84,6 @@ export default async function ContactPage() {
             <h2>Other ways to reach us</h2>
             <ContactList business={business} office={office} />
           </div>
-        </div>
-        <div className="wrap">
-          <figure className="shot">
-            <Photo name="kafd-night" sizes="(min-width: 1376px) 1280px, 92vw" focus="60% 45%" />
-            <figcaption>
-              {photos["kafd-night"].place}.{" "}
-              <Link href="/about#photo-credits">
-                Photo: {photos["kafd-night"].credit.author}, {photos["kafd-night"].credit.licence}
-              </Link>
-            </figcaption>
-          </figure>
         </div>
       </section>
     </>

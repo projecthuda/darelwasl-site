@@ -82,7 +82,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 @page{size:A4;margin:22mm 20mm 24mm;@bottom-left{content:"${business.name}, ${business.url.replace("https://", "")}";font:370 8pt "Readex Pro";color:#5b618b}@bottom-right{content:counter(page);font:370 8pt "Readex Pro";color:#5b618b}}
 @page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 *{margin:0;box-sizing:border-box}
-body{font:370 10.1pt/1.56 "Readex Pro";color:#171a42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:370 10.1pt/1.54 "Readex Pro";color:#171a42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:#1351bd;text-decoration-thickness:.5pt;text-underline-offset:2pt}
 h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;break-after:avoid}
 h2{font-size:20pt}h3{font-size:11.6pt;letter-spacing:-.01em;line-height:1.35}
@@ -107,14 +107,16 @@ ul,ol{padding:0;list-style:none}
 .toc h2{margin-bottom:5mm}
 .toc a{display:block;padding:2.5mm 0;color:#171a42;text-decoration:none;font-weight:500}
 .chapter{break-before:page}
+/* A few lines would otherwise take a page of their own. */
+#document-attestation-saudi-arabia{zoom:.94}
 .chapter__top{padding:9mm;border-radius:4mm;background:#00123c;color:#fff;break-inside:avoid}
 .chapter__top h2{font-size:23pt;line-height:1.14}
 .chapter__top p{margin-top:4mm;font-size:11.4pt;line-height:1.55;color:#c0cbee}
 .chapter .sec h2{font-size:15.5pt}
-.sec{padding-top:10mm}
+.sec{padding-top:9mm}
 .sec h2{display:flex;gap:4mm;margin-bottom:5mm}
 .sec h2 b{display:grid;place-items:center;flex:none;width:9.6mm;height:9.6mm;border-radius:1.6mm;background:#1351bd;color:#fff;font-size:12.5pt;font-weight:600;letter-spacing:0}
-.sec>*+*{margin-top:3.6mm}
+.sec>*+*{margin-top:3.4mm}
 .sec>h3{margin-top:6.4mm}
 .dots li,.steps li{break-inside:avoid}
 .dots li{position:relative;padding-left:6.4mm}
@@ -154,7 +156,7 @@ tr{break-inside:avoid}
 <section class="cover"><div class="cover__pic"></div><div class="cover__in"><div class="brand">${mark("public/mark-light.svg")}${business.name}</div>
 <h1>${esc(guide.title)}</h1><p>${inline(guide.answer)}</p><p class="foot">Checked against official sources on ${date}</p></div></section>
 <section class="first"><h2>In short</h2><ul class="short">${guide.keyPoints.map((k) => `<li>${inline(k)}</li>`).join("")}</ul>
-<div class="toc"><h2>What’s inside</h2><ol><li><a href="#${guide.slug}">The setup, stage by stage</a></li>${chapters.map((c) => `<li><a href="#${c.slug}">${esc(c.title)}</a></li>`).join("")}<li><a href="#checklist">Your checklist, to print</a></li></ol></div></section>
+<div class="toc"><h2>What’s inside</h2><ol><li><a href="#${guide.slug}">The setup, step by step</a></li>${chapters.map((c) => `<li><a href="#${c.slug}">${esc(c.title)}</a></li>`).join("")}<li><a href="#checklist">Your checklist, to print</a></li></ol></div></section>
 <div id="${guide.slug}">${body(guide)}</div>
 ${chapters.map((c) => `<section class="chapter" id="${c.slug}"><div class="chapter__top"><h2>${esc(c.title)}</h2><p>${inline(c.answer)}</p></div>${body(c)}</section>`).join("\n")}
 <section class="sheet" id="checklist"><h2>Your checklist</h2><p>Print this page and tick things off as you go.</p>

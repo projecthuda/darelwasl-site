@@ -8,27 +8,10 @@ import { PageHero } from "@/components/PageHero";
 import { CtaBand, FaqList } from "@/components/Sections";
 import { getActivities, getActivity, getGuides } from "@/lib/content";
 import { independenceLine } from "@/lib/logos";
-import type { PictureName } from "@/lib/photos";
 import { breadcrumbGraph, faqGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 import { activityMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
-
-/** Riyadh, shared out so neighbouring pages open differently. */
-const IMAGE: Record<string, [PictureName, string]> = {
-  trading: ["riyadh-dusk", "72% 50%"],
-  services: ["kafd-plaza", "34% 50%"],
-  industrial: ["kafd-facade", "40% 40%"],
-  professional: ["kafd-night", "62% 40%"],
-  contracting: ["kafd-facade", "60% 60%"],
-  "real-estate": ["kingdom-sunset", "62% 50%"],
-  transport: ["kafd-metro", "40% 50%"],
-  technology: ["kafd-night", "40% 50%"],
-  healthcare: ["kafd-plaza", "70% 50%"],
-  hospitality: ["riyadh-dusk", "45% 50%"],
-  education: ["kafd-metro", "60% 50%"],
-  energy: ["kingdom-sunset", "40% 50%"],
-};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,7 +35,6 @@ export default async function ActivityPage({ params }: Props) {
     { name: "Licences and industries", path: "/saudi/licences" },
     { name: a.name, path },
   ];
-  const [image, focus] = IMAGE[a.slug] ?? ["kafd-plaza", "34% 50%"];
   const withLogos = a.approvals.some((x) => x.logo);
 
   return (
@@ -64,7 +46,7 @@ export default async function ActivityPage({ params }: Props) {
           breadcrumbGraph(trail),
         ]}
       />
-      <PageHero trail={trail} title={a.title} lede={a.answer} image={image} focus={focus}>
+      <PageHero trail={trail} title={a.title} lede={a.answer} facts={a.glance}>
         <a className="btn btn--wa btn--lg" href={whatsappLink(activityMessage(a))} target="_blank" rel="noopener">
           <ChatIcon />
           Ask about {a.kind === "licence" ? "this licence" : "this industry"}

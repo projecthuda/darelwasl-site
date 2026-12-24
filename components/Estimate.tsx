@@ -5,6 +5,7 @@ import { useId } from "react";
 import { business } from "@/content/site";
 import {
   CITY,
+  answered,
   estimateMessage,
   FORM,
   HELP,
@@ -22,7 +23,19 @@ import { ChatIcon, ChevronIcon } from "./Icons";
 type Key = "owner" | "activity" | "form" | "city" | "visas" | "start";
 
 /** A question answered from a menu. */
-function Pick({ label, name, options, hint }: { label: string; name: Key; options: readonly string[]; hint: string }) {
+function Pick({
+  label,
+  name,
+  options,
+  hint,
+  required,
+}: {
+  label: string;
+  name: Key;
+  options: readonly string[];
+  hint: string;
+  required?: boolean;
+}) {
   const id = useId();
   const value = useEstimate()[name];
   return (
@@ -34,6 +47,7 @@ function Pick({ label, name, options, hint }: { label: string; name: Key; option
           value={value}
           onChange={(e) => setEstimate({ [name]: e.target.value } as Partial<Estimate>)}
           autoComplete="off"
+          required={required}
         >
           <option value="">{hint}</option>
           {options.map((o) => (
@@ -49,7 +63,17 @@ function Pick({ label, name, options, hint }: { label: string; name: Key; option
 }
 
 /** A question whose answers all stay in view. Pressing the chosen one again clears it. */
-function Choose({ legend, name, options }: { legend: string; name: Key; options: readonly string[] }) {
+function Choose({
+  legend,
+  name,
+  options,
+  required,
+}: {
+  legend: string;
+  name: Key;
+  options: readonly string[];
+  required?: boolean;
+}) {
   const id = useId();
   const value = useEstimate()[name];
   return (
@@ -62,6 +86,7 @@ function Choose({ legend, name, options }: { legend: string; name: Key; options:
               type="radio"
               name={`${id}-${name}`}
               checked={value === o}
+              required={required}
               onChange={() => setEstimate({ [name]: o } as Partial<Estimate>)}
               onClick={() => value === o && setEstimate({ [name]: "" } as Partial<Estimate>)}
             />
@@ -109,12 +134,13 @@ export function EstimateShort({ activities }: { activities: string[] }) {
   return (
     <form className="est est--short" {...formProps} onSubmit={(x) => open(x, e)} aria-label="Get a cost estimate">
       <input type="hidden" name="text" value={estimateMessage(e)} />
-      <Pick label="Who will own the company?" name="owner" options={OWNER} hint="Choose the owners" />
+      <Pick label="Who will own the company?" name="owner" options={OWNER} hint="Choose the owners" required />
       <Pick
         label="What will it do?"
         name="activity"
         options={[...activities, OTHER_ACTIVITY]}
         hint="Choose an activity"
+        required
       />
       <OtherActivity />
       <Pick label="Where will it be?" name="city" options={CITY} hint="Choose a city" />
@@ -133,7 +159,7 @@ export function EstimateShort({ activities }: { activities: string[] }) {
   );
 }
 
-/** The full form: every question in view, and beside it the message it is writing. */
+/** The full form: four questions in view, the rest one tap away, and beside them the message they write. */
 export function EstimateForm({ activities }: { activities: string[] }) {
   const e = useEstimate();
   const id = useId();
@@ -141,51 +167,59 @@ export function EstimateForm({ activities }: { activities: string[] }) {
   return (
     <form className="est est--full" {...formProps} onSubmit={(x) => open(x, e)} aria-label="Cost estimate">
       <div className="est__fields">
-        <Choose legend="Who will own the company?" name="owner" options={OWNER} />
+        <Choose legend="Who will own the company?" name="owner" options={OWNER} required />
         <Pick
           label="What will the company do?"
           name="activity"
           options={[...activities, OTHER_ACTIVITY]}
           hint="Choose an activity"
+          required
         />
         <OtherActivity />
-        <Choose legend="Which legal form?" name="form" options={FORM} />
         <Choose legend="Where will it be based?" name="city" options={CITY} />
         <Choose legend="How many work visas in the first year?" name="visas" options={VISAS} />
-        <fieldset className="field">
-          <legend>What do you need help with?</legend>
-          <div className="chips">
-            {HELP.map((h) => (
-              <label key={h} className="chip chip--box">
-                <input type="checkbox" checked={e.help.includes(h)} onChange={() => toggle(h)} />
-                <span>{h}</span>
-              </label>
-            ))}
+        <details className="est__more">
+          <summary>Add more detail (optional)</summary>
+          <div>
+            <Choose legend="Which legal form?" name="form" options={FORM} />
+            <fieldset className="field">
+              <legend>What do you need help with?</legend>
+              <div className="chips">
+                {HELP.map((h) => (
+                  <label key={h} className="chip chip--box">
+                    <input type="checkbox" checked={e.help.includes(h)} onChange={() => toggle(h)} />
+                    <span>{h}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <Choose legend="When do you want to start?" name="start" options={START} />
+            <div className="field">
+              <label htmlFor={`${id}-name`}>Your name (optional)</label>
+              <input
+                id={`${id}-name`}
+                className="field__text"
+                type="text"
+                value={e.name}
+                maxLength={80}
+                autoComplete="name"
+                onChange={(x) => setEstimate({ name: x.target.value })}
+              />
+            </div>
           </div>
-        </fieldset>
-        <Choose legend="When do you want to start?" name="start" options={START} />
-        <div className="field">
-          <label htmlFor={`${id}-name`}>Your name (optional)</label>
-          <input
-            id={`${id}-name`}
-            className="field__text"
-            type="text"
-            value={e.name}
-            maxLength={80}
-            autoComplete="name"
-            onChange={(x) => setEstimate({ name: x.target.value })}
-          />
-        </div>
+        </details>
       </div>
       <div className="est__side">
         <h2>Your message</h2>
         <div className="est__msg" aria-live="polite">
-          {estimateMessage(e)
-            .split("\n")
-            .filter(Boolean)
-            .map((l) => (
-              <p key={l}>{l}</p>
-            ))}
+          {answered(e) ? (
+            estimateMessage(e)
+              .split("\n")
+              .filter(Boolean)
+              .map((l) => <p key={l}>{l}</p>)
+          ) : (
+            <p className="est__empty">It writes itself as you answer.</p>
+          )}
         </div>
         <input type="hidden" name="text" value={estimateMessage(e)} />
         <button className="btn btn--wa btn--lg" type="submit" aria-describedby={`${id}-n`}>
@@ -197,5 +231,14 @@ export function EstimateForm({ activities }: { activities: string[] }) {
         </p>
       </div>
     </form>
+  );
+}
+
+/** From a column of the what's-included table to the form, with that package already ticked. */
+export function PlanEstimate({ help, name }: { help: readonly string[]; name: string }) {
+  return (
+    <Link className="btn btn--blue" href="/cost-estimate" onClick={() => setEstimate({ help: [...help] })}>
+      Estimate<span className="visually-hidden"> for {name}</span>
+    </Link>
   );
 }

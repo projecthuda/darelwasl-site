@@ -106,15 +106,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       </section>
 
       <section className="section">
-        <div className="wrap split">
-          <h2 className="split__head">What you get</h2>
-          <Photo
-            name="hero-s"
-            sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
-            className="split__img split__img--square"
-          />
-          <div className="split__body">
+        <div className="wrap twocol">
+          <div className="stack">
+            <h2>What you get</h2>
             <Checklist items={route.youGet} label="What you get" />
+          </div>
+          <div>
             <div className="note-box">
               <h3 className="subhead">Important notes</h3>
               <ul>

@@ -39,7 +39,7 @@ export default async function ProPage() {
         trail={trail}
         title="PRO/GRO services: renewals, portals and government tasks"
         lede={p.intro}
-        image="folders"
+        image="kafd-night"
         focus="46% 40%"
       />
 

@@ -13,16 +13,16 @@ export const WHO = [
 ] as const;
 
 export const STAGE = [
-  "Just exploring for now.",
-  "Ready to start.",
-  "Licensed, need activation.",
+  "Ready to start now.",
+  "Planning for later.",
+  "Registered, need activation.",
   "Operating, need PRO/GRO help.",
 ] as const;
 
 export type WhoId = (typeof WHO)[number]["id"];
-export type Draft = { who: WhoId; kind: string; stage: (typeof STAGE)[number] };
+export type Draft = { who: WhoId; kind: string; stage: (typeof STAGE)[number] | "" };
 
-const initial: Draft = { who: "investor", kind: "", stage: STAGE[0] };
+const initial: Draft = { who: "investor", kind: "", stage: "" };
 let draft = initial;
 const listeners = new Set<() => void>();
 
@@ -46,5 +46,5 @@ export const useDraft = () =>
 export function sentence({ who, kind, stage }: Draft) {
   const whoText = WHO.find((w) => w.id === who)!.text;
   const k = kind.trim().replace(/\s+/g, " ");
-  return `Hello, ${whoText} and want to set up ${k ? `a ${k} business` : "a business"} in Saudi Arabia. ${stage}`;
+  return `Hello, ${whoText} and want to set up ${k ? `a ${k} business` : "a business"} in Saudi Arabia.${stage && ` ${stage}`}`;
 }

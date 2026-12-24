@@ -16,6 +16,8 @@ export function PageHero({
   focus,
   meta,
   compact = false,
+  facts,
+  wideOnly = false,
 }: {
   trail: { name: string; path: string }[];
   title: string;
@@ -27,9 +29,13 @@ export function PageHero({
   meta?: React.ReactNode;
   /** A shorter top for pages people come to read. */
   compact?: boolean;
+  /** The facts of the page on a card, where a picture would say less. */
+  facts?: { label: string; value: string }[];
+  /** Leave the picture out on phones, where the list below should start sooner. */
+  wideOnly?: boolean;
 }) {
   return (
-    <section className={`phero${compact ? " phero--compact" : ""}${image ? "" : " phero--plain"}`}>
+    <section className={`phero${compact ? " phero--compact" : ""}${image || facts ? "" : " phero--plain"}`}>
       <div className="wrap">
         <Breadcrumbs trail={trail} />
         <div className="phero__grid">
@@ -39,8 +45,21 @@ export function PageHero({
             {meta && <p className="phero__meta">{meta}</p>}
             {children && <div className="phero__actions">{children}</div>}
           </div>
+          {facts && (
+            <div className="glance">
+              <h2>At a glance</h2>
+              <dl>
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           {image && (
-            <figure className="phero__fig">
+            <figure className={`phero__fig${wideOnly ? " phero__fig--wide" : ""}`}>
               <Photo
                 name={image}
                 focus={focus}
@@ -51,7 +70,7 @@ export function PageHero({
               {isPhoto(image) && (
                 <figcaption>
                   {photos[image].place}.{" "}
-                  <Link href="/about#photo-credits">
+                  <Link href="/credits#photo-credits">
                     Photo: {photos[image].credit.author}, {photos[image].credit.licence}
                   </Link>
                 </figcaption>

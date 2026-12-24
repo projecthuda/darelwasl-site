@@ -6,7 +6,6 @@ import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/Sections";
 import { getBusiness, getClients, getHowWeWork, getOffice, getTeam } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
-import { independenceLine, logos } from "@/lib/logos";
 import { photos } from "@/lib/photos";
 
 export const metadata = pageMetadata({
@@ -18,14 +17,16 @@ export const metadata = pageMetadata({
 });
 
 const whatWeDo = [
-  "Help you choose the right setup route for your case",
-  "Turn the consultation into a written requirements checklist and a clear next step",
-  "Coordinate formation and activation, then hand off cleanly for banking, accounting and baseline compliance",
+  "Check whether your activity allows foreign ownership, and on what conditions",
+  "Write the checklist of documents and approvals for your case",
+  "File the registrations with MISA, the Ministry of Commerce, ZATCA and the other authorities",
+  "Open and update the government portals your company has to use",
+  "Keep renewals, visas and changes in order after you open",
 ];
 
 const principles = [
-  { title: "Clarity and sequencing", detail: "The correct order reduces delays and rework." },
-  { title: "Written and reviewable", detail: "Requirements you can check, and clear next steps." },
+  { title: "The right order", detail: "Each registration needs the one before it, so we plan them all first." },
+  { title: "In writing", detail: "You get a list you can check, and a confirmation when each step is done." },
   {
     title: "Honest timelines",
     detail: "Timelines and deliverables are confirmed once we review your inputs and scope.",
@@ -52,8 +53,8 @@ export default async function AboutPage() {
     <>
       <JsonLd graph={[breadcrumbGraph(trail)]} />
       <PageHero
-        image="stone"
-        focus="50% 50%"
+        image="riyadh-dusk"
+        focus="74% 50%"
         trail={trail}
         title="Business setup consultants in Riyadh"
         lede="Dar El Wasl turns a Saudi company setup into a written plan, files every step of it, and stays on for the renewals. We work in English, Arabic and Urdu."
@@ -93,15 +94,11 @@ export default async function AboutPage() {
             </p>
           </div>
           <figure className="split__fig">
-            <Photo
-              name="kafd-plaza"
-              sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
-              focus="34% 50%"
-            />
+            <Photo name="kafd-facade" sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw" />
             <figcaption>
-              {photos["kafd-plaza"].place}.{" "}
-              <a href="#photo-credits">
-                Photo: {photos["kafd-plaza"].credit.author}, {photos["kafd-plaza"].credit.licence}
+              {photos["kafd-facade"].place}.{" "}
+              <a href="/credits#photo-credits">
+                Photo: {photos["kafd-facade"].credit.author}, {photos["kafd-facade"].credit.licence}
               </a>
             </figcaption>
           </figure>
@@ -142,52 +139,6 @@ export default async function AboutPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="section section--sky">
-        <div className="wrap twocol">
-          <div id="photo-credits">
-            <h2 className="credits-head">Picture credits</h2>
-            <p className="muted mt-16">
-              Photographs of Riyadh used on this site, from Wikimedia Commons. Our thanks to the photographers. The
-              pictures of our checklist, cards, folders, guides, seal, keys and doorways are 3D renderings made for Dar
-              El Wasl.
-            </p>
-            <ul className="credits mt-24">
-              {Object.values(photos).map(({ credit }) => (
-                <li key={credit.source}>
-                  <strong>
-                    <a href={credit.source} rel="noopener">
-                      {credit.title}
-                    </a>
-                  </strong>{" "}
-                  by {credit.author}, licensed{" "}
-                  <a href={credit.licenceUrl} rel="license noopener">
-                    {credit.licence}
-                  </a>
-                  . {credit.changes}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div id="logo-credits">
-            <h2 className="credits-head">Logos on this site</h2>
-            <p className="muted mt-16">
-              {independenceLine} Each is shown as its owner publishes it, trimmed only of empty margin.
-            </p>
-            <ul className="credits mt-24">
-              {Object.values(logos).map((l) => (
-                <li key={l.id}>
-                  <strong>{l.name}</strong>, from{" "}
-                  <a href={l.source} rel="noopener">
-                    {l.publisher}
-                  </a>
-                  .
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 

@@ -64,22 +64,23 @@ export default async function Home() {
         <div className="hero__text">
           <h1 id="hero-h">Business setup consultants in Saudi Arabia</h1>
           <p className="lede">
-            We register your company, get your licences, open the government accounts and keep them in order. You deal
-            with one adviser, on WhatsApp, from the first message to opening day.
+            Company registration, licences and government paperwork, handled for you by one adviser on WhatsApp.
           </p>
           <div className="hero__actions">
             <a className="btn btn--wa btn--lg" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
               <ChatIcon />
-              Message us on WhatsApp
+              <span>
+                <span className="wide">Message us on </span>WhatsApp
+              </span>
             </a>
             <Link className="btn btn--ghost btn--lg" href="/cost-estimate">
-              Get a cost estimate
+              Cost estimate
             </Link>
           </div>
         </div>
         <Photo
           name="riyadh-dusk"
-          sizes="(min-width: 1000px) 82vw, 214vw"
+          sizes="(min-width: 1000px) 82vw, 100vw"
           priority
           className="hero__photo"
           focus="71% 50%"
@@ -158,7 +159,7 @@ export default async function Home() {
               government tasks for as long as you want.
             </p>
           </div>
-          <Photo name="folders" sizes={HALF} className="split__img" focus="46% 40%" />
+          <Photo name="kafd-night" sizes={HALF} className="split__img split__img--wide" focus="62% 40%" decorative />
           <div className="split__body">
             <ul className="link-list link-list--detail">
               {afterSetup.map((s) => (
@@ -196,8 +197,8 @@ export default async function Home() {
           </div>
           <Photo name="guide-setup" sizes={HALF} className="split__img" focus="60% 50%" />
           <div className="split__body">
-            <h3>Or read on the site</h3>
-            <ul className="lines">
+            <h3 className="wide">Or read on the site</h3>
+            <ul className="lines wide">
               {HOME_GUIDES.flatMap((slug) => guides.filter((g) => g.slug === slug)).map((g) => (
                 <li key={g.slug}>
                   <Link href={`/guides/${g.slug}`}>
