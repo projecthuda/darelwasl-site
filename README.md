@@ -98,6 +98,11 @@ Run the second line after changing a page's heading or picture, or adding a page
 
 To add a client logo: save it with a transparent background, about 520px wide, in `public/clients`, and add a line to `content/clients.ts`. Keep its shapes and colours as the client uses them.
 
-## The PDF guide
+## The booklet (PDF)
 
-`node scripts/pdf.mjs` prints `public/downloads/saudi-company-setup-guide.pdf` from the guides in `content/`. Run it after changing one of them.
+`Opening a company in Jeddah` is written and laid out for its own format: words in `assets/booklet/pages.mjs`, layout in `assets/booklet/booklet.css`. It follows one invented company and does not repeat the web guides, but its rules and figures come from them, so change both together.
+
+```bash
+node scripts/pdf.mjs             # prints public/downloads/opening-a-company-in-jeddah.pdf; stops if a page runs over
+node scripts/images.mjs booklet  # its picture on the site
+```

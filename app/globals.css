@@ -2366,6 +2366,11 @@ a:hover h3 > .icon-arrow {
     display: none;
   }
 
+  /* Pages of the booklet are shown whole. */
+  .split__img--whole {
+    aspect-ratio: 6 / 5;
+  }
+
   .split__body > .more:last-child {
     margin-block-start: 0;
   }

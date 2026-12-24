@@ -38,7 +38,7 @@ export default async function GuidesPage() {
       >
         <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
           <DownloadIcon />
-          Download the PDF ({guidePdf.size.replace(" ", "\u00a0")})
+          Download the booklet ({guidePdf.size.replace(" ", "\u00a0")})
         </a>
       </PageHero>
       <section className="section">
@@ -77,17 +77,16 @@ export default async function GuidesPage() {
       <section className="section section--sky" aria-labelledby="pdf-h">
         <div className="wrap split">
           <div className="split__head">
-            <h2 id="pdf-h">The setup guides in one PDF</h2>
+            <h2 id="pdf-h">The short version, to keep</h2>
             <p className="lede">
-              {guidePdf.pages} pages: the setup stage by stage, ownership, legal form, documents, registrations and a
-              checklist to print. Free, with no form to fill in.
+              Opening a company in Jeddah: {guidePdf.pages} short pages that follow one company from the first decision
+              to the end of its first year. Made to read on a phone. Free, with no form to fill in.
             </p>
           </div>
           <Photo
-            name="guide-setup"
+            name="booklet"
             sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
-            className="split__img"
-            focus="60% 50%"
+            className="split__img split__img--whole"
           />
           <div className="split__body">
             <a className="btn btn--blue btn--lg" href={asset(guidePdf.file)} download>

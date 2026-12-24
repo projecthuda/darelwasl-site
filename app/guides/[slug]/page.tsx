@@ -75,7 +75,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {guide.slug === "company-setup-saudi-arabia" && (
           <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
             <DownloadIcon />
-            Download as a PDF ({guidePdf.size.replace(" ", "\u00a0")})
+            Download the booklet ({guidePdf.size.replace(" ", "\u00a0")})
           </a>
         )}
       </PageHero>

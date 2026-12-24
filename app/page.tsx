@@ -187,19 +187,19 @@ export default async function Home() {
       <section className="section section--night" aria-labelledby="guides-h">
         <div className="wrap split">
           <div className="split__head">
-            <h2 id="guides-h">Take the setup guide with you</h2>
+            <h2 id="guides-h">Take the booklet with you</h2>
             <p className="lede">
-              {guidePdf.pages} pages on setting up a company in Saudi Arabia as a foreigner: routes, documents,
-              registrations and a checklist to print. Free, with no form to fill in.
+              Opening a company in Jeddah: {guidePdf.pages} short pages that follow one company from the first decision
+              to the end of its first year. Made to read on a phone. Free, with no form to fill in.
             </p>
             <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
               <DownloadIcon />
               Download the PDF ({guidePdf.size.replace(" ", "\u00a0")})
             </a>
           </div>
-          <Photo name="guide-setup" sizes={HALF} className="split__img" focus="60% 50%" />
+          <Photo name="booklet" sizes={HALF} className="split__img split__img--whole" />
           <div className="split__body">
-            <h3 className="wide">Or read on the site</h3>
+            <h3 className="wide">More detail on the site</h3>
             <ul className="lines wide">
               {HOME_GUIDES.flatMap((slug) => guides.filter((g) => g.slug === slug)).map((g) => (
                 <li key={g.slug}>

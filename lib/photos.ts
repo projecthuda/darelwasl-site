@@ -122,6 +122,11 @@ export const art = {
     height: 1500,
     alt: "Five printed Wasl Arabia guides on company setup, ownership, legal form, attestation and MISA registration",
   },
+  booklet: {
+    width: 1800,
+    height: 1500,
+    alt: "Two pages of the booklet Opening a company in Jeddah: the cover and a page that compares three pump companies",
+  },
   "guide-setup": { ...cover, alt: "The printed guide How to set up a company in Saudi Arabia, on a setup checklist" },
   "guide-ownership": { ...cover, alt: "The printed guide Can a foreigner own 100% of a company?, on blue card" },
   "guide-legal-form": {

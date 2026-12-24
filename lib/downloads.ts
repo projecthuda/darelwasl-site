@@ -1,7 +1,7 @@
-/** The setup guide as a PDF, printed from content/guides.ts by scripts/pdf.mjs, which also updates these numbers. */
+/** The booklet as a PDF, printed from assets/booklet by scripts/pdf.mjs, which also updates the page count and size. */
 export const guidePdf = {
-  file: "/downloads/saudi-company-setup-guide.pdf",
-  title: "How to set up a company in Saudi Arabia as a foreigner",
-  pages: 26,
-  size: "1.3 MB",
+  file: "/downloads/opening-a-company-in-jeddah.pdf",
+  title: "Opening a company in Jeddah",
+  pages: 24,
+  size: "2.7 MB",
 };

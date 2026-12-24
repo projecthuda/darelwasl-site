@@ -339,7 +339,7 @@ One per page (`scripts/og.mjs`): the page's heading on night beside its picture.
 
 **Client logos.** Cut from the files the owner sent (originals in `assets/clients`), background removed, shapes and colours untouched.
 
-**The PDF guide.** `scripts/pdf.mjs` prints it from the same content as the guides, in the same type and colours.
+**The booklet.** `Opening a company in Jeddah` is an A5 PDF, because people open it from WhatsApp on a phone: 12pt text on a page the width of the screen. Each page is set by hand (`assets/booklet`), one subject to a page, on white, sky, stone, blue or night, with the NASA photographs of Jeddah running to the edge. The papers in it (an ownership chart, a clause of the articles) are examples of things a client prepares, never imitations of official documents. The owner rejected its predecessor, web guides joined into one PDF, as word salad: do not generate the booklet from the guides again.
 
 ## Motion
 

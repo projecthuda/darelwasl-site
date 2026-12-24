@@ -220,7 +220,7 @@ const all: Guide[] = [
               {
                 title: "Pay the registration fee",
                 detail:
-                  "MISA sets the fee when it approves the application. If it is not paid within the period MISA gives, the registration is void.",
+                  "MISA sets the fee when it approves the application. If it is not paid within 15 working days of its notice, the registration is void.",
               },
               {
                 title: "Form the company",
