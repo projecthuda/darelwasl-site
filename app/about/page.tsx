@@ -1,8 +1,10 @@
+import { ClientStrip } from "@/components/Clients";
+import { ContactList, Team } from "@/components/Company";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/Sections";
-import { getHowWeWork } from "@/lib/content";
+import { getBusiness, getClients, getHowWeWork, getOffice, getTeam } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { independenceLine, logos } from "@/lib/logos";
 import { photos } from "@/lib/photos";
@@ -35,7 +37,13 @@ const principles = [
 ];
 
 export default async function AboutPage() {
-  const steps = await getHowWeWork();
+  const [steps, business, office, team, clients] = await Promise.all([
+    getHowWeWork(),
+    getBusiness(),
+    getOffice(),
+    getTeam(),
+    getClients(),
+  ]);
   const trail = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
@@ -47,11 +55,13 @@ export default async function AboutPage() {
         image="stone"
         focus="50% 50%"
         trail={trail}
-        title="We turn Saudi setup into a clear plan"
-        lede="Dar El Wasl is based in Riyadh and works across Saudi Arabia. We take the inputs, set the sequence, and hand you something you can act on, in English, Arabic or Urdu."
+        title="Business setup consultants in Riyadh"
+        lede="Dar El Wasl turns a Saudi company setup into a written plan, files every step of it, and stays on for the renewals. We work in English, Arabic and Urdu."
       />
 
-      <section className="section">
+      <ClientStrip {...clients} />
+
+      <section className="section section--sky">
         <div className="wrap twocol">
           <h2>What we do</h2>
           <ul className="bullets">
@@ -60,16 +70,44 @@ export default async function AboutPage() {
             ))}
           </ul>
         </div>
-        <div className="wrap">
-          <figure className="shot">
-            <Photo name="kingdom-sunset" sizes="(min-width: 1376px) 1280px, 92vw" focus="60% 62%" />
+      </section>
+
+      {team.length > 0 && (
+        <section className="section" aria-labelledby="team-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="team-h">The people you deal with</h2>
+            </div>
+            <Team people={team} />
+          </div>
+        </section>
+      )}
+
+      <section className={`section${team.length > 0 ? " section--stone" : ""}`} id="office" aria-labelledby="office-h">
+        <div className="wrap split">
+          <div className="split__head">
+            <h2 id="office-h">Based in Riyadh</h2>
+            <p className="lede">
+              Close to the ministries that approve your company, and working across the Kingdom. If you are abroad, most
+              of the setup can be prepared before you travel.
+            </p>
+          </div>
+          <figure className="split__fig">
+            <Photo
+              name="kafd-plaza"
+              sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
+              focus="34% 50%"
+            />
             <figcaption>
-              {photos["kingdom-sunset"].place}.{" "}
+              {photos["kafd-plaza"].place}.{" "}
               <a href="#photo-credits">
-                Photo: {photos["kingdom-sunset"].credit.author}, {photos["kingdom-sunset"].credit.licence}
+                Photo: {photos["kafd-plaza"].credit.author}, {photos["kafd-plaza"].credit.licence}
               </a>
             </figcaption>
           </figure>
+          <div className="split__body">
+            <ContactList business={business} office={office} />
+          </div>
         </div>
       </section>
 

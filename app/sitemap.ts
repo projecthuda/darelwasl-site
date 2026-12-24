@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { activities } from "@/content/activities";
 import { business } from "@/content/site";
 import { routes } from "@/content/routes";
 import { guides } from "@/content/guides";
@@ -11,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/saudi", priority: 0.9 },
     ...routes.map((r) => ({ path: `/saudi/${r.slug}`, priority: 0.9 })),
+    { path: "/saudi/licences", priority: 0.9 },
+    ...activities.map((a) => ({ path: `/saudi/licences/${a.slug}`, priority: 0.8, modified: a.reviewed })),
+    { path: "/cost-estimate", priority: 0.8 },
+    { path: "/saudi/whats-included", priority: 0.7 },
     { path: "/saudi/activation", priority: 0.8 },
     { path: "/saudi/pro-services", priority: 0.8 },
     { path: "/saudi/more-services", priority: 0.7 },

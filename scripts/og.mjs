@@ -39,7 +39,7 @@ for (const { file, url } of pages) {
   await reader.goto("about:blank");
   await reader.setContent(fs.readFileSync(file, "utf8").replace(/<(script|link)[^>]*>(?:[\s\S]*?<\/script>)?/g, ""));
   const { title, name, focus } = await reader.evaluate(() => {
-    const img = document.querySelector("main .hero__art img, main .phero__img img");
+    const img = document.querySelector("main .hero__photo img, main .hero__art img, main .phero__img img");
     return {
       title: document.querySelector("h1").textContent,
       name: img?.getAttribute("src").match(/([\w-]+)-\d+\.webp/)?.[1] ?? "stone",
@@ -47,7 +47,7 @@ for (const { file, url } of pages) {
     };
   });
   const night = NIGHT.includes(name);
-  const size = title.length > 58 ? 50 : title.length > 40 ? 56 : 68;
+  const size = title.length > 58 ? 44 : title.length > 36 ? 50 : 60;
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await p.setContent(`<!doctype html><style>
 @font-face{font-family:"Readex Pro";src:url(${font}) format("woff2");font-weight:160 700}
@@ -58,7 +58,7 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Readex Pro";color:#f
 .in{position:absolute;inset:0 auto 0 0;width:612px;padding:60px 36px 60px 64px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:16px;font-weight:500;font-size:30px;letter-spacing:-.02em}
 .mk{width:50px;height:auto}
-h1{font-size:${size}px;font-weight:300;line-height:1.07;letter-spacing:-.038em;text-wrap:balance}
+h1{font-size:${size}px;font-weight:600;line-height:1.12;letter-spacing:-.028em;text-wrap:balance}
 </style><div class="img"></div><div class="in"><div class="top">${mark}Dar El Wasl</div><h1></h1></div>`);
   await p.evaluate((t) => (document.querySelector("h1").textContent = t), title);
   await p.evaluate(() => document.fonts.ready);

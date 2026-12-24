@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { ContactList } from "@/components/Company";
 import { FirstMessage } from "@/components/FirstMessage";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { Breadcrumbs, Checklist } from "@/components/Sections";
-import { getBusiness, getIntake } from "@/lib/content";
+import { getBusiness, getIntake, getOffice } from "@/lib/content";
 import { photos } from "@/lib/photos";
 import { breadcrumbGraph, pageMetadata } from "@/lib/seo";
 import { generalMessage, whatsappLink } from "@/lib/whatsapp";
@@ -17,7 +18,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function ContactPage() {
-  const [business, intake] = await Promise.all([getBusiness(), getIntake()]);
+  const [business, intake, office] = await Promise.all([getBusiness(), getIntake(), getOffice()]);
   const trail = [
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" },
@@ -67,30 +68,7 @@ export default async function ContactPage() {
           </div>
           <div className="stack">
             <h2>Other ways to reach us</h2>
-            <dl className="contact-list">
-              <div>
-                <dt>WhatsApp and phone</dt>
-                <dd>
-                  <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
-                </dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>
-                  <a href={`mailto:${business.email}`}>{business.email}</a>
-                </dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>
-                  {business.city}, {business.countryName}. We work across the Kingdom.
-                </dd>
-              </div>
-              <div>
-                <dt>Languages</dt>
-                <dd>{business.languages.map((l) => l.name).join(", ")}</dd>
-              </div>
-            </dl>
+            <ContactList business={business} office={office} />
           </div>
         </div>
         <div className="wrap">

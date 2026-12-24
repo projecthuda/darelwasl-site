@@ -1,29 +1,33 @@
 import Link from "next/link";
-import { FirstMessage } from "@/components/FirstMessage";
-import { ArrowIcon } from "@/components/Icons";
+import { ActivityIndex } from "@/components/Activities";
+import { Chat } from "@/components/Chat";
+import { ClientStrip } from "@/components/Clients";
+import { EstimateShort } from "@/components/Estimate";
+import { ArrowIcon, ChatIcon, DownloadIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBand } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
-import { RouteSheets } from "@/components/RouteSheets";
-import { Checklist, CtaBand, FaqList, ServiceTiles, Testimonials } from "@/components/Sections";
-import { Thread } from "@/components/Thread";
+import { RouteCards } from "@/components/RouteCards";
+import { CtaBand, FaqList, Testimonials } from "@/components/Sections";
 import {
-  getActivation,
-  getConnectingServices,
+  getActivities,
+  getClients,
   getFaqs,
   getGuides,
   getHowWeWork,
-  getProGro,
+  getNav,
   getRoutes,
-  getStations,
   getTestimonials,
 } from "@/lib/content";
+import { asset } from "@/lib/deploy";
+import { guidePdf } from "@/lib/downloads";
 import { faqGraph, pageMetadata } from "@/lib/seo";
+import { generalMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata({
-  title: "Business Setup in Saudi Arabia | Dar El Wasl",
+  title: "Business Setup Consultants in Saudi Arabia | Dar El Wasl",
   description:
-    "Business setup in Saudi Arabia for foreign investors, entrepreneurs and GCC nationals: one adviser on WhatsApp, a written checklist and every step.",
+    "Business setup consultants in Riyadh: MISA registration, commercial registration, licences, activation and PRO/GRO for foreign and GCC owners.",
   path: "/",
   absoluteTitle: true,
 });
@@ -40,130 +44,159 @@ const HOME_GUIDES = [
 const HALF = "(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw";
 
 export default async function Home() {
-  const [routes, stations, activation, proGro, connecting, faqs, testimonials, howWeWork, guides] = await Promise.all([
+  const [routes, activities, clients, faqs, testimonials, howWeWork, guides, nav] = await Promise.all([
     getRoutes(),
-    getStations(),
-    getActivation(),
-    getProGro(),
-    getConnectingServices(),
+    getActivities(),
+    getClients(),
     getFaqs(),
     getTestimonials(),
     getHowWeWork(),
     getGuides(),
+    getNav(),
   ]);
+  const afterSetup = nav.menus.find((m) => m.id === "services")!.groups[0].items;
 
   return (
     <>
       <JsonLd graph={[faqGraph(faqs.slice(0, 4), "/")]} />
 
-      <section className="hero" aria-labelledby="hero-h">
-        <div className="wrap hero__grid">
-          <div className="hero__text">
-            <h1 id="hero-h">Company setup in Saudi Arabia, with one adviser on WhatsApp.</h1>
-            <FirstMessage />
+      <section className="hero hero--home" aria-labelledby="hero-h">
+        <div className="hero__text">
+          <h1 id="hero-h">Business setup consultants in Saudi Arabia</h1>
+          <p className="lede">
+            We register your company, get your licences, open the government accounts and keep them in order. You deal
+            with one adviser, on WhatsApp, from the first message to opening day.
+          </p>
+          <div className="hero__actions">
+            <a className="btn btn--wa btn--lg" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+              <ChatIcon />
+              Message us on WhatsApp
+            </a>
+            <Link className="btn btn--ghost btn--lg" href="/cost-estimate">
+              Get a cost estimate
+            </Link>
           </div>
-          <Photo name="hero-s" sizes="(min-width: 1000px) 50vw, 92vw" priority className="hero__art" />
+        </div>
+        <Photo
+          name="riyadh-dusk"
+          sizes="(min-width: 1000px) 82vw, 214vw"
+          priority
+          className="hero__photo"
+          focus="71% 50%"
+        />
+      </section>
+
+      <ClientStrip {...clients} />
+
+      <section className="section section--sky" id="routes" aria-labelledby="routes-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="routes-h">Company setup, by type of owner</h2>
+            <p className="lede">
+              Before you spend anything, we confirm whether your activity allows 100% foreign ownership and on what
+              conditions. <Link href="/saudi">Compare the three routes</Link>.
+            </p>
+          </div>
+          <RouteCards routes={routes} />
+        </div>
+      </section>
+
+      <section className="section" id="licences" aria-labelledby="licences-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="licences-h">Licences and industries we set up</h2>
+            <p className="lede">
+              Each activity has its own rules on ownership, capital and approvals. Find yours and see what it needs.
+            </p>
+          </div>
+          <ActivityIndex items={activities} />
+        </div>
+      </section>
+
+      <section className="section section--stone" aria-labelledby="how-h">
+        <div className="wrap how">
+          <div>
+            <h2 id="how-h">How it works</h2>
+            <ol className="steps">
+              {howWeWork.map((s) => (
+                <li key={s.title}>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <Link className="more" href="/saudi/whats-included">
+              What’s included in each service
+              <ArrowIcon />
+            </Link>
+          </div>
+          <Chat />
+        </div>
+      </section>
+
+      <section className="section section--night" id="estimate" aria-labelledby="estimate-h">
+        <div className="wrap ask">
+          <div className="ask__text">
+            <h2 id="estimate-h">What will it cost? Ask us.</h2>
+            <p className="lede">
+              Costs depend on your owners, your activity and how many people you hire. Answer four questions, and your
+              adviser sends you an estimate for your case.
+            </p>
+          </div>
+          <EstimateShort activities={activities.map((a) => a.name)} />
+        </div>
+      </section>
+
+      <section className="section section--sky" aria-labelledby="after-h">
+        <div className="wrap split split--end">
+          <div className="split__head">
+            <h2 id="after-h">After registration, we stay with you</h2>
+            <p className="lede">
+              Most delays come after the commercial registration. We finish the setup, then handle the renewals and
+              government tasks for as long as you want.
+            </p>
+          </div>
+          <Photo name="folders" sizes={HALF} className="split__img" focus="46% 40%" />
+          <div className="split__body">
+            <ul className="link-list link-list--detail">
+              {afterSetup.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href}>
+                    <span>
+                      {s.label}
+                      <small>{s.detail}</small>
+                    </span>
+                    <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <LogoBand />
-
-      <section className="section section--sky" aria-labelledby="reply-h">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="reply-h">A person reads it and writes back with your checklist.</h2>
-            <p className="lede">
-              You deal with one adviser, on WhatsApp, from the first message to the day you open for business. Before
-              you spend anything, we confirm whether your activity allows 100% foreign ownership and on what conditions.
-            </p>
-          </div>
-          <Thread steps={howWeWork} />
-          <p className="small-note thread-note">
-            An example conversation. Yours depends on your activity and ownership.
-          </p>
-        </div>
-      </section>
-
-      <section className="section" id="routes" aria-labelledby="routes-h">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="routes-h">Three routes to a Saudi company.</h2>
-            <p className="lede">
-              Your route depends on who owns the company. All three lead to commercial registration, and we confirm
-              yours against your activities on the first call.
-            </p>
-          </div>
-          <Photo name="doors" sizes="(min-width: 1376px) 1280px, 92vw" className="routes__img" focus="50% 74%" />
-          <RouteSheets routes={routes} stations={stations} />
-          <p className="small-note">
-            Shaded steps belong to that route only. <Link href="/saudi">Compare every step side by side</Link>.
-          </p>
-        </div>
-      </section>
-
-      <section className="section section--stone" aria-labelledby="activation-h">
-        <div className="wrap split">
-          <div className="split__head">
-            <h2 id="activation-h">{activation.lead}</h2>
-            <p className="lede">{activation.intro}</p>
-          </div>
-          <Photo name="cards" sizes={HALF} className="split__img" />
-          <div className="split__body">
-            <Checklist items={activation.checklist} label="Activation checklist" logos={false} />
-            <Link className="more" href="/saudi/activation">
-              How activation works
-              <ArrowIcon />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--night" aria-labelledby="pro-h">
-        <div className="wrap split split--end">
-          <div className="split__head">
-            <h2 id="pro-h">{proGro.lead}</h2>
-            <p className="lede">{proGro.intro}</p>
-          </div>
-          <Photo name="folders" sizes={HALF} className="split__img" />
-          <div className="split__body">
-            <ul className="areas">
-              {proGro.areas.map((a) => (
-                <li key={a.title}>
-                  <h3>{a.title}</h3>
-                  <p>{a.detail}</p>
-                </li>
-              ))}
-            </ul>
-            <Link className="more" href="/saudi/pro-services">
-              PRO/GRO services in detail
-              <ArrowIcon />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="more-h">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="more-h">Other services along the way.</h2>
-            <p className="lede">Documents, brand protection and residency, handled alongside your company setup.</p>
-          </div>
-          <ServiceTiles items={connecting} />
-        </div>
-      </section>
 
       <Testimonials items={testimonials} />
 
       <section className="section section--night" aria-labelledby="guides-h">
         <div className="wrap split">
           <div className="split__head">
-            <h2 id="guides-h">Read up before you write to us.</h2>
+            <h2 id="guides-h">Take the setup guide with you</h2>
             <p className="lede">
-              Plain-English guides to how each part of a Saudi setup works today, checked against the official sources.
+              {guidePdf.pages} pages on setting up a company in Saudi Arabia as a foreigner: routes, documents,
+              registrations and a checklist to print. Free, with no form to fill in.
             </p>
+            <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
+              <DownloadIcon />
+              Download the PDF ({guidePdf.size.replace(" ", "\u00a0")})
+            </a>
           </div>
-          <Photo name="books" sizes={HALF} className="split__img" />
+          <Photo name="guide-setup" sizes={HALF} className="split__img" focus="60% 50%" />
           <div className="split__body">
+            <h3>Or read on the site</h3>
             <ul className="lines">
               {HOME_GUIDES.flatMap((slug) => guides.filter((g) => g.slug === slug)).map((g) => (
                 <li key={g.slug}>

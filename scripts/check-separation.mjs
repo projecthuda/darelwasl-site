@@ -15,6 +15,11 @@ const P = [
   "/saudi/activation",
   "/saudi/pro-services",
   "/saudi/more-services",
+  "/saudi/whats-included",
+  "/saudi/licences",
+  "/saudi/licences/trading",
+  "/saudi/licences/healthcare",
+  "/cost-estimate",
   "/about",
   "/contact",
   "/guides",
@@ -94,7 +99,9 @@ const W = (process.argv[3] || "360,390,600,820,1000,1280,1440,1920").split(",").
                   s: x.data.trim().slice(0, 30),
                 });
           }
-          const I = [...document.querySelectorAll("main .photo")].filter(vis).map((e) => ({ ...Y(e), n: e.className }));
+          const I = [...document.querySelectorAll("main .photo")]
+            .filter(vis)
+            .map((e) => ({ ...Y(e), n: e.className, edge: !!e.closest(".hero__photo") }));
           const hit = (a, c) => a.l < c.r - 1 && c.l < a.r - 1 && a.t < c.b - 1 && c.t < a.b - 1;
           for (const i of I)
             for (const t of T) {
@@ -109,10 +116,13 @@ const W = (process.argv[3] || "360,390,600,820,1000,1280,1440,1920").split(",").
               if (hit(T[a], T[c])) out.push(`text on text: "${T[a].s}" / "${T[c].s}"`);
           for (let a = 0; a < I.length; a++)
             for (let c = a + 1; c < I.length; c++) if (hit(I[a], I[c])) out.push("picture on picture");
-          // content keeps clear of the edges of its band
+          // content keeps clear of the edges of its band (the home photo runs to the edges on purpose)
           for (const e of bands) {
             const k = Y(e);
-            const inside = [...T.filter((t) => e.contains(t.e)), ...I.filter((i) => i.t >= k.t - 2 && i.b <= k.b + 2)];
+            const inside = [
+              ...T.filter((t) => e.contains(t.e)),
+              ...I.filter((i) => !i.edge && i.t >= k.t - 2 && i.b <= k.b + 2),
+            ];
             if (!inside.length) continue;
             const top = Math.min(...inside.map((q) => q.t)) - k.t,
               bot = k.b - Math.max(...inside.map((q) => q.b));

@@ -2,17 +2,47 @@
  * The only door between pages and content. Today it reads local files;
  * to move to a CMS, reimplement these functions (they are already async).
  */
-import { authorities, business, footerNav, mainNav, serviceMenu } from "@/content/site";
+import { authorities, business, footerNav, mainNav, servicesMenu, setupMenu } from "@/content/site";
+import { activities } from "@/content/activities";
+import { clientCount, clients } from "@/content/clients";
+import { office, team } from "@/content/company";
+import { chargedByOthers, included, plans } from "@/content/included";
 import { routes, stations } from "@/content/routes";
 import { IS_PREVIEW } from "./deploy";
 import { activation, connectingServices, howWeWork, intake, proGro } from "@/content/services";
 import { faqs } from "@/content/faqs";
 import { testimonials } from "@/content/testimonials";
 import { guideGroups, guides } from "@/content/guides";
-import type { SetupRoute, Station } from "@/content/types";
+import type { Activity, HeaderMenu, SetupRoute, Station } from "@/content/types";
 
 export const getBusiness = async () => business;
-export const getNav = async () => ({ main: mainNav, services: serviceMenu, footer: footerNav });
+
+const activityLinks = (kind: Activity["kind"]) =>
+  activities.filter((a) => a.kind === kind).map((a) => ({ href: `/saudi/licences/${a.slug}`, label: a.name }));
+
+export const getNav = async () => ({
+  main: mainNav,
+  menus: [
+    { id: "setup", label: "Company setup", groups: [setupMenu] },
+    {
+      id: "licences",
+      label: "Licences",
+      groups: [
+        { title: "By licence type", items: activityLinks("licence") },
+        { title: "By industry", items: activityLinks("industry") },
+      ],
+      all: { href: "/saudi/licences", label: "All licences and industries" },
+    },
+    { id: "services", label: "Services", groups: [servicesMenu] },
+  ] as HeaderMenu[],
+  footer: footerNav,
+});
+export const getActivities = async () => activities;
+export const getActivity = async (slug: string) => activities.find((a) => a.slug === slug);
+export const getClients = async () => ({ count: clientCount, items: clients });
+export const getOffice = async () => office;
+export const getTeam = async () => team;
+export const getIncluded = async () => ({ plans, groups: included, chargedByOthers });
 export const getAuthorities = async () => authorities;
 export const getRoutes = async () => routes;
 export const getRoute = async (slug: string) => routes.find((r) => r.slug === slug);
@@ -34,4 +64,4 @@ export function stopsFor(route: SetupRoute, all: Record<string, Station>): Stati
 }
 
 /** Last time content was reviewed. Feeds the sitemap. */
-export const CONTENT_UPDATED = "2026-12-23";
+export const CONTENT_UPDATED = "2026-12-24";

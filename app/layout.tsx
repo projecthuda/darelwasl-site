@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <JsonLd graph={organizationGraph()} />
-        <Header nav={nav.main} services={nav.services} business={business} />
+        <Header nav={nav.main} menus={nav.menus} business={business} />
         <main id="main">{children}</main>
         <Footer business={business} groups={nav.footer} />
       </body>

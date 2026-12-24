@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { formatDate } from "@/components/Guide";
-import { ArrowIcon } from "@/components/Icons";
+import { ArrowIcon, DownloadIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/Sections";
 import { getGuideGroups, getGuides } from "@/lib/content";
+import { asset } from "@/lib/deploy";
+import { guidePdf } from "@/lib/downloads";
 import { guidePicture } from "@/lib/photos";
 import { breadcrumbGraph, guideListGraph, pageMetadata } from "@/lib/seo";
 
@@ -64,6 +66,29 @@ export default async function GuidesPage() {
               </ol>
             </section>
           ))}
+        </div>
+      </section>
+      <section className="section section--sky" aria-labelledby="pdf-h">
+        <div className="wrap split">
+          <div className="split__head">
+            <h2 id="pdf-h">The setup guides in one PDF</h2>
+            <p className="lede">
+              {guidePdf.pages} pages: the setup stage by stage, ownership, legal form, documents, registrations and a
+              checklist to print. Free, with no form to fill in.
+            </p>
+          </div>
+          <Photo
+            name="guide-setup"
+            sizes="(min-width: 1376px) 600px, (min-width: 1000px) 44vw, 92vw"
+            className="split__img"
+            focus="60% 50%"
+          />
+          <div className="split__body">
+            <a className="btn btn--blue btn--lg" href={asset(guidePdf.file)} download>
+              <DownloadIcon />
+              Download the PDF ({guidePdf.size.replace(" ", "\u00a0")})
+            </a>
+          </div>
         </div>
       </section>
       <CtaBand />

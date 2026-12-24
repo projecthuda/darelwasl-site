@@ -3,6 +3,7 @@ import type { ConnectingService, Faq, Guide, SetupRoute, Station, Testimonial } 
 import { independenceLine, logosForText, stepLogos } from "@/lib/logos";
 import { generalMessage, routeMessage, whatsappLink } from "@/lib/whatsapp";
 import type { PictureName } from "@/lib/photos";
+import { Inline } from "./Guide";
 import { ArrowIcon, ChatIcon, CheckIcon } from "./Icons";
 import { Logo, LogoCells } from "./Logo";
 import { Photo } from "./Photo";
@@ -42,7 +43,9 @@ export function FaqList({ items }: { items: Faq[] }) {
         <details key={f.q}>
           <summary>{f.q}</summary>
           <div>
-            <p>{f.a}</p>
+            <p>
+              <Inline text={f.a} />
+            </p>
           </div>
         </details>
       ))}
@@ -56,32 +59,6 @@ const SERVICE_ART: Record<string, PictureName> = {
   trademarks: "stone",
   residency: "key",
 };
-
-/** The connecting services as three pictures, each one a link to its details. */
-export function ServiceTiles({ items }: { items: ConnectingService[] }) {
-  return (
-    <ul className="tiles">
-      {items.map((s) => (
-        <li key={s.id}>
-          <Link href={`/saudi/more-services#${s.id}`} className="tile">
-            <Photo
-              name={SERVICE_ART[s.id]}
-              sizes="(min-width: 1376px) 410px, (min-width: 760px) 31vw, 100vw"
-              className="tile__img"
-              focus="50% 25%"
-              decorative
-            />
-            <h3>
-              {s.title}
-              <ArrowIcon />
-            </h3>
-            <p>{s.summary}</p>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /** The same services in full: a picture beside what the work includes. */
 export function ServiceRows({ items, guides }: { items: ConnectingService[]; guides: Guide[] }) {

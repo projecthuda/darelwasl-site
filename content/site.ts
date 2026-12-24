@@ -24,49 +24,44 @@ export const business: Business = {
     "100% foreign ownership is possible in many activities, but some activities are restricted or have conditions. We confirm yours before you start. General information, not legal advice.",
 };
 
-/** Top-level links. "Services" opens the grouped menu below. */
+/** Plain links after the three menus. */
 export const mainNav: NavItem[] = [
-  { href: "/saudi", label: "Setup routes" },
   { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
-  { href: "/resources/faqs", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
-export const serviceMenu: MenuGroup[] = [
-  {
-    title: "Company setup",
-    items: [
-      { href: "/saudi/foreign-investors", label: "Foreign investor setup", detail: "MISA registration, then your CR" },
-      { href: "/saudi/entrepreneur", label: "Entrepreneur setup", detail: "For founder-led startups" },
-      { href: "/saudi/gcc", label: "GCC national setup", detail: "Straight to commercial registration" },
-      { href: "/saudi", label: "Compare the routes", detail: "Every step, side by side" },
-    ],
-  },
-  {
-    title: "After setup",
-    items: [
-      { href: "/saudi/activation", label: "Activation", detail: "Address, ZATCA, GOSI, Chamber, portals" },
-      { href: "/saudi/pro-services", label: "PRO/GRO services", detail: "Renewals, portals, visas, company changes" },
-    ],
-  },
-  {
-    title: "Connecting services",
-    items: [
-      {
-        href: "/saudi/more-services#attestation-translation",
-        label: "Attestation and translation",
-        detail: "Legalised documents, Arabic translation",
-      },
-      { href: "/saudi/more-services#trademarks", label: "Trademark registration", detail: "Filing and renewals" },
-      {
-        href: "/saudi/more-services#residency",
-        label: "Investor and premium residency",
-        detail: "Where a pathway fits",
-      },
-    ],
-  },
-];
+/** The menus in the header. The licences menu is filled from content/activities.ts in lib/content.ts. */
+export const setupMenu: MenuGroup = {
+  title: "Company setup",
+  items: [
+    { href: "/saudi/foreign-investors", label: "Foreign investor setup", detail: "MISA registration, then your CR" },
+    { href: "/saudi/entrepreneur", label: "Entrepreneur setup", detail: "For founder-led startups" },
+    { href: "/saudi/gcc", label: "GCC national setup", detail: "Straight to commercial registration" },
+    { href: "/saudi", label: "Compare the routes", detail: "Every step, side by side" },
+    { href: "/saudi/whats-included", label: "What’s included", detail: "Setup, activation and ongoing support" },
+    { href: "/cost-estimate", label: "Cost estimate", detail: "Answer a few questions, get a reply" },
+  ],
+};
+
+export const servicesMenu: MenuGroup = {
+  title: "Services",
+  items: [
+    { href: "/saudi/activation", label: "Activation", detail: "Address, ZATCA, GOSI, Chamber, portals" },
+    { href: "/saudi/pro-services", label: "PRO/GRO services", detail: "Renewals, visas, government tasks" },
+    {
+      href: "/saudi/more-services#attestation-translation",
+      label: "Attestation and translation",
+      detail: "Legalised documents, Arabic translation",
+    },
+    { href: "/saudi/more-services#trademarks", label: "Trademark registration", detail: "Filing and renewals" },
+    {
+      href: "/saudi/more-services#residency",
+      label: "Investor and premium residency",
+      detail: "Where a pathway fits",
+    },
+  ],
+};
 
 export const authorities: Authority[] = [
   {
@@ -101,17 +96,20 @@ export const authorities: Authority[] = [
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
-    title: "Setup routes",
+    title: "Company setup",
     items: [
       { href: "/saudi/foreign-investors", label: "Foreign investor" },
       { href: "/saudi/entrepreneur", label: "Entrepreneur" },
       { href: "/saudi/gcc", label: "GCC national" },
       { href: "/saudi", label: "Compare routes" },
+      { href: "/saudi/whats-included", label: "What’s included" },
+      { href: "/cost-estimate", label: "Cost estimate" },
     ],
   },
   {
-    title: "After setup",
+    title: "Services",
     items: [
+      { href: "/saudi/licences", label: "Licences and industries" },
       { href: "/saudi/activation", label: "Activation" },
       { href: "/saudi/pro-services", label: "PRO/GRO services" },
       { href: "/saudi/more-services", label: "Attestation, trademarks, residency" },
@@ -120,10 +118,10 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Dar El Wasl",
     items: [
-      { href: "/guides", label: "Guides" },
       { href: "/about", label: "About" },
-      { href: "/contact", label: "Contact" },
+      { href: "/guides", label: "Guides and PDF" },
       { href: "/resources/faqs", label: "FAQ" },
+      { href: "/contact", label: "Contact" },
       { href: "/privacy", label: "Privacy" },
       { href: "/about#photo-credits", label: "Picture and logo credits" },
     ],

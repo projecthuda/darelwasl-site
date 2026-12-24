@@ -20,6 +20,11 @@ node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
 | What | File |
 |---|---|
 | Phone, WhatsApp, email, city, disclaimer, navigation | `content/site.ts` |
+| Client count and client logos | `content/clients.ts` (files in `public/clients`) |
+| Office address, map link, hours and the team (hidden while empty) | `content/company.ts` (photos in `public/team`) |
+| Licence and industry pages | `content/activities.ts` |
+| What each service includes, and what others charge | `content/included.ts` |
+| Questions in the cost estimate | `lib/estimate.ts` |
 | The three routes and their steps, with the Arabic terms | `content/routes.ts` |
 | Activation, PRO/GRO, extra services, promises | `content/services.ts` |
 | FAQ | `content/faqs.ts` |
@@ -61,6 +66,7 @@ A plain `npm run build` is the production build for the domain root.
 - `public/llms.txt`: a plain summary for AI assistants.
 - Answer-first copy and a route comparison table, so search engines and AI assistants can quote them as written.
 - Old URLs are kept (`/saudi/...`, `/resources/faqs`, `/about`, `/contact`).
+- Licence and industry pages (`/saudi/licences/...`, content in `content/activities.ts`): one per activity, each with its own rules, approvals, questions, sources and checked date.
 - Guides (`/guides/...`, content in `content/guides.ts` and `content/guides-more.ts`, sources in `content/guide-sources.ts`, order at the end of `guides.ts`): one search question each, answered in the first screen, with a visible reviewed date, official sources, Article + BreadcrumbList + FAQPage JSON-LD, and links between the guides and the route pages. Update `reviewed` whenever a guide is re-checked against its sources; the sitemap uses it as `lastmod`.
 - `node scripts/indexnow.mjs` tells Bing and the other IndexNow engines about every page. Run it after a release on the live domain only, never for the preview. Google reads the sitemap instead.
 - `/resources/blog` and `/resources/saudi-business-setup-guide` redirect to the guides (`public/_redirects`).
@@ -80,7 +86,7 @@ The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), 
 
 ## Pictures
 
-Masters live in `assets/photos` (three real views of Riyadh, credited on the About page) and `assets/art` (the still lifes, modelled and rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
+Masters live in `assets/photos` (six real views of Riyadh, credited on the About page) and `assets/art` (the still lifes, modelled and rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
 
 ```bash
 node scripts/images.mjs [name ...]     # cuts the responsive AVIF and WebP sizes in public/img
@@ -88,3 +94,9 @@ npx next build && node scripts/og.mjs  # draws one share card per page into publ
 ```
 
 Run the second line after changing a page's heading or picture, or adding a page.
+
+To add a client logo: save it with a transparent background, about 520px wide, in `public/clients`, and add a line to `content/clients.ts`. Keep its shapes and colours as the client uses them.
+
+## The PDF guide
+
+`node scripts/pdf.mjs` prints `public/downloads/saudi-company-setup-guide.pdf` from the guides in `content/`. Run it after changing one of them.

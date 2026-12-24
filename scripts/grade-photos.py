@@ -11,6 +11,10 @@ NIGHT, SHADE, STONE = (np.array(c, np.float32) / 255 for c in ((0, 18, 60), (38,
 SET = {
     "kafd-night": dict(mix=0.42, keep=0.62, denoise=7, gain=1.14, floor=NIGHT, crop=(0.0, 0.0, 1.0, 0.86)),
     "kafd-metro": dict(mix=0.10, keep=1.05, denoise=0, gain=1.0, floor=None),
+    "kafd-plaza": dict(mix=0.10, keep=1.02, denoise=0, gain=1.02, floor=None, crop=(0.0, 0.0, 1.0, 0.94)),
+    "kafd-facade": dict(mix=0.10, keep=1.02, denoise=0, gain=1.02, floor=None),
+    # The lower edge is cut off: it is filled by a clinic's lit sign.
+    "riyadh-dusk": dict(mix=0.12, keep=1.0, denoise=2, gain=1.08, floor=None, crop=(0.0, 0.0, 1.0, 0.835)),
     "kingdom-sunset": dict(mix=0.26, keep=0.80, denoise=2, gain=1.06, floor=None),
 }
 

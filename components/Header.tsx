@@ -3,44 +3,73 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Business, MenuGroup, NavItem } from "@/content/types";
-import { generalMessage, whatsappLink } from "@/lib/whatsapp";
-import { ChatIcon, ChevronIcon, MenuIcon } from "./Icons";
+import type { Business, HeaderMenu, NavItem } from "@/content/types";
 import { asset } from "@/lib/deploy";
-import { Photo } from "./Photo";
+import { generalMessage, whatsappLink } from "@/lib/whatsapp";
+import { ChatIcon, ChevronIcon, MailIcon, MenuIcon, PhoneIcon, PinIcon } from "./Icons";
 
-const ROUTE_PAGES = ["/saudi/foreign-investors", "/saudi/entrepreneur", "/saudi/gcc"];
-const SERVICE_PAGES = ["/saudi/activation", "/saudi/pro-services", "/saudi/more-services"];
+const LANGUAGE_NAMES: Record<string, string> = { en: "English", ar: "العربية", ur: "اردو" };
 
-export function Header({ nav, services, business }: { nav: NavItem[]; services: MenuGroup[]; business: Business }) {
+/** The contact line above the header. It scrolls away; the header stays. */
+function TopBar({ business }: { business: Business }) {
+  return (
+    <aside className="topbar" aria-label="Contact details">
+      <div className="wrap topbar__row">
+        <a href={`tel:${business.phoneE164}`}>
+          <PhoneIcon />
+          {business.phoneDisplay}
+        </a>
+        <a href={`mailto:${business.email}`}>
+          <MailIcon />
+          {business.email}
+        </a>
+        <p className="topbar__end">
+          <span>
+            <PinIcon />
+            {business.city}, {business.countryName}
+          </span>
+          <span className="topbar__langs">
+            <span>We reply in</span>
+            {business.languages.map((l) => (
+              <span key={l.code} lang={l.code} dir={l.code === "en" ? undefined : "rtl"}>
+                {LANGUAGE_NAMES[l.code] ?? l.name}
+              </span>
+            ))}
+          </span>
+        </p>
+      </div>
+    </aside>
+  );
+}
+
+export function Header({ nav, menus, business }: { nav: NavItem[]; menus: HeaderMenu[]; business: Business }) {
   // Preview builds use folder URLs (/saudi/); compare without the trailing slash.
   const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
-  const [svcOpen, setSvcOpen] = useState(false);
+  const [menu, setMenu] = useState<string | null>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
-  const svcBtn = useRef<HTMLButtonElement>(null);
-  const svcWrap = useRef<HTMLDivElement>(null);
+  const navEl = useRef<HTMLElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     setOpen(false);
-    setSvcOpen(false);
+    setMenu(null);
   }, [pathname]);
 
   useEffect(() => {
-    if (!open && !svcOpen) return;
+    if (!open && !menu) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (svcOpen) {
-        setSvcOpen(false);
-        svcBtn.current?.focus();
+      if (menu) {
+        document.getElementById(`menu-btn-${menu}`)?.focus();
+        setMenu(null);
       } else {
         setOpen(false);
         menuBtn.current?.focus();
       }
     };
     const onClick = (e: MouseEvent) => {
-      if (svcOpen && svcWrap.current && !svcWrap.current.contains(e.target as Node)) setSvcOpen(false);
+      if (menu && navEl.current && !navEl.current.contains(e.target as Node)) setMenu(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -48,104 +77,111 @@ export function Header({ nav, services, business }: { nav: NavItem[]; services: 
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
     };
-  }, [open, svcOpen]);
+  }, [open, menu]);
 
-  const isCurrent = (href: string) =>
-    href === "/saudi"
-      ? pathname === "/saudi" || ROUTE_PAGES.includes(pathname)
-      : pathname === href || pathname.startsWith(`${href}/`);
-  const inServices = SERVICE_PAGES.some((p) => pathname === p);
-
-  // Hover opens the menu on devices with a real pointer; click and keyboard work everywhere.
-  const hover = (next: boolean) => {
+  // Hover opens a menu on devices with a real pointer; click and keyboard work everywhere.
+  const hover = (id: string | null) => {
     if (!window.matchMedia("(hover: hover) and (min-width: 1100px)").matches) return;
     window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setSvcOpen(next), next ? 60 : 180);
+    hoverTimer.current = window.setTimeout(() => setMenu(id), id ? 60 : 180);
   };
 
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const holds = (m: HeaderMenu) => m.groups.some((g) => g.items.some((i) => i.href.split("#")[0] === pathname));
+
   return (
-    <header className="site-header">
-      <div className="wrap site-header__row">
-        <Link href="/" className="brand" aria-label={`${business.name}, home`}>
-          <img src={asset("/mark-light.svg")} alt="" width={38} height={34} />
-          <span>{business.name}</span>
-        </Link>
-        <nav id="site-nav" className="nav" aria-label="Main" data-open={open}>
-          <div className="svc" ref={svcWrap} onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
-            <button
-              ref={svcBtn}
-              type="button"
-              className="svc__btn"
-              aria-expanded={svcOpen}
-              aria-controls="svc-panel"
-              data-current={inServices || undefined}
-              onClick={() => setSvcOpen((o) => !o)}
-            >
-              Services
-              <ChevronIcon />
-            </button>
-            <div id="svc-panel" className="svc__panel" data-open={svcOpen}>
-              <div className="svc__groups">
-                {services.map((g) => (
-                  <div key={g.title} className="svc__group">
-                    <p className="svc__title">{g.title}</p>
-                    <ul>
-                      {g.items.map((i) => (
-                        <li key={i.href}>
-                          <Link href={i.href} aria-current={pathname === i.href ? "page" : undefined}>
-                            <span>{i.label}</span>
-                            <small>{i.detail}</small>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+    <>
+      <TopBar business={business} />
+      <header className="site-header">
+        <div className="wrap site-header__row">
+          <Link href="/" className="brand" aria-label={`${business.name}, home`}>
+            <img src={asset("/mark.svg")} alt="" width={38} height={34} />
+            <span>{business.name}</span>
+          </Link>
+          <nav id="site-nav" className="nav" aria-label="Main" data-open={open} ref={navEl}>
+            {menus.map((m) => (
+              <div key={m.id} className="dd" onMouseEnter={() => hover(m.id)} onMouseLeave={() => hover(null)}>
+                <button
+                  id={`menu-btn-${m.id}`}
+                  type="button"
+                  className="dd__btn"
+                  aria-expanded={menu === m.id}
+                  aria-controls={`menu-${m.id}`}
+                  data-current={holds(m) || undefined}
+                  onClick={() => setMenu((x) => (x === m.id ? null : m.id))}
+                >
+                  {m.label}
+                  <ChevronIcon />
+                </button>
+                <div
+                  id={`menu-${m.id}`}
+                  className="dd__panel"
+                  data-open={menu === m.id}
+                  data-wide={m.groups.length > 1 || undefined}
+                >
+                  {m.groups.map((g) => (
+                    <div key={g.title} className="dd__group">
+                      {m.groups.length > 1 && <p className="dd__title">{g.title}</p>}
+                      <ul>
+                        {g.items.map((i) => (
+                          <li key={i.href}>
+                            <Link href={i.href} aria-current={pathname === i.href ? "page" : undefined}>
+                              <span>{i.label}</span>
+                              {i.detail && <small>{i.detail}</small>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {m.all && (
+                    <Link href={m.all.href} className="dd__all">
+                      {m.all.label}
+                    </Link>
+                  )}
+                </div>
               </div>
-              <div className="svc__aside">
-                <Photo name="doors" sizes="300px" decorative focus="46% 60%" />
-                <p className="svc__aside-h">Not sure which one you need?</p>
-                <p>Tell us what the business will do and who owns it. We write back with the route that fits.</p>
-                <a className="btn btn--wa btn--sm" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
-                  <ChatIcon />
-                  Message us on WhatsApp
-                </a>
-              </div>
+            ))}
+            {nav.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                {item.label}
+              </Link>
+            ))}
+            <div className="nav__cta">
+              <a className="btn btn--wa btn--lg" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+                <ChatIcon />
+                Message us on WhatsApp
+              </a>
+              <Link className="btn btn--line btn--lg" href="/cost-estimate">
+                Get a cost estimate
+              </Link>
             </div>
-          </div>
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
-              {item.label}
-            </Link>
-          ))}
-          <a className="btn btn--wa nav__cta" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+          </nav>
+          <Link className="btn btn--line btn--sm site-header__estimate" href="/cost-estimate">
+            Cost estimate
+          </Link>
+          <a
+            className="btn btn--wa btn--sm site-header__cta"
+            href={whatsappLink(generalMessage)}
+            target="_blank"
+            rel="noopener"
+          >
             <ChatIcon />
-            Message us on WhatsApp
+            <span>WhatsApp</span>
           </a>
-        </nav>
-        <a
-          className="btn btn--wa btn--sm site-header__cta"
-          href={whatsappLink(generalMessage)}
-          target="_blank"
-          rel="noopener"
-        >
-          <ChatIcon />
-          <span>
-            WhatsApp<span className="site-header__cta-us"> us</span>
-          </span>
-        </a>
-        <button
-          ref={menuBtn}
-          type="button"
-          className="menu-btn"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <MenuIcon open={open} />
-          <span className="menu-btn__label">Menu</span>
-        </button>
-      </div>
-    </header>
+          <button
+            ref={menuBtn}
+            type="button"
+            className="menu-btn"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <MenuIcon open={open} />
+            <span className="visually-hidden">Menu</span>
+          </button>
+        </div>
+      </header>
+    </>
   );
 }

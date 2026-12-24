@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { business } from "@/content/site";
-import type { Faq, Guide, SetupRoute } from "@/content/types";
+import type { Activity, Faq, Guide, SetupRoute } from "@/content/types";
 
 const ORG_ID = `${business.url}/#organization`;
 const SITE_ID = `${business.url}/#website`;
@@ -155,7 +155,7 @@ export function faqGraph(items: Faq[], path: string) {
     mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
     })),
   };
 }
@@ -201,6 +201,20 @@ export function guideListGraph(items: Guide[]) {
       position: i + 1,
       url: `${business.url}/guides/${g.slug}`,
       name: g.title,
+    })),
+  };
+}
+
+/** Licence types and industries as a list of pages. */
+export function activityListGraph(items: Activity[]) {
+  return {
+    "@type": "ItemList",
+    "@id": `${business.url}/saudi/licences#list`,
+    itemListElement: items.map((a, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${business.url}/saudi/licences/${a.slug}`,
+      name: a.title,
     })),
   };
 }

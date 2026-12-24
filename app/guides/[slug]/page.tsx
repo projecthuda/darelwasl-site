@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, GuideArticle } from "@/components/Guide";
+import { DownloadIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { CtaBand, FaqList } from "@/components/Sections";
 import { getBusiness, getGuide, getGuides } from "@/lib/content";
 import { guidePicture } from "@/lib/photos";
+import { asset } from "@/lib/deploy";
+import { guidePdf } from "@/lib/downloads";
 import { articleGraph, breadcrumbGraph, faqGraph, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -68,7 +71,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             official sources listed at the end.
           </>
         }
-      />
+      >
+        {guide.slug === "company-setup-saudi-arabia" && (
+          <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
+            <DownloadIcon />
+            Download as a PDF ({guidePdf.size.replace(" ", "\u00a0")})
+          </a>
+        )}
+      </PageHero>
 
       <section className="section guide-section">
         <GuideArticle guide={guide} faq={<FaqList items={guide.faqs} />} />

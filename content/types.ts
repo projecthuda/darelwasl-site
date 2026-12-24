@@ -103,12 +103,100 @@ export interface NavItem {
 }
 
 export interface MenuItem extends NavItem {
-  detail: string;
+  detail?: string;
 }
 
 export interface MenuGroup {
   title: string;
   items: MenuItem[];
+}
+
+/** One menu in the header: its button, its columns of links and the link that closes it. */
+export interface HeaderMenu {
+  id: string;
+  label: string;
+  groups: MenuGroup[];
+  all?: NavItem;
+}
+
+/** A client whose logo is on the site. The file is in public/clients, its original in assets/clients. */
+export interface Client {
+  name: string;
+  file: string;
+  width: number;
+  height: number;
+  /** Optical size: 1 is the common size; a tall or busy mark takes a little more. */
+  scale?: number;
+}
+
+/** The office, shown once there is an address to give. */
+export interface Office {
+  address: string;
+  /** A Google Maps link to the office. */
+  map?: string;
+  hours?: string;
+}
+
+/** A person on the team, shown on About. */
+export interface Person {
+  name: string;
+  role: string;
+  /** Languages, spelled out: "English and Arabic". */
+  languages?: string;
+  /** A picture in public/team. */
+  photo?: string;
+}
+
+/**
+ * A licence type or an industry, with its own page under /saudi/licences.
+ * Paragraph text may carry links written as [label](href).
+ */
+export interface Activity {
+  slug: string;
+  kind: "licence" | "industry";
+  /** The name in menus and lists: "Trading". */
+  name: string;
+  /** What the client sets up, for headings and messages: "a trading company". */
+  what: string;
+  /** A few words under the name: "Wholesale, retail, import and export". */
+  line: string;
+  /** The H1. */
+  title: string;
+  seo: { title: string; description: string; primaryKeyword: string };
+  /** The answer, first. */
+  answer: string;
+  /** What the activity covers. */
+  covers: string[];
+  /** Foreign ownership and capital: short paragraphs. */
+  ownership: string[];
+  /** Who has to approve it, and what for. */
+  approvals: { who: string; what: string; logo?: import("@/lib/logos").LogoId }[];
+  /** What to have ready. */
+  prepare: string[];
+  /** What usually holds it up. */
+  delays: string[];
+  faqs: Faq[];
+  /** Slugs of the guides that go deeper. */
+  guides: string[];
+  /** Slugs of the neighbouring pages. */
+  related: string[];
+  sources: GuideSource[];
+  /** ISO date the page was last checked against its sources. */
+  reviewed: string;
+}
+
+/** One line of the "what's included" table. */
+export interface IncludedRow {
+  text: string;
+  /** Only where the case needs it. */
+  note?: string;
+}
+
+export interface IncludedGroup {
+  title: string;
+  /** The first column of the table that includes this group; every column after it does too. */
+  from: 0 | 1 | 2;
+  rows: IncludedRow[];
 }
 
 /** A government body we file with. Its logo, when shown, only identifies it: never a claim of partnership. */

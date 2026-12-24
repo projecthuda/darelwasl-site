@@ -4,22 +4,15 @@ import { ArrowIcon, ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
+import { ROUTE_IMAGE } from "@/components/RouteCards";
 import { Checklist, CtaBand, FaqList, RouteSteps } from "@/components/Sections";
 import { getBusiness, getFaqs, getGuides, getRoute, getRoutes, getStations } from "@/lib/content";
 import { asset } from "@/lib/deploy";
 import { routeName } from "@/lib/names";
-import type { PictureName } from "@/lib/photos";
 import { breadcrumbGraph, pageMetadata, routeServiceGraph } from "@/lib/seo";
 import { routeMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
-
-/** Riyadh, one photograph per route. */
-const ROUTE_IMAGE: Record<string, [PictureName, string]> = {
-  "foreign-investors": ["kafd-night", "62% 40%"],
-  entrepreneur: ["kafd-metro", "40% 50%"],
-  gcc: ["kingdom-sunset", "62% 50%"],
-};
 
 export async function generateStaticParams() {
   const routes = await getRoutes();
