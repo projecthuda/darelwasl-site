@@ -44,7 +44,7 @@ export function RouteCompare({ routes, stations }: { routes: SetupRoute[]; stati
             {routes.map((r) => (
               <th key={r.slug} scope="col" data-line={r.color}>
                 <span className="cmp__route">{soft(r.line)}</span>
-                <span className="cmp__who">{r.forWho[0]}</span>
+                <span className="cmp__who">{r.who}</span>
               </th>
             ))}
           </tr>

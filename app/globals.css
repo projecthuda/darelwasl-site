@@ -1786,6 +1786,29 @@ a:hover h3 > .icon-arrow {
   }
 }
 
+/* On a phone the home page lists the names only, two to a line. */
+@media (max-width: 699px) {
+  .index--short ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-5);
+  }
+
+  .index--short li {
+    display: grid;
+  }
+
+  .index--short small,
+  .index--short svg {
+    display: none;
+  }
+
+  .index--short strong {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+}
+
 /* Who approves an activity: the authority, what it decides, its logo where one is on file. */
 .approvals {
   --logo-h: 44px;
@@ -2366,14 +2389,14 @@ a:hover h3 > .icon-arrow {
     display: none;
   }
 
-  /* Pages of the booklet are shown whole. */
-  .split__img--whole {
-    aspect-ratio: 6 / 5;
-  }
-
   .split__body > .more:last-child {
     margin-block-start: 0;
   }
+}
+
+/* Pages of the booklet are shown whole. */
+.split__img--whole {
+  aspect-ratio: 1800 / 1160;
 }
 
 .split__head > * + *,
@@ -2594,15 +2617,11 @@ a:hover h3 > .icon-arrow {
   content: none;
 }
 
-.quote blockquote {
-  font-size: 1.125rem;
-  line-height: 1.6;
-  font-weight: 400;
-  letter-spacing: -0.008em;
-  color: var(--ink-2);
-}
-
-.quote p {
+.quote__key {
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.014em;
   text-wrap: pretty;
 }
 
@@ -2614,14 +2633,30 @@ a:hover h3 > .icon-arrow {
   content: "”";
 }
 
-.quote p strong {
-  font-weight: 500;
-  color: var(--ink);
+.quote summary {
+  display: inline-block;
+  padding-block: 10px;
+  color: var(--blue);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.quote summary::-webkit-details-marker {
+  display: none;
+}
+
+.quote details p {
+  padding-block: 6px 10px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .quote figcaption {
-  display: grid;
-  margin-block-start: var(--s-5);
+  margin-block-start: var(--s-2);
   font-size: 1rem;
   line-height: 1.5;
   color: var(--ink-2);
@@ -2629,6 +2664,10 @@ a:hover h3 > .icon-arrow {
 
 .quote figcaption strong {
   color: var(--ink);
+}
+
+.quote figcaption strong::after {
+  content: ", ";
 }
 
 @media (min-width: 900px) {
@@ -2685,6 +2724,7 @@ a:hover h3 > .icon-arrow {
 
 /* A plus that turns into a minus. */
 .toc--inline summary::after,
+.source-box summary::after,
 .faq summary::after {
   content: "";
   flex: none;
@@ -2699,6 +2739,7 @@ a:hover h3 > .icon-arrow {
 }
 
 .toc--inline[open] summary::after,
+.source-box details[open] summary::after,
 .faq details[open] summary::after {
   rotate: 180deg;
   background-size:
@@ -2756,7 +2797,7 @@ a:hover h3 > .icon-arrow {
 }
 
 .close__img {
-  aspect-ratio: 1;
+  aspect-ratio: 8 / 5;
   border-radius: var(--r-pane);
 }
 
@@ -2863,8 +2904,14 @@ a:hover h3 > .icon-arrow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .site-footer__brand {
+  .site-footer__brand,
+  .site-footer nav:last-of-type {
     grid-column: 1 / -1;
+  }
+
+  .site-footer nav:last-of-type ul {
+    columns: 2;
+    column-gap: var(--s-6);
   }
 }
 
@@ -2962,6 +3009,34 @@ a:hover h3 > .icon-arrow {
   }
 }
 
+/* The one figure to take away. */
+.remember {
+  padding-block-start: var(--s-5);
+  border-block-start: 1px solid rgb(255 255 255 / 0.28);
+}
+
+.remember strong {
+  display: block;
+  font-size: clamp(2.5rem, 1.9rem + 2.9vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.remember[data-long] strong {
+  font-size: clamp(1.875rem, 1.5rem + 1.8vw, 3rem);
+  line-height: 1.12;
+}
+
+.remember span {
+  display: block;
+  margin-block-start: var(--s-3);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--on-night-2);
+}
+
 .phero__fig figcaption {
   margin-block-start: var(--s-3);
   color: var(--on-night-2);
@@ -3018,6 +3093,12 @@ a:hover h3 > .icon-arrow {
 }
 
 @media (min-width: 1000px) {
+  .remember {
+    padding: 0 0 0 clamp(28px, 3vw, 48px);
+    border-block-start: 0;
+    border-inline-start: 1px solid rgb(255 255 255 / 0.28);
+  }
+
   .phero:not(.phero--plain) .phero__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -3444,134 +3525,86 @@ a:hover h3 > .icon-arrow {
 
 /* ---------- Guides ---------- */
 
-/* Each group of guides has its own heading, with clear space before the next group. */
-.guide-group + .guide-group {
-  margin-block-start: clamp(72px, 8vw, 120px);
+/* Jumps to the topics of the guides list. */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-end: var(--pad-head);
 }
 
-.guide-group > h2 {
-  margin-block-end: clamp(28px, 3vw, 44px);
-}
-
-.guide-list {
-  display: grid;
-  gap: 0 clamp(20px, 2.4vw, 36px);
-}
-
-.guide-list li {
-  border-block-start: 1px solid var(--rule-2);
-}
-
-.guide-list li:last-child {
-  border-block-end: 1px solid var(--rule-2);
-}
-
-.guide-row {
-  display: grid;
-  gap: var(--s-5) clamp(24px, 4vw, 64px);
-  padding-block: clamp(40px, 3.4vw, 48px);
-  color: inherit;
+.jump a {
+  padding: 10px 18px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.4;
   text-decoration: none;
 }
 
-.guide-row h3 {
-  font-size: var(--t-h2s);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.026em;
-  transition: color 0.15s;
-}
-
-.guide-row:hover h3 {
+.jump a:hover {
+  border-color: var(--blue);
   color: var(--blue);
 }
 
-.guide-row p {
-  color: var(--ink-2);
+/* Each topic has its own heading, with clear space before the next one. */
+.guide-group + .guide-group {
+  margin-block-start: clamp(56px, 6vw, 88px);
 }
 
-.guide-row__meta {
+.guide-group > h2 {
+  margin-block-end: var(--s-5);
+  font-size: var(--t-h2s);
+}
+
+/* Links as ruled lines: the name, and what the page answers. */
+.link-lines {
+  display: grid;
+  gap: 0 clamp(40px, 6vw, 96px);
+  border-block-end: 1px solid var(--rule-2);
+}
+
+.link-lines a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  margin-block-start: var(--s-4);
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-}
-
-.guide-row__meta svg {
-  color: var(--blue);
-}
-
-.guide-row .photo {
-  aspect-ratio: 6 / 5;
-  border-radius: var(--r-3);
-}
-
-@media (max-width: 819px) {
-  .phero__fig--wide {
-    display: none;
-  }
-
-  .guide-row {
-    gap: 10px;
-    padding-block: 26px;
-  }
-
-  .guide-row .photo {
-    display: none;
-  }
-
-  .guide-row h3 {
-    font-weight: 550;
-  }
-
-  .guide-row__meta {
-    margin-block-start: 10px;
-  }
-}
-
-@media (min-width: 820px) {
-  .guide-row {
-    grid-template-columns: 200px minmax(0, 6fr) minmax(0, 5fr);
-    align-items: center;
-  }
-}
-
-.related {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 264px), 1fr));
-  gap: 56px clamp(20px, 2.4vw, 36px);
-  margin-block-start: var(--pad-head);
-}
-
-.related a {
-  display: block;
-  color: inherit;
+  min-block-size: 100%;
+  padding-block: 14px;
+  border-block-start: 1px solid var(--rule-2);
+  color: var(--ink);
+  line-height: 1.4;
   text-decoration: none;
 }
 
-.related .photo {
-  aspect-ratio: 6 / 5;
-  border-radius: var(--r-3);
+.link-lines strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 550;
+  letter-spacing: -0.012em;
 }
 
-.related h3 {
-  margin-block-start: var(--s-5);
-  font-size: 1.25rem;
-  font-weight: 420;
-  letter-spacing: -0.022em;
+.link-lines small {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 1rem;
+  color: var(--ink-2);
 }
 
-.related a:hover h3 {
+.link-lines svg {
+  flex: none;
   color: var(--blue);
 }
 
-.related p {
-  margin-block-start: var(--s-2);
-  font-size: 1rem;
-  color: var(--ink-2);
+.link-lines a:hover strong {
+  color: var(--blue);
+}
+
+@media (min-width: 820px) {
+  .link-lines {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 .guide-section {
@@ -3622,18 +3655,116 @@ a:hover h3 > .icon-arrow {
   color: var(--blue);
 }
 
-/* "In short": the answer, on a sheet. */
-.inshort {
-  padding: clamp(24px, 3vw, 40px);
-  border-radius: var(--r-pane);
-  background: var(--sky);
+/* A name on one side, what it means on the other. */
+.rows > div {
+  display: grid;
+  gap: 4px clamp(20px, 3vw, 40px);
+  padding-block: 16px;
+  border-block-start: 1px solid var(--rule-2);
 }
 
-.inshort h2 {
-  margin-block-end: var(--s-4);
-  font-size: 1.375rem;
-  font-weight: 450;
-  letter-spacing: -0.022em;
+.rows > div:last-child {
+  border-block-end: 1px solid var(--rule-2);
+}
+
+.rows dt {
+  font-weight: 550;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+
+.rows dd {
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.rows__logos {
+  --logo-h: 38px;
+  --logo-w: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  padding-block: 10px 4px;
+}
+
+@media (min-width: 620px) {
+  .rows > div {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  }
+}
+
+/* Amounts to compare, one coloured band each. */
+.bands {
+  overflow: hidden;
+  border-radius: var(--r-pane);
+}
+
+.bands > div {
+  display: grid;
+  gap: 4px var(--s-6);
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--night);
+  color: #fff;
+  --link: currentcolor;
+}
+
+.bands > div:nth-child(2):not(:last-child) {
+  background: var(--blue);
+}
+
+.bands > div:last-child {
+  background: var(--sky);
+  color: var(--ink);
+  --link: var(--blue);
+}
+
+.bands dt {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.bands strong {
+  display: block;
+  font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.bands dd span {
+  display: block;
+  margin-block-start: var(--s-2);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* Example wording, on a sheet, with the words that matter marked. */
+.sample {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: var(--r-3);
+  background: var(--stone);
+}
+
+.sample figcaption {
+  margin-block-end: var(--s-3);
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+.sample blockquote {
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--paper);
+  box-shadow: var(--lay);
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  line-height: 1.55;
+}
+
+mark {
+  color: inherit;
+  background: #ffe36b;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .numbered {
@@ -3791,10 +3922,38 @@ a:hover h3 > .icon-arrow {
   padding-block-start: 6px;
 }
 
-.guide > section > .logo-cells {
-  --logo-h: 54px;
-  --logo-w: 190px;
-  gap: var(--s-6) var(--s-7);
+/* The sources: one line that opens the list. */
+.source-box {
+  border-block: 1px solid var(--rule-2);
+}
+
+.stack > .source-box {
+  margin-block-start: var(--s-7);
+}
+
+.source-box summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding-block: 18px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.source-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.source-box .small-note {
+  margin-block: 0 18px;
+}
+
+.source-box .sources {
+  padding-block-end: var(--s-5);
 }
 
 .sources {
@@ -3924,10 +4083,16 @@ a:hover h3 > .icon-arrow {
   }
 }
 
+/* On a phone the page ends with the same request, so the side column goes. */
 @media (max-width: 1099px) {
-  .toc--side {
+  .guide-aside {
     display: none;
   }
+}
+
+.rows + div:has(> .checklist),
+.guide > section > .rows + .rows {
+  margin-block-start: var(--s-7);
 }
 
 /* ---------- Motion and print ---------- */

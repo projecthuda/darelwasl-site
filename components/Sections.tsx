@@ -64,24 +64,21 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
           <p className="lede">They knew us as Dar El Wasl, our name before Wasl Arabia.</p>
         </div>
         <div className="quotes">
-          {items.map((t) => {
-            const [before, after] = t.quote.split(t.key);
-            return (
-              <figure key={t.name} className="quote">
-                <blockquote>
-                  <p>
-                    {before}
-                    <strong>{t.key}</strong>
-                    {after}
-                  </p>
-                </blockquote>
-                <figcaption>
-                  <strong>{t.name}</strong>
-                  <span>{t.country}</span>
-                </figcaption>
-              </figure>
-            );
-          })}
+          {items.map((t) => (
+            <figure key={t.name} className="quote">
+              <blockquote>
+                <p className="quote__key">{t.key}</p>
+                <details>
+                  <summary>Read the full review</summary>
+                  <p>{t.quote}</p>
+                </details>
+              </blockquote>
+              <figcaption>
+                <strong>{t.name}</strong>
+                <span>{t.country}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

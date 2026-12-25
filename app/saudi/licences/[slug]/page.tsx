@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatDate, Inline } from "@/components/Guide";
+import { guideLine, Inline, LinkLines } from "@/components/Guide";
+import { SourceList } from "@/components/Sources";
 import { ArrowIcon, ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Logo } from "@/components/Logo";
@@ -137,49 +138,17 @@ export default async function ActivityPage({ params }: Props) {
       </section>
 
       <section className="section section--sky">
-        <div className="wrap twocol">
-          <div className="stack">
-            <h2>Read next</h2>
-            <ul className="link-list">
-              {a.guides
-                .flatMap((s) => guides.filter((g) => g.slug === s))
-                .map((g) => (
-                  <li key={g.slug}>
-                    <Link href={`/guides/${g.slug}`}>
-                      {g.title}
-                      <ArrowIcon />
-                    </Link>
-                  </li>
-                ))}
-              {a.related
+        <div className="wrap stack">
+          <h2>Read next</h2>
+          <LinkLines
+            items={[
+              ...a.guides.flatMap((s) => guides.filter((g) => g.slug === s)).map(guideLine),
+              ...a.related
                 .flatMap((s) => all.filter((x) => x.slug === s))
-                .map((x) => (
-                  <li key={x.slug}>
-                    <Link href={`/saudi/licences/${x.slug}`}>
-                      {x.title}
-                      <ArrowIcon />
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </div>
-          <div className="stack">
-            <h2>Sources</h2>
-            <p className="muted">
-              Checked on <time dateTime={a.reviewed}>{formatDate(a.reviewed)}</time>. Rules change, so we confirm yours
-              on the first call. General information, not legal advice.
-            </p>
-            <ul className="sources">
-              {a.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} rel="noopener">
-                    {s.title}
-                  </a>
-                  <span>{s.publisher}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                .map((x) => ({ href: `/saudi/licences/${x.slug}`, name: x.name, line: x.line })),
+            ]}
+          />
+          <SourceList reviewed={a.reviewed} sources={a.sources} />
         </div>
       </section>
 

@@ -69,4 +69,4 @@ export function stopsFor(route: SetupRoute, all: Record<string, Station>): Stati
 }
 
 /** Last time content was reviewed. Feeds the sitemap. */
-export const CONTENT_UPDATED = "2026-12-24";
+export const CONTENT_UPDATED = "2026-12-25";

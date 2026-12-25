@@ -1,18 +1,20 @@
 import Link from "next/link";
 import type { ServicePage } from "@/content/types";
-import { getGuides, getServices } from "@/lib/content";
+import { getGuides } from "@/lib/content";
 import { SERVICE_IMAGE } from "@/lib/photos";
 import { breadcrumbGraph, faqGraph, serviceGraph } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
-import { ArrowIcon, ChatIcon } from "./Icons";
+import { ChatIcon } from "./Icons";
 import { JsonLd } from "./JsonLd";
 import { PageHero } from "./PageHero";
-import { partSections, PartSources, toned, tones } from "./Parts";
+import { guideLine, LinkLines } from "./Guide";
+import { partSections, toned, tones } from "./Parts";
 import { CtaBand, FaqList } from "./Sections";
+import { SourceList } from "./Sources";
 
 /** One service in full: what it covers, how it runs, the rules behind it, questions and sources. */
 export async function ServicePageView({ service: s }: { service: ServicePage }) {
-  const [guides, services] = await Promise.all([getGuides(), getServices()]);
+  const guides = await getGuides();
   const path = `/saudi/${s.slug}`;
   const trail = [
     { name: "Home", path: "/" },
@@ -55,33 +57,10 @@ export async function ServicePageView({ service: s }: { service: ServicePage }) 
       </section>
 
       <section className={`section${tone()}`}>
-        <div className="wrap twocol">
-          <div className="stack">
-            <h2>Read next</h2>
-            <ul className="link-list">
-              {s.guides
-                .flatMap((slug) => guides.filter((g) => g.slug === slug))
-                .map((g) => (
-                  <li key={g.slug}>
-                    <Link href={`/guides/${g.slug}`}>
-                      {g.title}
-                      <ArrowIcon />
-                    </Link>
-                  </li>
-                ))}
-              {services
-                .filter((x) => x.slug !== s.slug)
-                .map((x) => (
-                  <li key={x.slug}>
-                    <Link href={`/saudi/${x.slug}`}>
-                      {x.name}
-                      <ArrowIcon />
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </div>
-          <PartSources reviewed={s.reviewed} sources={s.sources} />
+        <div className="wrap stack">
+          <h2>Read next</h2>
+          <LinkLines items={s.guides.flatMap((slug) => guides.filter((g) => g.slug === slug)).map(guideLine)} />
+          <SourceList reviewed={s.reviewed} sources={s.sources} />
         </div>
       </section>
 

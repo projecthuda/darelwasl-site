@@ -114,18 +114,14 @@ const attestation: ServicePage = {
         {
           title: "Translation into Arabic",
           detail:
-            "Names have to match your passport and your other papers letter by letter, so we check the Arabic against them.",
-        },
-        {
-          title: "Used, or handed back",
-          detail: "The finished set goes into your registration, visa or trademark file, or back to you.",
+            "Names have to match your passport and your other papers letter by letter, so we check the Arabic against them. The finished set goes into your file, or back to you.",
         },
       ],
     },
     {
       type: "lines",
       title: "When you need Arabic, and when you do not",
-      lede: "Not every paper has to be translated. We ask the authority that will receive it before you pay for it.",
+      lede: "Not every paper has to be translated. Courts, banks and notaries set their own rules, so we ask the office that will receive it before you pay for it.",
       items: [
         {
           title: "Investment registration with MISA",
@@ -144,10 +140,6 @@ const attestation: ServicePage = {
           title: "Trademarks",
           detail:
             "Foreign words in the mark need a certified translation, and so does the power of attorney for an agent. See [trademark registration](/saudi/trademark-registration).",
-        },
-        {
-          title: "Everything else",
-          detail: "Ministries, courts, banks and notaries set their own rules. We confirm each one for your case.",
         },
       ],
     },
@@ -581,21 +573,6 @@ const activation: ServicePage = {
     },
     {
       type: "table",
-      title: "What waits for what",
-      lede: "This is why the order matters. Start in the wrong place and the next office sends you back.",
-      caption: "What each step needs before it can start",
-      head: ["You want to", "First you need"],
-      rows: [
-        ["Hire someone from abroad", "The Qiwa file, and a place in the right Saudization range"],
-        ["Get their residence permit", "A valid work permit and health insurance"],
-        ["Pay salaries correctly", "A company bank account, the Qiwa file and GOSI"],
-        ["Open a shop or restaurant", "Premises that fit the activity, then the municipal licence"],
-        ["Send tax invoices", "VAT registration and an invoicing system that meets ZATCA’s rules"],
-        ["Change the commercial registration later", "A certificate from GOSI that nothing is owed"],
-      ],
-    },
-    {
-      type: "table",
       title: "Dates that start with your registration",
       lede: "Some run from the day the company is registered, whether or not it is trading.",
       caption: "Deadlines in a new company’s first year",
@@ -729,21 +706,14 @@ const proGro: ServicePage = {
             "Registering people who join and leave with GOSI, and following up when a wage file is rejected on Mudad.",
         },
         {
-          title: "Licences for your place and activity",
-          detail: "The municipal licence, civil defence where it applies, and the licence of your own sector.",
-        },
-        {
-          title: "Chamber of Commerce",
-          detail: "Your subscription with the Jeddah Chamber, and letters that need its certification.",
-        },
-        {
-          title: "Changes to the company",
+          title: "Licences and the Chamber",
           detail:
-            "A new address, manager, activity, partner or capital. Each one has to be reported to several offices in the right order.",
+            "The municipal licence, civil defence where it applies, the licence of your own sector, and the Jeddah Chamber.",
         },
         {
-          title: "Letters and visits",
-          detail: "Answers to government notices, and going to the office in person when a portal is not enough.",
+          title: "Changes, letters and visits",
+          detail:
+            "A new address, manager, partner or capital, reported to each office in the right order. Answers to notices, and going there in person when a portal is not enough.",
         },
       ],
     },
@@ -793,28 +763,11 @@ const proGro: ServicePage = {
       ],
     },
     {
-      type: "lines",
+      type: "text",
       title: "PRO, GRO, mandoob: what the words mean",
-      items: [
-        {
-          title: "PRO",
-          detail:
-            "Public relations officer. In the Gulf this has nothing to do with the press. It is the person who deals with visas, permits and government offices.",
-        },
-        {
-          title: "GRO",
-          detail: "Government relations officer. The same work, and the name used more often in Saudi companies.",
-        },
-        {
-          title: "Mandoob",
-          detail:
-            "The Arabic word for a representative. Many people use it for the person who takes papers to an office.",
-        },
-        {
-          title: "Your own employee, or us",
-          detail:
-            "A large company often has its own person, and that job is reserved for Saudis. For a smaller one there is not enough work every day, but the dates still matter. That is the gap we fill.",
-        },
+      text: [
+        "All three are the person who deals with visas, permits and government offices. PRO stands for public relations officer and has nothing to do with the press here. GRO, government relations officer, is the name used more often in Saudi companies. Mandoob is Arabic for a representative.",
+        "A large company often employs its own, and that job is reserved for Saudis. For a smaller one there is not enough work every day, but the dates still matter. That is the gap we fill.",
       ],
     },
     {
@@ -830,9 +783,7 @@ const proGro: ServicePage = {
           items: [
             "The person who did this has left, and nobody knows the logins",
             "A permit or licence has expired and something is blocked",
-            "The first employees from abroad are about to arrive",
             "The owner is outside the Kingdom and needs someone here",
-            "A bank, a client or a tender asks for certificates you cannot find",
           ],
         },
         {

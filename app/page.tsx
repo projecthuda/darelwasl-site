@@ -112,7 +112,7 @@ export default async function Home() {
               Each activity has its own rules on ownership, capital and approvals. Find yours and see what it needs.
             </p>
           </div>
-          <ActivityIndex items={activities} />
+          <ActivityIndex items={activities} short />
         </div>
       </section>
 
@@ -189,8 +189,8 @@ export default async function Home() {
           <div className="split__head">
             <h2 id="guides-h">Take the booklet with you</h2>
             <p className="lede">
-              Opening a company in Jeddah: {guidePdf.pages} short pages that follow one company from the first decision
-              to the end of its first year. Made to read on a phone. Free, with no form to fill in.
+              Opening a company in Jeddah: {guidePdf.pages} pages made for a phone screen. They follow one company from
+              the first decision to the end of its first year. Free, with no form to fill in.
             </p>
             <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
               <DownloadIcon />

@@ -26,8 +26,7 @@ export default function CreditsPage() {
             <h2 className="credits-head">Picture credits</h2>
             <p className="muted mt-16">
               The photographs of Jeddah on this site were taken by astronauts on the International Space Station and are
-              published by NASA. NASA does not endorse this site. The printed guides and checklists are our own
-              pictures.
+              published by NASA. NASA does not endorse this site. The picture of the booklet shows two of its pages.
             </p>
             <ul className="credits mt-24">
               {[...new Map(Object.values(photos).map((p) => [p.credit.source, p.credit])).values()].map((credit) => (

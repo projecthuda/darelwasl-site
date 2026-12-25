@@ -48,10 +48,9 @@ export interface SetupRoute {
   /** Answer-first summary: who it is for and what it gets you. */
   summary: string;
   stations: string[];
-  forWho: string[];
+  /** The kind of owner in one line, for the cards and the comparison. */
+  who: string;
   needFromYou: string[];
-  youGet: string[];
-  notes: string[];
   /** Plain-language name for the key registration on this route. */
   registration: string;
   seo: { title: string; description: string };
@@ -211,6 +210,12 @@ export type GuideBlock =
   | { type: "steps"; items: { title: string; detail: string }[] }
   | { type: "table"; caption: string; head: string[]; rows: string[][] }
   | { type: "note"; title: string; text: string }
+  /** Ruled lines: a name on one side and what it means on the other; logos name the office behind it. */
+  | { type: "rows"; items: { name: string; text: string; logos?: import("@/lib/logos").LogoId[] }[] }
+  /** Two or three coloured bands with a large figure each, to compare amounts or outcomes. */
+  | { type: "bands"; items: { label: string; figure: string; text: string }[] }
+  /** Example wording on a sheet of paper; ==words== are highlighted. */
+  | { type: "sample"; label: string; text: string }
   /** A ruled checklist with open boxes, for what the reader has to do; logos name the platform a row happens on. */
   | { type: "checklist"; items: { text: string; logos?: import("@/lib/logos").LogoId[] }[] };
 
@@ -236,18 +241,18 @@ export interface Guide {
   /** Short label for menus, lists and breadcrumbs. */
   short: string;
   seo: { title: string; description: string; primaryKeyword: string };
-  /** The answer, first: one or two sentences under the title. */
+  /** One short line under the name, in lists of guides. */
+  teaser: string;
+  /** The answer, first: two or three short sentences under the title. */
   answer: string;
-  /** "In short": three to five points a reader can act on. */
-  keyPoints: string[];
+  /** The one figure or fact to take away, set large beside the answer. */
+  remember: { figure: string; text: string };
   /** ISO date the guide was last checked against its sources. */
   reviewed: string;
   published: string;
   sections: GuideSection[];
   faqs: Faq[];
   sources: GuideSource[];
-  /** Official logos of the authorities the guide covers (always shown with the independence line). */
-  authorities?: import("@/lib/logos").LogoId[];
   related: string[];
 }
 

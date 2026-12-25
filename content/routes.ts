@@ -92,13 +92,9 @@ export const routes: SetupRoute[] = [
     color: "blue",
     title: "Foreign investor company setup in Jeddah",
     summary:
-      "For overseas founders and international companies that want a compliant Saudi company under the MISA (general investment) route, plus a clear plan to become operational.",
+      "For companies abroad that want one in Saudi Arabia. We register your investment with the Ministry of Investment (MISA), form the company and get it ready to trade.",
     stations: ["first-call", "checklist", "documents", "investment", "cr", "activation", "bank", "open"],
-    forWho: [
-      "Overseas founders setting up their first Saudi company",
-      "Foreign companies expanding into the Kingdom",
-      "Investors who want 100% ownership where the activity allows it",
-    ],
+    who: "Companies abroad that want one here",
     needFromYou: [
       "A short description of your activities",
       "Ownership: individual, parent company or shareholders",
@@ -106,16 +102,6 @@ export const routes: SetupRoute[] = [
       "Preferred structure (company or branch), if you have one",
       "Target start month",
       "The documents you already have",
-    ],
-    youGet: [
-      "The right route confirmed for your activities and ownership",
-      "A written requirements checklist you can review",
-      "An activation plan for registrations, portals and address",
-      "Optional ongoing PRO/GRO support after setup",
-    ],
-    notes: [
-      "100% foreign ownership is possible in many activities, but some activities are restricted or have conditions. We confirm yours before execution.",
-      "Most of the process can be prepared remotely. Some steps may need you in person, depending on your case.",
     ],
     registration: "Investment registration with MISA, then commercial registration",
     seo: {
@@ -130,13 +116,7 @@ export const routes: SetupRoute[] = [
       "foreign-ownership-saudi-arabia",
       "llc-vs-branch-saudi-arabia",
       "document-attestation-saudi-arabia",
-      "investor-visa-saudi-arabia",
-      "company-setup-jeddah",
       "business-bank-account-saudi-arabia",
-      "start-business-saudi-arabia-from-india",
-      "start-business-saudi-arabia-from-pakistan",
-      "start-business-saudi-arabia-from-uae",
-      "regional-headquarters-saudi-arabia",
     ],
     parts: [
       {
@@ -172,10 +152,11 @@ export const routes: SetupRoute[] = [
             "Usually you form or use a company abroad first. Ask us before you spend anything",
           ],
         ],
+        note: "Coming from [India](/guides/start-business-saudi-arabia-from-india), [Pakistan](/guides/start-business-saudi-arabia-from-pakistan) or [the UAE](/guides/start-business-saudi-arabia-from-uae)? Each has a page of its own.",
       },
       {
         type: "grid",
-        title: "Three decisions to make before we file",
+        title: "Four decisions to make before we file",
         lede: "Changing any of these later means new filings with several authorities.",
         items: [
           {
@@ -251,27 +232,14 @@ export const routes: SetupRoute[] = [
     color: "orange",
     title: "Entrepreneur company setup in Jeddah",
     summary:
-      "For founder-led startups using the entrepreneur option, with the right supporting documents prepared and a structured path to activation.",
+      "For startup founders with a support letter from a Saudi university or incubator. You can own the company in your own name, without a company abroad.",
     stations: ["first-call", "checklist", "startup-docs", "entrepreneur-reg", "cr", "activation", "bank", "open"],
-    forWho: [
-      "Founders and startups using an entrepreneur option",
-      "Teams that want structured activation without surprises",
-      "Founders who want every step documented and confirmed",
-    ],
+    who: "Startup founders with a support letter",
     needFromYou: [
       "A short description of your activities",
       "Ownership and shareholders",
       "Your business model or product, at a high level",
       "The documents you already have",
-    ],
-    youGet: [
-      "A written requirements checklist",
-      "A clear view of route fit and the supporting documents needed",
-      "Calm, documented coordination of every step",
-      "Optional ongoing PRO/GRO support after setup",
-    ],
-    notes: [
-      "Eligibility for the entrepreneur option depends on your activity and documents. We confirm fit at the first call.",
     ],
     registration: "Entrepreneur registration, then commercial registration",
     seo: {
@@ -386,26 +354,15 @@ export const routes: SetupRoute[] = [
     color: "green",
     title: "Company setup in Jeddah for GCC nationals",
     summary:
-      "For GCC nationals formalising a Saudi entity. The route skips the foreign investment steps and goes straight to formation.",
+      "For citizens of the other Gulf states. You skip the foreign investment steps and register with the Ministry of Commerce, as a Saudi would.",
     stations: ["first-call", "checklist", "cr", "activation", "bank", "open"],
-    forWho: [
-      "GCC nationals formalising a Saudi entity",
-      "Founders who want a shorter route with structured activation",
-      "Setups that need PRO/GRO continuity after formation",
-    ],
+    who: "Citizens of the other Gulf states",
     needFromYou: [
       "A short description of your activities",
       "Ownership and partners",
       "Document readiness: ready or in progress",
       "Contact details and preferred language",
     ],
-    youGet: [
-      "A written requirements checklist",
-      "Formation and licensing prepared step by step",
-      "Coordination of portals and registrations",
-      "Optional ongoing PRO/GRO support",
-    ],
-    notes: ["Requirements still depend on the activity. We confirm them at the first call."],
     registration: "Commercial registration directly",
     seo: {
       title: "Company Setup in Jeddah for GCC Nationals",

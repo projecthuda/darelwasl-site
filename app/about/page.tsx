@@ -28,8 +28,8 @@ const principles = [
   { title: "The right order", detail: "Each registration needs the one before it, so we plan them all first." },
   { title: "In writing", detail: "You get a list you can check, and a confirmation when each step is done." },
   {
-    title: "Honest timelines",
-    detail: "Timelines and deliverables are confirmed once we review your inputs and scope.",
+    title: "No guesses on time",
+    detail: "We say how long yours should take once we have seen your papers.",
   },
   {
     title: "Specialists when needed",
@@ -58,7 +58,7 @@ export default async function AboutPage() {
         focus="74% 50%"
         trail={trail}
         title="Business setup consultants in Jeddah"
-        lede="Wasl Arabia turns a Saudi company setup into a written plan, files every step of it, and stays on for the renewals. We work in English, Arabic and Urdu."
+        lede="We write down every step of your setup, file it for you, and look after the renewals once you are open. We work in English, Arabic and Urdu."
       />
 
       <ClientStrip {...clients} />
@@ -113,7 +113,7 @@ export default async function AboutPage() {
       <section className="section section--sky">
         <div className="wrap">
           <div className="section-head">
-            <h2>How an engagement runs</h2>
+            <h2>How we work</h2>
           </div>
           <ol className="steps steps--cols">
             {steps.map((s) => (
@@ -131,7 +131,7 @@ export default async function AboutPage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <h2>What we hold ourselves to</h2>
+            <h2>What you can expect</h2>
           </div>
           <ul className="promises">
             {principles.map((p) => (

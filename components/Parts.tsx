@@ -1,6 +1,6 @@
-import type { GuideSource, PagePart, PartList } from "@/content/types";
+import type { PagePart, PartList } from "@/content/types";
 import { independenceLine } from "@/lib/logos";
-import { Block, formatDate, Inline } from "./Guide";
+import { Block, Inline } from "./Guide";
 import { LogoTiles } from "./Logo";
 
 /**
@@ -155,26 +155,3 @@ export function partSections(parts: PagePart[], tone: () => string) {
 
 /** How many of the parts take a background from the counter; the logo wall has its own. */
 export const toned = (parts: PagePart[]) => parts.filter((p) => p.type !== "logos").length;
-
-/** Where the rules on a page come from, and when we last read them. */
-export function PartSources({ reviewed, sources }: { reviewed: string; sources: GuideSource[] }) {
-  return (
-    <div className="stack">
-      <h2>Sources</h2>
-      <p className="muted">
-        Checked on <time dateTime={reviewed}>{formatDate(reviewed)}</time>. Rules change, so we confirm yours on the
-        first call. General information, not legal advice.
-      </p>
-      <ul className="sources">
-        {sources.map((s) => (
-          <li key={s.url}>
-            <a href={s.url} rel="noopener">
-              {s.title}
-            </a>
-            <span>{s.publisher}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}

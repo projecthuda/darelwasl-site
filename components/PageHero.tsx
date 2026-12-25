@@ -17,7 +17,7 @@ export function PageHero({
   meta,
   compact = false,
   facts,
-  wideOnly = false,
+  remember,
 }: {
   trail: { name: string; path: string }[];
   title: string;
@@ -31,11 +31,11 @@ export function PageHero({
   compact?: boolean;
   /** The facts of the page on a card, where a picture would say less. */
   facts?: { label: string; value: string }[];
-  /** Leave the picture out on phones, where the list below should start sooner. */
-  wideOnly?: boolean;
+  /** The one figure or fact to take away, set large. */
+  remember?: { figure: string; text: string };
 }) {
   return (
-    <section className={`phero${compact ? " phero--compact" : ""}${image || facts ? "" : " phero--plain"}`}>
+    <section className={`phero${compact ? " phero--compact" : ""}${image || facts || remember ? "" : " phero--plain"}`}>
       <div className="wrap">
         <Breadcrumbs trail={trail} />
         <div className="phero__grid">
@@ -58,8 +58,14 @@ export function PageHero({
               </dl>
             </div>
           )}
+          {remember && (
+            <p className="remember" data-long={remember.figure.length > 14 ? "" : undefined}>
+              <strong>{remember.figure}</strong>
+              <span>{remember.text}</span>
+            </p>
+          )}
           {image && (
-            <figure className={`phero__fig${wideOnly ? " phero__fig--wide" : ""}`}>
+            <figure className="phero__fig">
               <Photo
                 name={image}
                 focus={focus}

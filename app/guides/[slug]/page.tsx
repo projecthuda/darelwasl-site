@@ -1,13 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatDate, GuideArticle } from "@/components/Guide";
+import { GuideArticle, guideLine, LinkLines } from "@/components/Guide";
 import { DownloadIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { Photo } from "@/components/Photo";
 import { CtaBand, FaqList } from "@/components/Sections";
 import { getBusiness, getGuide, getGuides } from "@/lib/content";
-import { guidePicture } from "@/lib/photos";
+import { formatDate } from "@/lib/date";
 import { asset } from "@/lib/deploy";
 import { guidePdf } from "@/lib/downloads";
 import { articleGraph, breadcrumbGraph, faqGraph, pageMetadata } from "@/lib/seo";
@@ -62,13 +60,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         trail={trail}
         title={guide.title}
         lede={guide.answer}
-        image={guidePicture(guide.slug).name}
-        focus={guidePicture(guide.slug).focus}
+        remember={guide.remember}
         compact
         meta={
           <>
-            Reviewed <time dateTime={guide.reviewed}>{formatDate(guide.reviewed)}</time> by {business.name}, against the
-            official sources listed at the end.
+            Checked by {business.name} on <time dateTime={guide.reviewed}>{formatDate(guide.reviewed)}</time>. The
+            sources are at the end.
           </>
         }
       >
@@ -86,29 +83,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       {related.length > 0 && (
         <section className="section section--sky" aria-labelledby="related-h">
-          <div className="wrap">
-            <h2 id="related-h">Related guides</h2>
-            <ul className="related">
-              {related.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}`}>
-                    <Photo
-                      name={guidePicture(g.slug).name}
-                      focus={guidePicture(g.slug).focus}
-                      sizes="(min-width: 1000px) 420px, 100vw"
-                      decorative
-                    />
-                    <h3>{g.title}</h3>
-                    <p>{g.seo.description}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="wrap stack">
+            <h2 id="related-h">Read next</h2>
+            <LinkLines items={related.map(guideLine)} />
           </div>
         </section>
       )}
 
-      <CtaBand heading="Tell us your activity. We check it against these rules." />
+      <CtaBand />
     </>
   );
 }

@@ -1,6 +1,6 @@
 ---
 name: Wasl Arabia
-description: The written checklist, in Jeddah light. Real photographs of Jeddah set the colours; the only rendered pictures are the covers of the firm's own guides; semibold headings, client logos and paper-like documents carry the pages.
+description: The written checklist, in Jeddah light. Real photographs of Jeddah set the colours; nothing is rendered or generated; semibold headings, client logos and paper-like documents carry the pages.
 colors:
   night: "#00123c"
   night-2: "#12255c"
@@ -235,7 +235,6 @@ Ink on white 16.6. Ink 2 on white 8.3, on sky 6.7. Ink 3 on white 6.0, on Sky 2 
 
 ### Named rules
 - **Green sends.** Green appears only on controls that open WhatsApp, and in the visitor's own message bubble.
-- **Night pictures end in night.** A rendering for the night field settles to exactly `#00123c` at every edge (`grade.py`), so it needs no mask and no border. This applies to the guide covers only.
 - **Neighbours differ.** Two sections in a row never share a colour, and the close never shares the footer's.
 
 ## Typography
@@ -321,25 +320,23 @@ Ticked checklist (blue box, hairlines, the authority's logo at the end of its li
 Night head, ticks in blue boxes, dashes for steps a route does not have. On phones the route table drops its summaries and all three columns stay in view.
 
 ### Guides
-Each guide is a printed booklet with its own cover (`cover0` to `cover12`): the cover opens the page and stands for the guide in related links, share cards and, from 820px, the list. On phones the list is text only, with the PDF download in the first screen. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
+No pictures. The top of a guide is night: the question, a two- or three-sentence answer and, beside it, one figure to remember, set large (`.remember`). Below it the text is broken into the smallest form that carries it: `.rows` (name and one or two sentences), `.bands` (two or three coloured panels when a reader is in exactly one of them), numbered steps, box lists, a clause on paper (`.sample`), a table only for real comparisons. A section holds one idea; a paragraph stays under four lines on a phone. Sources are folded in one box with their checked date. The list page is text by topic (`.link-lines`), with jump links and the booklet in the first screen. Reading column with a sticky contents list that marks the current section (CSS `scroll-target-group`). Tables stack into labelled lines on phones.
 
 ### Close
 On stone: one question and one button beside a photograph of Jeddah in its frame.
 
 ### Share cards
-One per page (`scripts/og.mjs`): the page's heading on night beside its picture. No authority logos. Night pictures stand whole on the card, the others in the site's 6/5 frame, so printed words are never cut.
+One per page (`scripts/og.mjs`): the page's heading on night beside its picture. A guide's card shows its figure to remember on blue, sky or limestone instead of a picture. No authority logos.
 
 ## Artwork
 
-**Photographs first.** Pictures of places are real photographs. The earlier rendered doorways, folders, cards, seal and keys were removed in December 2026: beside real photographs they looked artificial.
-
-**Guide covers.** The printed guides are the only renderings (`assets/art/scenes`, masters in `assets/art`): white paper, coloured card, one hard sun, a few soft diamonds of light. Only the firm's own paper appears: never a government certificate, seal or emblem, never a person. A picture with words in it is shown whole.
+**Photographs only.** Pictures of places are real photographs. The rendered doorways, folders, cards, seal and keys, and later the guide covers, were removed in December 2026: beside real photographs they looked artificial. Do not add renderings again.
 
 **The photographs.** Eight real views of Jeddah, cut from three NASA photographs taken from the International Space Station (public domain, credited on `/credits`, no NASA logo and no implied endorsement), for the first screen, the routes, the service pages, About, Contact and the close, given one grade by `scripts/grade-photos.py`: navy shade, limestone light. Photographs of the firm's own people and office replace them as soon as the owner supplies some.
 
 **Client logos.** Cut from the files the owner sent (originals in `assets/clients`), background removed, shapes and colours untouched.
 
-**The booklet.** `Opening a company in Jeddah` is an A5 PDF, because people open it from WhatsApp on a phone: 12pt text on a page the width of the screen. Each page is set by hand (`assets/booklet`), one subject to a page, on white, sky, stone, blue or night, with the NASA photographs of Jeddah running to the edge. The papers in it (an ownership chart, a clause of the articles) are examples of things a client prepares, never imitations of official documents. The owner rejected its predecessor, web guides joined into one PDF, as word salad: do not generate the booklet from the guides again.
+**The booklet.** `Opening a company in Jeddah` is a PDF read on a phone from WhatsApp, so a page is one phone screen (400 by 720 px, `assets/booklet`): 17px text at full width, one subject to a page, a contents page whose lines are links, and a Contents link at the foot of every page. Pages are set by hand on white, sky, stone, blue or night, with the NASA photographs of Jeddah running to the edge. `scripts/pdf.mjs` refuses to print when text leaves its page or its box. The papers in it (an ownership chart, a clause of the articles) are examples of things a client prepares, never imitations of official documents. The owner rejected its predecessor, web guides joined into one PDF, as word salad: do not generate the booklet from the guides again.
 
 ## Motion
 

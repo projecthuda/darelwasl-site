@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowIcon, ChatIcon } from "@/components/Icons";
+import { ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { ROUTE_IMAGE } from "@/components/RouteCards";
-import { partSections, PartSources, toned, tones } from "@/components/Parts";
-import { Checklist, CtaBand, FaqList, RouteSteps } from "@/components/Sections";
+import { guideLine, LinkLines } from "@/components/Guide";
+import { partSections, toned, tones } from "@/components/Parts";
+import { SourceList } from "@/components/Sources";
+import { CtaBand, FaqList, RouteSteps } from "@/components/Sections";
 import { ServicePageView } from "@/components/Service";
 import { getBusiness, getGuides, getRoute, getRoutes, getService, getServices, getStations } from "@/lib/content";
 import type { SetupRoute } from "@/content/types";
@@ -55,7 +57,7 @@ async function RouteView({ route }: { route: SetupRoute }) {
   ];
   const others = routes.filter((r) => r.slug !== route.slug);
   // White after the route sheet, then the parts, the reading list and the questions.
-  const tone = tones(toned(route.parts) + 3);
+  const tone = tones(toned(route.parts) + 2);
 
   return (
     <>
@@ -88,14 +90,6 @@ async function RouteView({ route }: { route: SetupRoute }) {
           </div>
           <aside className="route-aside" aria-label="What to prepare">
             <div>
-              <h2>Who this route is for</h2>
-              <ul className="bullets">
-                {route.forWho.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
               <h2>What we need from you</h2>
               <ul className="bullets bullets--open">
                 {route.needFromYou.map((x) => (
@@ -111,44 +105,13 @@ async function RouteView({ route }: { route: SetupRoute }) {
         </div>
       </section>
 
-      <section className={`section${tone()}`}>
-        <div className="wrap twocol">
-          <div className="stack">
-            <h2>What you get</h2>
-            <Checklist items={route.youGet} label="What you get" />
-          </div>
-          <div>
-            <div className="note-box">
-              <h3 className="subhead">Important notes</h3>
-              <ul>
-                {route.notes.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-                <li>General information, not legal advice.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {partSections(route.parts, tone)}
 
       <section className={`section${tone()}`}>
-        <div className="wrap twocol">
-          <div className="stack">
-            <h2>Guides for this route</h2>
-            <ul className="link-list">
-              {routeGuides.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}`}>
-                    {g.title}
-                    <ArrowIcon />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <PartSources reviewed={route.reviewed} sources={route.sources} />
+        <div className="wrap stack">
+          <h2>Guides for this route</h2>
+          <LinkLines items={routeGuides.map(guideLine)} />
+          <SourceList reviewed={route.reviewed} sources={route.sources} />
         </div>
       </section>
 

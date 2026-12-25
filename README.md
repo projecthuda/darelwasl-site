@@ -68,7 +68,7 @@ A plain `npm run build` is the production build for the domain root.
 - Answer-first copy and a route comparison table, so search engines and AI assistants can quote them as written.
 - Old URLs are kept (`/saudi/...`, `/resources/faqs`, `/about`, `/contact`).
 - Licence and industry pages (`/saudi/licences/...`, content in `content/activities.ts`): one per activity, each with its own rules, approvals, questions, sources and checked date.
-- Guides (`/guides/...`, content in `content/guides.ts` and `content/guides-more.ts`, sources in `content/guide-sources.ts`, order at the end of `guides.ts`): one search question each, answered in the first screen, with a visible reviewed date, official sources, Article + BreadcrumbList + FAQPage JSON-LD, and links between the guides and the route pages. Update `reviewed` whenever a guide is re-checked against its sources; the sitemap uses it as `lastmod`.
+- Guides (`/guides/...`, texts in `content/guides-setup.ts`, `guides-running.ts` and `guides-situation.ts`, sources in `content/guide-sources.ts`, groups and order in `guides.ts`): one search question each, answered in the first screen, with one figure to remember, the official sources folded at the end with the date they were checked, Article + BreadcrumbList + FAQPage JSON-LD, and links between the guides and the route pages. Update `reviewed` whenever a guide is re-checked against its sources; the sitemap uses it as `lastmod`.
 - `node scripts/indexnow.mjs` tells Bing and the other IndexNow engines about every page. Run it after a release on the live domain only, never for the preview. Google reads the sitemap instead.
 - `/resources/blog` and `/resources/saudi-business-setup-guide` redirect to the guides (`public/_redirects`).
 
@@ -87,7 +87,7 @@ The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), 
 
 ## Pictures
 
-Masters live in `assets/photos` (eight views of Jeddah, cut from three NASA photographs in the public domain, credited on `/credits`) and `assets/art` (the covers of our own printed guides, rendered for this site; sources and instructions in `assets/art/scenes`). `lib/photos.ts` lists them with their alt text.
+Masters live in `assets/photos` (eight views of Jeddah, cut from three NASA photographs in the public domain, credited on `/credits`) and `assets/art` (one picture: three pages of the booklet, made by `scripts/pdf.mjs`). `lib/photos.ts` lists them with their alt text.
 
 ```bash
 node scripts/images.mjs [name ...]     # cuts the responsive AVIF and WebP sizes in public/img

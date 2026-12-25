@@ -29,7 +29,7 @@ export function RouteCards({ routes }: { routes: SetupRoute[] }) {
                 {r.line}
                 <ArrowIcon />
               </h3>
-              <p>{r.forWho[0]}.</p>
+              <p>{r.who}.</p>
               <p className="routes__how">{r.registration}.</p>
             </div>
           </Link>

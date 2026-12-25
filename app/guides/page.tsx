@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { formatDate } from "@/components/Guide";
-import { ArrowIcon, DownloadIcon } from "@/components/Icons";
+import { guideLine, LinkLines } from "@/components/Guide";
+import { DownloadIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
@@ -8,7 +7,6 @@ import { CtaBand } from "@/components/Sections";
 import { getGuideGroups, getGuides } from "@/lib/content";
 import { asset } from "@/lib/deploy";
 import { guidePdf } from "@/lib/downloads";
-import { guidePicture } from "@/lib/photos";
 import { breadcrumbGraph, guideListGraph, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -31,10 +29,7 @@ export default async function GuidesPage() {
       <PageHero
         trail={trail}
         title="Guides to setting up a company in Saudi Arabia"
-        lede="How each part of a Saudi setup works today, written for founders and companies coming from abroad. Each guide lists the official sources it was checked against."
-        image="books"
-        focus="0% 50%"
-        wideOnly
+        lede="Each page answers one question and says where the rule comes from. If you are new to this, start with the five steps or the booklet."
       >
         <a className="btn btn--light btn--lg" href={asset(guidePdf.file)} download>
           <DownloadIcon />
@@ -43,33 +38,17 @@ export default async function GuidesPage() {
       </PageHero>
       <section className="section">
         <div className="wrap">
+          <nav className="jump" aria-label="Topics">
+            {groups.map((group) => (
+              <a key={group.id} href={`#${group.id}`}>
+                {group.title}
+              </a>
+            ))}
+          </nav>
           {groups.map((group) => (
-            <section key={group.title} className="guide-group">
-              <h2>{group.title}</h2>
-              <ol className="guide-list">
-                {group.guides.map((g) => (
-                  <li key={g.slug}>
-                    <Link href={`/guides/${g.slug}`} className="guide-row">
-                      <Photo
-                        name={guidePicture(g.slug).name}
-                        focus={guidePicture(g.slug).focus}
-                        sizes="(min-width: 820px) 200px, 100vw"
-                        decorative
-                      />
-                      <h3>{g.title}</h3>
-                      <div>
-                        <p>{g.seo.description}</p>
-                        <p className="guide-row__meta">
-                          <span>
-                            Reviewed <time dateTime={g.reviewed}>{formatDate(g.reviewed)}</time>
-                          </span>
-                          <ArrowIcon />
-                        </p>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
+            <section key={group.id} id={group.id} className="guide-group" aria-labelledby={`${group.id}-h`}>
+              <h2 id={`${group.id}-h`}>{group.title}</h2>
+              <LinkLines items={group.guides.map(guideLine)} />
             </section>
           ))}
         </div>
@@ -79,8 +58,8 @@ export default async function GuidesPage() {
           <div className="split__head">
             <h2 id="pdf-h">The short version, to keep</h2>
             <p className="lede">
-              Opening a company in Jeddah: {guidePdf.pages} short pages that follow one company from the first decision
-              to the end of its first year. Made to read on a phone. Free, with no form to fill in.
+              Opening a company in Jeddah: {guidePdf.pages} pages made for a phone screen. They follow one company from
+              the first decision to the end of its first year. Free, with no form to fill in.
             </p>
           </div>
           <Photo

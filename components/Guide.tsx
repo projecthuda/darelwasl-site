@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Guide, GuideBlock, GuideSection } from "@/content/types";
 import { independenceLine } from "@/lib/logos";
-import { ChatIcon, CheckIcon } from "./Icons";
+import { ArrowIcon, ChatIcon } from "./Icons";
 import { whatsappLink } from "@/lib/whatsapp";
-import { Logo, LogoCells } from "./Logo";
+import { Logo } from "./Logo";
+import { SourceList } from "./Sources";
 
 /** Paragraph text with [label](href) links: internal links stay in the site, external ones open a new tab. */
 export function Inline({ text }: { text: string }) {
@@ -71,11 +72,15 @@ export function Block({ block }: { block: GuideBlock }) {
             <caption>{block.caption}</caption>
             <thead>
               <tr>
-                {block.head.map((h) => (
-                  <th key={h} scope="col">
-                    {h}
-                  </th>
-                ))}
+                {block.head.map((h) =>
+                  h ? (
+                    <th key={h} scope="col">
+                      {h}
+                    </th>
+                  ) : (
+                    <td key="corner" />
+                  ),
+                )}
               </tr>
             </thead>
             <tbody>
@@ -123,6 +128,53 @@ export function Block({ block }: { block: GuideBlock }) {
         </div>
       );
     }
+    case "rows":
+      return (
+        <dl className="rows">
+          {block.items.map(({ name, text, logos = [] }) => (
+            <div key={name}>
+              <dt>
+                <Inline text={name} />
+                {logos.length > 0 && (
+                  <span className="rows__logos">
+                    {logos.map((id) => (
+                      <Logo key={id} id={id} />
+                    ))}
+                  </span>
+                )}
+              </dt>
+              <dd>
+                <Inline text={text} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case "bands":
+      return (
+        <dl className="bands" data-n={block.items.length}>
+          {block.items.map((b) => (
+            <div key={b.label}>
+              <dt>{b.label}</dt>
+              <dd>
+                <strong>{b.figure}</strong>
+                <span>
+                  <Inline text={b.text} />
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case "sample":
+      return (
+        <figure className="sample">
+          <figcaption>{block.label}</figcaption>
+          <blockquote>
+            <p>{block.text.split("==").map((x, i) => (i % 2 ? <mark key={i}>{x}</mark> : x))}</p>
+          </blockquote>
+        </figure>
+      );
     case "note":
       return (
         <div className="gnote" role="note">
@@ -147,12 +199,13 @@ function Contents({ sections, extra }: { sections: GuideSection[]; extra: { id: 
   );
 }
 
-/** The article: contents, "In short", the sections, the authorities involved, questions and sources. */
+const hasLogos = (s: GuideSection) =>
+  s.blocks.some((b) => b.type === "rows" && b.items.some((x) => x.logos && x.logos.length > 0));
+
+/** The article: contents, the sections, a few questions, and the sources folded away under a line that counts them. */
 export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNode }) {
-  const extra = [
-    ...(guide.faqs.length ? [{ id: "questions", title: "Questions" }] : []),
-    { id: "sources", title: "Sources" },
-  ];
+  const extra = guide.faqs.length ? [{ id: "questions", title: "Questions" }] : [];
+  const lastWithLogos = guide.sections.findLast(hasLogos);
   const ask = whatsappLink(
     `Hello Wasl Arabia, I read your guide on ${guide.short.toLowerCase()} and have a question about my case.`,
   );
@@ -164,17 +217,6 @@ export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNod
           <Contents sections={guide.sections} extra={extra} />
         </details>
 
-        <div className="inshort">
-          <h2>In short</h2>
-          <ul className="bullets">
-            {guide.keyPoints.map((k) => (
-              <li key={k}>
-                <Inline text={k} />
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {guide.sections.map((s) => (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
             <h2 id={`${s.id}-h`}>
@@ -184,16 +226,9 @@ export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNod
             {s.blocks.map((b, i) => (
               <Block key={i} block={b} />
             ))}
+            {s === lastWithLogos && <p className="small-note">{independenceLine}</p>}
           </section>
         ))}
-
-        {guide.authorities && guide.authorities.length > 0 && (
-          <section aria-labelledby="authorities-h">
-            <h2 id="authorities-h">Authorities in this guide</h2>
-            <LogoCells ids={guide.authorities} label="Authorities named in this guide" />
-            <p className="small-note">{independenceLine}</p>
-          </section>
-        )}
 
         {guide.faqs.length > 0 && (
           <section id="questions" aria-labelledby="questions-h">
@@ -202,25 +237,7 @@ export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNod
           </section>
         )}
 
-        <section id="sources" aria-labelledby="sources-h">
-          <h2 id="sources-h">Sources</h2>
-          <p>
-            Checked against these official and published sources on{" "}
-            <time dateTime={guide.reviewed}>{formatDate(guide.reviewed)}</time>. Rules change: we confirm the current
-            requirements for your case before you file anything.
-          </p>
-          <ol className="sources">
-            {guide.sources.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener">
-                  {s.title}
-                </a>
-                <span>{s.publisher}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="small-note">General information, not legal advice.</p>
-        </section>
+        <SourceList reviewed={guide.reviewed} sources={guide.sources} />
       </article>
 
       <aside className="guide-aside" aria-label="Guide tools">
@@ -233,7 +250,7 @@ export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNod
         <div className="guide-ask">
           <div className="guide-ask__body">
             <p className="guide-ask__h">Need this for your own company?</p>
-            <p>Send your activities and ownership. One adviser replies with your route and a written checklist.</p>
+            <p>Write to us with what the company will do and who will own it.</p>
             <a className="btn btn--wa" href={ask} target="_blank" rel="noopener">
               <ChatIcon />
               Ask on WhatsApp
@@ -245,11 +262,23 @@ export function GuideArticle({ guide, faq }: { guide: Guide; faq: React.ReactNod
   );
 }
 
-export function formatDate(iso: string) {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+/** Links as ruled lines: the short name, and what the page answers. Two columns where there is room. */
+export function LinkLines({ items }: { items: { href: string; name: string; line: string }[] }) {
+  return (
+    <ul className="link-lines">
+      {items.map((x) => (
+        <li key={x.href}>
+          <Link href={x.href}>
+            <span>
+              <strong>{x.name}</strong>
+              <small>{x.line}</small>
+            </span>
+            <ArrowIcon />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
+
+export const guideLine = (g: Guide) => ({ href: `/guides/${g.slug}`, name: g.short, line: g.teaser });
