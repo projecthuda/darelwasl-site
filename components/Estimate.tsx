@@ -126,38 +126,6 @@ const open = (e: React.FormEvent<HTMLFormElement>, estimate: Estimate) => {
 /** Without JavaScript the form still opens WhatsApp, with the questions to fill in there. */
 const formProps = { action: `https://wa.me/${business.whatsappNumber}`, method: "get", target: "_blank" } as const;
 
-/** The short form on Home: the four answers that move the cost most. */
-export function EstimateShort({ activities }: { activities: string[] }) {
-  const e = useEstimate();
-  const id = useId();
-  return (
-    <form className="est est--short" {...formProps} onSubmit={(x) => open(x, e)} aria-label="Get a cost estimate">
-      <input type="hidden" name="text" value={estimateMessage(e)} />
-      <Pick label="Who will own the company?" name="owner" options={OWNER} hint="Choose the owners" required />
-      <Pick
-        label="What will it do?"
-        name="activity"
-        options={[...activities, OTHER_ACTIVITY]}
-        hint="Choose an activity"
-        required
-      />
-      <OtherActivity />
-      <Pick label="Visas in the first year" name="visas" options={VISAS} hint="Choose a number" />
-      <Pick label="When do you want to start?" name="start" options={START} hint="Choose a time" />
-      <div className="est__send">
-        <button className="btn btn--wa btn--lg" type="submit" aria-describedby={`${id}-n`}>
-          <ChatIcon />
-          Get my estimate
-        </button>
-        <p id={`${id}-n`}>
-          Opens WhatsApp with your answers filled in. Nothing is sent until you press send there.{" "}
-          <Link href="/cost-estimate">See all the questions</Link>.
-        </p>
-      </div>
-    </form>
-  );
-}
-
 /** The full form: four questions in view, the rest one tap away, and beside them the message they write. */
 export function EstimateForm({ activities }: { activities: string[] }) {
   const e = useEstimate();

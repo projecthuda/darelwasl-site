@@ -1,0 +1,594 @@
+/* The tools: questions on one side, a sheet of paper that answers them on the other. On a phone the sheet follows the
+   questions, and what to do with it stands at its end. */
+
+.tool {
+  display: grid;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+.tool > * {
+  min-inline-size: 0;
+}
+
+.tool__ask {
+  display: grid;
+  gap: clamp(28px, 3vw, 36px);
+}
+
+.tool__lead {
+  color: var(--ink-2);
+}
+
+.tool__part {
+  container-type: inline-size;
+  display: grid;
+  gap: 18px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tool__part + .tool__part {
+  padding-block-start: clamp(24px, 3vw, 32px);
+  border-block-start: 1px solid var(--rule-2);
+}
+
+.tool__part > legend {
+  float: inline-start;
+  inline-size: 100%;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+
+.tool__part > legend + * {
+  clear: both;
+}
+
+.tool .field > label {
+  margin-block-end: 8px;
+}
+
+.field__hint {
+  margin-block-start: 6px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* A date field is as tall and as wide as any other, on an iPhone too. */
+input[type="date"].field__text {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: start;
+}
+
+input[type="date"].field__text::-webkit-date-and-time-value {
+  text-align: start;
+}
+
+input[type="date"].field__text[data-empty] {
+  color: var(--ink-2);
+}
+
+input[aria-invalid].field__text {
+  border-color: #b3261e;
+}
+
+.tool__person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 12px;
+  padding: 16px;
+  border-radius: var(--r-3);
+  background: var(--sky-2);
+}
+
+.tool__person .field:first-child {
+  grid-area: 1 / 1 / 2 / -1;
+  padding-inline-end: 56px;
+}
+
+/* Two dates side by side only where a whole date fits. */
+@container (min-width: 380px) {
+  .tool__person {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.tool__x {
+  grid-area: 1 / -2 / 2 / -1;
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 54px;
+  margin: 0 -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-2);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.tool__x:hover {
+  color: var(--blue);
+}
+
+.tool__ask .btn--line,
+.tool__do .btn--line {
+  background: var(--paper);
+  border-color: var(--ink-3);
+}
+
+.tool__ask .btn--line:hover,
+.tool__do .btn--line:hover {
+  border-color: var(--blue);
+}
+
+.tool__part > .btn {
+  justify-self: start;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- The sheet ---- */
+
+.tool__sheet {
+  padding: clamp(22px, 3.6vw, 52px);
+  border-radius: var(--r-pane);
+  background: var(--paper);
+}
+
+.tool__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: clamp(20px, 2.4vw, 32px);
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--rule);
+  font-weight: 550;
+}
+
+.tool__brand span {
+  margin-inline-start: auto;
+  color: var(--ink-2);
+  font-weight: 370;
+}
+
+.tool__sheet h2 {
+  font-size: var(--t-h2s);
+  line-height: 1.16;
+  max-inline-size: 24ch;
+  text-wrap: balance;
+}
+
+.tool__sheet h2 + p {
+  margin-block-start: 14px;
+  max-inline-size: 42em;
+}
+
+.tool__sheet h3 {
+  margin-block: clamp(36px, 4vw, 52px) 16px;
+  font-size: var(--t-h3);
+}
+
+.tool__sheet h4 {
+  font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+.tool__sheet [tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* What would mislead if it came later. */
+.tool__first {
+  margin-block-start: 24px;
+  padding: 18px 20px;
+  border-radius: var(--r-3);
+  background: var(--stone);
+  line-height: 1.55;
+}
+
+.tool__facts {
+  margin-block-start: 28px;
+}
+
+h3 + .tool__facts {
+  margin-block-start: 0;
+}
+
+.tool__facts > div {
+  display: grid;
+  gap: 2px 24px;
+  padding-block: 13px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.tool__facts > div:last-child {
+  border-block-end: 1px solid var(--rule);
+}
+
+.tool__facts dt {
+  color: var(--ink-2);
+}
+
+.tool__facts dd {
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.tool__facts small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 370;
+}
+
+@media (min-width: 560px) {
+  .tool__facts > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.tool__sheet .steps > li {
+  padding-block: 20px;
+  border-color: var(--rule);
+}
+
+.tool__sheet .steps > li::before {
+  font-size: 1.1875rem;
+  line-height: 1.22;
+}
+
+.tool__sheet .steps p {
+  margin-block-start: 6px;
+}
+
+.tool__sheet .steps .logo-cells {
+  --logo-h: 30px;
+}
+
+.tool__bodies {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 16px;
+  padding: 16px 18px;
+  border-radius: var(--r-3);
+  background: var(--sky-2);
+}
+
+.tool__bodies dt {
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.tool__bodies dd {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.tool__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.tool__line p {
+  color: var(--ink-2);
+}
+
+.tool__group + .tool__group {
+  margin-block-start: 28px;
+}
+
+.tool__group h4 {
+  color: var(--ink-2);
+  font-weight: 370;
+}
+
+/* A box the visitor ticks: open while the paper is missing, blue once it is there. */
+.tickables {
+  margin-block-start: 8px;
+}
+
+.tickables li {
+  border-block-start: 1px solid var(--rule);
+}
+
+.tickables li:last-child {
+  border-block-end: 1px solid var(--rule);
+}
+
+.tickable {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.tickable input {
+  appearance: none;
+  inline-size: 24px;
+  block-size: 24px;
+  margin: 0;
+  border: 1.75px solid var(--ink-3);
+  border-radius: var(--r-1);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.tickable input:checked {
+  border-color: var(--blue);
+  background: var(--blue)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 10.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+
+.tickable:hover input {
+  border-color: var(--blue);
+}
+
+.tickable > span > small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.tool__part .tickable {
+  padding-block: 4px;
+}
+
+.tool__sheet .bullets + p {
+  margin-block-start: 28px;
+}
+
+.tool__sheet .small-note {
+  margin-block-start: 32px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.tool__ways {
+  margin-block-start: 28px;
+}
+
+.tool__ways li {
+  display: grid;
+  gap: 14px 28px;
+  padding-block: 20px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.tool__ways li:last-child {
+  border-block-end: 1px solid var(--rule);
+}
+
+.tool__ways h3 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.tool__ways p {
+  color: var(--ink-2);
+}
+
+.tool__ways .btn {
+  justify-self: start;
+}
+
+@media (min-width: 640px) {
+  .tool__ways li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+/* ---- Dates: when, then what ---- */
+
+.dates > li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 18px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.dates > li:last-child {
+  border-block-end: 1px solid var(--rule);
+}
+
+.dates .when {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.dates .when b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-block-end: 4px;
+}
+
+.dates div > p {
+  margin-block-start: 4px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.dates div > .off {
+  color: #6b3d00;
+}
+
+.tool__gaps {
+  margin-block-start: 28px;
+  color: var(--ink-2);
+}
+
+.tool__late {
+  margin-block-start: 28px;
+  padding: 22px clamp(18px, 2vw, 28px) 8px;
+  border-radius: var(--r-3);
+  background: var(--stone);
+  --rule: color-mix(in srgb, var(--ink) 20%, var(--stone));
+}
+
+.tool__late h3 {
+  margin-block: 0 14px;
+}
+
+.tool__late .dates > li:last-child {
+  border-block-end: 0;
+}
+
+/* ---- What to do with it ---- */
+
+.tool__do {
+  display: grid;
+  gap: 12px;
+}
+
+.tool__do > .btn,
+.tool__offer .btn,
+.tool__jump {
+  inline-size: 100%;
+}
+
+.tool__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tool__said {
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.tool__said:empty {
+  display: none;
+}
+
+.tool__note {
+  margin-block-start: 4px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.tool__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.tool__offer {
+  display: grid;
+  gap: 16px;
+  margin-block-start: 12px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--rule-2);
+}
+
+@media (min-width: 1000px) {
+  .tool {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    grid-template-rows: auto 1fr;
+    gap: 32px clamp(32px, 4.4vw, 64px);
+  }
+
+  .tool__sheet {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .tool__do {
+    position: sticky;
+    inset-block-start: calc(var(--head) + 24px);
+  }
+
+  .tool__jump {
+    display: none;
+  }
+}
+
+/* On paper: only the sheet, in the size of a printed list. */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  :root:has(.tool__sheet) {
+    font-size: 12.5px;
+  }
+
+  body:has(.tool__sheet)
+    :is(
+      .topbar,
+      .site-header,
+      .site-footer,
+      .phero,
+      .tool__ask,
+      .tool__do,
+      .section:not(:has(.tool__sheet)),
+      .close,
+      .more
+    ) {
+    display: none !important;
+  }
+
+  .tool,
+  .section:has(.tool__sheet) {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  .tool__sheet {
+    padding: 0;
+  }
+
+  .tool__sheet :is(li, .tool__facts > div, .tool__bodies) {
+    break-inside: avoid;
+  }
+
+  .tool__sheet :is(h3, h4) {
+    break-after: avoid;
+  }
+
+  .tickable input,
+  .tool__sheet .bullets > li::before,
+  .tool__late,
+  .tool__first,
+  .tool__bodies {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

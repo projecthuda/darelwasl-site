@@ -10,6 +10,7 @@ import { CtaBand, FaqList } from "@/components/Sections";
 import { getActivities, getActivity, getGuides } from "@/lib/content";
 import { independenceLine } from "@/lib/logos";
 import { breadcrumbGraph, faqGraph, pageMetadata, serviceGraph } from "@/lib/seo";
+import { textOf } from "@/lib/plan";
 import { activityMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
@@ -105,7 +106,7 @@ export default async function ActivityPage({ params }: Props) {
           <div className="stack">
             <h2>What to have ready</h2>
             <ul className="bullets bullets--open">
-              {a.prepare.map((x) => (
+              {a.prepare.map(textOf).map((x) => (
                 <li key={x}>
                   <Inline text={x} />
                 </li>

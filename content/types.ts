@@ -162,7 +162,7 @@ export interface Activity {
   /** Who has to approve it, and what for. */
   approvals: { who: string; what: string; logo?: import("@/lib/logos").LogoId }[];
   /** What to have ready. */
-  prepare: string[];
+  prepare: Prepare[];
   /** What usually holds it up. */
   delays: string[];
   faqs: Faq[];
@@ -174,6 +174,12 @@ export interface Activity {
   /** ISO date the page was last checked against its sources. */
   reviewed: string;
 }
+
+/**
+ * Something to have ready for an activity. `plan` says how the setup plan (lib/plan.ts) treats it: only for foreign
+ * owners, only when a company abroad owns it, or covered already by the papers every plan asks for.
+ */
+export type Prepare = string | { text: string; plan: "foreign" | "company" | "covered" };
 
 /** One line of the "what's included" table. */
 export interface IncludedRow {

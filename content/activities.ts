@@ -142,11 +142,11 @@ export const activities: Activity[] = [
       },
     ],
     prepare: [
-      "Proof that the group already trades in three markets, if you want full ownership",
-      "Evidence of the capital, and of the Saudi partner’s share if you have one",
-      "The foreign company’s registration and latest financial statements, [certified for use in Saudi Arabia](/guides/document-attestation-saudi-arabia)",
+      { text: "Proof that the group already trades in three markets, if you want full ownership", plan: "company" },
+      { text: "Evidence of the capital, and of the Saudi partner’s share if you have one", plan: "foreign" },
+      { text: "The foreign company’s registration and latest financial statements, [certified for use in Saudi Arabia](/guides/document-attestation-saudi-arabia)", plan: "covered" },
       "A list of the products you will sell, with the certificates they already have",
-      "The address you plan to trade from",
+      { text: "The address you plan to trade from", plan: "covered" },
     ],
     delays: [
       "Planning to act as a commercial agent for a foreign brand. The Ministry of Commerce says non-Saudis cannot be commercial agents.",
@@ -252,9 +252,9 @@ export const activities: Activity[] = [
       },
     ],
     prepare: [
-      "Each service you will sell, in one plain sentence",
-      "A lease for an office or site that suits the activity",
-      "The foreign company’s registration and latest financial statements, certified for use in Saudi Arabia",
+      { text: "Each service you will sell, in one plain sentence", plan: "covered" },
+      { text: "A lease for an office or site that suits the activity", plan: "covered" },
+      { text: "The foreign company’s registration and latest financial statements, certified for use in Saudi Arabia", plan: "covered" },
       "The names and qualifications of key staff, where a regulator asks for them",
     ],
     delays: [
@@ -354,7 +354,7 @@ export const activities: Activity[] = [
       "A site, or a shortlist of sites",
       "How much power the plant needs",
       "A factory layout and safety plan",
-      "The foreign company’s registration and latest financial statements, certified for use in Saudi Arabia",
+      { text: "The foreign company’s registration and latest financial statements, certified for use in Saudi Arabia", plan: "covered" },
     ],
     delays: [
       "Treating the first-stage licence as permission to produce.",
@@ -452,9 +452,9 @@ export const activities: Activity[] = [
       { who: "Ministry of Justice", what: "Licenses lawyers and foreign law firms." },
     ],
     prepare: [
-      "The firm’s professional licences from its home country",
-      "Proof of how long and in which countries the firm has practised",
-      "The Saudi partner’s own licence in the same field",
+      { text: "The firm’s professional licences from its home country", plan: "company" },
+      { text: "Proof of how long and in which countries the firm has practised", plan: "company" },
+      { text: "The Saudi partner’s own licence in the same field", plan: "foreign" },
       "A manager licensed in the profession. A sole manager must also be a partner",
     ],
     delays: [
@@ -554,7 +554,7 @@ export const activities: Activity[] = [
       "A list of completed projects, with proof",
       "Your organisation chart and technical staff",
       "Accredited engineers. Firms with five or more need 30% of them to be Saudi",
-      "The foreign company’s registration, certified for use in Saudi Arabia",
+      { text: "The foreign company’s registration, certified for use in Saudi Arabia", plan: "covered" },
     ],
     delays: [
       "Expecting public work on day one. Classification looks at finances, organisation, staff and past projects.",
@@ -646,9 +646,9 @@ export const activities: Activity[] = [
       },
     ],
     prepare: [
-      "A commercial registration that names the real estate activity",
+      { text: "A commercial registration that names the real estate activity", plan: "covered" },
       "A qualified manager",
-      "A registered National Address",
+      { text: "A registered National Address", plan: "covered" },
       "For off-plan sales: clean title, a feasibility study, audited accounts and a separate escrow account",
     ],
     delays: [
@@ -751,9 +751,9 @@ export const activities: Activity[] = [
       { who: "Saudi Food and Drug Authority (SFDA)", what: "A further licence for warehouses that store food." },
     ],
     prepare: [
-      "A commercial registration that names the exact transport activity",
+      { text: "A commercial registration that names the exact transport activity", plan: "covered" },
       "For heavy freight for hire: at least 10 trucks, owned or finance-leased",
-      "Premises for the operation",
+      { text: "Premises for the operation", plan: "covered" },
       "Social insurance and zakat certificates",
       "Your vehicles’ link to the Authority’s platform",
     ],
@@ -848,7 +848,7 @@ export const activities: Activity[] = [
     ],
     prepare: [
       "A short description of the product and how it earns money",
-      "For startups: a support letter from an approved university, incubator or fund",
+      { text: "For startups: a support letter from an approved university, incubator or fund", plan: "covered" },
       "For shops: a business bank account, a returns policy and your company details on the site",
       "A privacy notice, and a list of the personal data you collect",
     ],
@@ -1066,7 +1066,7 @@ export const activities: Activity[] = [
     prepare: [
       "A site whose zoning allows the activity",
       "Kitchen layout, signs and safety plan",
-      "A commercial registration worded like the licence you apply for",
+      { text: "A commercial registration worded like the licence you apply for", plan: "covered" },
       "For hotels: the brand agreement and the classification you aim for",
       "For franchises: the franchise agreement and the [trademark](/guides/trademark-registration-saudi-arabia)",
     ],

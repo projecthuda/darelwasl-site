@@ -138,6 +138,22 @@ export function serviceGraph({
   };
 }
 
+/** A free tool that runs in the browser. */
+export function toolGraph({ name, description, path }: { name: string; description: string; path: string }) {
+  return {
+    "@type": "WebApplication",
+    "@id": `${business.url}${path}#tool`,
+    name,
+    description,
+    url: `${business.url}${path}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "SAR" },
+    provider: { "@id": ORG_ID },
+  };
+}
+
 export function routeServiceGraph(route: SetupRoute) {
   return serviceGraph({
     name: route.title,

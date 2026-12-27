@@ -21,7 +21,6 @@ colors:
   wa: "#25d366"
   wa-2: "#1fbe5b"
   wa-ink: "#071238"
-  chat: "#d5f7df"
 typography:
   display:
     fontFamily: "Readex Pro, system-ui, -apple-system, Segoe UI, sans-serif"
@@ -177,16 +176,6 @@ components:
     textColor: "{colors.paper}"
     rounded: "{rounded.tick}"
     size: "22px"
-  bubble-in:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "12px 16px"
-  bubble-out:
-    backgroundColor: "{colors.chat}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "12px 16px"
   in-short:
     backgroundColor: "{colors.sky}"
     textColor: "{colors.ink}"
@@ -220,12 +209,12 @@ Colours are taken from the pictures.
 - **Blue** `#1351bd`: the ticked box, links, step figures, the diamond bullet. **Blue 2** `#0d3f98` is the words filled into the message.
 
 ### Secondary
-- **Sky** `#dbe7fa`: paper in the shade. Section fields, the client count, the "In short" panel, the blanks. **Sky 2** `#eef4fd`: the conversation's ground, table heads, menu hover.
+- **Sky** `#dbe7fa`: paper in the shade. Section fields, the client count, the "In short" panel, the blanks. **Sky 2** `#eef4fd`: small panels inside a white sheet, table heads, menu hover.
 - **Stone** `#f1e6d2`: limestone. The close of every page, how it works, what to have ready, and notes.
 - **Day** `#a9c8f8`: blue's stand-in on night (ticks, focus, current link in the phone menu).
 
 ### Tertiary
-- **WhatsApp green** `#25d366` (hover `#1fbe5b`) with `#071238` type: anything that opens WhatsApp. **Chat** `#d5f7df`: the visitor's side of the example conversation.
+- **WhatsApp green** `#25d366` (hover `#1fbe5b`) with `#071238` type: anything that opens WhatsApp.
 
 ### Neutral
 - **Ink** `#171a42`, **Ink 2** `#454b78` (secondary text), **Ink 3** `#5b618b` (small print on white and Sky 2). **Rule** `#dde2f0` on white, **Rule 2** `#b9c3de` on sky and between large rows. On night: white and `#c0cbee`, rules in white at 14 to 20 percent.
@@ -269,7 +258,7 @@ Breakpoints: 1140 (menu), 1000 (hero, split sections, page tops, estimate and th
 
 ## Elevation & Depth
 
-Paper lies on surfaces. `--lay` (three soft, offset layers in night) is for the tables. The message card has one deep shadow because it is the thing to use on its screen. The menu opens above everything with its own. Nothing else has a shadow, except a 1px one under chat bubbles.
+Paper lies on surfaces. `--lay` (three soft, offset layers in night) is for the tables. The message card has one deep shadow because it is the thing to use on its screen. The menu opens above everything with its own. Nothing else has a shadow.
 
 ## Shapes
 
@@ -296,7 +285,7 @@ Three photographs of Jeddah, one per route, each over its name, who it is for an
 Two ruled lists under heavy ink rules. Every line leads to its own page: ownership, approvals (with the authority's logo where one is on file), what to have ready, what holds it up, questions, sources and the date they were checked.
 
 ### Cost estimate (signature)
-Four menus in a white card on Home; on `/cost-estimate` the same four questions as chips, the rest under "Add more detail (optional)". Owners and activity are required, so no empty message is sent. Both write one WhatsApp message (`lib/estimate.ts`), shown word for word beside the full form. The team sends the figure; the site never shows one.
+On `/cost-estimate`: four questions as chips and a menu, the rest under "Add more detail (optional)". Owners and activity are required, so no empty message is sent. The form writes one WhatsApp message (`lib/estimate.ts`), shown word for word beside it. The setup plan hands its answers over. The team sends the figure; the site never shows one.
 
 ### What's included
 The comparison table with three cumulative columns, in groups. The column names stay under the site header while the lines pass, conditions show on every screen, and each column ends in a link to the estimate with that package already chosen.
@@ -304,8 +293,12 @@ The comparison table with three cumulative columns, in groups. The column names 
 ### Message card
 On Contact: the first WhatsApp message as a sentence with three blanks (`lib/message.ts`). The business is required; how far along they are is left open until chosen.
 
-### Example conversation
-Three short messages beside the four steps, ending in the checklist itself. Labelled as an example. Left out on phones.
+### Tools: setup plan and renewal dates (signature)
+`components/tools.css`. Questions stand on sky at the left, a white sheet of paper at the right answers them while the visitor types; on a phone the sheet follows the questions and a blue button leads to it. The sheet is never empty: before the first answer it shows the usual case. Boxes the visitor ticks fill with blue. What to do with the sheet (WhatsApp in green, calendar in blue, share, print) stands under the questions on a wide screen and under the sheet on a phone. Print shows the sheet alone. No name, email or phone is asked, and nothing is sent. The rules behind them are in `lib/plan.ts` and `lib/renewals.ts`, with tests in `tests/`.
+On Home the plan's four questions are menus in one white card on night.
+
+### Example of a client's page
+`components/client-page.css`, with the measures of the real page in the wasl-crm repository. When the real one changes, change this one. The company is the invented one from the booklet and the bar says "Example". On `/client-page` it can be tried: no file is picked, no document is imitated. A small still one stands beside the four steps on Home, on phones too.
 
 ### Page top
 Night, breadcrumb, H1, lede at the left; the picture at the right in a 6/5 frame (narrower on compact tops), with night below it before the next section starts. Below 1000px the picture follows the text. Photographs carry a caption and credit underneath, linking to `/credits`. A licence page has no picture: a white "At a glance" card with four facts takes its place (`glance` in `content/activities.ts`). Pages with a task (cost estimate, what's included) open plain, so the task starts sooner.

@@ -12,6 +12,7 @@ The Wasl Arabia website: business setup in Jeddah, Saudi Arabia, with one advise
 npm install
 npm run dev            # http://localhost:3000
 npm run build          # writes the static site to out/
+npm test               # the rules of the setup plan and the renewal dates
 node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
 ```
 
@@ -25,6 +26,9 @@ node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
 | Licence and industry pages | `content/activities.ts` |
 | What each service includes, and what others charge | `content/included.ts` |
 | Questions in the cost estimate | `lib/estimate.ts` |
+| Setup plan: owners, countries (apostille or embassy), sources | `content/plan.ts`; the steps and papers are worked out in `lib/plan.ts` |
+| Renewal dates: which date follows from which | `lib/renewals.ts`, in step with the guide "Renewal calendar" |
+| The example of a client's page | `components/ClientPage.tsx` and `ClientPageDemo.tsx` |
 | The three routes: steps with the Arabic terms, conditions, questions | `content/routes.ts` |
 | Service pages: activation, PRO/GRO, attestation, trademarks, residency | `content/service-pages.ts` |
 | How an engagement runs, and what to send us | `content/services.ts` |
