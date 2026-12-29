@@ -26,6 +26,10 @@ export function LogoBand() {
       <div className="wrap">
         <div className="logo-band__head">
           <h2 id="logo-band-h">The authorities and portals your company will deal with</h2>
+          <p>
+            Also the Ministry of Investment (MISA), the Ministry of Commerce, GOSI, the passport office (Jawazat) and
+            SAIP for trademarks.
+          </p>
           <p>{independenceLine}</p>
         </div>
         <ul className="logo-band__grid">

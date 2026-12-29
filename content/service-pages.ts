@@ -773,7 +773,7 @@ const proGro: ServicePage = {
     {
       type: "logos",
       title: "Portals and authorities we deal with for you",
-      ids: ["qiwa", "muqeem", "absher-business", "jawazat", "balady", "hrsd"],
+      ids: ["qiwa", "muqeem", "absher-business", "balady", "hrsd"],
     },
     {
       type: "pair",

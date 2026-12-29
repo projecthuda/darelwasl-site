@@ -3,19 +3,13 @@
  * Shown only to identify them, always next to the independence line. Each file
  * comes from the authority's own website (retrieved 17 December 2026); the only
  * changes are a viewBox tightened to the drawing (SVG) or transparent margins
- * trimmed and the image scaled to 160px high (PNG). Credited on the About page.
+ * trimmed and the image scaled to 160px high (PNG). Credited on /credits.
+ *
+ * MISA, Jawazat and SAIP are named in text only: their logos contain the Saudi
+ * state emblem, whose use is regulated. The owner has not confirmed them; if
+ * that changes, undo the commit that took them out.
  */
-export type LogoId =
-  | "misa"
-  | "zatca"
-  | "qiwa"
-  | "muqeem"
-  | "spl"
-  | "balady"
-  | "hrsd"
-  | "absher-business"
-  | "jawazat"
-  | "saip";
+export type LogoId = "zatca" | "qiwa" | "muqeem" | "spl" | "balady" | "hrsd" | "absher-business";
 
 export interface LogoAsset {
   id: LogoId;
@@ -31,15 +25,6 @@ export interface LogoAsset {
 }
 
 export const logos: Record<LogoId, LogoAsset> = {
-  misa: {
-    id: "misa",
-    name: "Ministry of Investment (MISA)",
-    file: "misa.svg",
-    width: 767.55,
-    height: 230.05,
-    source: "https://misa.gov.sa/app/uploads/2023/11/Ministry_of_Investment_Logo-Dark.svg",
-    publisher: "Ministry of Investment, misa.gov.sa",
-  },
   zatca: {
     id: "zatca",
     name: "Zakat, Tax and Customs Authority (ZATCA)",
@@ -105,41 +90,10 @@ export const logos: Record<LogoId, LogoAsset> = {
     publisher: "Muqeem, muqeem.sa",
     boost: 1.15,
   },
-  jawazat: {
-    id: "jawazat",
-    name: "General Directorate of Passports (Jawazat)",
-    file: "jawazat.png",
-    width: 143,
-    height: 160,
-    source: "https://muqeem.sa/content/images/jawazatX.png",
-    // Taken from Muqeem, the Passports directorate's own residency platform, where it is published.
-    publisher: "Muqeem, muqeem.sa",
-    boost: 1.15,
-  },
-  saip: {
-    id: "saip",
-    name: "Saudi Authority for Intellectual Property (SAIP)",
-    file: "saip.svg",
-    width: 157.08,
-    height: 39.69,
-    source: "https://www.saip.gov.sa/images/saip-logo-color.svg",
-    publisher: "Saudi Authority for Intellectual Property, saip.gov.sa",
-  },
 };
 
 /** The order of the band under the home hero: the first filings first. */
-export const bandOrder: LogoId[] = [
-  "misa",
-  "zatca",
-  "qiwa",
-  "muqeem",
-  "spl",
-  "balady",
-  "hrsd",
-  "absher-business",
-  "jawazat",
-  "saip",
-];
+export const bandOrder: LogoId[] = ["zatca", "qiwa", "muqeem", "spl", "balady", "hrsd", "absher-business"];
 
 /**
  * Wide wordmarks read larger than square marks at the same height, so each logo
@@ -160,7 +114,6 @@ export const independenceLine =
 
 /** Logos for a step of a route, where the authority's own logo is on file. */
 export const stepLogos: Partial<Record<string, LogoId[]>> = {
-  investment: ["misa"],
   activation: ["spl", "zatca", "qiwa", "muqeem"],
 };
 

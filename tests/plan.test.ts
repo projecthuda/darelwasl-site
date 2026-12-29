@@ -101,7 +101,7 @@ test("a tick stays with its own paper", () => {
 test("Gulf citizens do not go to MISA, everybody else does", () => {
   assert.ok(!/MISA/.test(JSON.stringify(plan({ owner: "gcc", activity: "services", moves: "both" }).steps)));
   for (const owner of ["company", "residency", "startup"] as const)
-    assert.ok(plan({ owner }).steps.some((s) => s.logos?.includes("misa")));
+    assert.ok(/MISA/.test(JSON.stringify(plan({ owner }).steps)));
 });
 
 test("the stamp follows the country and the day", () => {

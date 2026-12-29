@@ -121,7 +121,6 @@ export const activities: Activity[] = [
       {
         who: "Ministry of Investment (MISA)",
         what: "Checks the trading conditions: the capital, the three markets and the commitments, or the Saudi partner’s share.",
-        logo: "misa",
       },
       {
         who: "Your municipality, through Balady",
@@ -438,7 +437,6 @@ export const activities: Activity[] = [
       {
         who: "Ministry of Investment (MISA)",
         what: "A professional registration. It cannot share a registration with other activities.",
-        logo: "misa",
       },
       { who: "Saudi Council of Engineers", what: "Licenses engineering offices and companies." },
       {
@@ -642,7 +640,6 @@ export const activities: Activity[] = [
       {
         who: "Ministry of Investment (MISA)",
         what: "Approval before a foreign-owned company buys property outside the zones.",
-        logo: "misa",
       },
     ],
     prepare: [

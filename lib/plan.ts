@@ -181,7 +181,6 @@ export function makePlan(a: Answers, activities: PlanActivity[], today: string):
     steps.push({
       title: owner === "startup" ? "Registration as an entrepreneur" : "Registration with MISA",
       text: "We prepare the application and you sign the declarations. Once MISA approves, you have 15 working days to pay its fee, or the registration is void.",
-      logos: ["misa"],
     });
   steps.push({
     title: "Commercial registration",

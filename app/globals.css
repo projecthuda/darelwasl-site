@@ -1351,7 +1351,7 @@ a:hover h3 > .icon-arrow {
 
 .logo-band__grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s-7) var(--s-6);
 }
 
@@ -1386,7 +1386,7 @@ a:hover h3 > .icon-arrow {
   }
 
   /* The longest lockups are mostly lettering: on a phone they take a full row to stay readable. */
-  .logo-band__grid li:has(.logo[data-wide="most"]) {
+  .logo-band__grid li:has(.logo[data-wide]) {
     --logo-w: 200px;
     grid-column: span 8;
   }

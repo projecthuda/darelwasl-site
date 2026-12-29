@@ -61,7 +61,6 @@ export const authorities: Authority[] = [
     nameAr: "وزارة الاستثمار",
     short: "MISA",
     what: "Investment registration",
-    logo: "misa",
   },
   { name: "Ministry of Commerce", nameAr: "وزارة التجارة", what: "Commercial registration" },
   {
@@ -82,7 +81,6 @@ export const authorities: Authority[] = [
     nameAr: "الهيئة السعودية للملكية الفكرية",
     short: "SAIP",
     what: "Trademarks",
-    logo: "saip",
   },
 ];
 
