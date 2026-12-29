@@ -1,4 +1,4 @@
-# Wasl Arabia (darelwasl.com)
+# Wasl Arabia (waslarabia.com)
 
 The Wasl Arabia website: business setup in Jeddah, Saudi Arabia, with one adviser on WhatsApp.
 
@@ -37,19 +37,28 @@ node scripts/serve.mjs out 4321   # serve out/ locally, with clean URLs
 
 After editing content, change `CONTENT_UPDATED` in `lib/content.ts` so the sitemap shows the new date.
 
-## Deploy
+## Put it live
 
-Any static host works. On **Cloudflare Pages** or **Netlify**: build command `npm run build`, output directory `out`. Both read `public/_redirects`, which sends the old `/uk`, `/ar`, `/ur`, `/terms` and guide URLs to the right new pages, and `public/_headers`, which sets caching and keeps the host's own `pages.dev` address out of search.
+```sh
+bash scripts/publish.sh
+```
 
-Moving darelwasl.com (registered at Porkbun) to a new host changes the web records only. Keep these DNS records, or email and Search Console stop working:
+This builds and checks the pages and pushes them to the branch `live`. The server (the same one that runs the team's
+program, `projecthuda/wasl-crm`) looks at that branch every five minutes and shows them at https://waslarabia.com. HTTPS,
+caching, security headers and the redirects of old addresses (`/uk`, `/ar`, `/terms`, old guide names) are in
+`server/caddy/Caddyfile` there. After a release run `node scripts/indexnow.mjs`.
+
+The domain waslarabia.com is at Porkbun: four **A** records (nothing in front, `www`, `team`, `clients`) to the server, and
+the records of Porkbun's email. The old domain darelwasl.com still carries admin@darelwasl.com. When it is pointed at the
+server as well, change only its web records and keep these, or email and Search Console stop working:
 
 - the five Google `MX` records (`aspmx.l.google.com` and `alt1` to `alt4`)
 - the two `google-site-verification` `TXT` records
 - the `SPF` `TXT` record, which should also name Google (`include:_spf.google.com`), plus DKIM and DMARC records, so mail from the domain is not marked as spam
 
-After the first deploy:
+Still to do by hand, once:
 
-1. Add the site to Google Search Console and Bing Webmaster Tools, submit `https://darelwasl.com/sitemap.xml`, and run `node scripts/indexnow.mjs`.
+1. Add the site to Google Search Console and Bing Webmaster Tools and submit `https://waslarabia.com/sitemap.xml`.
 2. Check the structured data with Google's Rich Results Test.
 3. Set up or claim the Google Business Profile with the same name, phone and city as `content/site.ts`.
 
@@ -60,7 +69,7 @@ After the first deploy:
 
 The preview build (`BASE_PATH=/<repo-name> PREVIEW=1`) differs from production in three ways only:
 every link and asset is prefixed with the base path, URLs end in a slash (GitHub Pages needs folder
-URLs), and it is `noindex` with a `Disallow: /` robots.txt so it never competes with darelwasl.com.
+URLs), and it is `noindex` with a `Disallow: /` robots.txt so it never competes with waslarabia.com.
 A plain `npm run build` is the production build for the domain root.
 
 ## SEO built in
@@ -74,7 +83,7 @@ A plain `npm run build` is the production build for the domain root.
 - Licence and industry pages (`/saudi/licences/...`, content in `content/activities.ts`): one per activity, each with its own rules, approvals, questions, sources and checked date.
 - Guides (`/guides/...`, texts in `content/guides-setup.ts`, `guides-running.ts` and `guides-situation.ts`, sources in `content/guide-sources.ts`, groups and order in `guides.ts`): one search question each, answered in the first screen, with one figure to remember, the official sources folded at the end with the date they were checked, Article + BreadcrumbList + FAQPage JSON-LD, and links between the guides and the route pages. Update `reviewed` whenever a guide is re-checked against its sources; the sitemap uses it as `lastmod`.
 - `node scripts/indexnow.mjs` tells Bing and the other IndexNow engines about every page. Run it after a release on the live domain only, never for the preview. Google reads the sitemap instead.
-- `/resources/blog` and `/resources/saudi-business-setup-guide` redirect to the guides (`public/_redirects`).
+- `/resources/blog` and `/resources/saudi-business-setup-guide` redirect to the guides (on the server).
 
 ## Moving to a CMS later
 
@@ -87,7 +96,7 @@ The layout uses logical CSS properties (`margin-inline`, `inset-inline-start`), 
 1. Add locale-specific content files.
 2. Add an `app/[locale]` segment that sets `<html lang dir>`.
 3. Add `hreflang` alternates in `lib/seo.ts`.
-4. Remove the temporary `/ar` and `/ur` redirects from `public/_redirects`.
+4. Remove the temporary `/ar` and `/ur` redirects from the server's `Caddyfile`.
 
 ## Pictures
 

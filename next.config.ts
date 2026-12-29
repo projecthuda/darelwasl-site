@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Production: darelwasl.com, served from the domain root.
+// Production: waslarabia.com, served from the domain root.
 // Preview (GitHub Pages): BASE_PATH=/<repo-name> PREVIEW=1 npm run build
 const basePath = process.env.BASE_PATH ?? "";
 const preview = process.env.PREVIEW === "1";

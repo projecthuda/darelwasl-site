@@ -10,7 +10,7 @@ import { asset, IS_PREVIEW } from "@/lib/deploy";
 import { fontFaceCss, LATIN_FONT } from "./fonts";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://darelwasl.com"),
+  metadataBase: new URL("https://waslarabia.com"),
   title: {
     default: "Business Setup in Jeddah, Saudi Arabia | Wasl Arabia",
     template: "%s | Wasl Arabia",

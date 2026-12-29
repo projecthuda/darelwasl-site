@@ -5,10 +5,10 @@
  *   node scripts/indexnow.mjs            every page in the live sitemap
  *   node scripts/indexnow.mjs --dry-run  only list them
  *
- * The key is public by design: the search engine fetches https://darelwasl.com/<key>.txt to check
+ * The key is public by design: the search engine fetches https://waslarabia.com/<key>.txt to check
  * that the request comes from the site's owner. Google does not use IndexNow; it reads the sitemap.
  */
-const HOST = "darelwasl.com";
+const HOST = "waslarabia.com";
 const KEY = "b69714501bae17de792b103839009df6";
 
 const read = async (url) => {

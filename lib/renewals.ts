@@ -453,7 +453,7 @@ export function calendar(x: Dates, today: Day, now = new Date()) {
   const stamp = now.toISOString().replace(/[-:]|\.\d+/g, "");
   const event = (id: string, day: Day, name: string, detail: string, remind: number[], rule?: string) => [
     "BEGIN:VEVENT",
-    `UID:${id}-${home}@darelwasl.com`,
+    `UID:${id}-${home}@waslarabia.com`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${flat(day)}`,
     `DTEND;VALUE=DATE:${flat(plusDays(day, 1))}`,

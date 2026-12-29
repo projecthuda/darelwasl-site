@@ -2,11 +2,11 @@ import type { Authority, Business, MenuGroup, NavItem } from "./types";
 
 export const business: Business = {
   name: "Wasl Arabia",
-  /** The earlier name, still in the domain and the email address. For search engines only. */
+  /** The earlier name, still in the email address. For search engines only. */
   alternateNames: ["Dar El Wasl"],
   description:
     "Business setup in Jeddah, Saudi Arabia, for foreign investors, entrepreneurs and GCC nationals, with activation and ongoing PRO/GRO services.",
-  url: "https://darelwasl.com",
+  url: "https://waslarabia.com",
   phoneE164: "+966579373003",
   phoneDisplay: "+966 57 937 3003",
   whatsappNumber: "966579373003",
