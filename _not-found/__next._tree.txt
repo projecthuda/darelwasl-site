@@ -1,0 +1,6 @@
+:HL["/_next/static/chunks/31vz0ftr357qa.css","style"]
+:HL["/fonts/readex-pro-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mark-light.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"2Xha9Uens4fRtaOmWrKbE","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

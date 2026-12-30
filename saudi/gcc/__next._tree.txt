@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/31vz0ftr357qa.css","style"]
+:HL["/fonts/readex-pro-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mark-light.svg","image"]
+:HL["/mark.svg","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"gcc","s":["licences","whats-included"]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"saudi","h":262208,"c":"$Q2"}]]
+0:{"b":"2Xha9Uens4fRtaOmWrKbE","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
