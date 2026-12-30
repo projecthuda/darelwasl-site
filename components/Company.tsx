@@ -1,21 +1,14 @@
+import { business } from "@/content/site";
 import type { Business, Office, Person } from "@/content/types";
 import { asset } from "@/lib/deploy";
-import { generalMessage, whatsappLink } from "@/lib/whatsapp";
+import { PhoneIcon } from "./Icons";
 
 /** Every way to reach the firm. The street address joins the list once content/company.ts has one. */
 export function ContactList({ business, office }: { business: Business; office: Office | null }) {
   return (
     <dl className="contact-list">
       <div>
-        <dt>WhatsApp</dt>
-        <dd>
-          <a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
-            {business.phoneDisplay}
-          </a>
-        </dd>
-      </div>
-      <div>
-        <dt>Phone</dt>
+        <dt>Phone and WhatsApp</dt>
         <dd>
           <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>
         </dd>
@@ -59,6 +52,14 @@ export function ContactList({ business, office }: { business: Business; office: 
     </dl>
   );
 }
+
+/** The second button beside WhatsApp, on the dark top of a page. */
+export const CallButton = () => (
+  <a className="btn btn--ghost btn--lg" href={`tel:${business.phoneE164}`}>
+    <PhoneIcon />
+    Call
+  </a>
+);
 
 /** The people behind the advice. Hidden until content/company.ts names them. */
 export function Team({ people }: { people: Person[] }) {

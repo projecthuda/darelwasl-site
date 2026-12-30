@@ -4,6 +4,7 @@ import { getGuides } from "@/lib/content";
 import { SERVICE_IMAGE } from "@/lib/photos";
 import { breadcrumbGraph, faqGraph, serviceGraph } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
+import { CallButton } from "./Company";
 import { ChatIcon } from "./Icons";
 import { JsonLd } from "./JsonLd";
 import { PageHero } from "./PageHero";
@@ -37,9 +38,7 @@ export async function ServicePageView({ service: s }: { service: ServicePage }) 
           <ChatIcon />
           Ask on WhatsApp
         </a>
-        <Link className="btn btn--ghost btn--lg" href="/cost-estimate">
-          Get a cost estimate
-        </Link>
+        <CallButton />
       </PageHero>
 
       {partSections(s.parts, tone)}

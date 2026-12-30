@@ -141,8 +141,8 @@ export const activities: Activity[] = [
       },
     ],
     prepare: [
-      { text: "Proof that the group already trades in three markets, if you want full ownership", plan: "company" },
-      { text: "Evidence of the capital, and of the Saudi partner’s share if you have one", plan: "foreign" },
+      { text: "Proof that your group already trades in three markets, if you want to own all of it", plan: "company" },
+      { text: "Proof of the capital, and of the Saudi partner’s share if you have one", plan: "foreign" },
       { text: "The foreign company’s registration and latest financial statements, [certified for use in Saudi Arabia](/guides/document-attestation-saudi-arabia)", plan: "covered" },
       "A list of the products you will sell, with the certificates they already have",
       { text: "The address you plan to trade from", plan: "covered" },
@@ -1061,7 +1061,7 @@ export const activities: Activity[] = [
       },
     ],
     prepare: [
-      "A site whose zoning allows the activity",
+      "A place where the municipality allows this kind of business",
       "Kitchen layout, signs and safety plan",
       { text: "A commercial registration worded like the licence you apply for", plan: "covered" },
       "For hotels: the brand agreement and the classification you aim for",

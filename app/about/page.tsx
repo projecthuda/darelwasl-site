@@ -1,3 +1,4 @@
+import { ClientPage } from "@/components/ClientPage";
 import { ClientStrip } from "@/components/Clients";
 import { ContactList, Team } from "@/components/Company";
 import { JsonLd } from "@/components/JsonLd";
@@ -85,14 +86,18 @@ export default async function AboutPage() {
         </section>
       )}
 
-      <section className={`section${team.length > 0 ? " section--stone" : ""}`} id="office" aria-labelledby="office-h">
+      <section
+        className={`section${team.length > 0 ? " section--stone" : ""}`}
+        id="office"
+        aria-labelledby="office-h"
+      >
         <div className="wrap split">
           <div className="split__head">
             <h2 id="office-h">Based in Jeddah</h2>
             <p className="lede">
               Our office and our clients are in Jeddah. One commercial registration covers the whole Kingdom, so a
-              company set up here can trade everywhere. If you are abroad, most of the setup can be prepared before you
-              travel.
+              company set up here can trade everywhere. If you are abroad, most of the setup can be prepared before
+              you travel.
             </p>
           </div>
           <figure className="split__fig">
@@ -111,20 +116,21 @@ export default async function AboutPage() {
       </section>
 
       <section className="section section--sky">
-        <div className="wrap">
-          <div className="section-head">
+        <div className="wrap how">
+          <div>
             <h2>How we work</h2>
+            <ol className="steps">
+              {steps.map((s) => (
+                <li key={s.title}>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="steps steps--cols">
-            {steps.map((s) => (
-              <li key={s.title}>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ClientPage />
         </div>
       </section>
 

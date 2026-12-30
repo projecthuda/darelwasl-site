@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ContactList } from "@/components/Company";
-import { FirstMessage } from "@/components/FirstMessage";
+import { ChatIcon, PhoneIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { Breadcrumbs, Checklist } from "@/components/Sections";
@@ -42,13 +42,22 @@ export default async function ContactPage() {
           <div className="hero__text">
             <Breadcrumbs trail={trail} />
             <div>
-              <h1 id="contact-h">Start with a message</h1>
-              <p className="lede">
-                WhatsApp is the easiest way to reach us. Fill in the blanks below, or write in your own words, and the
-                adviser who reads it replies with the route that fits and what we need from you.
+              <h1 id="contact-h">Message us or call</h1>
+              <p className="lede">Tell us what you want to open. We reply in English, Arabic or Urdu.</p>
+            </div>
+            <div className="reach">
+              <a className="btn btn--wa btn--xl" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+                <ChatIcon />
+                WhatsApp
+              </a>
+              <a className="btn btn--light btn--xl" href={`tel:${business.phoneE164}`}>
+                <PhoneIcon />
+                Call
+              </a>
+              <p>
+                Or write an email to <a href={`mailto:${business.email}`}>{business.email}</a>
               </p>
             </div>
-            <FirstMessage />
           </div>
           <figure className="phero__fig">
             <Photo
@@ -71,17 +80,12 @@ export default async function ContactPage() {
       <section className="section" id="consultation">
         <div className="wrap twocol">
           <div className="stack">
-            <h2>Writing in your own words?</h2>
-            <p className="muted">
-              <a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
-                Open WhatsApp with these prompts
-              </a>{" "}
-              and fill in what you can.
-            </p>
-            <Checklist items={intake} label="What to include" todo />
+            <h2>What to tell us</h2>
+            <p className="muted">Write what you know. We ask for the rest.</p>
+            <Checklist items={intake} label="What to tell us" todo />
           </div>
           <div className="stack">
-            <h2>Other ways to reach us</h2>
+            <h2>Our details</h2>
             <ContactList business={business} office={office} />
           </div>
         </div>

@@ -37,9 +37,9 @@ export const howWeWork: Step[] = [
 ];
 
 export const intake = [
-  "Your activities, in one to three lines",
-  "Ownership: individual, company or shareholders",
-  "Nationality and residency of the owners",
+  "What the company will do, in one to three lines",
+  "Who will own it: you, your company or several people",
+  "The nationality of the owners, and where they live",
   "The documents you already have",
   "Your preferred language: English, Arabic or Urdu",
 ];

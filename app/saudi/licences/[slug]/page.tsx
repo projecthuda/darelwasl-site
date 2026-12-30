@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CallButton } from "@/components/Company";
 import { guideLine, Inline, LinkLines } from "@/components/Guide";
 import { SourceList } from "@/components/Sources";
 import { ArrowIcon, ChatIcon } from "@/components/Icons";
@@ -53,9 +54,7 @@ export default async function ActivityPage({ params }: Props) {
           <ChatIcon />
           Ask about {a.kind === "licence" ? "this licence" : "this industry"}
         </a>
-        <Link className="btn btn--ghost btn--lg" href="/cost-estimate">
-          Get a cost estimate
-        </Link>
+        <CallButton />
       </PageHero>
 
       <section className="section section--sky">

@@ -26,16 +26,14 @@ export default async function PrivacyPage() {
         <div className="wrap prose">
           <h2>This website</h2>
           <p>
-            This website does not use cookies, analytics or advertising trackers. The message form on the contact
-            page and the cost estimate send nothing to us and store nothing: they only open WhatsApp with your
-            message filled in, and you choose whether to send it. Our hosting provider may keep standard server logs,
-            such as IP addresses and the pages requested, for security and reliability.
+            This website does not use cookies, analytics or advertising trackers. The WhatsApp buttons only open
+            WhatsApp with a message written for you, and you choose whether to send it. Our hosting provider may keep
+            standard server logs, such as IP addresses and the pages requested, for security and reliability.
           </p>
           <p>
-            The <Link href="/setup-plan">setup plan</Link> and the <Link href="/renewal-dates">renewal dates</Link>{" "}
-            are worked out in your own browser. The link to a plan holds your answers, so anyone you give it to sees
-            them. Your browser does not send that part of the link to us. The dates and names you type for the
-            renewals stay in the browser tab until you close it.
+            The list on <Link href="/setup-plan">Papers you need</Link> is worked out in your own browser. The link
+            to your list holds your answers, so anyone you give it to sees them. Your browser does not send that part
+            of the link to us.
           </p>
           <h2>When you contact us</h2>
           <p>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideArticle, guideLine, LinkLines } from "@/components/Guide";
-import { ArrowIcon, DownloadIcon } from "@/components/Icons";
+import { ArrowIcon, ChatIcon, DownloadIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand, FaqList } from "@/components/Sections";
@@ -10,25 +10,31 @@ import { formatDate } from "@/lib/date";
 import { asset } from "@/lib/deploy";
 import { guidePdf } from "@/lib/downloads";
 import { articleGraph, breadcrumbGraph, faqGraph, pageMetadata } from "@/lib/seo";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
 
-/** The tool that answers a guide's question for the reader's own case. */
-const TOOL: Record<string, { href: string; label: string }> = {
-  "company-renewal-calendar-saudi-arabia": { href: "/renewal-dates", label: "Work out your own dates" },
-  "iqama-renewal-employers-saudi-arabia": { href: "/renewal-dates", label: "Put your dates in a calendar" },
+/** Guides about renewals: the button opens WhatsApp with this message. */
+const ASK: Record<string, string> = {
+  "company-renewal-calendar-saudi-arabia":
+    "Hello Wasl Arabia, what does my company have to renew, and when? Can you help me?",
+  "iqama-renewal-employers-saudi-arabia": "Hello Wasl Arabia, I need help with renewing an iqama.",
+};
+
+/** The papers for the reader's own case, with the first answers already given. */
+const PAPERS: Record<string, { href: string; label: string }> = {
   "document-attestation-saudi-arabia": { href: "/setup-plan#owner=company", label: "See which papers you need" },
   "start-business-saudi-arabia-from-india": {
     href: "/setup-plan#owner=company&from=in",
-    label: "See your steps and papers",
+    label: "See your papers",
   },
   "start-business-saudi-arabia-from-pakistan": {
     href: "/setup-plan#owner=company&from=pk",
-    label: "See your steps and papers",
+    label: "See your papers",
   },
   "start-business-saudi-arabia-from-uae": {
     href: "/setup-plan#owner=company&from=ae",
-    label: "See your steps and papers",
+    label: "See your papers",
   },
 };
 
@@ -57,7 +63,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const [guide, guides, business] = await Promise.all([getGuide(slug), getGuides(), getBusiness()]);
   if (!guide) notFound();
 
-  const tool = TOOL[guide.slug];
+  const papers = PAPERS[guide.slug];
+  const ask = ASK[guide.slug];
   const path = `/guides/${guide.slug}`;
   const trail = [
     { name: "Home", path: "/" },
@@ -96,11 +103,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             Download the booklet ({guidePdf.size.replace(" ", "\u00a0")})
           </a>
         )}
-        {tool && (
-          <Link className="btn btn--light btn--lg" href={tool.href}>
-            {tool.label}
+        {papers && (
+          <Link className="btn btn--light btn--lg" href={papers.href}>
+            {papers.label}
             <ArrowIcon />
           </Link>
+        )}
+        {ask && (
+          <a className="btn btn--wa btn--lg" href={whatsappLink(ask)} target="_blank" rel="noopener">
+            <ChatIcon />
+            Ask us on WhatsApp
+          </a>
         )}
       </PageHero>
 

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ActivityIndex } from "@/components/Activities";
-import { ClientPeek } from "@/components/ClientPage";
 import { ClientStrip } from "@/components/Clients";
+import { CallButton } from "@/components/Company";
 import { ArrowIcon, ChatIcon, DownloadIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoBand } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
-import { PlanShort } from "@/components/Plan";
 import { RouteCards } from "@/components/RouteCards";
 import { CtaBand, FaqList, Testimonials } from "@/components/Sections";
 import {
@@ -74,9 +73,7 @@ export default async function Home() {
                 <span className="wide">Message us on </span>WhatsApp
               </span>
             </a>
-            <Link className="btn btn--ghost btn--lg" href="/setup-plan">
-              My setup plan
-            </Link>
+            <CallButton />
           </div>
         </div>
         <Photo
@@ -117,44 +114,26 @@ export default async function Home() {
       </section>
 
       <section className="section section--stone" aria-labelledby="how-h">
-        <div className="wrap how">
-          <div>
+        <div className="wrap">
+          <div className="section-head">
             <h2 id="how-h">How it works</h2>
-            <ol className="steps">
-              {howWeWork.map((s) => (
-                <li key={s.title}>
-                  <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          </div>
+          <ol className="steps steps--cols">
+            {howWeWork.map((s) => (
+              <li key={s.title}>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-32">
             <Link className="more" href="/saudi/whats-included">
               What’s included in each service
               <ArrowIcon />
             </Link>
-          </div>
-          <div className="how__side">
-            <ClientPeek />
-            <Link className="more" href="/client-page">
-              Try a client’s page
-              <ArrowIcon />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--night" id="plan" aria-labelledby="plan-h">
-        <div className="wrap ask">
-          <div className="ask__text">
-            <h2 id="plan-h">Your setup plan, in one minute</h2>
-            <p className="lede">
-              Answer four questions and see your own steps, the papers to collect and what usually holds it up. We do
-              not ask for your name, email or phone.
-            </p>
-          </div>
-          <PlanShort activities={activities.map(({ slug, name }) => ({ slug, name }))} />
+          </p>
         </div>
       </section>
 
@@ -164,8 +143,7 @@ export default async function Home() {
             <h2 id="after-h">After registration, we stay with you</h2>
             <p className="lede">
               Most delays come after the commercial registration. We finish the setup, then handle the renewals and
-              government tasks for as long as you want. Already open? See{" "}
-              <Link href="/renewal-dates">what you have to renew, and when</Link>.
+              government tasks for as long as you want.
             </p>
           </div>
           <Photo

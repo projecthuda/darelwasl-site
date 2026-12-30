@@ -84,16 +84,6 @@ export function PhoneIcon() {
   );
 }
 
-/** A document, for files in the example conversation. */
-export function FileIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-      <path d="M6 3h8l4.5 4.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" {...line} />
-      <path d="M13.5 3.2V8h4.8M8.5 12.5h7M8.5 16h5" {...line} />
-    </svg>
-  );
-}
-
 /** Points forward, on links that lead to a page. */
 export function ArrowIcon() {
   return (
@@ -124,39 +114,6 @@ export function ShareIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
       <path d="M12 15V4M8 7.5 12 3.5l4 4M7.5 11H5.5v9h13v-9h-2" {...line} />
-    </svg>
-  );
-}
-
-export function PrintIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-      <path d="M7 8.5V4h10v4.5M7 17H4.5V8.5h15V17H17M7 13.5h10V20H7z" {...line} />
-    </svg>
-  );
-}
-
-export function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-      <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" {...line} />
-      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" {...line} />
-    </svg>
-  );
-}
-
-export function PlusIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-      <path d="M12 5v14M5 12h14" {...line} strokeWidth={2} />
-    </svg>
-  );
-}
-
-export function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-      <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" {...line} />
     </svg>
   );
 }

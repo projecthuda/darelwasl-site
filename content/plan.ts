@@ -15,39 +15,57 @@ import {
   zatcaZakatReg,
 } from "./guide-sources";
 
-/** The questions of the setup plan, its countries and its sources. What follows from the answers is in lib/plan.ts. */
+/** The questions of "Papers you need", their countries and sources. What follows from the answers is in lib/plan.ts. */
 
 export const OWNERS = [
-  { id: "company", label: "My company abroad" },
-  { id: "gcc", label: "Gulf citizens only" },
-  { id: "startup", label: "Me, a startup founder" },
-  { id: "residency", label: "Me, with Premium Residency" },
-  { id: "none", label: "None of these" },
+  { id: "company", label: "A company I have abroad", hint: "In Pakistan, India, the Emirates or any other country" },
+  { id: "none", label: "Me. I have no company", hint: "We show you the ways that are open to you" },
+  { id: "gcc", label: "Citizens of Gulf countries", hint: "Bahrain, Kuwait, Oman, Qatar, the Emirates" },
+  { id: "residency", label: "Me, with Premium Residency", hint: "That is its name. A normal iqama is not the same" },
+  { id: "startup", label: "Me, with a new app or product", hint: "For startups" },
 ] as const;
 
-export const MOVES = [
-  { id: "nobody", label: "Nobody yet" },
-  { id: "manager", label: "The manager" },
-  { id: "staff", label: "Staff" },
-  { id: "both", label: "The manager and staff" },
+/** The activities in everyday words, in the order people ask for them. The ids are the slugs of content/activities.ts. */
+export const KINDS = [
+  { id: "trading", label: "Buy and sell goods", hint: "Shop, import, online shop" },
+  { id: "hospitality", label: "Restaurant, café or hotel", hint: "Also catering and travel agencies" },
+  { id: "contracting", label: "Building work", hint: "New buildings, repairs, fit-out" },
+  { id: "transport", label: "Transport", hint: "Trucks, delivery, cargo, storage" },
+  { id: "services", label: "Services", hint: "Cleaning, maintenance, marketing, IT support" },
+  { id: "industrial", label: "Factory", hint: "Making or assembling goods" },
+  { id: "healthcare", label: "Health", hint: "Clinic, pharmacy, laboratory" },
+  { id: "education", label: "School or training", hint: "Also nurseries" },
+  { id: "technology", label: "Software and apps", hint: "Also online platforms" },
+  { id: "real-estate", label: "Property", hint: "Sell, rent out, manage" },
+  { id: "professional", label: "Engineering, law, accounting", hint: "Also consulting" },
+  { id: "energy", label: "Energy or mining", hint: "Solar, fuel, quarries" },
+  { id: "other", label: "Something else", hint: "Or not sure yet" },
 ] as const;
 
-/** What to say before the facts, for owners and activities where the rest would mislead without it. */
+/** The countries that get a button. All the others are in the menu under them. */
+export const NEAR = ["pk", "in", "bd", "ae", "eg", "tr", "gb", "us"];
+
+/** What to say before the papers, for owners and activities where the list would mislead without it. */
 export const FIRST = [
   {
     activity: "trading",
     owners: ["company"],
-    text: "Without a Saudi partner the company also promises to invest at least SAR 300 million over five years, or SAR 200 million if it also manufactures, does research or runs a logistics centre here. The SAR 30 million of capital counts towards it.",
+    text: "Buying and selling needs a lot of money. The capital is SAR 26,666,667 with a Saudi partner who holds at least 25%, and SAR 30,000,000 without one. Without a partner the company also promises to invest at least SAR 300 million over five years, or SAR 200 million if it also manufactures, does research or runs a logistics centre here. The capital counts towards it.",
   },
   {
     activity: "trading",
     owners: ["residency"],
-    text: "To own a trading company alone, MISA asks for a group that already works in three markets, and for large investments over five years. One person cannot show that, so plan with a Saudi partner who holds at least 25%. We ask MISA before you decide.",
+    text: "To own a trading company alone, MISA asks for a group that already works in three markets, and for large investments over five years. One person cannot show that, so plan with a Saudi partner who holds at least 25%, and with a capital of SAR 26,666,667. We ask MISA before you decide.",
   },
   {
     activity: "professional",
     owners: ["company", "residency"],
     text: "MISA’s guide has a fully foreign route for engineering only. For law, accounting or management consulting, plan with a Saudi partner who is licensed in the same field.",
+  },
+  {
+    activity: "healthcare",
+    owners: ["company", "residency", "gcc"],
+    text: "A single clinic has to be owned by a Saudi doctor. The Ministry of Health’s guide has no such rule for larger places, such as medical complexes and hospitals. Ask us before you spend anything.",
   },
 ] as const;
 
@@ -139,7 +157,7 @@ export const COUNTRIES: Country[] = [
   { id: "vn", name: "Viet Nam", apostille: true },
 ];
 
-/** The day the rules behind the plan were last checked against these sources. */
+/** The day the rules behind the list were last checked against these sources. */
 export const planReviewed = "2026-12-27";
 export const planSources = [
   misaGuide,

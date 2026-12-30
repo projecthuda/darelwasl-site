@@ -149,28 +149,11 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.form}"
     padding: "30px"
-  message-blank:
-    backgroundColor: "{colors.sky}"
-    textColor: "{colors.blue-2}"
-    rounded: "{rounded.sheet}"
   route-card:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.card}"
     padding: "24px 28px 32px"
-  estimate-card:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pane}"
-    padding: "40px"
-  chip:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "10px 18px"
-  chip-chosen:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.paper}"
   tick-box:
     backgroundColor: "{colors.blue}"
     textColor: "{colors.paper}"
@@ -205,11 +188,11 @@ It refuses: stock handshakes, pop-ups, grids of icon cards, drawn diagrams, an a
 Colours are taken from the pictures.
 
 ### Primary
-- **Night** `#00123c`: the city after dark. Top bar, first screens, the estimate, guides, table heads, footer. The header itself is white, so the full-colour mark reads between the two.
-- **Blue** `#1351bd`: the ticked box, links, step figures, the diamond bullet. **Blue 2** `#0d3f98` is the words filled into the message.
+- **Night** `#00123c`: the city after dark. Top bar, first screens, guides, table heads, footer. The header itself is white, so the full-colour mark reads between the two.
+- **Blue** `#1351bd`: the ticked box, links, step figures, the diamond bullet. **Blue 2** `#0d3f98`: a blue button under the pointer.
 
 ### Secondary
-- **Sky** `#dbe7fa`: paper in the shade. Section fields, the client count, the "In short" panel, the blanks. **Sky 2** `#eef4fd`: small panels inside a white sheet, table heads, menu hover.
+- **Sky** `#dbe7fa`: paper in the shade. Section fields, the client count, the "In short" panel. **Sky 2** `#eef4fd`: small panels inside a white sheet, table heads, menu hover.
 - **Stone** `#f1e6d2`: limestone. The close of every page, how it works, what to have ready, and notes.
 - **Day** `#a9c8f8`: blue's stand-in on night (ticks, focus, current link in the phone menu).
 
@@ -232,10 +215,9 @@ Readex Pro (variable, self-hosted, covers Arabic) is the only face. Headings are
 
 ### Hierarchy
 - **Display** (home H1) 40 to 70px, 1.06, -0.034em.
-- **Page title** 34 to 56px; compact page tops (guides, FAQ, estimate) stop at 48px.
+- **Page title** 34 to 56px; compact page tops (guides, FAQ, papers, costs) stop at 48px.
 - **Headline** (H2) 28 to 44px, at most 20ch in section heads. **Subheadline** 24 to 34px: guide sections, picture rows.
 - **Title** 20 to 24px: cards, list heads.
-- **Message** 20 to 24px, line height 1.62 so the blanks have room.
 - **Lede** 17 to 20px, 34em at most. **Body** 17px; guides 18px at 700px. **Text** 16px in cards and tables, **label** 15px, **small** 14px at 44em at most, **caption** 13px for photo credits and the phone table head only.
 
 ### Named rules
@@ -254,23 +236,23 @@ Text and pictures sit on a 1280px measure with a fluid gutter (20 to 64px); only
 - **Three distances.** `--pad` (80 to 128px) above and below a section, `--pad-head` (36 to 60px) under its heading, `--pad-part` (44 to 88px) between a picture and what comes next. Rows in a list have at least 14px above and below.
 - **Say it once.** Home shows the authorities' logos in one band. The close has one question and one button; contact details are in the footer.
 
-Breakpoints: 1140 (menu), 1000 (hero, split sections, page tops, estimate and the close), 900 (approvals), 820 (tables, index, logos), 760 (route cards). The message card lays out its button by its own width. On phones the index shows names only. Below 1000 every picture comes after the text it belongs to. Logical properties throughout, for Arabic and Urdu.
+Breakpoints: 1240 (menu), 1000 (hero, split sections, page tops, papers and the close), 900 (approvals), 820 (tables, index, logos), 760 (route cards). On phones the index shows names only. Below 1000 every picture comes after the text it belongs to. Logical properties throughout, for Arabic and Urdu.
 
 ## Elevation & Depth
 
-Paper lies on surfaces. `--lay` (three soft, offset layers in night) is for the tables. The message card has one deep shadow because it is the thing to use on its screen. The menu opens above everything with its own. Nothing else has a shadow.
+Paper lies on surfaces. `--lay` (three soft, offset layers in night) is for the tables. The menu opens above everything with its own. Nothing else has a shadow.
 
 ## Shapes
 
-Tick box 6px, sheets and blanks 8px, cards and notes 14px, message card and menu 20px, picture panes and large panels 16 to 28px, pills for actions. Bubbles have one tight 6px corner on the speaker's side. The bullet is a small diamond.
+Tick box 6px, sheets 8px, cards and notes 14px, menu 20px, picture panes and large panels 16 to 28px, pills for actions. Bubbles have one tight 6px corner on the speaker's side. The bullet is a small diamond.
 
 ## Components
 
 ### Send button
-Green pill, 48px high (58px large, 44px small), glyph and label. Full width inside the message card on phones.
+Green pill, 48px high (58px large, 44px small), glyph and label. 72px on Contact.
 
 ### Top bar and header
-Night bar: phone, email, city, the three languages we reply in (never dressed up as a language switch). It scrolls away; the white header stays. Three menus (Company setup, Licences, Services) open under their own button as lists of names with one line each, then Guides, About, Contact, the estimate and WhatsApp. On phones: phone and email on top, menus as accordions, the two actions at the end.
+Night bar: phone, email, city, the three languages we reply in (never dressed up as a language switch). It scrolls away; the white header stays. Three menus (Company setup, Licences, Services) open under their own button as lists of names with one line each, then Papers you need, Guides, About, Contact and WhatsApp. On phones: phone and email on top, menus as accordions, the two actions at the end.
 
 ### First screen
 Night, the H1 with the words people search for, one paragraph, two buttons. Jeddah fills the other half. On phones the photograph follows the buttons.
@@ -284,21 +266,20 @@ Three photographs of Jeddah, one per route, each over its name, who it is for an
 ### Index of licences and industries
 Two ruled lists under heavy ink rules. Every line leads to its own page: ownership, approvals (with the authority's logo where one is on file), what to have ready, what holds it up, questions, sources and the date they were checked.
 
-### Cost estimate (signature)
-On `/cost-estimate`: four questions as chips and a menu, the rest under "Add more detail (optional)". Owners and activity are required, so no empty message is sent. The form writes one WhatsApp message (`lib/estimate.ts`), shown word for word beside it. The setup plan hands its answers over. The team sends the figure; the site never shows one.
+### What it costs
+`/cost-estimate` explains what decides the price and what others charge. "Ask for the price" opens WhatsApp with three lines to fill in (`priceMessage`). The team sends the figure; the site never shows one.
 
 ### What's included
-The comparison table with three cumulative columns, in groups. The column names stay under the site header while the lines pass, conditions show on every screen, and each column ends in a link to the estimate with that package already chosen.
+The comparison table with three cumulative columns, in groups. The column names stay under the site header while the lines pass, conditions show on every screen, and each column ends in a WhatsApp button that asks the price of that service.
 
-### Message card
-On Contact: the first WhatsApp message as a sentence with three blanks (`lib/message.ts`). The business is required; how far along they are is left open until chosen.
+### Contact
+Two buttons of 72px, WhatsApp and Call, and the email address under them. Everywhere else the pair is WhatsApp in green and Call in outline (`CallButton`).
 
-### Tools: setup plan and renewal dates (signature)
-`components/tools.css`. Questions stand on sky at the left, a white sheet of paper at the right answers them while the visitor types; on a phone the sheet follows the questions and a blue button leads to it. The sheet is never empty: before the first answer it shows the usual case. Boxes the visitor ticks fill with blue. What to do with the sheet (WhatsApp in green, calendar in blue, share, print) stands under the questions on a wide screen and under the sheet on a phone. Print shows the sheet alone. No name, email or phone is asked, and nothing is sent. The rules behind them are in `lib/plan.ts` and `lib/renewals.ts`, with tests in `tests/`.
-On Home the plan's four questions are menus in one white card on night.
+### Papers you need (signature)
+`components/tools.css`, `components/Plan.tsx`. One question on a white card on sky, each answer a full-width button of at least 64px with a line that explains it; countries stand two to a row. Every answer is a step in the browser's history, so the phone's own Back button works. A sheet of paper beside it shows the usual papers and then the visitor's own; on a phone the sheet steps aside while the questions run and follows the answers when they are done. What would mislead without it stands first, on stone; the rules are folded under one line. Boxes the visitor ticks fill with blue. Print shows the sheet alone. No name, email or phone is asked, and nothing is sent. The rules behind the list are in `lib/plan.ts`, with tests in `tests/`.
 
-### Example of a client's page
-`components/client-page.css`, with the measures of the real page in the wasl-crm repository. When the real one changes, change this one. The company is the invented one from the booklet and the bar says "Example". On `/client-page` it can be tried: no file is picked, no document is imitated. A small still one stands beside the four steps on Home, on phones too.
+### Picture of a client's page
+`components/ClientPage.tsx` and `client-page.css`, with the measures of the real page in the wasl-crm repository. When the real one changes, change this one. The company is the invented one from the booklet and the bar says "Example". It stands beside the steps on About, to look at only.
 
 ### Page top
 Night, breadcrumb, H1, lede at the left; the picture at the right in a 6/5 frame (narrower on compact tops), with night below it before the next section starts. Below 1000px the picture follows the text. Photographs carry a caption and credit underneath, linking to `/credits`. A licence page has no picture: a white "At a glance" card with four facts takes its place (`glance` in `content/activities.ts`). Pages with a task (cost estimate, what's included) open plain, so the task starts sooner.

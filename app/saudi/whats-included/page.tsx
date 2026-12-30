@@ -69,7 +69,7 @@ export default async function IncludedPage() {
               ))}
             </dl>
             <Link className="more" href="/cost-estimate">
-              Get an estimate for your case
+              What decides the price
               <ArrowIcon />
             </Link>
           </div>

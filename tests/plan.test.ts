@@ -1,29 +1,31 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { activities } from "../content/activities";
-import { COUNTRIES, MOVES, OWNERS } from "../content/plan";
-import { fromHash, makePlan, NO_ANSWERS, planMessage, takesApostille, toHash, type Answers } from "../lib/plan";
+import { COUNTRIES, KINDS, NEAR, OWNERS } from "../content/plan";
+import {
+  answerText,
+  fromHash,
+  makePlan,
+  NO_ANSWERS,
+  planMessage,
+  questions,
+  takesApostille,
+  toHash,
+  type Answers,
+} from "../lib/plan";
 
 const today = "2026-12-27";
 const plan = (a: Partial<Answers>, day = today) => makePlan({ ...NO_ANSWERS, ...a }, activities, day)!;
 const papers = (a: Partial<Answers>) => plan(a).papers.flatMap((g) => g.items);
-const titles = (a: Partial<Answers>) => plan(a).steps.map((s) => s.title);
 
 const every: Answers[] = OWNERS.flatMap((o) =>
-  ["", "other", ...activities.map((a) => a.slug)].flatMap((activity) =>
-    MOVES.flatMap((m) =>
-      (o.id === "company" ? ["", "other", "pk", "ae"] : [""]).map((country) => ({
-        owner: o.id,
-        activity,
-        country,
-        moves: m.id,
-      })),
-    ),
+  ["", ...KINDS.map((k) => k.id)].flatMap((activity) =>
+    (o.id === "company" ? ["", "other", "pk", "ae"] : [""]).map((country) => ({ owner: o.id, activity, country })),
   ),
 );
 
-test("every combination gives a complete plan, or none at all where there is no route", () => {
-  assert.equal(every.length, 448);
+test("every combination gives a complete list, or none at all where there is no route", () => {
+  assert.equal(every.length, 112);
   for (const a of every) {
     const p = makePlan(a, activities, today);
     if (a.owner === "none") {
@@ -31,14 +33,29 @@ test("every combination gives a complete plan, or none at all where there is no 
       continue;
     }
     assert.ok(p);
-    assert.ok(p.steps.length >= 7 && p.steps.length <= 11, JSON.stringify(a));
     assert.ok(p.facts.length >= 2 && p.facts.length <= 7, `${JSON.stringify(a)} ${p.facts.length}`);
     const ids = p.papers.flatMap((g) => g.items.map((x) => x.id));
+    assert.ok(ids.length >= 5 && ids.length <= 13, `${JSON.stringify(a)} ${ids.length}`);
     assert.equal(new Set(ids).size, ids.length, `ids repeat: ${ids}`);
     const words = JSON.stringify(p);
-    assert.ok(!/undefined|null|\[object|  /.test(words.replace(/"logos":null/g, "")), words.slice(0, 200));
-    assert.ok(p.delays.length >= 1);
+    assert.ok(!/undefined|null|\[object|  /.test(words), words.slice(0, 200));
   }
+});
+
+test("every activity and every country has its button", () => {
+  assert.deepEqual(KINDS.map((k) => k.id).toSorted(), ["other", ...activities.map((a) => a.slug)].toSorted());
+  assert.ok(NEAR.every((id) => COUNTRIES.some((c) => c.id === id)));
+});
+
+test("the questions follow the owner", () => {
+  const ask = (owner: Answers["owner"]) => questions({ ...NO_ANSWERS, owner }).join(" ");
+  assert.equal(ask(""), "owner country activity");
+  assert.equal(ask("company"), "owner country activity");
+  for (const owner of ["gcc", "residency", "startup"] as const) assert.equal(ask(owner), "owner activity");
+  assert.equal(ask("none"), "owner");
+  assert.equal(plan({ owner: "company", activity: "trading" }).own, false, "the country is still missing");
+  assert.equal(plan({ owner: "company", activity: "trading", country: "other" }).own, true);
+  assert.equal(plan({ owner: "gcc", activity: "other" }).own, true);
 });
 
 test("the conditions for foreign owners reach foreign owners only", () => {
@@ -54,12 +71,16 @@ test("the conditions for foreign owners reach foreign owners only", () => {
   );
 });
 
-test("what would mislead comes first", () => {
+test("what would mislead comes first, and says its figures itself", () => {
   const first = (a: Partial<Answers>) => plan(a).first ?? "";
-  assert.match(first({ owner: "company", activity: "trading" }), /300 million over five years/);
+  const alone = first({ owner: "company", activity: "trading" });
+  assert.match(alone, /300 million over five years/);
+  assert.match(alone, /26,666,667 with a Saudi partner who holds at least 25%, and SAR 30,000,000 without/);
   assert.match(first({ owner: "residency", activity: "trading" }), /plan with a Saudi partner/);
   assert.match(first({ owner: "company", activity: "professional" }), /engineering only/);
   assert.equal(first({ owner: "gcc", activity: "trading" }), "");
+  for (const owner of ["company", "gcc", "residency"] as const)
+    assert.match(first({ owner, activity: "healthcare" }), /owned by a Saudi doctor/);
   // The startup route is not for ordinary businesses: say so, and show the conditions it would otherwise skip.
   for (const a of activities) {
     const text = first({ owner: "startup", activity: a.slug });
@@ -70,22 +91,14 @@ test("what would mislead comes first", () => {
   assert.match(facts({ owner: "startup", activity: "trading" }), /26,666,667/);
   assert.match(facts({ owner: "startup", activity: "professional" }), /licensed in the same field/);
   assert.match(facts({ owner: "startup", activity: "technology" }), /trading conditions/);
-  for (const o of ["company", "gcc", "startup", "residency"] as const)
-    assert.match(facts({ owner: o, activity: "healthcare" }), /Owned by a Saudi doctor/, o);
-  const licences = (a: Partial<Answers>) =>
-    JSON.stringify(plan(a).steps.find((s) => s.title.startsWith("Licences"))!.bodies);
-  assert.match(licences({ owner: "gcc", activity: "healthcare" }), /Civil Defence/);
-  assert.match(licences({ owner: "company", activity: "real-estate" }), /MISA/);
-  assert.doesNotMatch(licences({ owner: "gcc", activity: "real-estate" }), /MISA/);
 });
 
-test("who runs the bank account", () => {
-  const bank = (a: Partial<Answers>) => plan(a).steps.find((s) => s.title === "Bank account")!.text;
-  for (const moves of ["", "nobody", "staff"] as const)
-    assert.match(bank({ owner: "company", moves }), /has to be Saudi or hold an iqama/);
-  assert.match(bank({ owner: "company", moves: "manager" }), /start with a passport/);
-  assert.match(bank({ owner: "gcc", moves: "manager" }), /has to be Saudi or hold an iqama/);
-  assert.match(JSON.stringify(plan({ owner: "gcc", moves: "manager" }).steps), /enters with an ID card/);
+test("the figures at the top are the ones of the licence page", () => {
+  const capital = activities
+    .find((a) => a.slug === "trading")!
+    .glance.find((f) => f.label === "Minimum capital")!.value;
+  for (const figure of capital.match(/[\d,]{6,}\d/g)!)
+    assert.ok(plan({ owner: "company", activity: "trading" }).first!.includes(figure), figure);
 });
 
 test("a tick stays with its own paper", () => {
@@ -95,28 +108,43 @@ test("a tick stays with its own paper", () => {
       .filter((id) => id.length > 3);
   const all = activities.flatMap((a) => ids(a.slug));
   assert.equal(new Set(all).size, all.length);
-  for (const id of all) assert.ok(fromHash(`#have=${id}`, activities).ticks.has(id), id);
+  for (const id of all) assert.ok(fromHash(`#have=${id}`).ticks.has(id), id);
 });
 
 test("Gulf citizens do not go to MISA, everybody else does", () => {
-  assert.ok(!/MISA/.test(JSON.stringify(plan({ owner: "gcc", activity: "services", moves: "both" }).steps)));
-  for (const owner of ["company", "residency", "startup"] as const)
-    assert.ok(/MISA/.test(JSON.stringify(plan({ owner }).steps)));
+  const office = (owner: Answers["owner"]) => plan({ owner }).facts[0].value;
+  assert.match(office("gcc"), /Commerce/);
+  for (const owner of ["company", "residency", "startup"] as const) assert.match(office(owner), /MISA/);
+  assert.ok(!papers({ owner: "gcc" }).some((p) => /MISA|come from abroad/.test(p.text + p.note)));
 });
 
 test("the stamp follows the country and the day", () => {
-  const text = (country: string, day = today) => plan({ owner: "company", country }, day).steps[1].text;
-  assert.match(text("pk"), /^Pakistan is in the Apostille Convention/);
-  assert.match(text("ae"), /^The Emirates is not in the Apostille Convention\./);
-  assert.match(text("th"), /not in the Apostille Convention yet/);
-  assert.match(text("th", "2027-02-28"), /^Thailand is in/);
-  assert.match(text("other"), /We look it up/);
+  const list = (country: string, day = today) => plan({ owner: "company", country }, day);
+  const stamp = (country: string, day?: string) => list(country, day).stamp!;
+  const first = (country: string, day?: string) => list(country, day).papers[0].items[0].text;
+  assert.match(stamp("pk"), /^Each paper from Pakistan needs one stamp, called an apostille/);
+  assert.equal(first("pk"), "The registration of your company in Pakistan, with the apostille stamp");
+  assert.match(stamp("ae"), /^Papers from the Emirates are stamped by the authorities there first/);
+  assert.equal(
+    first("ae"),
+    "The registration of your company in the Emirates, stamped there and by the Saudi embassy",
+  );
+  assert.doesNotMatch(stamp("th"), /apostille/);
+  assert.match(stamp("th", "2027-02-28"), /apostille/);
+  assert.match(stamp("other"), /ask us before you send anything/);
+  assert.match(stamp(""), /depends on the country\.$/);
+  for (const owner of ["residency", "startup"] as const) assert.equal(plan({ owner }).stamp, undefined);
   const no = COUNTRIES.filter((c) => !takesApostille(c, today)).map((c) => c.id);
   assert.deepEqual(
     no,
     "eg et gh iq jo ke kw lb my np ng qa lk tz th ug ae".split(" "),
     "countries outside the Convention, from its status table",
   );
+  const gulf = plan({ owner: "gcc" }).stamp!.split(".")[0];
+  for (const id of ["bh", "om", "ae", "kw", "qa"]) {
+    const c = COUNTRIES.find((x) => x.id === id)!;
+    assert.equal(gulf.includes(c.name), takesApostille(c, today), c.name);
+  }
   assert.equal(new Set(COUNTRIES.map((c) => c.id)).size, COUNTRIES.length);
   assert.deepEqual(
     COUNTRIES.map((c) => c.name).toSorted((a, b) => a.localeCompare(b, "en")),
@@ -124,15 +152,7 @@ test("the stamp follows the country and the day", () => {
   );
 });
 
-test("who moves here decides the steps about people", () => {
-  const visa = "The manager’s visa and residence permit";
-  assert.ok(titles({ owner: "company", moves: "manager" }).includes(visa));
-  assert.ok(!titles({ owner: "company", moves: "staff" }).includes(visa));
-  assert.ok(titles({ owner: "company", moves: "both" }).includes("Your first staff"));
-  assert.ok(!titles({ owner: "company", moves: "nobody" }).includes("Your first staff"));
-});
-
-test("papers the plan always asks for are not asked for twice", () => {
+test("papers the list always asks for are not asked for twice", () => {
   for (const a of activities)
     for (const owner of ["company", "gcc", "startup", "residency"] as const) {
       const p = papers({ owner, activity: a.slug }).map((x) => x.text);
@@ -141,27 +161,40 @@ test("papers the plan always asks for are not asked for twice", () => {
         `${a.slug} ${owner}`,
       );
       assert.ok(p.filter((x) => /support letter/i.test(x)).length <= 1, `${a.slug} ${owner}`);
-      assert.ok(p.filter((x) => /[Ll]ease/.test(x)).length <= 2, `${a.slug} ${owner}`);
+      assert.ok(p.filter((x) => /[Ll]ease|rental contract/.test(x)).length <= 2, `${a.slug} ${owner}`);
     }
 });
 
-test("the address keeps a plan, and drops what it does not know", () => {
-  for (const a of every.slice(0, 200)) {
-    const back = fromHash(`#${toHash(a, new Set(["reg", "trading3"]))}`, activities);
-    assert.deepEqual(back.answers, a.owner === "company" ? a : { ...a, country: "" });
+test("the address keeps a list, and drops what it does not know", () => {
+  for (const a of every) {
+    const back = fromHash(`#${toHash(a, new Set(["reg", "trading3"]))}`);
+    assert.deepEqual(back.answers, a);
     assert.deepEqual([...back.ticks], ["reg", "trading3"]);
   }
-  const bad = fromHash("#owner=<script>&does=../../x&from=zz&moves=1&have=<b>.reg.trading99.__proto__", activities);
+  // A changed owner does not lose the country before the new one is chosen.
+  assert.equal(toHash({ owner: "", country: "pk", activity: "trading" }, new Set()), "from=pk&does=trading");
+  // Links from before 30 December 2026 also carried who moves here.
+  assert.deepEqual(fromHash("#owner=company&does=trading&from=pk&moves=both").answers, {
+    owner: "company",
+    country: "pk",
+    activity: "trading",
+  });
+  const bad = fromHash("#owner=<script>&does=../../x&from=zz&have=<b>.reg.trading99.__proto__");
   assert.deepEqual(bad.answers, NO_ANSWERS);
   assert.deepEqual([...bad.ticks], ["reg"]);
 });
 
 test("the message says what was answered and what is ready", () => {
-  const a: Answers = { owner: "company", activity: "trading", country: "pk", moves: "manager" };
-  const m = planMessage(a, plan(a), new Set(["reg", "trading3"]), activities, "https://example.com/#x");
-  assert.match(m, /Company registered in: Pakistan\nActivity: Trading\nMoving here: The manager/);
-  assert.match(m, /I already have 2 of \d+ papers:\n- The registration of your company in Pakistan/);
-  assert.ok(m.endsWith("My plan: https://example.com/#x"));
+  const a: Answers = { owner: "company", activity: "trading", country: "pk" };
+  const m = planMessage(a, plan(a), new Set(["reg", "trading3"]), "https://example.com/#x");
+  assert.match(
+    m,
+    /Owner: A company I have abroad\nCountry of the company: Pakistan\nIt will do: Buy and sell goods\n/,
+  );
+  assert.match(m, /I already have:\n- The registration of your company in Pakistan.*\n- A list of the products/);
+  assert.ok(m.endsWith("My list: https://example.com/#x"));
   assert.ok(m.length < 900);
-  assert.doesNotMatch(planMessage(NO_ANSWERS, plan({}), new Set(), activities, "https://x"), /My plan|undefined/);
+  assert.doesNotMatch(planMessage(NO_ANSWERS, plan({}), new Set(), "https://x"), /My list|undefined/);
+  assert.match(planMessage({ ...NO_ANSWERS, owner: "none" }, null, new Set(), ""), /Owner: Me\. I have no company$/);
+  assert.equal(answerText({ ...a, country: "other" }, "country"), "Another country");
 });

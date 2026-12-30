@@ -27,6 +27,7 @@ export const business: Business = {
 
 /** Plain links after the three menus. */
 export const mainNav: NavItem[] = [
+  { href: "/setup-plan", label: "Papers you need" },
   { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -41,17 +42,7 @@ export const setupMenu: MenuGroup = {
     { href: "/saudi/gcc", label: "GCC national setup", detail: "Straight to commercial registration" },
     { href: "/saudi", label: "Compare the routes", detail: "Every step, side by side" },
     { href: "/saudi/whats-included", label: "What’s included", detail: "Setup, activation and ongoing support" },
-  ],
-};
-
-/** What a visitor can use without asking us. */
-export const toolsMenu: MenuGroup = {
-  title: "Work it out yourself",
-  items: [
-    { href: "/setup-plan", label: "Your setup plan", detail: "Four questions, your own steps and papers" },
-    { href: "/cost-estimate", label: "Cost estimate", detail: "Answer a few questions, get a reply" },
-    { href: "/renewal-dates", label: "Renewal dates", detail: "What is due, for your phone’s calendar" },
-    { href: "/client-page", label: "Try a client’s page", detail: "How you follow your company with us" },
+    { href: "/cost-estimate", label: "What it costs", detail: "What decides the price, and how to ask" },
   ],
 };
 
@@ -93,22 +84,20 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/saudi/gcc", label: "GCC national" },
       { href: "/saudi", label: "Compare routes" },
       { href: "/saudi/whats-included", label: "What’s included" },
-      { href: "/setup-plan", label: "Your setup plan" },
-      { href: "/cost-estimate", label: "Cost estimate" },
+      { href: "/setup-plan", label: "Papers you need" },
+      { href: "/cost-estimate", label: "What it costs" },
     ],
   },
   {
     title: "Services",
     items: [
       { href: "/saudi/licences", label: "Licences and industries" },
-      { href: "/renewal-dates", label: "Renewal dates" },
     ],
   },
   {
     title: "Wasl Arabia",
     items: [
       { href: "/about", label: "About" },
-      { href: "/client-page", label: "Your client page" },
       { href: "/guides", label: "Guides and PDF" },
       { href: "/resources/faqs", label: "FAQ" },
       { href: "/contact", label: "Contact" },

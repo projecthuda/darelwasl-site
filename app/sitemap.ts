@@ -17,8 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...activities.map((a) => ({ path: `/saudi/licences/${a.slug}`, priority: 0.8, modified: a.reviewed })),
     { path: "/setup-plan", priority: 0.9 },
     { path: "/cost-estimate", priority: 0.8 },
-    { path: "/renewal-dates", priority: 0.8 },
-    { path: "/client-page", priority: 0.6 },
     { path: "/saudi/whats-included", priority: 0.7 },
     ...servicePages.map((s) => ({ path: `/saudi/${s.slug}`, priority: 0.8, modified: s.reviewed })),
     { path: "/guides", priority: 0.7 },

@@ -176,7 +176,7 @@ export interface Activity {
 }
 
 /**
- * Something to have ready for an activity. `plan` says how the setup plan (lib/plan.ts) treats it: only for foreign
+ * Something to have ready for an activity. `plan` says how "Papers you need" (lib/plan.ts) treats it: only for foreign
  * owners, only when a company abroad owns it, or covered already by the papers every plan asks for.
  */
 export type Prepare = string | { text: string; plan: "foreign" | "company" | "covered" };

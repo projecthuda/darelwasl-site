@@ -10,42 +10,42 @@ import { forPlan } from "@/lib/plan";
 import { breadcrumbGraph, pageMetadata, toolGraph } from "@/lib/seo";
 
 const description =
-  "Answer four questions and see your own steps and document checklist for setting up a company in Saudi Arabia. Free, with no email or phone number.";
+  "Which documents do you need to open a company in Saudi Arabia? Answer up to three short questions and see the list for your owner, country and activity.";
 
 export const metadata = pageMetadata({
-  title: "Saudi Company Setup Checklist: Steps and Documents",
+  title: "Documents Needed to Open a Company in Saudi Arabia",
   description,
   path: "/setup-plan",
 });
 
-export default async function SetupPlanPage() {
+export default async function PapersPage() {
   const activities = await getActivities();
   const trail = [
     { name: "Home", path: "/" },
-    { name: "Setup plan", path: "/setup-plan" },
+    { name: "Papers you need", path: "/setup-plan" },
   ];
   return (
     <>
       <JsonLd
-        graph={[toolGraph({ name: "Setup plan", description, path: "/setup-plan" }), breadcrumbGraph(trail)]}
+        graph={[toolGraph({ name: "Papers you need", description, path: "/setup-plan" }), breadcrumbGraph(trail)]}
       />
       <PageHero
         trail={trail}
-        title="Your steps and papers for a company in Jeddah"
-        lede="Answer four questions. The plan changes as you answer: who you register with, which papers you need and what usually holds it up."
+        title="Papers you need to open a company in Jeddah"
+        lede="Answer a few short questions and you see your own list."
         compact
       />
-      <section className="section section--sky" aria-label="Your setup plan">
+      <section className="section section--sky" aria-label="Papers you need">
         <PlanTool activities={activities.map(forPlan)} />
       </section>
       <section className="section">
         <div className="wrap faq-grid">
           <div className="stack">
-            <h2>Where the plan comes from</h2>
+            <h2>Where the list comes from</h2>
             <p className="muted">
               From the rules the authorities publish, listed here, and from our pages on{" "}
-              <Link href="/saudi/licences">licences</Link>, which name their own sources. It does not know everything
-              about your case. That is what the first call is for.
+              <Link href="/saudi/licences">licences</Link>. It is general information, not legal advice: we check it
+              for your case on the first call.
             </p>
           </div>
           <SourceList reviewed={planReviewed} sources={planSources} />
@@ -53,7 +53,7 @@ export default async function SetupPlanPage() {
       </section>
       <CtaBand
         heading="Shall we go through it together?"
-        body="Message us your plan or just your idea. The first call takes 15 to 30 minutes, in English, Arabic or Urdu."
+        body="Send us your list or just your idea. The first call takes 15 to 30 minutes, in English, Arabic or Urdu."
       />
     </>
   );

@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { EstimateForm } from "@/components/Estimate";
+import { ChatIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import { CtaBand } from "@/components/Sections";
+import { CallButton } from "@/components/Company";
 import { PageHero } from "@/components/PageHero";
-import { getActivities, getIncluded } from "@/lib/content";
+import { CtaBand } from "@/components/Sections";
+import { getIncluded } from "@/lib/content";
 import { breadcrumbGraph, pageMetadata, serviceGraph } from "@/lib/seo";
+import { priceMessage, whatsappLink } from "@/lib/whatsapp";
 
 const description =
-  "What does it cost to set up a company in Saudi Arabia? Answer a few questions about your owners, activity and staff, and an adviser sends you an estimate.";
+  "What does it cost to set up a company in Saudi Arabia? It depends on the owners, the activity and the staff. Ask us on WhatsApp and get an estimate for your case.";
 
 export const metadata = pageMetadata({
   title: "Cost of Setting Up a Company in Saudi Arabia",
@@ -37,7 +39,8 @@ const factors = [
   },
   {
     title: "Your office",
-    detail: "Your address has to match your activity and city. A registered lease comes before several registrations.",
+    detail:
+      "Your address has to match your activity and city. A registered lease comes before several registrations.",
   },
   {
     title: "What you hand to us",
@@ -46,10 +49,10 @@ const factors = [
 ];
 
 export default async function CostEstimatePage() {
-  const [activities, { chargedByOthers }] = await Promise.all([getActivities(), getIncluded()]);
+  const { chargedByOthers } = await getIncluded();
   const trail = [
     { name: "Home", path: "/" },
-    { name: "Cost estimate", path: "/cost-estimate" },
+    { name: "What it costs", path: "/cost-estimate" },
   ];
   return (
     <>
@@ -67,13 +70,15 @@ export default async function CostEstimatePage() {
       <PageHero
         trail={trail}
         title="What does it cost to set up a company in Saudi Arabia?"
-        lede="It depends on your owners, your activity and how many people you hire. Answer the questions below and an adviser replies on WhatsApp with an estimate for your case."
-      />
-      <section className="section section--sky" aria-label="Your estimate">
-        <div className="wrap">
-          <EstimateForm activities={activities.map((a) => a.name)} />
-        </div>
-      </section>
+        lede="It depends on who owns it, what it does and how many people you hire. Tell us these three things and an adviser replies with an estimate for your case."
+        compact
+      >
+        <a className="btn btn--wa btn--lg" href={whatsappLink(priceMessage())} target="_blank" rel="noopener">
+          <ChatIcon />
+          Ask for the price
+        </a>
+        <CallButton />
+      </PageHero>
       <section className="section">
         <div className="wrap faq-grid">
           <div className="stack">

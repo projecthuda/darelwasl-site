@@ -1,5 +1,5 @@
 import type { IncludedGroup } from "@/content/types";
-import { PlanEstimate } from "./Estimate";
+import { priceMessage, whatsappLink } from "@/lib/whatsapp";
 import { CheckIcon } from "./Icons";
 
 /** What each way of working with us includes, line by line. */
@@ -64,10 +64,13 @@ export function IncludedTable({
           <tr>
             <th scope="row">
               <span className="cmp__step">What it costs for your case</span>
+              <span className="cmp__sum">Ask on WhatsApp. We reply with an estimate.</span>
             </th>
             {plans.map((p) => (
               <td key={p.name}>
-                <PlanEstimate help={p.help} name={p.name} />
+                <a className="btn btn--wa" href={whatsappLink(priceMessage(p.name))} target="_blank" rel="noopener">
+                  Ask<span className="visually-hidden"> the price of {p.name} on WhatsApp</span>
+                </a>
               </td>
             ))}
           </tr>

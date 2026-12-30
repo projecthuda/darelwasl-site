@@ -1,9 +1,9 @@
-/* The tools: questions on one side, a sheet of paper that answers them on the other. On a phone the sheet follows the
-   questions, and what to do with it stands at its end. */
+/* Papers you need: one question on a card, the list on a sheet of paper beside it. On a phone the sheet follows the
+   question, and what to do with the list stands at its end. */
 
 .tool {
   display: grid;
-  gap: var(--s-6);
+  gap: var(--s-5);
   align-items: start;
 }
 
@@ -11,130 +11,121 @@
   min-inline-size: 0;
 }
 
+.tool__ask,
+.tool__sheet {
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: var(--r-pane);
+  background: var(--paper);
+}
+
+.tool [tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---- The question ---- */
+
 .tool__ask {
-  display: grid;
-  gap: clamp(28px, 3vw, 36px);
-}
-
-.tool__lead {
-  color: var(--ink-2);
-}
-
-.tool__part {
   container-type: inline-size;
-  display: grid;
-  gap: 18px;
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 
-.tool__part + .tool__part {
-  padding-block-start: clamp(24px, 3vw, 32px);
-  border-block-start: 1px solid var(--rule-2);
+.tool__ask h2 {
+  font-size: var(--t-h2s);
+  line-height: 1.18;
+  text-wrap: balance;
 }
 
-.tool__part > legend {
-  float: inline-start;
-  inline-size: 100%;
-  padding: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.014em;
-}
-
-.tool__part > legend + * {
-  clear: both;
-}
-
-.tool .field > label {
-  margin-block-end: 8px;
-}
-
-.field__hint {
-  margin-block-start: 6px;
-  font-size: 0.875rem;
-  line-height: 1.45;
+.q__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
   color: var(--ink-2);
 }
 
-/* A date field is as tall and as wide as any other, on an iPhone too. */
-input[type="date"].field__text {
-  display: block;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  text-align: start;
+.q__top .tool__link {
+  margin-inline-end: -10px;
+  padding: 10px;
 }
 
-input[type="date"].field__text::-webkit-date-and-time-value {
-  text-align: start;
-}
-
-input[type="date"].field__text[data-empty] {
-  color: var(--ink-2);
-}
-
-input[aria-invalid].field__text {
-  border-color: #b3261e;
-}
-
-.tool__person {
+.q__answers {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px 12px;
-  padding: 16px;
+  gap: 10px;
+  margin-block-start: 22px;
+}
+
+.q__answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  block-size: 100%;
+  min-block-size: 64px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--ink-3);
   border-radius: var(--r-3);
+  color: var(--ink);
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.q__answer:hover {
+  border-color: var(--blue);
   background: var(--sky-2);
 }
 
-.tool__person .field:first-child {
-  grid-area: 1 / 1 / 2 / -1;
-  padding-inline-end: 56px;
+.q__answer:active {
+  background: var(--sky);
 }
 
-/* Two dates side by side only where a whole date fits. */
-@container (min-width: 380px) {
-  .tool__person {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
+.q__answer strong {
+  font-size: 1.125rem;
 }
 
-.tool__x {
-  grid-area: 1 / -2 / 2 / -1;
-  justify-self: end;
-  align-self: end;
-  display: grid;
-  place-items: center;
-  inline-size: 48px;
-  block-size: 54px;
-  margin: 0 -8px 0 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-2);
-  background: none;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-
-.tool__x:hover {
+.q__answer svg {
   color: var(--blue);
 }
 
-.tool__ask .btn--line,
-.tool__do .btn--line {
-  background: var(--paper);
-  border-color: var(--ink-3);
+.q__answer small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
 }
 
-.tool__ask .btn--line:hover,
-.tool__do .btn--line:hover {
-  border-color: var(--blue);
+/* Countries have short names, so two fit side by side on a phone too. The arrow would push the long ones apart. */
+.q__answers:not(:has(small)) {
+  grid-template-columns: 1fr 1fr;
 }
 
-.tool__part > .btn {
-  justify-self: start;
+.q__answers:not(:has(small)) .q__answer {
+  padding-inline: 14px;
+}
+
+.q__answers:not(:has(small)) svg {
+  display: none;
+}
+
+@container (min-width: 460px) {
+  .q__answers--two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.q__menu {
+  display: grid;
+  gap: 10px;
+  margin-block-start: 24px;
+}
+
+.q__menu label {
+  font-weight: 550;
+}
+
+.q__menu .btn {
+  min-block-size: 54px;
 }
 
 .btn:disabled {
@@ -142,56 +133,86 @@ input[aria-invalid].field__text {
   cursor: not-allowed;
 }
 
-/* ---- The sheet ---- */
-
-.tool__sheet {
-  padding: clamp(22px, 3.6vw, 52px);
-  border-radius: var(--r-pane);
-  background: var(--paper);
+.q__help {
+  margin-block-start: 24px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--rule);
 }
+
+.tool__ask .q__given {
+  font-size: var(--t-h3);
+}
+
+.q__said {
+  margin-block-start: 10px;
+}
+
+.q__said > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  padding-block: 12px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.q__said > div:last-child {
+  padding-block-end: 0;
+}
+
+.q__said dt {
+  grid-column: 1;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.q__said dd {
+  grid-column: 1;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.q__said dd:last-child {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.tool__link {
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+/* ---- The list ---- */
 
 .tool__brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-block-end: clamp(20px, 2.4vw, 32px);
+  margin-block-end: 22px;
   padding-block-end: 16px;
   border-block-end: 1px solid var(--rule);
   font-weight: 550;
 }
 
-.tool__brand span {
-  margin-inline-start: auto;
-  color: var(--ink-2);
-  font-weight: 370;
-}
-
 .tool__sheet h2 {
   font-size: var(--t-h2s);
   line-height: 1.16;
-  max-inline-size: 24ch;
   text-wrap: balance;
 }
 
 .tool__sheet h2 + p {
-  margin-block-start: 14px;
+  margin-block-start: 10px;
   max-inline-size: 42em;
 }
 
 .tool__sheet h3 {
-  margin-block: clamp(36px, 4vw, 52px) 16px;
   font-size: var(--t-h3);
-}
-
-.tool__sheet h4 {
-  font-size: 1.0625rem;
-  font-weight: 550;
-  line-height: 1.35;
-  letter-spacing: -0.012em;
-}
-
-.tool__sheet [tabindex="-1"]:focus {
-  outline: none;
 }
 
 /* What would mislead if it came later. */
@@ -203,109 +224,19 @@ input[aria-invalid].field__text {
   line-height: 1.55;
 }
 
-.tool__facts {
-  margin-block-start: 28px;
+.tool__group {
+  margin-block-start: clamp(32px, 3.6vw, 44px);
 }
 
-h3 + .tool__facts {
-  margin-block-start: 0;
-}
-
-.tool__facts > div {
-  display: grid;
-  gap: 2px 24px;
-  padding-block: 13px;
-  border-block-start: 1px solid var(--rule);
-}
-
-.tool__facts > div:last-child {
-  border-block-end: 1px solid var(--rule);
-}
-
-.tool__facts dt {
+.tool__stamp {
+  margin-block-start: 10px;
+  max-inline-size: 44em;
   color: var(--ink-2);
-}
-
-.tool__facts dd {
-  font-weight: 550;
-  line-height: 1.45;
-}
-
-.tool__facts small {
-  display: block;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  font-weight: 370;
-}
-
-@media (min-width: 560px) {
-  .tool__facts > div {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  }
-}
-
-.tool__sheet .steps > li {
-  padding-block: 20px;
-  border-color: var(--rule);
-}
-
-.tool__sheet .steps > li::before {
-  font-size: 1.1875rem;
-  line-height: 1.22;
-}
-
-.tool__sheet .steps p {
-  margin-block-start: 6px;
-}
-
-.tool__sheet .steps .logo-cells {
-  --logo-h: 30px;
-}
-
-.tool__bodies {
-  display: grid;
-  gap: 12px;
-  margin-block-start: 16px;
-  padding: 16px 18px;
-  border-radius: var(--r-3);
-  background: var(--sky-2);
-}
-
-.tool__bodies dt {
-  font-weight: 550;
-  line-height: 1.4;
-}
-
-.tool__bodies dd {
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.tool__line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 20px;
-}
-
-.tool__line p {
-  color: var(--ink-2);
-}
-
-.tool__group + .tool__group {
-  margin-block-start: 28px;
-}
-
-.tool__group h4 {
-  color: var(--ink-2);
-  font-weight: 370;
 }
 
 /* A box the visitor ticks: open while the paper is missing, blue once it is there. */
 .tickables {
-  margin-block-start: 8px;
+  margin-block-start: 12px;
 }
 
 .tickables li {
@@ -318,17 +249,17 @@ h3 + .tool__facts {
 
 .tickable {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-columns: 28px minmax(0, 1fr);
   gap: 14px;
   padding-block: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
   cursor: pointer;
 }
 
 .tickable input {
   appearance: none;
-  inline-size: 24px;
-  block-size: 24px;
+  inline-size: 28px;
+  block-size: 28px;
   margin: 0;
   border: 1.75px solid var(--ink-3);
   border-radius: var(--r-1);
@@ -354,18 +285,78 @@ h3 + .tool__facts {
   font-size: 0.9375rem;
 }
 
-.tool__part .tickable {
-  padding-block: 4px;
+.tool__count {
+  margin-block-start: 14px;
+  font-weight: 550;
 }
 
-.tool__sheet .bullets + p {
+.tool__rules {
   margin-block-start: 28px;
+  border-block: 1px solid var(--rule-2);
 }
 
-.tool__sheet .small-note {
-  margin-block-start: 32px;
-  padding-block-start: 18px;
+.tool__rules > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 60px;
+  padding-block: 12px;
+  font-weight: 550;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tool__rules > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool__rules > summary::after {
+  content: "";
+  flex: none;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline-end: 4px;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  translate: 0 -3px;
+  rotate: 45deg;
+}
+
+.tool__rules[open] > summary::after {
+  translate: 0 2px;
+  rotate: 225deg;
+}
+
+.tool__facts > div {
+  display: grid;
+  gap: 2px 24px;
+  padding-block: 13px;
   border-block-start: 1px solid var(--rule);
+}
+
+.tool__facts dt {
+  color: var(--ink-2);
+}
+
+.tool__facts dd {
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+@media (min-width: 560px) {
+  .tool__facts > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.tool__rules .link-list {
+  --rule-2: var(--rule);
+}
+
+.tool__rules .link-list li:last-child {
+  border-block-end: 0;
 }
 
 .tool__ways {
@@ -380,7 +371,7 @@ h3 + .tool__facts {
 }
 
 .tool__ways li:last-child {
-  border-block-end: 1px solid var(--rule);
+  padding-block-end: 0;
 }
 
 .tool__ways h3 {
@@ -403,65 +394,15 @@ h3 + .tool__facts {
   }
 }
 
-/* ---- Dates: when, then what ---- */
+/* On a phone the page keeps to the question once somebody has started to answer. */
+@media (max-width: 999px) {
+  .section:has(> .tool) {
+    padding-block-start: 32px;
+  }
 
-.dates > li {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 16px;
-  padding-block: 18px;
-  border-block-start: 1px solid var(--rule);
-}
-
-.dates > li:last-child {
-  border-block-end: 1px solid var(--rule);
-}
-
-.dates .when {
-  color: var(--ink-2);
-  font-size: 0.875rem;
-  line-height: 1.3;
-}
-
-.dates .when b {
-  display: block;
-  color: var(--ink);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  margin-block-end: 4px;
-}
-
-.dates div > p {
-  margin-block-start: 4px;
-  color: var(--ink-2);
-  line-height: 1.55;
-}
-
-.dates div > .off {
-  color: #6b3d00;
-}
-
-.tool__gaps {
-  margin-block-start: 28px;
-  color: var(--ink-2);
-}
-
-.tool__late {
-  margin-block-start: 28px;
-  padding: 22px clamp(18px, 2vw, 28px) 8px;
-  border-radius: var(--r-3);
-  background: var(--stone);
-  --rule: color-mix(in srgb, var(--ink) 20%, var(--stone));
-}
-
-.tool__late h3 {
-  margin-block: 0 14px;
-}
-
-.tool__late .dates > li:last-child {
-  border-block-end: 0;
+  .tool[data-asking] .tool__sheet {
+    display: none;
+  }
 }
 
 /* ---- What to do with it ---- */
@@ -471,16 +412,17 @@ h3 + .tool__facts {
   gap: 12px;
 }
 
-.tool__do > .btn,
-.tool__offer .btn,
-.tool__jump {
+.tool__do .btn {
   inline-size: 100%;
 }
 
-.tool__pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.tool__do .btn--line {
+  background: var(--paper);
+  border-color: var(--ink-3);
+}
+
+.tool__do .btn--line:hover {
+  border-color: var(--blue);
 }
 
 .tool__said {
@@ -492,37 +434,15 @@ h3 + .tool__facts {
   display: none;
 }
 
-.tool__note {
-  margin-block-start: 4px;
-  color: var(--ink-2);
-  font-size: 0.875rem;
-  line-height: 1.55;
-}
-
-.tool__link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--blue);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-  cursor: pointer;
-}
-
-.tool__offer {
-  display: grid;
-  gap: 16px;
-  margin-block-start: 12px;
-  padding-block-start: 24px;
-  border-block-start: 1px solid var(--rule-2);
-}
-
 @media (min-width: 1000px) {
   .tool {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    gap: 32px clamp(32px, 4.4vw, 64px);
+    gap: 24px clamp(24px, 3vw, 40px);
+  }
+
+  .tool:has(.tool__do) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
   }
 
   .tool__sheet {
@@ -533,13 +453,9 @@ h3 + .tool__facts {
     position: sticky;
     inset-block-start: calc(var(--head) + 24px);
   }
-
-  .tool__jump {
-    display: none;
-  }
 }
 
-/* On paper: only the sheet, in the size of a printed list. */
+/* On paper: only the list, in the size of a printed one. */
 @media print {
   @page {
     margin: 16mm;
@@ -557,9 +473,9 @@ h3 + .tool__facts {
       .phero,
       .tool__ask,
       .tool__do,
+      .tool__rules,
       .section:not(:has(.tool__sheet)),
-      .close,
-      .more
+      .close
     ) {
     display: none !important;
   }
@@ -575,19 +491,16 @@ h3 + .tool__facts {
     padding: 0;
   }
 
-  .tool__sheet :is(li, .tool__facts > div, .tool__bodies) {
+  .tool__sheet li {
     break-inside: avoid;
   }
 
-  .tool__sheet :is(h3, h4) {
+  .tool__sheet h3 {
     break-after: avoid;
   }
 
   .tickable input,
-  .tool__sheet .bullets > li::before,
-  .tool__late,
-  .tool__first,
-  .tool__bodies {
+  .tool__first {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

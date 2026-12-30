@@ -78,7 +78,7 @@ export function Header({ nav, menus, business }: { nav: NavItem[]; menus: Header
 
   // Hover opens a menu on devices with a real pointer; click and keyboard work everywhere.
   const hover = (id: string | null) => {
-    if (!window.matchMedia("(hover: hover) and (min-width: 1100px)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (min-width: 1240px)").matches) return;
     window.clearTimeout(hoverTimer.current);
     hoverTimer.current = window.setTimeout(() => setMenu(id), id ? 60 : 180);
   };
@@ -149,14 +149,12 @@ export function Header({ nav, menus, business }: { nav: NavItem[]; menus: Header
                 <ChatIcon />
                 Message us on WhatsApp
               </a>
-              <Link className="btn btn--line btn--lg" href="/cost-estimate">
-                Get a cost estimate
-              </Link>
+              <a className="btn btn--line btn--lg" href={`tel:${business.phoneE164}`}>
+                <PhoneIcon />
+                Call {business.phoneDisplay}
+              </a>
             </div>
           </nav>
-          <Link className="btn btn--line btn--sm site-header__estimate" href="/cost-estimate">
-            Cost estimate
-          </Link>
           <a
             className="btn btn--wa btn--sm site-header__cta"
             href={whatsappLink(generalMessage)}
